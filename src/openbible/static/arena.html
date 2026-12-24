@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AIB · Carbon vs Helium Shootout Lab</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-canvas-light: #f7f5f0;
+      --bg-canvas-dark: #131519;
+      --bg-surface-light: #ffffff;
+      --bg-surface-dark: #1a1d23;
+      --bg-elevated-light: #f0ede5;
+      --bg-elevated-dark: #232730;
+      --bg-header-light: #faf8f4;
+      --bg-header-dark: #171a20;
+
+      --text-primary-light: #18181b;
+      --text-primary-dark: #ececf1;
+      --text-secondary-light: #52525b;
+      --text-secondary-dark: #a1a1aa;
+      --text-muted-light: #71717a;
+      --text-muted-dark: #787c87;
+
+      --border-light: #e2ddd3;
+      --border-dark: #2c313c;
+      --accent-light: #1d4ed8;
+      --accent-dark: #7aa2f7;
+      --accent-soft-light: #e8effd;
+      --accent-soft-dark: #1f2a44;
+
+      --diff-bg-light: #fef3c7;
+      --diff-bg-dark: #3a2e12;
+      --green-light: #15803d;
+      --green-dark: #4ade80;
+      --gold-light: #b45309;
+      --gold-dark: #fbbf24;
+      --gold-soft-light: #fef3c7;
+      --gold-soft-dark: #382c10;
+
+      --bg-canvas: var(--bg-canvas-light);
+      --bg-surface: var(--bg-surface-light);
+      --bg-elevated: var(--bg-elevated-light);
+      --bg-header: var(--bg-header-light);
+      --text-primary: var(--text-primary-light);
+      --text-secondary: var(--text-secondary-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --diff-bg: var(--diff-bg-light);
+      --green: var(--green-light);
+      --gold: var(--gold-light);
+      --gold-soft: var(--gold-soft-light);
+      --scrollbar-track: #ebe7de;
+      --scrollbar-thumb: #8b867c;
+
+      @media (prefers-color-scheme: dark) {
+        --bg-canvas: var(--bg-canvas-dark);
+        --bg-surface: var(--bg-surface-dark);
+        --bg-elevated: var(--bg-elevated-dark);
+        --bg-header: var(--bg-header-dark);
+        --text-primary: var(--text-primary-dark);
+        --text-secondary: var(--text-secondary-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --diff-bg: var(--diff-bg-dark);
+        --green: var(--green-dark);
+        --gold: var(--gold-dark);
+        --gold-soft: var(--gold-soft-dark);
+        --scrollbar-track: #1a1d23;
+        --scrollbar-thumb: #596070;
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+        --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+        --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+        --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+        --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --diff-bg: light-dark(var(--diff-bg-light), var(--diff-bg-dark));
+        --green: light-dark(var(--green-light), var(--green-dark));
+        --gold: light-dark(var(--gold-light), var(--gold-dark));
+        --gold-soft: light-dark(var(--gold-soft-light), var(--gold-soft-dark));
+        --scrollbar-track: light-dark(#ebe7de, #1a1d23);
+        --scrollbar-thumb: light-dark(#8b867c, #596070);
+      }
+
+      --font-ui: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-scripture: "Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-original: "SBL Greek", "Gentium Plus", "Times New Roman", "Ezra SIL", serif;
+
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto auto auto auto minmax(0, 1fr);
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--bg-header);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-block-size: 32px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--bg-elevated); }
+    .btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .btn.primary { color: #0f172a; }
+    }
+    html[data-theme="dark"] .btn.primary { color: #0f172a; }
+
+    /* Compact Finalist Empirical Scorecard Strip */
+    .scorecard-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--bg-canvas);
+      border-block-end: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .model-stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .model-stat-name {
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .model-stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .win-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Strip 1 & 2: Passage Pills & Flavor/Pivot Pills */
+    .control-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 16px;
+      background: var(--bg-surface);
+      border-block-end: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+
+    .strip-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-inline-end: 2px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill:hover { color: var(--text-primary); }
+
+    .pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill .count-tag {
+      font-size: 10.5px;
+      opacity: 0.8;
+      margin-inline-start: 4px;
+    }
+
+    .pill.ready .count-tag {
+      color: var(--green);
+      opacity: 1;
+    }
+
+    /* Main Parallel Comparison Scroller */
+    .arena-scroller {
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+    }
+
+    .parallel-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+
+    .parallel-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 3;
+    }
+
+    .parallel-table thead th {
+      background: var(--bg-header);
+      border-block-end: 2px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      padding: 9px 13px;
+      text-align: start;
+      vertical-align: top;
+      min-inline-size: 255px;
+    }
+
+    .parallel-table thead th.v-col {
+      inline-size: 56px;
+      min-inline-size: 56px;
+      text-align: center;
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 4;
+    }
+
+    .col-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .col-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .col-metrics {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-block-start: 3px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+    }
+
+    .star-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .star-btn[aria-pressed="true"] {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .parallel-table tbody th.v-cell {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 2;
+      background: var(--bg-header);
+      border-block-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      text-align: center;
+      vertical-align: top;
+      padding: 14px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .parallel-table tbody td {
+      background: var(--bg-surface);
+      border-block-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      padding: 14px 15px;
+      vertical-align: top;
+      font-family: var(--font-scripture);
+      font-size: clamp(15px, 1.02vw, 16.5px);
+      line-height: 1.62;
+      overflow-wrap: break-word;
+    }
+
+    .parallel-table tbody td.winner-col {
+      background: color-mix(in srgb, var(--gold-soft) 24%, var(--bg-surface));
+    }
+
+    .parallel-table tbody td.root-cell {
+      font-family: var(--font-original);
+      font-size: clamp(15.5px, 1.08vw, 18px);
+    }
+
+    .orig-word { cursor: pointer; border-radius: 3px; padding: 0 1px; }
+    .orig-word:hover { background: var(--accent-soft); color: var(--accent); }
+
+    mark.diff-word {
+      background: var(--diff-bg);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .empty-note {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 20px 22px;
+      max-inline-size: 460px;
+      width: calc(100% - 32px);
+    }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop { background: rgb(0 0 0 / 0.48); overflow: hidden; overscroll-behavior: contain; }
+
+    select, input[type="text"], input[type="number"] {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    #token-popover {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      max-inline-size: 320px;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Row 1: Header -->
+    <header class="topbar">
+      <div class="brand-row">
+        <a href="/" class="btn" title="Back to Full 66-Book Reader">← Full Reader</a>
+        <span class="brand-title">AIB · Carbon Benchmark Lab</span>
+        <span class="badge">Winner: Gemini 4 Carbon</span>
+      </div>
+
+      <div class="pill-row">
+        <span id="live-run-status" style="font-size:12px; color:var(--accent); font-weight:600;"></span>
+        <button type="button" class="btn" id="toggle-root-btn" aria-pressed="false" title="Show/Hide Greek or Hebrew Root Column">Root</button>
+        <button type="button" class="btn" id="toggle-esv-btn" aria-pressed="true" title="Show/Hide Live ESV Reference Column">ESV</button>
+        <button type="button" class="btn" id="toggle-elim-btn" aria-pressed="false" title="Show/Hide Eliminated Models (Helium, Neon &amp; 3.5 Flash-Lite)">Eliminated (3)</button>
+        <button type="button" class="btn" id="toggle-diff-btn" aria-pressed="false" title="Highlight Unique Word Choices Across Models">★ Diff</button>
+        <button type="button" class="btn" id="add-passage-btn" title="Add Any Custom Verse or Pericope">+ Passage</button>
+        <button type="button" class="btn primary" id="run-matrix-btn" title="Translate Current Passage Across All 6 Flavors × Carbon &amp; Helium">
+          ▶ Run Carbon + Helium (6×2)
+        </button>
+        <button type="button" class="btn" id="theme-btn" title="Toggle Light / Dark Mode">☾</button>
+      </div>
+    </header>
+
+    <!-- Row 2: 4-Model Empirical Cost, Quality & Vote Scorecard -->
+    <section class="scorecard-bar" id="scorecard-mount" aria-label="Model Comparison Scorecard"></section>
+
+    <!-- Row 3: Famous Benchmark Passages Selector -->
+    <div class="control-strip">
+      <div class="pill-row" id="passages-pills"></div>
+      <div style="font-size:12px; color:var(--text-muted); white-space:nowrap;" id="passage-subtitle"></div>
+    </div>
+
+    <!-- Row 4: Pivot Mode + Active Flavor (or Model) Selector -->
+    <div class="control-strip">
+      <div class="pill-row" id="slice-pills"></div>
+      <div class="pill-row">
+        <span class="strip-label">Columns:</span>
+        <button type="button" class="pill" id="pivot-models-btn" aria-pressed="true">Carbon vs Helium</button>
+        <button type="button" class="pill" id="pivot-flavors-btn" aria-pressed="false">All 6 Flavors on 1 Model</button>
+      </div>
+    </div>
+
+    <!-- Row 5: Bounded Verse-Aligned Shootout Table -->
+    <main class="arena-scroller" id="table-mount" tabindex="0" role="region" aria-label="Model Shootout Table"></main>
+  </div>
+
+  <div id="token-popover" popover="auto"></div>
+
+  <!-- Custom Passage Modal -->
+  <dialog id="custom-passage-dialog" closedby="any" aria-labelledby="cp-title">
+    <h1 id="cp-title" style="margin:0 0 12px; font-size:17px;">Add Custom Shootout Passage</h1>
+    <form id="cp-form" method="dialog" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:grid; grid-template-columns: 1fr 80px 80px 80px; gap:8px;">
+        <select id="cp-book" aria-label="Book"></select>
+        <input type="number" id="cp-ch" min="1" value="1" aria-label="Chapter" placeholder="Ch">
+        <input type="number" id="cp-v1" min="1" value="1" aria-label="Start Verse" placeholder="From V">
+        <input type="number" id="cp-v2" min="1" value="5" aria-label="End Verse" placeholder="To V">
+      </div>
+      <input type="text" id="cp-sub" placeholder="Short note (e.g. 'Love Chapter · Poetic Cadence')" value="Custom Shootout Passage">
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button type="button" class="btn" id="cp-cancel" autofocus>Cancel</button>
+        <button type="submit" class="btn primary">Add Passage</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const MODEL_SHORT = {
+      "gemini-4-carbon": "Carbon",
+      "gemini-4-neon": "Neon",
+      "gemini-helium": "Helium",
+      "gemini-3.5-flash-lite": "3.5 Flash-Lite",
+    };
+
+    const state = {
+      meta: null,
+      detail: null,
+      passage: "php-2-5-11",
+      flavor: "anchor-literal",
+      pivot: "flavors",
+      focusedModel: "gemini-4-carbon",
+      showRoot: false,
+      showEsv: true,
+      showEliminated: false,
+      diffMode: false,
+    };
+
+    function esc(s) {
+      return String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function readUrl() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("passage")) state.passage = p.get("passage");
+      if (p.get("flavor")) state.flavor = p.get("flavor");
+      if (p.get("pivot")) state.pivot = p.get("pivot");
+      if (p.get("model")) state.focusedModel = p.get("model");
+      if (p.get("root") === "1") state.showRoot = true;
+      if (p.get("esv") === "0") state.showEsv = false;
+      state.showEliminated = p.get("elim") === "1";
+      state.diffMode = p.get("diff") === "1";
+    }
+
+    function syncUrl(push = false) {
+      const p = new URLSearchParams();
+      p.set("passage", state.passage);
+      p.set("flavor", state.flavor);
+      p.set("pivot", state.pivot);
+      if (state.pivot === "flavors") p.set("model", state.focusedModel);
+      if (state.showRoot) p.set("root", "1");
+      if (!state.showEsv) p.set("esv", "0");
+      if (state.showEliminated) p.set("elim", "1");
+      if (state.diffMode) p.set("diff", "1");
+      const url = `${window.location.pathname}?${p.toString()}`;
+      if (push) history.pushState(null, "", url);
+      else history.replaceState(null, "", url);
+    }
+
+    function getDisplayedModels() {
+      if (!state.meta) return [];
+      return state.showEliminated ? (state.meta.all_models || state.meta.models) : state.meta.models;
+    }
+
+    async function loadMeta() {
+      const res = await fetch("/api/arena/meta");
+      state.meta = await res.json();
+      if (!state.meta.passages.some(p => p.slug === state.passage) && state.meta.passages.length) {
+        state.passage = state.meta.passages[0].slug;
+      }
+      renderScorecard();
+      renderPassagePills();
+      renderSlicePills();
+
+      document.getElementById("cp-book").innerHTML = state.meta.books.map(b =>
+        `<option value="${esc(b.code)}">${esc(b.name)}</option>`
+      ).join("");
+    }
+
+    async function loadPassageDetail() {
+      const wantEsv = state.showEsv && state.meta.esv_api_configured;
+      const res = await fetch(`/api/arena/passage/${encodeURIComponent(state.passage)}?include_esv=${wantEsv}`);
+      state.detail = await res.json();
+      renderTable();
+    }
+
+    function renderScorecard() {
+      const visibleSet = new Set(getDisplayedModels());
+      const cards = (state.meta.scorecard || []).filter(sc => visibleSet.has(sc.model_id)).map(sc => {
+        const creedTxt = sc.mean_creed_score != null ? `Creed ${sc.mean_creed_score.toFixed(2)}/3` : "No live runs yet";
+        const nt6 = sc.projected_6_flavors_nt_batch_usd.toFixed(2);
+        return `
+          <div class="model-stat-card">
+            <div>
+              <div class="model-stat-name">${esc(MODEL_SHORT[sc.model_id] || sc.display_name)} <span style="font-weight:500; color:var(--text-muted);">($${sc.input_per_1m_usd}/$${sc.output_per_1m_usd})</span></div>
+              <div class="model-stat-sub">${sc.verses_translated}v tested · $${sc.actual_spend_usd.toFixed(4)} spent · 6×NT Batch ~$${nt6} · ${creedTxt}</div>
+            </div>
+            <div class="win-badge" title="Your Winner Picks Across Passages &amp; Flavors">★ ${sc.wins}</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("scorecard-mount").innerHTML = cards;
+    }
+
+    function renderPassagePills() {
+      const cur = state.meta.passages.find(p => p.slug === state.passage);
+      document.getElementById("passage-subtitle").textContent = cur ? cur.subtitle : "";
+
+      const html = [`<span class="strip-label">Passages:</span>`];
+      for (const p of state.meta.passages) {
+        const ready = p.completed_cells >= p.total_cells && p.total_cells > 0;
+        const cls = ready ? "pill ready" : "pill";
+        html.push(`
+          <button type="button" class="${cls}" data-passage="${esc(p.slug)}" aria-pressed="${p.slug === state.passage}">
+            ${esc(p.label)}<span class="count-tag">(${p.completed_cells}/${p.total_cells})</span>
+          </button>
+        `);
+      }
+      document.getElementById("passages-pills").innerHTML = html.join("");
+
+      const runBtn = document.getElementById("run-matrix-btn");
+      if (cur && cur.completed_cells >= cur.total_cells) {
+        runBtn.textContent = "↻ Re-run Carbon (6)";
+        runBtn.dataset.force = "1";
+      } else {
+        const missing = cur ? (cur.total_cells - cur.completed_cells) : 6;
+        runBtn.textContent = `▶ Run Carbon (${missing} runs)`;
+        runBtn.dataset.force = "0";
+      }
+    }
+
+    function renderSlicePills() {
+      document.getElementById("pivot-models-btn").setAttribute("aria-pressed", String(state.pivot === "models"));
+      document.getElementById("pivot-flavors-btn").setAttribute("aria-pressed", String(state.pivot === "flavors"));
+      document.getElementById("toggle-root-btn").setAttribute("aria-pressed", String(state.showRoot));
+      document.getElementById("toggle-esv-btn").setAttribute("aria-pressed", String(state.showEsv));
+      document.getElementById("toggle-elim-btn").setAttribute("aria-pressed", String(state.showEliminated));
+      document.getElementById("toggle-diff-btn").setAttribute("aria-pressed", String(state.diffMode));
+
+      const mount = document.getElementById("slice-pills");
+      if (state.pivot === "models") {
+        const flObj = state.meta.flavors.find(f => f.slug === state.flavor) || state.meta.flavors[0];
+        const pills = state.meta.flavors.map(f => `
+          <button type="button" class="pill" data-flavor="${esc(f.slug)}" title="${esc(f.display_name)}: ${esc(f.tagline)}" aria-pressed="${f.slug === state.flavor}">
+            ${esc(f.short_code)} · ${esc(f.display_name)}
+          </button>
+        `).join("");
+        mount.innerHTML = `<span class="strip-label">Axiom Creed:</span>${pills}`;
+      } else {
+        const pills = getDisplayedModels().map(m => `
+          <button type="button" class="pill" data-model="${esc(m)}" aria-pressed="${m === state.focusedModel}">
+            ${esc(MODEL_SHORT[m] || m)}
+          </button>
+        `).join("");
+        mount.innerHTML = `<span class="strip-label">Hold Model:</span>${pills}`;
+      }
+    }
+
+    function formatRootHtml(v, editionCode) {
+      const txt = state.detail.sources?.[editionCode]?.[v];
+      if (!txt) return `<span class="empty-note">—</span>`;
+      const toks = editionCode === state.detail.passage.primary_root_edition ? state.detail.tokens?.[v] : null;
+      if (!toks || !toks.length) return esc(txt);
+      return toks.map((t, idx) =>
+        `<span class="orig-word" data-v="${v}" data-idx="${idx}">${esc(t.surface)}</span>`
+      ).join(" ");
+    }
+
+    function computeWordFreqs(v, colList) {
+      if (!state.diffMode) return null;
+      const texts = colList.filter(c => c.kind !== "root").map(c => c.getText(v)).filter(Boolean);
+      if (texts.length < 2) return null;
+      const counts = new Map();
+      for (const t of texts) {
+        const seen = new Set(t.toLowerCase().match(/[a-z']{4,}/g) || []);
+        for (const w of seen) counts.set(w, (counts.get(w) || 0) + 1);
+      }
+      return counts;
+    }
+
+    function highlightDiff(text, counts) {
+      if (!state.diffMode || !counts) return esc(text);
+      return esc(text).replace(/\b([A-Za-z']{4,})\b/g, (m) =>
+        (counts.get(m.toLowerCase()) === 1) ? `<mark class="diff-word">${m}</mark>` : m
+      );
+    }
+
+    function renderTable() {
+      const mount = document.getElementById("table-mount");
+      if (!state.detail) return;
+      const d = state.detail;
+      const p = d.passage;
+      const flObj = state.meta.flavors.find(f => f.slug === state.flavor) || state.meta.flavors[0];
+
+      const cols = [];
+      if (state.showRoot) {
+        const rootEd = (state.pivot === "models" && flObj.source_edition_nt === "BYZ_RP" && p.testament === "NT")
+          ? "BYZ_RP"
+          : p.primary_root_edition;
+        cols.push({
+          id: "ROOT",
+          kind: "root",
+          edition: rootEd,
+          rtl: p.testament === "OT",
+          title: rootEd === "WLC" ? "Hebrew Root (WLC)" : (rootEd === "BYZ_RP" ? "Byzantine Greek (RP)" : "Greek Root (SRGNT)"),
+          metrics: "Click any word for root lemma & morph",
+          getText: (v) => d.sources?.[rootEd]?.[v] || "",
+        });
+      }
+
+      if (state.showEsv && state.meta.esv_api_configured) {
+        cols.push({
+          id: "ESV",
+          kind: "ref",
+          title: "ESV (Your Baseline)",
+          metrics: d.esv_live?.error ? `Error: ${d.esv_live.error}` : "ESV® © 2001 Crossway · Read-Only",
+          getText: (v) => d.esv_live?.verses?.[v] || "",
+        });
+      }
+
+      const currentWinner = state.meta.votes?.[state.passage]?.[state.flavor] || null;
+
+      if (state.pivot === "models") {
+        for (const mId of getDisplayedModels()) {
+          const cell = d.matrix?.[state.flavor]?.[mId];
+          const rm = cell?.run_meta;
+          let metrics = "Not run yet on this passage";
+          if (rm) {
+            const costStr = rm.is_seed ? "$0 (seed)" : `$${rm.cost_usd.toFixed(4)}`;
+            const latStr = rm.latency_ms ? `${(rm.latency_ms / 1000).toFixed(1)}s` : "";
+            const crStr = rm.avg_creed_score != null ? `Creed ${rm.avg_creed_score.toFixed(2)}/3` : "";
+            const tokStr = `${rm.output_tokens + rm.thought_tokens} gen tok`;
+            metrics = [costStr, tokStr, latStr, crStr].filter(Boolean).join(" · ");
+          }
+          cols.push({
+            id: mId,
+            kind: "model",
+            modelId: mId,
+            isWinner: currentWinner === mId,
+            title: `${MODEL_SHORT[mId] || mId} (${flObj.short_code})`,
+            metrics,
+            getText: (v) => cell?.verses?.[v] || "",
+          });
+        }
+      } else {
+        for (const fl of state.meta.flavors) {
+          const cell = d.matrix?.[fl.slug]?.[state.focusedModel];
+          const rm = cell?.run_meta;
+          const crStr = rm?.avg_creed_score != null ? ` · Creed ${rm.avg_creed_score.toFixed(2)}/3` : "";
+          cols.push({
+            id: fl.slug,
+            kind: "flavor",
+            title: `${fl.short_code} · ${fl.display_name}`,
+            metrics: `${MODEL_SHORT[state.focusedModel]}${crStr}`,
+            getText: (v) => cell?.verses?.[v] || "",
+          });
+        }
+      }
+
+      const headCells = [`<th scope="col" class="v-col">${esc(p.book_code)} ${p.chapter}</th>`];
+      for (const c of cols) {
+        const starBtn = c.kind === "model"
+          ? `<button type="button" class="star-btn" data-vote-model="${esc(c.modelId)}" aria-pressed="${c.isWinner}" title="Pick ${esc(MODEL_SHORT[c.modelId])} as Winner for ${esc(p.label)} (${esc(flObj.short_code)})">${c.isWinner ? "★ Winner" : "☆ Pick"}</button>`
+          : "";
+        headCells.push(`
+          <th scope="col">
+            <div class="col-top"><span class="col-title">${esc(c.title)}</span>${starBtn}</div>
+            <div class="col-metrics">${esc(c.metrics)}</div>
+          </th>
+        `);
+      }
+
+      const rowsHtml = d.verses.map(v => {
+        const freqs = computeWordFreqs(v, cols);
+        const cells = [`<th scope="row" class="v-cell">${v}</th>`];
+        for (const c of cols) {
+          if (c.kind === "root") {
+            const dir = c.rtl ? ' dir="rtl"' : "";
+            cells.push(`<td class="root-cell"${dir}>${formatRootHtml(v, c.edition)}</td>`);
+          } else {
+            const txt = c.getText(v);
+            const winCls = c.isWinner ? ' class="winner-col"' : "";
+            if (!txt) {
+              cells.push(`<td${winCls}><span class="empty-note">Click ▶ Run This Passage</span></td>`);
+            } else {
+              cells.push(`<td${winCls}>${highlightDiff(txt, freqs)}</td>`);
+            }
+          }
+        }
+        return `<tr>${cells.join("")}</tr>`;
+      }).join("");
+
+      const esvFooter = (state.showEsv && state.meta.esv_api_configured)
+        ? `<div style="padding:10px 16px; font-size:11.5px; color:var(--text-muted); border-top:1px solid var(--border); background:var(--bg-header);">Scripture quotations marked ESV are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. <a href="https://www.esv.org" target="_blank" rel="noopener" style="color:var(--accent);">ESV.org</a></div>`
+        : "";
+
+      mount.innerHTML = `
+        <table class="parallel-table">
+          <thead><tr>${headCells.join("")}</tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        ${esvFooter}
+      `;
+    }
+
+    function bindEvents() {
+      document.getElementById("passages-pills").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-passage]");
+        if (!btn) return;
+        state.passage = btn.dataset.passage;
+        syncUrl(true);
+        renderPassagePills();
+        await loadPassageDetail();
+      });
+
+      document.getElementById("slice-pills").addEventListener("click", (e) => {
+        const flBtn = e.target.closest("[data-flavor]");
+        if (flBtn) {
+          state.flavor = flBtn.dataset.flavor;
+          syncUrl(false);
+          renderSlicePills();
+          renderTable();
+          return;
+        }
+        const mBtn = e.target.closest("[data-model]");
+        if (mBtn) {
+          state.focusedModel = mBtn.dataset.model;
+          syncUrl(false);
+          renderSlicePills();
+          renderTable();
+        }
+      });
+
+      document.getElementById("pivot-models-btn").addEventListener("click", () => {
+        state.pivot = "models";
+        syncUrl(false);
+        renderSlicePills();
+        renderTable();
+      });
+      document.getElementById("pivot-flavors-btn").addEventListener("click", () => {
+        state.pivot = "flavors";
+        syncUrl(false);
+        renderSlicePills();
+        renderTable();
+      });
+
+      document.getElementById("toggle-root-btn").addEventListener("click", () => {
+        state.showRoot = !state.showRoot;
+        syncUrl(false);
+        renderSlicePills();
+        renderTable();
+      });
+      document.getElementById("toggle-esv-btn").addEventListener("click", async () => {
+        state.showEsv = !state.showEsv;
+        syncUrl(false);
+        renderSlicePills();
+        await loadPassageDetail();
+      });
+      document.getElementById("toggle-elim-btn").addEventListener("click", () => {
+        state.showEliminated = !state.showEliminated;
+        syncUrl(false);
+        renderScorecard();
+        renderSlicePills();
+        renderTable();
+      });
+      document.getElementById("toggle-diff-btn").addEventListener("click", () => {
+        state.diffMode = !state.diffMode;
+        syncUrl(false);
+        renderSlicePills();
+        renderTable();
+      });
+
+      document.getElementById("theme-btn").addEventListener("click", () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+      });
+
+      // Run 6×4 Matrix on Current Passage
+      document.getElementById("run-matrix-btn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const force = btn.dataset.force === "1";
+        const statusEl = document.getElementById("live-run-status");
+        btn.disabled = true;
+        statusEl.textContent = "Running blind root-text matrix across Carbon, Neon, Helium & Flash-Lite...";
+        try {
+          const resp = await fetch("/api/arena/run", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              passage_slug: state.passage,
+              evaluate_decisions: true,
+              force,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            statusEl.textContent = data.detail || "Run failed";
+          } else {
+            statusEl.textContent = `Completed ${data.executed} runs.`;
+            await loadMeta();
+            await loadPassageDetail();
+            setTimeout(() => { statusEl.textContent = ""; }, 4000);
+          }
+        } catch (err) {
+          statusEl.textContent = String(err);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Vote Winner & Click Greek/Hebrew Word Popover
+      document.getElementById("table-mount").addEventListener("click", async (e) => {
+        const voteBtn = e.target.closest("[data-vote-model]");
+        if (voteBtn) {
+          const winner = voteBtn.dataset.voteModel;
+          await fetch("/api/arena/vote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              passage_slug: state.passage,
+              flavor_slug: state.flavor,
+              winner_model_id: winner,
+            }),
+          });
+          await loadMeta();
+          renderTable();
+          return;
+        }
+        const wordEl = e.target.closest(".orig-word");
+        if (wordEl && state.detail) {
+          const v = parseInt(wordEl.dataset.v, 10);
+          const idx = parseInt(wordEl.dataset.idx, 10);
+          const tok = state.detail.tokens?.[v]?.[idx];
+          if (!tok) return;
+          const pop = document.getElementById("token-popover");
+          pop.innerHTML = `
+            <div style="font-family:var(--font-original); font-size:19px; font-weight:700; margin-bottom:4px;">${esc(tok.surface)}</div>
+            <div><strong>Lemma:</strong> ${esc(tok.lemma || "—")} ${tok.strongs ? `(${esc(tok.strongs)})` : ""}</div>
+            <div><strong>Morph / POS:</strong> ${esc(tok.morph || "—")} ${tok.pos ? `· ${esc(tok.pos)}` : ""}</div>
+            ${tok.gloss ? `<div><strong>Lexical Gloss:</strong> ${esc(tok.gloss)}</div>` : ""}
+            ${tok.syntax_role ? `<div><strong>Syntax Role:</strong> ${esc(tok.syntax_role)}</div>` : ""}
+          `;
+          if (typeof pop.showPopover === "function") pop.showPopover();
+        }
+      });
+
+      // Add Custom Passage Dialog
+      const cpDialog = document.getElementById("custom-passage-dialog");
+      document.getElementById("add-passage-btn").addEventListener("click", () => cpDialog.showModal());
+      document.getElementById("cp-cancel").addEventListener("click", () => cpDialog.close());
+      document.getElementById("cp-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const resp = await fetch("/api/arena/passages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            book: document.getElementById("cp-book").value,
+            chapter: parseInt(document.getElementById("cp-ch").value, 10) || 1,
+            verse_start: parseInt(document.getElementById("cp-v1").value, 10) || 1,
+            verse_end: parseInt(document.getElementById("cp-v2").value, 10) || 1,
+            subtitle: document.getElementById("cp-sub").value.trim() || "Custom Shootout Passage",
+          }),
+        });
+        if (resp.ok) {
+          const added = await resp.json();
+          state.passage = added.slug;
+          cpDialog.close();
+          syncUrl(true);
+          await loadMeta();
+          await loadPassageDetail();
+        }
+      });
+
+      window.addEventListener("popstate", async () => {
+        readUrl();
+        renderPassagePills();
+        renderSlicePills();
+        await loadPassageDetail();
+      });
+    }
+
+    async function init() {
+      readUrl();
+      bindEvents();
+      await loadMeta();
+      await loadPassageDetail();
+    }
+
+    init();
+  </script>
+</body>
+</html>

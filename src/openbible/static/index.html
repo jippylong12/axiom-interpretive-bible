@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- MANDATORY: Declare support for both light and dark themes early -->
+  <meta name="color-scheme" content="light dark">
+  <title>AIB · Axiom Interpretive Bible — Side-by-Side Reader &amp; Cost Bench</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Raw Light & Dark surfaces (progressive luminance in dark mode, warm paper in light mode) */
+      --bg-canvas-light: #f7f5f0;
+      --bg-canvas-dark: #131519;
+      --bg-surface-light: #ffffff;
+      --bg-surface-dark: #1a1d23;
+      --bg-elevated-light: #f0ede5;
+      --bg-elevated-dark: #232730;
+      --bg-header-light: #faf8f4;
+      --bg-header-dark: #171a20;
+
+      --text-primary-light: #18181b;
+      --text-primary-dark: #ececf1;
+      --text-secondary-light: #52525b;
+      --text-secondary-dark: #a1a1aa;
+      --text-muted-light: #71717a;
+      --text-muted-dark: #787c87;
+
+      --border-light: #e2ddd3;
+      --border-dark: #2c313c;
+      --accent-light: #1d4ed8;
+      --accent-dark: #7aa2f7;
+      --accent-soft-light: #e8effd;
+      --accent-soft-dark: #1f2a44;
+
+      --diff-bg-light: #fef3c7;
+      --diff-bg-dark: #3a2e12;
+      --green-light: #15803d;
+      --green-dark: #4ade80;
+      --amber-light: #b45309;
+      --amber-dark: #fbbf24;
+
+      /* Fallbacks before light-dark() */
+      --bg-canvas: var(--bg-canvas-light);
+      --bg-surface: var(--bg-surface-light);
+      --bg-elevated: var(--bg-elevated-light);
+      --bg-header: var(--bg-header-light);
+      --text-primary: var(--text-primary-light);
+      --text-secondary: var(--text-secondary-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --diff-bg: var(--diff-bg-light);
+      --green: var(--green-light);
+      --amber: var(--amber-light);
+      --scrollbar-track: #ebe7de;
+      --scrollbar-thumb: #8b867c;
+
+      @media (prefers-color-scheme: dark) {
+        --bg-canvas: var(--bg-canvas-dark);
+        --bg-surface: var(--bg-surface-dark);
+        --bg-elevated: var(--bg-elevated-dark);
+        --bg-header: var(--bg-header-dark);
+        --text-primary: var(--text-primary-dark);
+        --text-secondary: var(--text-secondary-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --diff-bg: var(--diff-bg-dark);
+        --green: var(--green-dark);
+        --amber: var(--amber-dark);
+        --scrollbar-track: #1a1d23;
+        --scrollbar-thumb: #596070;
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+        --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+        --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+        --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+        --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+        --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --diff-bg: light-dark(var(--diff-bg-light), var(--diff-bg-dark));
+        --green: light-dark(var(--green-light), var(--green-dark));
+        --amber: light-dark(var(--amber-light), var(--amber-dark));
+        --scrollbar-track: light-dark(#ebe7de, #1a1d23);
+        --scrollbar-thumb: light-dark(#8b867c, #596070);
+      }
+
+      --font-ui: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-scripture: "Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-original: "SBL Greek", "Gentium Plus", "Times New Roman", "Ezra SIL", serif;
+
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bounded 100dvh App Shell (Zero outer scroll) */
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--bg-header);
+      border-block-end: 1px solid var(--border);
+      min-block-size: 52px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-inline-size: 0;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Modern Web Guidance Tablist */
+    .tablist {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tablist [role="tab"] {
+      position: relative;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+    }
+
+    .tablist [role="tab"]:hover {
+      color: var(--text-primary);
+    }
+
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 4px 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    /* Passage & Action Controls */
+    .controls-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      min-block-size: 34px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-inline-size: 34px;
+      min-block-size: 34px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-elevated);
+    }
+
+    .icon-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .icon-btn.primary {
+        color: #0f172a;
+      }
+    }
+    html[data-theme="dark"] .icon-btn.primary {
+      color: #0f172a;
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    /* Sub-bar: Column Toggles & Quick Jump */
+    .subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 16px;
+      background: var(--bg-surface);
+      border-block-end: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: none;
+    }
+
+    .chip-group-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-inline-end: 3px;
+    }
+
+    .col-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .col-chip[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .col-chip.has-data::before {
+      content: "● ";
+      color: var(--green);
+      font-size: 9px;
+    }
+
+    /* Main Workspace Stage: Stacked panels in same grid cell */
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      min-block-size: 0;
+      overflow: hidden;
+    }
+
+    [role="tabpanel"] {
+      grid-area: 1 / 1;
+      min-block-size: 0;
+      overflow: hidden;
+    }
+
+    .panel-inner {
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+    }
+
+    /* Side-by-Side Verse-Aligned Reader Table */
+    .reader-scroller {
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+      container-type: inline-size;
+    }
+
+    .parallel-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+    }
+
+    .parallel-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 3;
+    }
+
+    .parallel-table thead th {
+      background: var(--bg-header);
+      border-block-end: 2px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: start;
+      vertical-align: top;
+    }
+
+    .parallel-table thead th.verse-num-col {
+      inline-size: 54px;
+      text-align: center;
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 4;
+    }
+
+    .col-head-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .col-head-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-block-start: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .parallel-table tbody tr:hover td,
+    .parallel-table tbody tr:hover th {
+      background: color-mix(in srgb, var(--accent-soft) 35%, var(--bg-surface));
+    }
+
+    .parallel-table tbody th.verse-num-cell {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 2;
+      background: var(--bg-header);
+      border-block-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      text-align: center;
+      vertical-align: top;
+      padding: 14px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .parallel-table tbody td {
+      background: var(--bg-surface);
+      border-block-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      padding: 14px 16px;
+      vertical-align: top;
+      font-family: var(--font-scripture);
+      font-size: clamp(15px, 1.05vw, 17px);
+      line-height: 1.62;
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+    }
+
+    .parallel-table tbody td.root-cell {
+      font-family: var(--font-original);
+      font-size: clamp(15.5px, 1.1vw, 18px);
+      line-height: 1.68;
+    }
+
+    .parallel-table tbody td.root-cell[dir="rtl"] {
+      font-size: clamp(18px, 1.25vw, 21px);
+    }
+
+    .empty-cell-note {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .creed-pill {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border-radius: 4px;
+      padding: 1px 5px;
+      margin-inline-start: 6px;
+      vertical-align: middle;
+    }
+
+    /* Interactive Root Greek/Hebrew Tokens */
+    .orig-word {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+
+    .orig-word:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    mark.diff-word {
+      background: var(--diff-bg);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Continuous Flowing Paragraph Mode */
+    .flowing-columns {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(290px, 1fr);
+      min-height: 100%;
+    }
+
+    .flowing-col {
+      background: var(--bg-surface);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flowing-col-head {
+      position: sticky;
+      inset-block-start: 0;
+      background: var(--bg-header);
+      border-block-end: 2px solid var(--border);
+      padding: 10px 18px;
+      z-index: 2;
+    }
+
+    .flowing-col-body {
+      padding: 20px 22px 48px;
+      font-family: var(--font-scripture);
+      font-size: 16.5px;
+      line-height: 1.72;
+    }
+
+    .sup-v {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      vertical-align: super;
+      margin-inline-end: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tab 2: Flavor Creeds Master-Detail Split View (Zero Card Soup) */
+    .creeds-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .creeds-sidebar {
+      background: var(--bg-header);
+      border-inline-end: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .creed-nav-btn {
+      appearance: none;
+      text-align: start;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .creed-nav-btn:hover {
+      background: var(--bg-elevated);
+    }
+
+    .creed-nav-btn[aria-current="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .creed-detail {
+      padding: 24px 32px;
+      overflow-y: auto;
+      background: var(--bg-surface);
+    }
+
+    .creed-detail h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+    }
+
+    .creed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-block-start: 18px;
+    }
+
+    /* Tab 3: Cost & Telemetry Data Tables */
+    .telemetry-pane {
+      padding: 18px 24px;
+      height: 100%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 700;
+      margin-block-start: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table-wrap {
+      overflow: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      container-type: inline-size;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    .data-table th, .data-table td {
+      padding: 10px 12px;
+      border-block-end: 1px solid var(--border);
+      text-align: start;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .data-table thead th {
+      background: var(--bg-header);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+    }
+
+    .num { text-align: end !important; }
+
+    /* Native Modal Dialogs (Modern Web Guidance) */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 0;
+      max-inline-size: 520px;
+      width: calc(100% - 32px);
+      box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgb(0 0 0 / 0.48);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-body {
+      padding: 20px 22px;
+    }
+
+    .dialog-body h1 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .form-row {
+      margin-block-start: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      padding: 6px 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-block-start: 18px;
+      padding-block-start: 14px;
+      border-block-start: 1px solid var(--border);
+    }
+
+    /* Native Popover for Word Morphology Inspection */
+    #token-popover {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      max-inline-size: 320px;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+    }
+
+    @media (width < 860px) {
+      .creeds-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      .creeds-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        border-inline-end: 0;
+        border-block-end: 1px solid var(--border);
+      }
+      .brand-badge { display: none; }
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 5px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-mark">
+          <span>AIB</span>
+          <span class="brand-badge">Axiom Interpretive Bible · CC0</span>
+        </div>
+
+        <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="AIB views">
+          <button type="button" role="tab" id="tab-reader" data-tab="reader" aria-selected="true" focusgroupstart>Side-by-Side Reader</button>
+          <button type="button" role="tab" id="tab-creeds" data-tab="creeds" aria-selected="false">Flavor Creeds (6)</button>
+          <button type="button" role="tab" id="tab-costs" data-tab="costs" aria-selected="false">Cost &amp; Model Telemetry</button>
+        </div>
+        <a href="/arena" class="icon-btn primary" style="text-decoration:none; font-size:12.5px;" title="Open Dedicated 4-Model × 6-Flavor Famous Passages Shootout">Model Shootout →</a>
+      </div>
+
+      <div class="controls-cluster" id="reader-controls">
+        <select id="book-select" aria-label="Bible Book"></select>
+        <select id="chapter-select" aria-label="Chapter"></select>
+
+        <button type="button" class="icon-btn" id="prev-ch-btn" title="Previous Chapter" aria-label="Previous Chapter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="next-ch-btn" title="Next Chapter" aria-label="Next Chapter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <select id="model-filter" aria-label="Model Filter" title="Filter AI Flavors by Gemini Model">
+          <option value="latest">Latest Model Run</option>
+        </select>
+
+        <button type="button" class="icon-btn" id="layout-mode-btn" aria-pressed="false" title="Toggle Verse Grid vs Flowing Paragraphs" aria-label="Toggle Flowing Paragraph Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="diff-mode-btn" aria-pressed="false" title="Highlight Unique Wording Across Selected Columns" aria-label="Highlight Lexical Differences">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="keys-open-btn" title="Configure Local Gemini &amp; Crossway ESV API Keys" aria-label="Configure Local API Keys">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="export-open-btn" title="Download CC0 Plain Text / USFM / JSON" aria-label="Download Text or USFM">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn primary" id="run-open-btn" title="Run Live Gemini Translation Test" aria-label="Run Live Gemini Translation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Translate</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-btn" title="Switch Light / Dark Theme" aria-label="Switch Color Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-bar: Column Toggles -->
+    <div class="subbar" id="column-subbar">
+      <div class="chip-group" id="chips-container"></div>
+      <div class="chip-group" id="seeded-jump-container"></div>
+    </div>
+
+    <!-- Main Bounded Stage -->
+    <main class="stage">
+      <!-- Panel 1: Side-by-Side Reader -->
+      <div role="tabpanel" id="panel-reader" aria-labelledby="tab-reader" tabindex="0">
+        <div class="reader-scroller" id="reader-mount" role="region" aria-label="Parallel Scripture Comparison"></div>
+      </div>
+
+      <!-- Panel 2: Flavor Creeds & Axioms -->
+      <div role="tabpanel" id="panel-creeds" aria-labelledby="tab-creeds" hidden>
+        <div class="creeds-layout">
+          <nav class="creeds-sidebar" id="creeds-nav" aria-label="Translation Flavors"></nav>
+          <section class="creed-detail" id="creed-detail-mount"></section>
+        </div>
+      </div>
+
+      <!-- Panel 3: Cost & Model Telemetry -->
+      <div role="tabpanel" id="panel-costs" aria-labelledby="tab-costs" hidden>
+        <div class="telemetry-pane" id="costs-mount"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Word-Level Root Token Parse Popover -->
+  <div id="token-popover" popover="auto"></div>
+
+  <!-- Modal 1: Run Live Gemini API Translation -->
+  <dialog id="translate-dialog" closedby="any" aria-labelledby="translate-dialog-title">
+    <div class="dialog-body">
+      <h1 id="translate-dialog-title">Run Gemini Blind Root-Text Test</h1>
+      <p style="margin:0; font-size:12.5px; color:var(--text-secondary);" id="api-key-banner"></p>
+
+      <form id="translate-form" method="dialog">
+        <div class="form-row">
+          <label>Passage &amp; Target Language</label>
+          <div style="display:grid; grid-template-columns: 1fr 90px 1fr; gap:8px;">
+            <input type="text" id="run-book-input" readonly>
+            <input type="number" id="run-ch-input" min="1" readonly>
+            <input type="text" id="run-lang-name" value="Modern English" aria-label="Target Language Name" placeholder="e.g. Modern Spanish">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Gemini Models to Compare</label>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-helium" checked> Helium ($1.50/$7.50)</label>
+            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-4-neon"> Neon ($3/$15)</label>
+            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-4-carbon"> Carbon ($4/$20)</label>
+            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-3.5-flash-lite"> 3.5 Flash-Lite</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Flavors to Generate</label>
+          <div class="checkbox-grid" id="run-flavors-checks"></div>
+        </div>
+
+        <div class="form-row" style="flex-direction:row; align-items:center; justify-content:space-between;">
+          <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+            <input type="checkbox" id="run-eval-decisions" checked>
+            Score Creed fidelity via Gemini Decision 2 ($0.10/1M in, 0 out)
+          </label>
+          <select id="run-thinking" aria-label="Thinking Level">
+            <option value="low">Thinking: low</option>
+            <option value="medium" selected>Thinking: medium</option>
+            <option value="high">Thinking: high</option>
+          </select>
+        </div>
+
+        <div id="run-status-msg" style="margin-block-start:10px; font-size:12.5px; color:var(--accent);"></div>
+
+        <div class="dialog-actions">
+          <button type="button" class="icon-btn" id="translate-cancel-btn" autofocus>Cancel</button>
+          <button type="submit" class="icon-btn primary" id="translate-submit-btn">Run Pipeline</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Modal 2: Download CC0 Export -->
+  <dialog id="export-dialog" closedby="any" aria-labelledby="export-dialog-title">
+    <div class="dialog-body">
+      <h1 id="export-dialog-title">Download CC0 Open-Source Scripture</h1>
+      <p style="margin:0; font-size:12.5px; color:var(--text-secondary);">
+        Export generated translations under CC0 Public Domain (private comparison Bibles are never exported).
+      </p>
+      <div class="form-row">
+        <label for="export-flavor-select">Flavor</label>
+        <select id="export-flavor-select"></select>
+      </div>
+      <div class="form-row">
+        <label for="export-format-select">Format</label>
+        <select id="export-format-select">
+          <option value="txt">Plain Text (.txt)</option>
+          <option value="usfm">USFM 3.0 Publishing Standard (.usfm)</option>
+          <option value="json">Structured JSON + Creed Charter (.json)</option>
+        </select>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="icon-btn" id="export-close-btn" autofocus>Close</button>
+        <button type="button" class="icon-btn primary" id="export-download-btn">Download File</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Local API Keys (Gemini + Crossway ESV Live Comparison) -->
+  <dialog id="keys-dialog" closedby="any" aria-labelledby="keys-dialog-title">
+    <div class="dialog-body">
+      <h1 id="keys-dialog-title">Local API Keys (.env)</h1>
+      <p style="margin:0; font-size:12.5px; color:var(--text-secondary); line-height:1.5;">
+        Saved strictly to your local <code>.env</code> file. The Crossway ESV token fetches chapters read-only in your browser—it is never written to PostgreSQL, never sent to Gemini prompts, and never exported.
+      </p>
+      <form id="keys-form" method="dialog">
+        <div class="form-row">
+          <label for="input-esv-key">Crossway ESV API Token (Free at api.esv.org)</label>
+          <input type="text" id="input-esv-key" autocomplete="off" placeholder="Paste ESV API token for live side-by-side ESV column">
+        </div>
+        <div class="form-row">
+          <label for="input-gemini-key">Gemini Developer API Key (Google AI Studio / Paid Credits)</label>
+          <input type="text" id="input-gemini-key" autocomplete="off" placeholder="Paste GEMINI_API_KEY to run Carbon / Neon / Helium tests">
+        </div>
+        <div id="keys-status-msg" style="margin-block-start:10px; font-size:12.5px; color:var(--green);"></div>
+        <div class="dialog-actions">
+          <button type="button" class="icon-btn" id="keys-close-btn" autofocus>Close</button>
+          <button type="submit" class="icon-btn primary">Save Locally</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const DEFAULT_COLS = [
+      "ROOT",
+      "ESV_LIVE",
+      "anchor-literal",
+      "clear-modern",
+      "patristic-byzantine",
+      "messianic-hebraic",
+      "plain-global"
+    ];
+
+    const state = {
+      meta: null,
+      tab: "reader",
+      book: "PHM",
+      chapter: 1,
+      lang: "en",
+      model: "latest",
+      cols: [...DEFAULT_COLS],
+      flowingMode: false,
+      diffMode: false,
+      selectedCreedSlug: "anchor-literal",
+      chapterData: null,
+      costsData: null,
+    };
+
+    function readStateFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("tab")) state.tab = p.get("tab");
+      if (p.get("book")) state.book = p.get("book").toUpperCase();
+      if (p.get("chapter")) state.chapter = Math.max(1, parseInt(p.get("chapter"), 10) || 1);
+      if (p.get("lang")) state.lang = p.get("lang");
+      if (p.get("model")) state.model = p.get("model");
+      if (p.get("cols")) state.cols = p.get("cols").split(",").filter(Boolean);
+      if (p.get("creed")) state.selectedCreedSlug = p.get("creed");
+      state.flowingMode = p.get("flow") === "1";
+      state.diffMode = p.get("diff") === "1";
+    }
+
+    function syncUrl(push = false) {
+      const p = new URLSearchParams();
+      p.set("tab", state.tab);
+      p.set("book", state.book);
+      p.set("chapter", String(state.chapter));
+      if (state.lang !== "en") p.set("lang", state.lang);
+      if (state.model !== "latest") p.set("model", state.model);
+      p.set("cols", state.cols.join(","));
+      if (state.flowingMode) p.set("flow", "1");
+      if (state.diffMode) p.set("diff", "1");
+      if (state.tab === "creeds") p.set("creed", state.selectedCreedSlug);
+      const nextUrl = `${window.location.pathname}?${p.toString()}`;
+      if (push) window.history.pushState(null, "", nextUrl);
+      else window.history.replaceState(null, "", nextUrl);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    async function init() {
+      readStateFromUrl();
+      setupDialogFallbacks();
+
+      const res = await fetch("/api/meta");
+      state.meta = await res.json();
+
+      populateControls();
+      bindEvents();
+      await applyTab(state.tab, false);
+    }
+
+    function setupDialogFallbacks() {
+      // Modern Web Guidance light-dismiss fallback when <dialog closedby="any"> is unsupported
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+          dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+        }
+      }
+      for (const dialog of document.querySelectorAll("dialog")) {
+        dialog.addEventListener("close", () => { dialog.returnValue = ""; });
+      }
+    }
+
+    function populateControls() {
+      const bookSel = document.getElementById("book-select");
+      bookSel.innerHTML = state.meta.books.map(b =>
+        `<option value="${esc(b.code)}">${esc(b.name)} (${b.testament})</option>`
+      ).join("");
+      if (!state.meta.books.some(b => b.code === state.book)) state.book = "PHM";
+      bookSel.value = state.book;
+      populateChapters();
+
+      // Export & Run modal options
+      document.getElementById("export-flavor-select").innerHTML = state.meta.flavors.map(f =>
+        `<option value="${esc(f.slug)}">${esc(f.short_code)} — ${esc(f.display_name)}</option>`
+      ).join("");
+
+      document.getElementById("run-flavors-checks").innerHTML = state.meta.flavors.map(f =>
+        `<label class="check-item"><input type="checkbox" name="run_flavor" value="${esc(f.slug)}" checked> ${esc(f.short_code)}</label>`
+      ).join("");
+
+      const banner = document.getElementById("api-key-banner");
+      if (state.meta.api_key_configured) {
+        banner.textContent = "GEMINI_API_KEY active. Translates directly from anonymized root Greek/Hebrew tokens.";
+      } else {
+        banner.textContent = "GEMINI_API_KEY not yet set in .env — add your key to .env and restart `openbible serve` to run live API tests.";
+      }
+
+      // Quick jump buttons for chapters that already have AI translations
+      const jumpEl = document.getElementById("seeded-jump-container");
+      if (state.meta.translated_chapters.length) {
+        jumpEl.innerHTML = `<span class="chip-group-label">Translated:</span>` +
+          state.meta.translated_chapters.slice(0, 6).map(tc =>
+            `<button type="button" class="col-chip has-data" data-jump-book="${esc(tc.book_code)}" data-jump-ch="${tc.chapter}">${esc(tc.book_code)} ${tc.chapter} (${tc.flavor_count})</button>`
+          ).join("");
+      }
+
+      document.getElementById("layout-mode-btn").setAttribute("aria-pressed", String(state.flowingMode));
+      document.getElementById("diff-mode-btn").setAttribute("aria-pressed", String(state.diffMode));
+    }
+
+    function populateChapters() {
+      const bk = state.meta.books.find(b => b.code === state.book) || state.meta.books[0];
+      if (state.chapter > bk.chapter_count) state.chapter = 1;
+      const chSel = document.getElementById("chapter-select");
+      const opts = [];
+      for (let c = 1; c <= bk.chapter_count; c++) {
+        opts.push(`<option value="${c}">Ch ${c}</option>`);
+      }
+      chSel.innerHTML = opts.join("");
+      chSel.value = String(state.chapter);
+    }
+
+    function renderColumnChips() {
+      if (!state.chapterData) return;
+      const hasFlavorData = new Set(Object.keys(state.chapterData.flavors || {}));
+      const rootLabel = state.chapterData.book.testament === "NT" ? "Greek Root" : "Hebrew Root";
+
+      const items = [];
+      items.push(`<span class="chip-group-label">Columns:</span>`);
+      items.push(
+        `<button type="button" class="col-chip" data-col="ROOT" aria-pressed="${state.cols.includes("ROOT")}">${esc(rootLabel)}</button>`
+      );
+      if (state.chapterData.book.testament === "NT") {
+        items.push(
+          `<button type="button" class="col-chip" data-col="BYZ_RP" aria-pressed="${state.cols.includes("BYZ_RP")}">Byzantine Greek</button>`
+        );
+      }
+
+      for (const fl of state.meta.flavors) {
+        const active = state.cols.includes(fl.slug);
+        const cls = hasFlavorData.has(fl.slug) ? "col-chip has-data" : "col-chip";
+        items.push(
+          `<button type="button" class="${cls}" data-col="${esc(fl.slug)}" title="${esc(fl.display_name)}: ${esc(fl.tradition_family)}" aria-pressed="${active}">${esc(fl.short_code)}</button>`
+        );
+      }
+
+      const esvActive = state.cols.includes("ESV_LIVE") && state.meta.esv_api_configured;
+      const esvLabel = state.meta.esv_api_configured ? "ESV (Live)" : "ESV +Key";
+      items.push(
+        `<button type="button" class="col-chip" data-col="ESV_LIVE" title="Read-only live Crossway ESV API comparison (quarantined from AI & exports)" aria-pressed="${esvActive}">${esc(esvLabel)}</button>`
+      );
+
+      for (const ref of state.meta.references) {
+        const active = state.cols.includes(ref.code);
+        const label = ref.is_private ? `${ref.code} (Local)` : ref.code;
+        items.push(
+          `<button type="button" class="col-chip" data-col="${esc(ref.code)}" title="${esc(ref.name)}" aria-pressed="${active}">${esc(label)}</button>`
+        );
+      }
+
+      document.getElementById("chips-container").innerHTML = items.join("");
+    }
+
+    async function loadChapter() {
+      const wantEsv = state.cols.includes("ESV_LIVE") && state.meta.esv_api_configured;
+      const url = `/api/chapter?book=${encodeURIComponent(state.book)}&chapter=${state.chapter}&lang=${encodeURIComponent(state.lang)}&model=${encodeURIComponent(state.model)}&include_esv=${wantEsv}`;
+      const res = await fetch(url);
+      state.chapterData = await res.json();
+
+      // Update model dropdown for this chapter
+      const mSel = document.getElementById("model-filter");
+      const mOpts = [`<option value="latest">Latest Model Run</option>`];
+      for (const m of state.chapterData.chapter_models || []) {
+        mOpts.push(`<option value="${esc(m)}">${esc(m)}</option>`);
+      }
+      mSel.innerHTML = mOpts.join("");
+      if ([...mSel.options].some(o => o.value === state.model)) mSel.value = state.model;
+      else mSel.value = "latest";
+
+      renderColumnChips();
+      renderReader();
+    }
+
+    function computeSharedWordsForVerse(v, colDefs) {
+      // Find words common to >= 60% of displayed English columns so unique wording can be highlighted cleanly
+      const englishTexts = [];
+      for (const col of colDefs) {
+        if (col.kind === "root") continue;
+        const txt = col.getText(v);
+        if (txt) englishTexts.push(txt);
+      }
+      if (englishTexts.length < 2) return null;
+      const counts = new Map();
+      for (const txt of englishTexts) {
+        const seen = new Set((txt.toLowerCase().match(/[a-z']{4,}/g) || []));
+        for (const w of seen) counts.set(w, (counts.get(w) || 0) + 1);
+      }
+      return { counts, total: englishTexts.length };
+    }
+
+    function formatVerseHtml(text, sharedStats) {
+      if (!state.diffMode || !sharedStats) return esc(text);
+      return esc(text).replace(/\b([A-Za-z']{4,})\b/g, (match) => {
+        const freq = sharedStats.counts.get(match.toLowerCase()) || 0;
+        if (freq === 1) return `<mark class="diff-word">${match}</mark>`;
+        return match;
+      });
+    }
+
+    function formatRootVerseHtml(v, editionCode) {
+      const srcObj = state.chapterData.sources?.[editionCode]?.[v];
+      if (!srcObj) return `<span class="empty-cell-note">—</span>`;
+      const toks = editionCode === state.chapterData.primary_root_edition
+        ? state.chapterData.tokens?.[v]
+        : null;
+      if (!toks || !toks.length) return esc(srcObj.text);
+
+      return toks.map((t, idx) =>
+        `<span class="orig-word" data-v="${v}" data-idx="${idx}">${esc(t.surface)}</span>`
+      ).join(" ");
+    }
+
+    function resolveActiveColumnDefs() {
+      const d = state.chapterData;
+      const defs = [];
+      for (const colId of state.cols) {
+        if (colId === "ROOT") {
+          const ed = d.primary_root_edition;
+          defs.push({
+            id: "ROOT",
+            kind: "root",
+            edition: ed,
+            rtl: d.book.testament === "OT",
+            title: ed === "SRGNT" ? "Greek Root (SRGNT)" : "Hebrew Root (WLC)",
+            subtitle: ed === "SRGNT" ? "Click any Greek word for lemma & morphology" : "Click any Hebrew word for lemma & morphology",
+            getText: (v) => d.sources?.[ed]?.[v]?.text || "",
+          });
+        } else if (colId === "BYZ_RP" && d.book.testament === "NT") {
+          defs.push({
+            id: "BYZ_RP",
+            kind: "root",
+            edition: "BYZ_RP",
+            rtl: false,
+            title: "Byzantine Greek (RP)",
+            subtitle: "Robinson-Pierpont Majority Text",
+            getText: (v) => d.sources?.BYZ_RP?.[v]?.text || "",
+          });
+        } else {
+          const fl = state.meta.flavors.find(f => f.slug === colId);
+          if (fl) {
+            defs.push({
+              id: fl.slug,
+              kind: "flavor",
+              flavor: fl,
+              title: `${fl.short_code} · ${fl.display_name}`,
+              subtitle: `${fl.tradition_family} (${fl.source_edition_nt})`,
+              getText: (v) => d.flavors?.[fl.slug]?.[v]?.text || "",
+              getMeta: (v) => d.flavors?.[fl.slug]?.[v] || null,
+            });
+            continue;
+          }
+          if (colId === "ESV_LIVE" && state.meta.esv_api_configured) {
+            const errNote = d.esv_live?.error ? `Error: ${d.esv_live.error}` : "ESV® © 2001 Crossway (ESV.org) · Personal Study";
+            defs.push({
+              id: "ESV_LIVE",
+              kind: "reference",
+              title: "ESV (Live API)",
+              subtitle: errNote,
+              getText: (v) => d.esv_live?.verses?.[v] || "",
+            });
+            continue;
+          }
+          const ref = state.meta.references.find(r => r.code === colId);
+          if (ref) {
+            defs.push({
+              id: ref.code,
+              kind: "reference",
+              title: `${ref.code} (Reference)`,
+              subtitle: ref.name,
+              getText: (v) => d.references?.[ref.code]?.[v] || "",
+            });
+          }
+        }
+      }
+      return defs;
+    }
+
+    function renderReader() {
+      const mount = document.getElementById("reader-mount");
+      if (!state.chapterData) return;
+      const colDefs = resolveActiveColumnDefs();
+      if (!colDefs.length) {
+        mount.innerHTML = `<div style="padding:32px; color:var(--text-secondary);">Toggle at least one column in the bar above to compare texts.</div>`;
+        return;
+      }
+
+      const verses = state.chapterData.verses || [];
+
+      if (state.flowingMode) {
+        const colsHtml = colDefs.map(col => {
+          const dirAttr = col.rtl ? ' dir="rtl"' : "";
+          const bodyHtml = verses.map(v => {
+            if (col.kind === "root") {
+              return `<span class="sup-v">${v}</span>${formatRootVerseHtml(v, col.edition)} `;
+            }
+            const txt = col.getText(v);
+            if (!txt) return `<span class="sup-v">${v}</span><span class="empty-cell-note">[not yet run]</span> `;
+            return `<span class="sup-v">${v}</span>${esc(txt)} `;
+          }).join("");
+
+          return `
+            <article class="flowing-col">
+              <header class="flowing-col-head">
+                <div class="col-head-title"><span>${esc(col.title)}</span></div>
+                <div class="col-head-sub">${esc(col.subtitle)}</div>
+              </header>
+              <div class="flowing-col-body"${dirAttr}>${bodyHtml}</div>
+            </article>
+          `;
+        }).join("");
+        mount.innerHTML = `<div class="flowing-columns">${colsHtml}</div>`;
+        return;
+      }
+
+      // Default: Verse-Aligned Parallel Comparison Table
+      const headCells = [
+        `<th scope="col" class="verse-num-col">${esc(state.chapterData.book.code)} ${state.chapter}</th>`
+      ];
+      for (const col of colDefs) {
+        const creedBtn = col.kind === "flavor"
+          ? `<button type="button" class="col-chip" style="padding:2px 6px; font-size:10.5px;" data-inspect-creed="${esc(col.flavor.slug)}">Creed</button>`
+          : "";
+        headCells.push(`
+          <th scope="col" style="min-inline-size:260px;">
+            <div class="col-head-title"><span>${esc(col.title)}</span>${creedBtn}</div>
+            <div class="col-head-sub" title="${esc(col.subtitle)}">${esc(col.subtitle)}</div>
+          </th>
+        `);
+      }
+
+      const bodyRows = verses.map(v => {
+        const sharedStats = state.diffMode ? computeSharedWordsForVerse(v, colDefs) : null;
+        const cells = [`<th scope="row" class="verse-num-cell">${v}</th>`];
+
+        for (const col of colDefs) {
+          if (col.kind === "root") {
+            const dirAttr = col.rtl ? ' dir="rtl"' : "";
+            cells.push(`<td class="root-cell"${dirAttr}>${formatRootVerseHtml(v, col.edition)}</td>`);
+          } else if (col.kind === "flavor") {
+            const txt = col.getText(v);
+            const meta = col.getMeta(v);
+            if (!txt) {
+              cells.push(`<td><span class="empty-cell-note">Not yet generated — click Translate</span></td>`);
+            } else {
+              const scoreBadge = (meta && meta.creed_score != null)
+                ? `<span class="creed-pill" title="Creed fidelity score (${esc(meta.model_id)})">${meta.creed_score.toFixed(1)}/3</span>`
+                : "";
+              cells.push(`<td>${formatVerseHtml(txt, sharedStats)}${scoreBadge}</td>`);
+            }
+          } else {
+            const txt = col.getText(v);
+            cells.push(`<td>${txt ? formatVerseHtml(txt, sharedStats) : '<span class="empty-cell-note">—</span>'}</td>`);
+          }
+        }
+        return `<tr>${cells.join("")}</tr>`;
+      });
+
+      mount.innerHTML = `
+        <table class="parallel-table">
+          <thead><tr>${headCells.join("")}</tr></thead>
+          <tbody>${bodyRows.join("")}</tbody>
+        </table>
+        ${colDefs.some(c => c.id === "ESV_LIVE") ? `<div style="padding:10px 16px; font-size:11.5px; color:var(--text-muted); border-top:1px solid var(--border); background:var(--bg-header);">Scripture quotations marked ESV are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. <a href="https://www.esv.org" target="_blank" rel="noopener" style="color:var(--accent);">ESV.org</a></div>` : ""}
+      `;
+    }
+
+    function renderCreedsTab() {
+      const nav = document.getElementById("creeds-nav");
+      const flavors = state.meta.flavors || [];
+      if (!flavors.some(f => f.slug === state.selectedCreedSlug) && flavors.length) {
+        state.selectedCreedSlug = flavors[0].slug;
+      }
+
+      nav.innerHTML = flavors.map(fl => `
+        <button type="button" class="creed-nav-btn" data-creed-slug="${esc(fl.slug)}" aria-current="${fl.slug === state.selectedCreedSlug}">
+          <div style="font-weight:700; font-size:13.5px;">${esc(fl.short_code)} · ${esc(fl.display_name)}</div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">NT: ${esc(fl.source_edition_nt)} · ${esc(fl.target_reading_grade)}</div>
+        </button>
+      `).join("");
+
+      const fl = flavors.find(f => f.slug === state.selectedCreedSlug);
+      if (!fl) return;
+
+      const axiomsHtml = (fl.axioms || []).map(a => `<li style="margin-bottom:8px;">${esc(a)}</li>`).join("");
+      const forbidHtml = (fl.forbidden_patterns || []).map(a => `<li style="margin-bottom:8px;">${esc(a)}</li>`).join("");
+      const glossRows = Object.entries(fl.glossary_rules || {}).map(([k, v]) =>
+        `<tr><td><strong>${esc(k)}</strong></td><td>${esc(v)}</td></tr>`
+      ).join("");
+
+      document.getElementById("creed-detail-mount").innerHTML = `
+        <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h2>${esc(fl.display_name)} (${esc(fl.short_code)})</h2>
+            <div style="color:var(--accent); font-weight:600; font-size:13px;">${esc(fl.tradition_family)}</div>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            NT Base: <strong>${esc(fl.source_edition_nt)}</strong> · OT Base: <strong>${esc(fl.source_edition_ot)}</strong> · Reading Target: <strong>${esc(fl.target_reading_grade)}</strong>
+          </div>
+        </div>
+
+        <p style="font-size:14.5px; line-height:1.6; background:var(--bg-canvas); padding:14px 16px; border-radius:8px; border:1px solid var(--border); margin-block:16px;">
+          <strong>Formal Creed:</strong> ${esc(fl.creed_summary)}
+        </p>
+
+        <div class="creed-grid">
+          <div>
+            <h3 style="font-size:14px; margin:0 0 10px;">Enforceable Translation Axioms</h3>
+            <ul style="margin:0; padding-inline-start:18px; line-height:1.55; font-size:13.5px;">${axiomsHtml}</ul>
+
+            <h3 style="font-size:14px; margin:18px 0 10px;">Forbidden Anti-Patterns</h3>
+            <ul style="margin:0; padding-inline-start:18px; line-height:1.55; font-size:13.5px; color:var(--text-secondary);">${forbidHtml}</ul>
+          </div>
+
+          <div>
+            <h3 style="font-size:14px; margin:0 0 10px;">Lexical &amp; Key-Term Glossary Axioms</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Root Term</th><th>Required Rendering</th></tr></thead>
+                <tbody>${glossRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function loadAndRenderCostsTab() {
+      const res = await fetch("/api/costs");
+      state.costsData = await res.json();
+      const t = state.costsData.totals || {};
+
+      const projRows = (state.costsData.projections || []).map(p => `
+        <tr>
+          <td><strong>${esc(p.display_name)}</strong><br><span style="font-size:11px; color:var(--text-muted);">${esc(p.model_id)}</span></td>
+          <td>${esc(p.tier)}</td>
+          <td class="num">$${Number(p.input_per_1m_usd).toFixed(2)} / $${Number(p.output_per_1m_usd).toFixed(2)}</td>
+          <td class="num">${p.verses_translated}</td>
+          <td class="num">$${Number(p.actual_spend_usd || 0).toFixed(4)}</td>
+          <td class="num">$${Number(p.projected_1_nt_standard_usd || 0).toFixed(2)}</td>
+          <td class="num">$${Number(p.projected_1_nt_batch_usd || 0).toFixed(2)}</td>
+          <td class="num">$${Number(p.projected_1_ot_batch_usd || 0).toFixed(2)}</td>
+          <td class="num"><strong>$${Number(p.projected_6_flavors_full_bible_batch_usd || 0).toFixed(2)}</strong></td>
+        </tr>
+      `).join("");
+
+      const runRows = (state.costsData.recent_runs || []).map(r => `
+        <tr>
+          <td>${esc(r.book_code)} ${r.chapter}</td>
+          <td>${esc(r.short_code)} (${esc(r.target_language_code)})</td>
+          <td>${esc(r.model_id)} (${esc(r.thinking_level)})</td>
+          <td>${esc(r.source_edition_code)}</td>
+          <td class="num">${r.verse_count}</td>
+          <td class="num">${r.input_tokens.toLocaleString()}</td>
+          <td class="num">${r.thought_tokens.toLocaleString()}</td>
+          <td class="num">${r.output_tokens.toLocaleString()}</td>
+          <td class="num">$${(Number(r.standard_cost_usd) + Number(r.decision_cost_usd)).toFixed(5)}</td>
+          <td class="num">${r.avg_creed_score != null ? Number(r.avg_creed_score).toFixed(2) + "/3" : "—"}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("costs-mount").innerHTML = `
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-label">Root Manuscript Tokens</div>
+            <div class="kpi-val">580,647</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Verses Generated</div>
+            <div class="kpi-val">${Number(t.total_verses_generated || 0).toLocaleString()}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Live Paid API Runs</div>
+            <div class="kpi-val">${Number(t.paid_api_runs || 0).toLocaleString()}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Actual API Spend</div>
+            <div class="kpi-val">$${Number(t.total_standard_usd || 0).toFixed(4)}</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15px;">Gemini 4 Model Pricing &amp; Scale Projections (New Testament First → Old Testament → 6 Full Bibles)</h3>
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Gemini Cost Projections">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Tier</th>
+                  <th class="num">Std Rate (In / Out 1M)</th>
+                  <th class="num">Tested Verses</th>
+                  <th class="num">Actual Spend</th>
+                  <th class="num">1× Full NT (Std)</th>
+                  <th class="num">1× Full NT (Batch)</th>
+                  <th class="num">1× Full OT (Batch)</th>
+                  <th class="num">All 6 Full Bibles (Batch)</th>
+                </tr>
+              </thead>
+              <tbody>${projRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15px;">Recent Chapter Runs Ledger</h3>
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Recent Translation Runs">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Passage</th>
+                  <th>Flavor</th>
+                  <th>Model</th>
+                  <th>Manuscript</th>
+                  <th class="num">Verses</th>
+                  <th class="num">In Tok</th>
+                  <th class="num">Thought Tok</th>
+                  <th class="num">Out Tok</th>
+                  <th class="num">Run Cost</th>
+                  <th class="num">Creed Score</th>
+                </tr>
+              </thead>
+              <tbody>${runRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function applyTab(tabName, pushHistory = true) {
+      state.tab = tabName;
+      const tabs = document.querySelectorAll('.tablist [role="tab"]');
+      for (const t of tabs) {
+        const sel = t.dataset.tab === tabName;
+        t.setAttribute("aria-selected", String(sel));
+        t.toggleAttribute("focusgroupstart", sel);
+      }
+
+      document.getElementById("panel-reader").hidden = tabName !== "reader";
+      document.getElementById("panel-creeds").hidden = tabName !== "creeds";
+      document.getElementById("panel-costs").hidden = tabName !== "costs";
+
+      document.getElementById("column-subbar").style.display = tabName === "reader" ? "flex" : "none";
+
+      syncUrl(pushHistory);
+
+      if (tabName === "reader") {
+        await loadChapter();
+      } else if (tabName === "creeds") {
+        renderCreedsTab();
+      } else if (tabName === "costs") {
+        await loadAndRenderCostsTab();
+      }
+    }
+
+    function bindEvents() {
+      // Tab clicks
+      document.querySelector(".tablist").addEventListener("click", (e) => {
+        const btn = e.target.closest('[role="tab"]');
+        if (btn) applyTab(btn.dataset.tab, true);
+      });
+
+      // Book & chapter navigation
+      document.getElementById("book-select").addEventListener("change", async (e) => {
+        state.book = e.target.value;
+        state.chapter = 1;
+        populateChapters();
+        syncUrl(true);
+        if (state.tab !== "reader") await applyTab("reader", false);
+        else await loadChapter();
+      });
+
+      document.getElementById("chapter-select").addEventListener("change", async (e) => {
+        state.chapter = parseInt(e.target.value, 10) || 1;
+        syncUrl(true);
+        if (state.tab !== "reader") await applyTab("reader", false);
+        else await loadChapter();
+      });
+
+      document.getElementById("prev-ch-btn").addEventListener("click", async () => {
+        if (state.chapter > 1) {
+          state.chapter -= 1;
+          document.getElementById("chapter-select").value = String(state.chapter);
+          syncUrl(true);
+          await loadChapter();
+        }
+      });
+
+      document.getElementById("next-ch-btn").addEventListener("click", async () => {
+        const bk = state.meta.books.find(b => b.code === state.book);
+        if (bk && state.chapter < bk.chapter_count) {
+          state.chapter += 1;
+          document.getElementById("chapter-select").value = String(state.chapter);
+          syncUrl(true);
+          await loadChapter();
+        }
+      });
+
+      document.getElementById("model-filter").addEventListener("change", async (e) => {
+        state.model = e.target.value;
+        syncUrl(false);
+        await loadChapter();
+      });
+
+      document.getElementById("layout-mode-btn").addEventListener("click", (e) => {
+        state.flowingMode = !state.flowingMode;
+        e.currentTarget.setAttribute("aria-pressed", String(state.flowingMode));
+        syncUrl(false);
+        renderReader();
+      });
+
+      document.getElementById("diff-mode-btn").addEventListener("click", (e) => {
+        state.diffMode = !state.diffMode;
+        e.currentTarget.setAttribute("aria-pressed", String(state.diffMode));
+        syncUrl(false);
+        renderReader();
+      });
+
+      // Theme Toggle
+      document.getElementById("theme-btn").addEventListener("click", () => {
+        const root = document.documentElement;
+        const isDark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = isDark ? "light" : "dark";
+      });
+
+      // Column chip toggles & Quick jump
+      document.getElementById("column-subbar").addEventListener("click", async (e) => {
+        const colBtn = e.target.closest("[data-col]");
+        if (colBtn) {
+          const colId = colBtn.dataset.col;
+          if (colId === "ESV_LIVE" && !state.meta.esv_api_configured) {
+            document.getElementById("keys-status-msg").textContent = "";
+            document.getElementById("keys-dialog").showModal();
+            return;
+          }
+          if (state.cols.includes(colId)) {
+            state.cols = state.cols.filter(c => c !== colId);
+          } else {
+            state.cols.push(colId);
+          }
+          syncUrl(false);
+          if (colId === "ESV_LIVE" && state.cols.includes("ESV_LIVE")) {
+            await loadChapter();
+          } else {
+            renderColumnChips();
+            renderReader();
+          }
+          return;
+        }
+        const jumpBtn = e.target.closest("[data-jump-book]");
+        if (jumpBtn) {
+          state.book = jumpBtn.dataset.jumpBook;
+          state.chapter = parseInt(jumpBtn.dataset.jumpCh, 10) || 1;
+          document.getElementById("book-select").value = state.book;
+          populateChapters();
+          syncUrl(true);
+          await loadChapter();
+        }
+      });
+
+      // Reader interactions: Click Greek/Hebrew word for morphology popover, or Creed button
+      document.getElementById("reader-mount").addEventListener("click", (e) => {
+        const creedBtn = e.target.closest("[data-inspect-creed]");
+        if (creedBtn) {
+          state.selectedCreedSlug = creedBtn.dataset.inspectCreed;
+          applyTab("creeds", true);
+          return;
+        }
+        const wordEl = e.target.closest(".orig-word");
+        if (wordEl && state.chapterData) {
+          const v = parseInt(wordEl.dataset.v, 10);
+          const idx = parseInt(wordEl.dataset.idx, 10);
+          const tok = state.chapterData.tokens?.[v]?.[idx];
+          if (!tok) return;
+          const pop = document.getElementById("token-popover");
+          pop.innerHTML = `
+            <div style="font-family:var(--font-original); font-size:19px; font-weight:700; margin-bottom:4px;">${esc(tok.surface)}</div>
+            <div><strong>Lemma:</strong> ${esc(tok.lemma || "—")} ${tok.strongs ? `(${esc(tok.strongs)})` : ""}</div>
+            <div><strong>Morph / POS:</strong> ${esc(tok.morph || "—")} ${tok.pos ? `· ${esc(tok.pos)}` : ""}</div>
+            ${tok.gloss ? `<div><strong>Lexical Gloss:</strong> ${esc(tok.gloss)}</div>` : ""}
+            ${tok.syntax_role ? `<div><strong>Syntax Role:</strong> ${esc(tok.syntax_role)}</div>` : ""}
+          `;
+          if (typeof pop.showPopover === "function") pop.showPopover();
+        }
+      });
+
+      // Creeds sidebar click
+      document.getElementById("creeds-nav").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-creed-slug]");
+        if (btn) {
+          state.selectedCreedSlug = btn.dataset.creedSlug;
+          syncUrl(false);
+          renderCreedsTab();
+        }
+      });
+
+      // Modals
+      const trDialog = document.getElementById("translate-dialog");
+      document.getElementById("run-open-btn").addEventListener("click", () => {
+        document.getElementById("run-book-input").value = state.book;
+        document.getElementById("run-ch-input").value = String(state.chapter);
+        document.getElementById("run-status-msg").textContent = "";
+        trDialog.showModal();
+      });
+      document.getElementById("translate-cancel-btn").addEventListener("click", () => trDialog.close());
+
+      document.getElementById("translate-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const models = [...document.querySelectorAll('input[name="run_model"]:checked')].map(i => i.value);
+        const flavors = [...document.querySelectorAll('input[name="run_flavor"]:checked')].map(i => i.value);
+        const statusEl = document.getElementById("run-status-msg");
+        const submitBtn = document.getElementById("translate-submit-btn");
+
+        if (!models.length || !flavors.length) {
+          statusEl.textContent = "Select at least 1 model and 1 flavor.";
+          return;
+        }
+
+        const langName = document.getElementById("run-lang-name").value.trim() || "Modern English";
+        const langCode = langName.toLowerCase().includes("english") ? "en" : langName.slice(0, 8).toLowerCase().replace(/[^a-z]/g, "");
+
+        submitBtn.disabled = true;
+        statusEl.textContent = `Translating ${state.book} ${state.chapter} (${flavors.length} flavor(s) × ${models.length} model(s))...`;
+        try {
+          const resp = await fetch("/api/translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              book: state.book,
+              chapter: state.chapter,
+              flavors,
+              models,
+              thinking_level: document.getElementById("run-thinking").value,
+              target_language_code: langCode || "en",
+              target_language_name: langName,
+              evaluate_decisions: document.getElementById("run-eval-decisions").checked,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            statusEl.textContent = data.detail || "Translation failed.";
+          } else {
+            state.lang = langCode || "en";
+            trDialog.close();
+            const metaRes = await fetch("/api/meta");
+            state.meta = await metaRes.json();
+            populateControls();
+            await loadChapter();
+          }
+        } catch (err) {
+          statusEl.textContent = String(err);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      const exDialog = document.getElementById("export-dialog");
+      document.getElementById("export-open-btn").addEventListener("click", () => exDialog.showModal());
+      document.getElementById("export-close-btn").addEventListener("click", () => exDialog.close());
+      document.getElementById("export-download-btn").addEventListener("click", () => {
+        const fl = document.getElementById("export-flavor-select").value;
+        const fmt = document.getElementById("export-format-select").value;
+        window.location.href = `/api/export/${encodeURIComponent(fl)}?fmt=${encodeURIComponent(fmt)}&lang=${encodeURIComponent(state.lang)}`;
+        exDialog.close();
+      });
+
+      const keysDialog = document.getElementById("keys-dialog");
+      document.getElementById("keys-open-btn").addEventListener("click", () => {
+        document.getElementById("keys-status-msg").textContent =
+          `Current status — ESV Token: ${state.meta.esv_api_configured ? "Active" : "Not set"} · Gemini Key: ${state.meta.api_key_configured ? "Active" : "Not set"}`;
+        keysDialog.showModal();
+      });
+      document.getElementById("keys-close-btn").addEventListener("click", () => keysDialog.close());
+      document.getElementById("keys-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const esvVal = document.getElementById("input-esv-key").value.trim();
+        const gemVal = document.getElementById("input-gemini-key").value.trim();
+        const resp = await fetch("/api/keys", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            esv_api_key: esvVal || null,
+            gemini_api_key: gemVal || null,
+          }),
+        });
+        if (resp.ok) {
+          document.getElementById("input-esv-key").value = "";
+          document.getElementById("input-gemini-key").value = "";
+          const metaRes = await fetch("/api/meta");
+          state.meta = await metaRes.json();
+          if (esvVal && !state.cols.includes("ESV_LIVE")) {
+            state.cols.push("ESV_LIVE");
+            syncUrl(false);
+          }
+          populateControls();
+          keysDialog.close();
+          await loadChapter();
+        }
+      });
+
+      // Back / Forward browser history support
+      window.addEventListener("popstate", async () => {
+        readStateFromUrl();
+        document.getElementById("book-select").value = state.book;
+        populateChapters();
+        await applyTab(state.tab, false);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
