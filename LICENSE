@@ -1,0 +1,16 @@
+CC0 1.0 Universal — Public Domain Dedication
+
+The Axiom Interpretive Bible (AIB) translation texts (AIBL, AIBM, AIBP, AIBC, AIBH, AIBG),
+Flavor Creeds, and pipeline source code in this repository are dedicated to the worldwide
+public domain under the Creative Commons CC0 1.0 Universal Public Domain Dedication.
+
+You may copy, modify, distribute, print, publish, and use these works, even for commercial
+purposes, all without asking permission or paying royalties.
+
+Full legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Upstream Open-Source Manuscript Attributions:
+- Statistical Restoration Greek New Testament (SRGNT) by Alan Bunning / CNTR (CC BY 4.0)
+- Clear Bible Macula Greek Linguistic Treebank (CC BY 4.0) on Public Domain Nestle 1904 GNT
+- Robinson-Pierpont Byzantine Textform Greek NT (Public Domain)
+- Westminster Leningrad Codex (Public Domain) with OpenScriptures MorphHB (CC BY 4.0)

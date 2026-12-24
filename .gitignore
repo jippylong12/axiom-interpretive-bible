@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/private_refs/*
+!data/private_refs/README.md
+exports/
+.DS_Store
