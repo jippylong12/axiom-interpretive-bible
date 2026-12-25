@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T06:23:37.091154+00:00",
+  "generated_at": "2026-12-25T09:43:22.273442+00:00",
   "project": {
     "name": "Axiom Interpretive Bible",
     "short_name": "AIB",
@@ -16,22 +16,22 @@
     "canonical_books": 66,
     "root_manuscript_tokens": 580647,
     "root_manuscript_verses": 47019,
-    "aibm_verses_published": 3407,
+    "aibm_verses_published": 3960,
     "aibm_books_with_text": 9,
-    "aibm_complete_books": 3,
-    "paid_api_runs": 172,
-    "total_verses_generated_all_tests": 4676,
+    "aibm_complete_books": 6,
+    "paid_api_runs": 184,
+    "total_verses_generated_all_tests": 5235,
     "carbon_mean_creed_score": 2.36,
-    "actual_billed_spend_usd": 9.0233
+    "actual_billed_spend_usd": 9.9303
   },
   "economics": {
-    "per_verse_flex_usd": 0.001519,
-    "per_verse_standard_usd": 0.003038,
-    "gospels_1x_flex_usd": 5.73,
-    "nt_1x_flex_usd": 12.08,
-    "ot_1x_flex_usd": 35.15,
-    "full_bible_1x_flex_usd": 47.23,
-    "full_bible_6x_flex_usd": 283.38,
+    "per_verse_flex_usd": 0.00153,
+    "per_verse_standard_usd": 0.00306,
+    "gospels_1x_flex_usd": 5.77,
+    "nt_1x_flex_usd": 12.18,
+    "ot_1x_flex_usd": 35.41,
+    "full_bible_1x_flex_usd": 47.59,
+    "full_bible_6x_flex_usd": 285.54,
     "models": [
       {
         "model_id": "gemini-4-carbon",
@@ -39,13 +39,13 @@
         "tier": "Frontier Reasoning",
         "input_per_1m_usd": 4.0,
         "output_per_1m_usd": 20.0,
-        "chapters_run": 148,
-        "verses_translated": 4400,
-        "actual_spend_usd": 8.5565,
-        "projected_1_nt_standard_usd": 23.92,
-        "projected_1_nt_batch_usd": 12.08,
-        "projected_1_full_bible_batch_usd": 47.23,
-        "projected_6_flavors_full_bible_batch_usd": 283.37
+        "chapters_run": 160,
+        "verses_translated": 4959,
+        "actual_spend_usd": 9.4635,
+        "projected_1_nt_standard_usd": 24.1,
+        "projected_1_nt_batch_usd": 12.18,
+        "projected_1_full_bible_batch_usd": 47.59,
+        "projected_6_flavors_full_bible_batch_usd": 285.56
       },
       {
         "model_id": "gemini-4-neon",
@@ -386,13 +386,13 @@
       "testament": "NT",
       "chapter_count": 28,
       "canonical_verses": 1071,
-      "translated_chapters": 26,
-      "translated_verses": 1006,
-      "is_complete": false,
+      "translated_chapters": 28,
+      "translated_verses": 1068,
+      "is_complete": true,
       "multi_flavor_sample": false,
       "flavors_count": 1,
-      "mean_creed_score": 2.38,
-      "audit_status": "partial_sample",
+      "mean_creed_score": 2.39,
+      "audit_status": "auto_checked",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_MAT.txt",
         "usfm": "./downloads/books/AIBM_en_MAT.usfm",
@@ -426,13 +426,13 @@
       "testament": "NT",
       "chapter_count": 24,
       "canonical_verses": 1151,
-      "translated_chapters": 22,
-      "translated_verses": 1053,
-      "is_complete": false,
+      "translated_chapters": 24,
+      "translated_verses": 1149,
+      "is_complete": true,
       "multi_flavor_sample": false,
       "flavors_count": 1,
-      "mean_creed_score": 2.38,
-      "audit_status": "partial_sample",
+      "mean_creed_score": 2.39,
+      "audit_status": "auto_checked",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_LUK.txt",
         "usfm": "./downloads/books/AIBM_en_LUK.usfm",
@@ -446,13 +446,13 @@
       "testament": "NT",
       "chapter_count": 21,
       "canonical_verses": 879,
-      "translated_chapters": 14,
-      "translated_verses": 483,
-      "is_complete": false,
+      "translated_chapters": 21,
+      "translated_verses": 878,
+      "is_complete": true,
       "multi_flavor_sample": true,
       "flavors_count": 6,
-      "mean_creed_score": 2.34,
-      "audit_status": "partial_sample",
+      "mean_creed_score": 2.33,
+      "audit_status": "auto_checked",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_JHN.txt",
         "usfm": "./downloads/books/AIBM_en_JHN.usfm",
@@ -1635,14 +1635,14 @@
         },
         "clear-modern": {
           "verses": {
-            "16": "For this is how God loved the world: he gave his one and only Son, so that everyone who believes in him will not perish but have eternal life.",
-            "17": "God did not send his Son into the world to condemn the world, but to rescue the world through him.",
+            "16": "For God loved the world so deeply that he gave his one and only Son, so that everyone who believes in him will not perish but have eternal life.",
+            "17": "God did not send his Son into the world to condemn the world, but to save the world through him.",
             "18": "Anyone who believes in him is not condemned. Anyone who does not believe stands condemned already, because they have not believed in the name of God’s one and only Son."
           },
           "scores": {
-            "16": 2.306,
-            "17": 2.381,
-            "18": 2.422
+            "16": 2.486,
+            "17": 2.476,
+            "18": 2.479
           }
         },
         "messianic-hebraic": {

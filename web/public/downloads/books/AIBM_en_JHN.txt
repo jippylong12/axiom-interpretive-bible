@@ -85,12 +85,98 @@ JHN 2:24	Yet Jesus did not entrust himself to them, because he knew everyone.
 JHN 2:25	He did not need anyone to tell him what people were like, for he himself knew what was in the human heart.
 
 == John 3 ==
-JHN 3:16	For this is how God loved the world: he gave his one and only Son, so that everyone who believes in him will not perish but have eternal life.
-JHN 3:17	God did not send his Son into the world to condemn the world, but to rescue the world through him.
+JHN 3:1	Now there was a man named Nicodemus, a member of the Pharisees and a Jewish leader.
+JHN 3:2	He came to Jesus at night and said, “Rabbi, we know that you are a teacher sent from God, because no one could perform the miraculous signs you are doing unless God were with him.”
+JHN 3:3	Jesus answered him, “I tell you the absolute truth: unless someone is born from above, they cannot see the Kingdom of God.”
+JHN 3:4	“How can someone be born when they are already old?” Nicodemus asked. “Surely they cannot enter their mother’s womb a second time to be born!”
+JHN 3:5	Jesus replied, “I tell you the absolute truth: unless someone is born of water and the Spirit, they cannot enter the Kingdom of God.
+JHN 3:6	Human nature can only reproduce human life, while the Spirit gives birth to spiritual life.
+JHN 3:7	Do not be surprised that I told you, ‘You all must be born from above.’
+JHN 3:8	The wind blows wherever it pleases. You hear its sound, yet you cannot tell where it comes from or where it is going. That is how it is with everyone born of the Spirit.”
+JHN 3:9	“How is this possible?” Nicodemus asked.
+JHN 3:10	Jesus answered him, “You are Israel’s respected teacher, and yet you do not understand these things?
+JHN 3:11	I tell you the absolute truth: we speak about what we know, and we testify to what we have seen, yet you people refuse to accept our testimony.
+JHN 3:12	If I have told you about earthly things and you do not believe, how will you believe if I tell you about heavenly things?
+JHN 3:13	No one has ever gone up into heaven except the one who came down from heaven—the Son of Man.
+JHN 3:14	Just as Moses lifted up the bronze snake in the wilderness, so the Son of Man must be lifted up,
+JHN 3:15	so that everyone who believes in him may have eternal life.
+JHN 3:16	For God loved the world so deeply that he gave his one and only Son, so that everyone who believes in him will not perish but have eternal life.
+JHN 3:17	God did not send his Son into the world to condemn the world, but to save the world through him.
 JHN 3:18	Anyone who believes in him is not condemned. Anyone who does not believe stands condemned already, because they have not believed in the name of God’s one and only Son.
-JHN 3:19	This is how that judgment works: the light has come into the world, yet people loved the darkness rather than the light, because their actions were evil.
-JHN 3:20	Everyone who practices evil hates the light and stays away from it, so that their actions will not be exposed.
-JHN 3:21	But whoever lives by the truth comes into the light, so that it may be clearly seen that what they have done was accomplished through God.”
+JHN 3:19	And this is the basis for judgment: the light has come into the world, yet people loved the darkness rather than the light, because their actions were evil.
+JHN 3:20	Everyone who practices evil hates the light and stays away from it, for fear that their actions will be exposed.
+JHN 3:21	Whoever lives by the truth comes into the light, so that it may be clearly seen that what they have done has been accomplished through God.”
+JHN 3:22	After this, Jesus and his disciples went out into the Judean countryside, where he spent some time with them and baptized.
+JHN 3:23	John was also baptizing at Aenon near Salim, because there was plenty of water there, and people kept coming to be baptized.
+JHN 3:24	(This was before John was thrown into prison.)
+JHN 3:25	Soon a debate broke out between some of John’s disciples and a certain Jewish man over ceremonial cleansing.
+JHN 3:26	They came to John and said to him, “Rabbi, that man who was with you on the other side of the Jordan—the one you testified about—look, he is baptizing, and everyone is going to him!”
+JHN 3:27	John replied, “No one can receive anything unless it has been given to them from heaven.
+JHN 3:28	You yourselves can confirm that I said, ‘I am not the Messiah, rather I have been sent ahead of him.’
+JHN 3:29	The bride belongs to the groom. The friend who attends the groom stands near and listens for him, and is overjoyed when he hears the groom’s voice. That joy is mine, and it is now complete.
+JHN 3:30	He must become greater, while I must become less.
+JHN 3:31	The one who comes from above is supreme over all. Anyone who is from the earth belongs to the earth and speaks from an earthly perspective. The one who comes from heaven is supreme over all.
+JHN 3:32	He testifies to what he has seen and heard, yet no one accepts his testimony.
+JHN 3:33	Whoever does accept his testimony has confirmed as certain that God is truthful.
+JHN 3:34	For the one whom God sent speaks God’s own words, because God gives the Spirit without limit.
+JHN 3:35	The Father loves the Son and has placed everything into his hands.
+JHN 3:36	Whoever believes in the Son has eternal life; whoever rejects and disobeys the Son will not see life, for God’s wrath remains on them.”
+
+== John 4 ==
+JHN 4:1	The Pharisees heard reports that Jesus was gaining and baptizing more disciples than John. When the Lord realized they knew about this,
+JHN 4:2	(though in fact it was not Jesus himself who was baptizing, but his disciples),
+JHN 4:3	he left Judea and traveled back to Galilee.
+JHN 4:4	On the way, he had to pass through Samaria.
+JHN 4:5	So he arrived at a town in Samaria called Sychar, near the plot of land that Jacob had given to his son Joseph.
+JHN 4:6	Jacob’s well was there. Tired out from his journey, Jesus sat down right by the well. It was about noon.
+JHN 4:7	A Samaritan woman came out to draw water, and Jesus said to her, "Give me a drink."
+JHN 4:8	His disciples had gone into the town to buy food.
+JHN 4:9	The Samaritan woman asked him, "You are a Jew, and I am a Samaritan woman. How can you ask me for a drink?" (For Jews do not associate with Samaritans.)
+JHN 4:10	Jesus answered her, "If you knew what God gives, and who it is saying to you, 'Give me a drink,' you would have asked him, and he would have given you living water."
+JHN 4:11	"Sir," the woman said to him, "you have nothing to draw with and the well is deep. Where can you get this living water?
+JHN 4:12	Are you greater than our ancestor Jacob? He gave us this well and drank from it himself, along with his sons and his livestock."
+JHN 4:13	Jesus replied, "Everyone who drinks this water will get thirsty again.
+JHN 4:14	But whoever drinks the water I give them will never be thirsty again. Instead, the water I give will become inside them a spring of water bubbling up into eternal life."
+JHN 4:15	The woman said to him, "Sir, give me this water so I won't get thirsty and won't have to keep coming all the way out here to draw water."
+JHN 4:16	He told her, "Go call your husband and come back here."
+JHN 4:17	"I don't have a husband," the woman answered. Jesus said to her, "You are right to say, 'I don't have a husband.'
+JHN 4:18	You have had five husbands, and the man you have now is not your husband. What you just said is completely true."
+JHN 4:19	"Sir," the woman said to him, "I can see that you are a prophet.
+JHN 4:20	Our ancestors worshiped on this mountain, yet you Jews claim that Jerusalem is the place where people must worship."
+JHN 4:21	Jesus told her, "Believe me, woman, a time is coming when you will worship the Father neither on this mountain nor in Jerusalem.
+JHN 4:22	You Samaritans worship what you do not truly know; we worship what we do know, because salvation comes from the Jews.
+JHN 4:23	Yet a time is coming—and is already here—when true worshipers will worship the Father in spirit and in truth. In fact, those are the kind of worshipers the Father is looking for.
+JHN 4:24	God is spirit, and those who worship him must worship in spirit and in truth."
+JHN 4:25	The woman said to him, "I know that Messiah is coming" (the one called Christ). "When he arrives, he will explain everything to us."
+JHN 4:26	Jesus told her, "I, the one speaking to you, am he."
+JHN 4:27	Just then his disciples returned. They were surprised to find him talking with a woman, yet none of them asked, "What do you want?" or "Why are you talking with her?"
+JHN 4:28	Then the woman left her water jar behind, went back into the town, and told the people,
+JHN 4:29	"Come see a man who told me everything I ever did! Could this be the Christ?"
+JHN 4:30	They came out of the town and started making their way toward him.
+JHN 4:31	Meanwhile, his disciples kept urging him, "Rabbi, eat something."
+JHN 4:32	But he told them, "I have food to eat that you know nothing about."
+JHN 4:33	So the disciples started asking each other, "Did someone already bring him something to eat?"
+JHN 4:34	Jesus explained to them, "My food is to do the will of the one who sent me and to finish his work.
+JHN 4:35	Don't you have a saying, 'Four more months and then comes the harvest'? Listen to me: look up and see the fields! They are already ripe and ready for harvest.
+JHN 4:36	The reaper is receiving wages and gathering a crop for eternal life, so that the planter and the reaper can celebrate together.
+JHN 4:37	In this case the saying holds true: 'One person plants, and another reaps.'
+JHN 4:38	I sent you to reap a crop you did not work hard to grow. Others did the hard work, and you have stepped in to share the results of their labor."
+JHN 4:39	Many of the Samaritans from that town believed in him because of the woman’s testimony when she insisted, "He told me everything I ever did."
+JHN 4:40	So when the Samaritans came out to him, they kept asking him to stay with them, and he stayed there for two days.
+JHN 4:41	Because of his own teaching, many more came to believe.
+JHN 4:42	They told the woman, "We no longer believe just because of what you told us. We have heard him for ourselves, and we know that this man truly is the Savior of the world."
+JHN 4:43	After those two days, Jesus left there and went on to Galilee.
+JHN 4:44	(Jesus himself had declared that a prophet receives no honor in his own homeland.)
+JHN 4:45	When he arrived in Galilee, the Galileans welcomed him. They had seen everything he did in Jerusalem during the festival, since they had gone to the festival too.
+JHN 4:46	Once again he visited Cana in Galilee, where he had turned the water into wine. There was a royal official whose son was lying sick in Capernaum.
+JHN 4:47	When this man heard that Jesus had arrived in Galilee from Judea, he went to him and kept begging him to come down and heal his son, because the boy was close to death.
+JHN 4:48	Jesus said to him, "Unless you people see miraculous signs and wonders, you will never believe."
+JHN 4:49	The royal official pleaded with him, "Sir, please come down before my little boy dies."
+JHN 4:50	"Go on home," Jesus told him. "Your son will live." The man believed what Jesus told him and started on his way.
+JHN 4:51	While he was still heading down the road, his servants met him with the news that his boy was alive and well.
+JHN 4:52	He asked them the exact time his son had begun to get better. "Yesterday at one in the afternoon," they told him, "the fever left him."
+JHN 4:53	Then the father realized that it was at that very hour Jesus had told him, "Your son will live." So he and his entire household believed.
+JHN 4:54	This was now the second miraculous sign Jesus performed after coming from Judea to Galilee.
 
 == John 5 ==
 JHN 5:1	After this, there was a Jewish festival, and Jesus went up to Jerusalem.
@@ -139,6 +225,195 @@ JHN 5:44	How can you possibly believe, when you gladly accept praise from each o
 JHN 5:45	Do not think that I will accuse you before the Father. Your accuser is Moses—the very one you have set your hopes on!
 JHN 5:46	If you actually believed Moses, you would believe me, because he wrote about me.
 JHN 5:47	If you do not believe what he wrote, how will you believe what I say?"
+
+== John 6 ==
+JHN 6:1	After this, Jesus crossed to the far side of the Sea of Galilee, also called the Sea of Tiberias.
+JHN 6:2	A huge crowd kept following him because they saw the miraculous signs he was performing on the sick.
+JHN 6:3	Jesus went up on a hillside and sat down there with his disciples.
+JHN 6:4	Now the Jewish festival of Passover was near.
+JHN 6:5	When Jesus looked up and saw a large crowd coming toward him, he asked Philip, "Where can we buy bread for these people to eat?"
+JHN 6:6	He asked this to test Philip, because Jesus already knew what he was going to do.
+JHN 6:7	Philip answered him, "Even two hundred days' wages wouldn't buy enough bread for each person to get just a small piece."
+JHN 6:8	One of his disciples, Andrew, Simon Peter's brother, said to him,
+JHN 6:9	"There is a young boy here who has five barley loaves and two small fish. But what good are they for so many people?"
+JHN 6:10	Jesus said, "Have the people sit down." There was plenty of grass in that place, so the men sat down—about five thousand of them.
+JHN 6:11	Then Jesus took the loaves, gave thanks, and distributed them to the people who were seated. He did the same with the fish, giving them as much as they wanted.
+JHN 6:12	Once everyone had eaten their fill, he told his disciples, "Gather up the leftover pieces so that nothing goes to waste."
+JHN 6:13	So they gathered them up and filled twelve baskets with the pieces left over from the five barley loaves by those who had eaten.
+JHN 6:14	When the people saw the miraculous signs he had performed, they began to say, "This man truly is the Prophet who is to come into the world."
+JHN 6:15	Realizing that they were about to come and seize him by force to make him king, Jesus withdrew again to the mountain all alone.
+JHN 6:16	When evening came, his disciples went down to the lake.
+JHN 6:17	They got into a boat and started across the water toward Capernaum. By now darkness had fallen, and Jesus had still not joined them.
+JHN 6:18	A strong wind was blowing, churning up the water.
+JHN 6:19	After they had rowed about three or four miles, they saw Jesus walking on the water and coming near the boat, and they were terrified.
+JHN 6:20	But he said to them, "It is I. Don't be afraid."
+JHN 6:21	So they gladly welcomed him into the boat, and immediately the boat reached the shore where they were heading.
+JHN 6:22	The next day, the crowd that had stayed on the other side of the lake realized that only one small boat had been there. They also knew that Jesus had not gotten into the boat with his disciples, and that his disciples had left by themselves.
+JHN 6:23	Meanwhile, other boats from Tiberias landed near the place where the people had eaten the bread after the Lord had given thanks.
+JHN 6:24	Once the crowd saw that neither Jesus nor his disciples were there, they got into those small boats and went to Capernaum looking for Jesus.
+JHN 6:25	When they found him on the other side of the lake, they asked him, "Rabbi, when did you get here?"
+JHN 6:26	Jesus answered them, "Truly I tell you, you are looking for me not because you saw miraculous signs, but because you ate the loaves and were satisfied.
+JHN 6:27	Do not work for food that spoils, but for food that endures to eternal life, which the Son of Man will give you. For on him God the Father has placed his seal of approval."
+JHN 6:28	So they asked him, "What should we do in order to perform the works God requires?"
+JHN 6:29	Jesus answered them, "This is the work of God: that you believe in the one he sent."
+JHN 6:30	So they asked him, "Then what miraculous sign are you going to perform so that we can see it and believe you? What will you do?
+JHN 6:31	Our ancestors ate manna in the wilderness, just as it is written: 'He gave them bread from heaven to eat.'"
+JHN 6:32	Jesus told them, "Truly I tell you, it is not Moses who has given you the bread from heaven, but my Father who gives you the true bread from heaven.
+JHN 6:33	For the bread of God is the one who comes down from heaven and gives life to the world."
+JHN 6:34	"Sir," they said to him, "give us this bread always."
+JHN 6:35	Jesus told them, "I am the bread of life. Whoever comes to me will never go hungry, and whoever believes in me will never be thirsty.
+JHN 6:36	But as I told you, you have seen me and still you do not believe.
+JHN 6:37	Everyone the Father gives me will come to me, and anyone who comes to me I will never turn away.
+JHN 6:38	For I have come down from heaven not to do my own will, but the will of the one who sent me.
+JHN 6:39	And this is the will of the one who sent me: that I should lose nothing of all he has given me, but raise it up on the last day.
+JHN 6:40	For my Father's will is that everyone who looks to the Son and believes in him may have eternal life, and I myself will raise them up on the last day."
+JHN 6:41	At this, the Jewish people began to grumble about him because he said, "I am the bread that came down from heaven."
+JHN 6:42	They said, "Isn't this Jesus, the son of Joseph, whose father and mother we know? How can he now say, 'I have come down from heaven'?"
+JHN 6:43	Jesus answered them, "Stop grumbling among yourselves.
+JHN 6:44	No one can come to me unless the Father who sent me draws them, and I will raise them up on the last day.
+JHN 6:45	It is written in the Prophets: 'And they will all be taught by God.' Everyone who has listened to the Father and learned from him comes to me.
+JHN 6:46	Not that anyone has seen the Father except the one who is from God; he alone has seen the Father.
+JHN 6:47	Truly I tell you, the one who believes has eternal life.
+JHN 6:48	I am the bread of life.
+JHN 6:49	Your ancestors ate manna in the wilderness, and yet they died.
+JHN 6:50	But here is the bread that comes down from heaven, so that anyone may eat from it and not die.
+JHN 6:51	I am the living bread that came down from heaven. If anyone eats from this bread, they will live forever. And the bread that I will give is my flesh, given for the life of the world."
+JHN 6:52	Then the Jewish people began arguing heatedly with one another, asking, "How can this man give us his flesh to eat?"
+JHN 6:53	So Jesus told them, "Truly I tell you, unless you eat the flesh of the Son of Man and drink his blood, you have no life within you.
+JHN 6:54	Whoever feeds on my flesh and drinks my blood has eternal life, and I will raise them up on the last day.
+JHN 6:55	For my flesh is true food, and my blood is true drink.
+JHN 6:56	Whoever feeds on my flesh and drinks my blood remains in me, and I remain in them.
+JHN 6:57	Just as the living Father sent me and I live because of the Father, so the one who feeds on me will also live because of me.
+JHN 6:58	This is the bread that came down from heaven. It is not like the bread the ancestors ate and still died. Whoever feeds on this bread will live forever."
+JHN 6:59	He said these things while teaching in a synagogue in Capernaum.
+JHN 6:60	When many of his disciples heard this, they said, "This message is hard to accept. Who can listen to it?"
+JHN 6:61	Knowing within himself that his disciples were grumbling about this, Jesus asked them, "Does this offend you?
+JHN 6:62	Then what if you see the Son of Man ascending to where he was before?
+JHN 6:63	It is the Spirit who gives life; human nature accomplishes nothing. The words I have spoken to you are spirit and they are life.
+JHN 6:64	Yet there are some among you who do not believe." For Jesus knew from the very beginning who did not believe and who was going to betray him.
+JHN 6:65	He went on to say, "That is why I told you that no one can come to me unless it has been granted to them by the Father."
+JHN 6:66	Because of this, many of his disciples turned back and no longer walked with him.
+JHN 6:67	So Jesus asked the Twelve, "You don't want to leave too, do you?"
+JHN 6:68	Simon Peter answered him, "Lord, who else would we go to? You have the words of eternal life.
+JHN 6:69	We have come to believe and know for certain that you are the Holy One of God."
+JHN 6:70	Jesus answered them, "Didn't I myself choose you, the Twelve? Yet one of you is a devil!"
+JHN 6:71	He was speaking about Judas, the son of Simon Iscariot—for Judas, though one of the Twelve, was going to betray him.
+
+== John 7 ==
+JHN 7:1	After this, Jesus traveled around in Galilee. He did not want to travel in Judea, because the Jewish leaders there were looking for a way to kill him.
+JHN 7:2	Now the Jewish Festival of Shelters was coming up soon.
+JHN 7:3	So his brothers said to him, "Leave this place and go to Judea, so your disciples there can also see the works you are doing.
+JHN 7:4	After all, no one acts in secret when he wants to be known publicly. Since you are doing these things, show yourself to the world!"
+JHN 7:5	For not even his own brothers believed in him.
+JHN 7:6	Jesus told them, "The right time for me has not come yet, though any time is right for you.
+JHN 7:7	The world cannot hate you, directory—no, wait: The world has no reason to hate you, yet it hates me because I testify that what it does is evil.
+JHN 7:8	You go on up to the festival. I am not going up to this festival yet, because my right time has not yet fully arrived."
+JHN 7:9	After telling them this, he stayed behind in Galilee.
+JHN 7:10	However, after his brothers had gone up to the festival, Jesus went up too—not publicly, though, as if trying to stay unnoticed.
+JHN 7:11	At the festival, the Jewish leaders were watching out for him and asking, "Where is that man?"
+JHN 7:12	Among the crowds there was widespread whispering about him. Some were saying, "He is a good man," while others replied, "No, he is misleading the people."
+JHN 7:13	Still, no one spoke openly about him, for fear of the Jewish leaders.
+JHN 7:14	When the festival was already halfway over, Jesus went up into the temple courts and began teaching.
+JHN 7:15	The Jewish leaders were amazed and asked, "How does this man have so much learning when he has never been formally educated?"
+JHN 7:16	Jesus answered them, "My teaching is not my own. It comes from the one who sent me.
+JHN 7:17	If anyone chooses to do God's will, he will find out whether this teaching comes from God or whether I am speaking on my own authority.
+JHN 7:18	Anyone who speaks on his own authority is looking for honor for himself. On the other hand, the one who seeks honor for the one who sent him is truthful, and there is nothing false in him.
+JHN 7:19	Didn't Moses give you the law? Yet not one of you obeys that law! Why are you trying to kill me?"
+JHN 7:20	The crowd answered, "You are possessed by a demon! Who is trying to kill you?"
+JHN 7:21	Jesus replied to them, "I performed one miracle, and you are all astonished.
+JHN 7:22	Consider this: Moses gave you the practice of circumcision—not that it actually started with Moses, since it came from the patriarchs—and so you circumcise a boy even on the Sabbath.
+JHN 7:23	Now if a boy receives circumcision on the Sabbath so that the law of Moses will not be broken, why are you furious with me for making a man's whole body well on the Sabbath?
+JHN 7:24	Stop judging by surface appearances; instead, judge fairly."
+JHN 7:25	Then some of the people from Jerusalem began saying, "Isn't this the man they are trying to kill?
+JHN 7:26	Look! He is speaking right out in the open, and they aren't saying a word to him. Have the authorities actually concluded that he is the Messiah?
+JHN 7:27	Yet we know where this man comes from; when the Messiah arrives, no one will know where he comes from."
+JHN 7:28	While teaching in the temple courts, Jesus called out in a loud voice, "Yes, you know me, and you know where I am from! Yet I have not come on my own authority. The one who sent me is true, and you do not know him.
+JHN 7:29	I know him because I come from him, and he is the one who sent me."
+JHN 7:30	At that, they looked for a way to arrest him, yet no one laid a hand on him, because his time had not yet come.
+JHN 7:31	Still, many people in the crowd put their trust in him. They were saying, "When the Messiah comes, will he perform more miraculous signs than this man has done?"
+JHN 7:32	The Pharisees heard the crowd whispering these things about him. So the chief priests and the Pharisees sent temple guards to arrest him.
+JHN 7:33	Then Jesus said, "I will be with you only a little while longer, and then I am going back to the one who sent me.
+JHN 7:34	You will look for me, and you will not find me; and where I am, you cannot come."
+JHN 7:35	The Jewish leaders said to one another, "Where does this man intend to go that we won't find him? Surely he doesn't plan to go to our people scattered among the Greeks and teach the Greeks?
+JHN 7:36	What does he mean by saying, 'You will look for me, and you will not find me,' and 'Where I am, you cannot come'?"
+JHN 7:37	On the last and greatest day of the festival, Jesus stood up and called out in a loud voice, "If anyone is thirsty, let him come to me and drink!
+JHN 7:38	Whoever believes in me, just as Scripture has said, 'Streams of living water will flow from deep within him.'"
+JHN 7:39	He was speaking about the Spirit, whom those who believed in him were soon to receive. Up to that time the Spirit had not yet been given, because Jesus had not yet been glorified.
+JHN 7:40	On hearing these words, some in the crowd said, "This man truly is the Prophet."
+JHN 7:41	Others said, "He is the Messiah." Still others objected, "Wait—the Messiah doesn't come from Galilee, does he?
+JHN 7:42	Hasn't Scripture said that the Messiah comes from David's descendants, and from Bethlehem, the village where David lived?"
+JHN 7:43	So the crowd was sharply divided over him.
+JHN 7:44	Some of them wanted to arrest him, though no one laid a hand on him.
+JHN 7:45	When the temple guards returned to the chief priests and Pharisees, the leaders asked them, "Why didn't you bring him in?"
+JHN 7:46	The guards replied, "No one has ever spoken the way this man does!"
+JHN 7:47	"You haven't been fooled too, have you?" the Pharisees retorted.
+JHN 7:48	"Have any of the rulers or any of the Pharisees believed in him?
+JHN 7:49	No! As for this crowd that doesn't know the law—they are under God's curse!"
+JHN 7:50	Then Nicodemus, who had gone to see Jesus earlier and who was one of their own group, spoke up.
+JHN 7:51	"Does our law condemn a man," he asked, "without first hearing from him directly and finding out what he is doing?"
+JHN 7:52	They shot back at him, "Are you from Galilee too? Search the Scriptures and see for yourself that no prophet arises out of Galilee!"
+JHN 7:53	[[Then everyone went home.]]
+
+== John 8 ==
+JHN 8:1	[[Meanwhile, Jesus went out to the Mount of Olives.
+JHN 8:2	Early the next morning, he returned to the temple courts. All the people gathered around him, so he sat down and began to teach them.
+JHN 8:3	Then the experts in the law and the Pharisees brought in a woman who had been caught in adultery. They forced her to stand in front of everyone
+JHN 8:4	and said to Jesus, “Teacher, this woman was caught in the very act of committing adultery.
+JHN 8:5	In the law, Moses commanded us to stone women like her. So what do you say?”
+JHN 8:6	They asked this to trap him, hoping to find grounds to accuse him. But Jesus bent down and started writing on the ground with his finger.
+JHN 8:7	When they kept pressing him for an answer, he straightened up and said to them, “Let whichever one of you is without sin be the first to throw a stone at her.”
+JHN 8:8	Then he bent down again and continued writing on the ground.
+JHN 8:9	When they heard this, their consciences convicted them, and they slipped away one by one, starting with the oldest until the last one had gone. Jesus was left alone with the woman still standing there in front of him.
+JHN 8:10	Jesus straightened up and saw no one there except the woman. “Woman, where are your accusers?” he asked her. “Has no one condemned you?”
+JHN 8:11	“No one, sir,” she replied. “Neither do I condemn you,” Jesus told her. “Go on your way, and from now on do not sin anymore.”]]
+JHN 8:12	Once again Jesus spoke to the people. “I am the light of the world,” he said. “Whoever follows me will never walk in darkness, but will have the light that gives life.”
+JHN 8:13	So the Pharisees challenged him, “You are testifying on your own behalf, so your testimony is not valid.”
+JHN 8:14	Jesus answered them, “Even if I do testify on my own behalf, my testimony is valid, because I know where I came from and where I am going. You, however, have no idea where I come from or where I am going.
+JHN 8:15	You judge by human standards; I pass judgment on no one.
+JHN 8:16	Yet even if I do judge, my judgment is completely true, because I am not alone. I stand with the Father who sent me.
+JHN 8:17	Even in your own law it is written that the testimony of two witnesses is valid.
+JHN 8:18	I am one witness testifying about myself, and the Father who sent me is the other witness testifying about me.”
+JHN 8:19	“Where is your father?” they asked him. Jesus replied, “You do not know me or my Father. If you knew me, you would know my Father too.”
+JHN 8:20	He spoke these words near the offering boxes while teaching in the temple courts. Yet no one arrested him, because his time had not yet come.
+JHN 8:21	Once more Jesus said to them, “I am going away, and you will look for me, and you will die in your sin. Where I am going, you cannot come.”
+JHN 8:22	This made the Jewish leaders ask, “Is he planning to kill himself? Is that why he says, ‘Where I am going, you cannot come’?”
+JHN 8:23	He continued, “You are from below; I am from above. You belong to this world; I do not belong to this world.
+JHN 8:24	That is why I told you that you would die in your sins. Unless you believe that I am who I claim to be, you will indeed die in your sins.”
+JHN 8:25	“Who are you?” they demanded. “Just what I have been telling you from the very beginning,” Jesus replied.
+JHN 8:26	“I have much to say about you and much to judge. Yet the one who sent me is truthful, and what I have heard from him is what I tell the world.”
+JHN 8:27	They did not realize that he was talking to them about the Father.
+JHN 8:28	So Jesus told them, “When you have lifted up the Son of Man, then you will know that I am he, and that I do nothing on my own authority, but speak only what the Father has taught me.
+JHN 8:29	The one who sent me is with me. He has not left me alone, because I always do what pleases him.”
+JHN 8:30	As he spoke these things, many put their trust in him.
+JHN 8:31	So Jesus said to the Jews who had believed him, “If you hold fast to my teaching, you are truly my disciples.
+JHN 8:32	Then you will know the truth, and the truth will set you free.”
+JHN 8:33	They answered him, “We are Abraham’s descendants and have never been slaves to anyone. How can you say that we will be set free?”
+JHN 8:34	Jesus replied, “I tell you the truth, everyone who practices sin is a slave to sin.
+JHN 8:35	A slave does not have a permanent place in the household, but a son belongs to it forever.
+JHN 8:36	So if the Son sets you free, you will be truly free.
+JHN 8:37	I know that you are Abraham’s descendants. Yet you are trying to kill me because you have no room in your hearts for my message.
+JHN 8:38	I am telling you what I have seen in the Father’s presence, while you are doing what you have heard from your father.”
+JHN 8:39	“Abraham is our father,” they answered. “If you were really Abraham’s children,” Jesus told them, “you would be doing the things Abraham did.
+JHN 8:40	As it is, you are trying to kill me—a man who has told you the truth that I heard from God. Abraham never did anything like that.
+JHN 8:41	No, you are doing the works of your own father.” “We are not illegitimate children!” they protested. “God himself is our only Father.”
+JHN 8:42	Jesus said to them, “If God were your Father, you would love me, because I came from God and now am here. I did not come on my own, but he sent me.
+JHN 8:43	Why don’t you understand what I am saying? It is because you cannot bear to hear my message.
+JHN 8:44	You belong to your father, the devil, and you want to carry out your father’s desires. He was a murderer from the beginning, and he does not stand in the truth, because there is no truth in him. Whenever he tells a lie, he speaks from his own character, because he is a liar and the father of lies.
+JHN 8:45	Yet because I tell the truth, you do not believe me!
+JHN 8:46	Can any one of you prove me guilty of sin? If I am telling the truth, why don’t you believe me?
+JHN 8:47	Whoever belongs to God listens to what God says. The reason you do not listen is that you do not belong to God.”
+JHN 8:48	The Jewish leaders answered him, “Aren’t we right in saying that you are a Samaritan and are demon-possessed?”
+JHN 8:49	“I am not demon-possessed,” Jesus replied. “Instead, I honor my Father, and you dishonor me.
+JHN 8:50	I am not seeking honor for myself. There is one who seeks it for me, and he is the judge.
+JHN 8:51	I tell you the truth, anyone who obeys my word will never see death.”
+JHN 8:52	At this the Jewish leaders exclaimed, “Now we know for certain that you are demon-possessed! Abraham died, and so did the prophets, yet you claim, ‘Anyone who obeys my word will never taste death.’
+JHN 8:53	Are you greater than our father Abraham? He died, and the prophets died too! Who do you claim to be?”
+JHN 8:54	Jesus answered, “If I glorify myself, my glory means nothing. The one who glorifies me is my Father—the very one you claim is your God.
+JHN 8:55	You have never known him, but I know him. If I said I did not know him, I would be a liar just like you. Instead, I do know him and I obey his word.
+JHN 8:56	Your father Abraham rejoiced at the thought of seeing my day; he saw it and was filled with joy.”
+JHN 8:57	“You aren’t even fifty years old yet,” the Jewish leaders said to him, “and you have seen Abraham?”
+JHN 8:58	Jesus told them, “I tell you the truth, before Abraham was even born, I am!”
+JHN 8:59	At that, they picked up stones to throw at him, but Jesus hid himself and slipped out of the temple courts.
 
 == John 9 ==
 JHN 9:1	As Jesus walked along, he saw a man who had been blind from birth.
@@ -227,6 +502,65 @@ JHN 10:40	Then Jesus went back across the Jordan to the place where John had bee
 JHN 10:41	Many people came to him and said, "John never performed a miraculous sign, yet everything John said about this man was true."
 JHN 10:42	And in that place, many put their faith in him.
 
+== John 11 ==
+JHN 11:1	Now a man named Lazarus was sick. He lived in Bethany, the village of Mary and her sister Martha.
+JHN 11:2	This Mary—whose brother Lazarus was now sick—was the same woman who poured perfume on the Lord and wiped his feet with her hair.
+JHN 11:3	So the sisters sent a message to Jesus: “Lord, the one you love so dearly is sick.”
+JHN 11:4	When Jesus heard this, he said, “This sickness will not end in death. Instead, it is for God’s glory, so that the Son of God may be glorified through it.”
+JHN 11:5	Now Jesus loved Martha, her sister, and Lazarus.
+JHN 11:6	Yet when he heard that Lazarus was sick, he stayed where he was for two more days.
+JHN 11:7	After that, he said to his disciples, “Let’s go back to Judea.”
+JHN 11:8	“Rabbi,” the disciples protested, “just recently the Jewish leaders there were trying to stone you, and you’re going back again?”
+JHN 11:9	Jesus answered, “Aren’t there twelve hours of daylight? Anyone who walks during the day doesn’t stumble, because they see by this world’s light.
+JHN 11:10	But anyone who walks at night stumbles, because there is no light in them.”
+JHN 11:11	After saying this, he added, “Our friend Lazarus has fallen asleep, but I am going there to wake him up.”
+JHN 11:12	His disciples replied, “Lord, if he’s sleeping, he will get better.”
+JHN 11:13	Jesus had been speaking about his death, but they thought he meant natural sleep.
+JHN 11:14	So Jesus told them plainly, “Lazarus has died,
+JHN 11:15	and for your sake I am glad I wasn’t there, so that you may believe. Come on, let’s go to him.”
+JHN 11:16	Then Thomas, who was called the Twin, said to his fellow disciples, “Let’s go too, so we may die with him.”
+JHN 11:17	When Jesus arrived, he found that Lazarus had already been in the tomb for four days.
+JHN 11:18	Bethany was near Jerusalem, less than two miles away,
+JHN 11:19	and many of the Jewish people had come to Martha and Mary to comfort them over the loss of their brother.
+JHN 11:20	As soon as Martha heard that Jesus was coming, she went out to meet him, while Mary stayed home.
+JHN 11:21	Martha said to Jesus, “Lord, if you had been here, my brother wouldn’t have died.
+JHN 11:22	Even now, I know that God will give you whatever you ask of him.”
+JHN 11:23	Jesus told her, “Your brother will rise again.”
+JHN 11:24	Martha answered, “I know he will rise again in the resurrection on the last day.”
+JHN 11:25	Jesus said to her, “I am the resurrection and the life. Anyone who believes in me will live, even if they die.
+JHN 11:26	And everyone who lives and believes in me will never truly die. Do you believe this?”
+JHN 11:27	“Yes, Lord,” she told him. “I believe that you are the Messiah, the Son of God, the one coming into the world.”
+JHN 11:28	After saying this, she went back and called her sister Mary aside privately. “The Teacher is here,” she said, “and he’s asking for you.”
+JHN 11:29	As soon as Mary heard this, she got up quickly and went out to him.
+JHN 11:30	Jesus had not yet entered the village, but was still at the place where Martha had met him.
+JHN 11:31	When the Jewish mourners who were comforting Mary in the house saw how quickly she got up and went out, they followed her, assuming she was going to the tomb to weep there.
+JHN 11:32	When Mary reached the place where Jesus was and saw him, she fell at his feet and said, “Lord, if you had been here, my brother wouldn’t have died.”
+JHN 11:33	When Jesus saw her weeping, and the Jewish mourners who had come with her weeping as well, he was deeply moved in his spirit and profoundly troubled.
+JHN 11:34	“Where have you laid him?” he asked. “Come and see, Lord,” they told him.
+JHN 11:35	Jesus wept.
+JHN 11:36	Then the Jewish mourners said, “See how much he loved him!”
+JHN 11:37	But some of them said, “Couldn’t this man, who opened the eyes of the blind man, have kept Lazarus from dying?”
+JHN 11:38	Deeply moved once more, Jesus came to the tomb. It was a cave with a stone placed across the entrance.
+JHN 11:39	“Take away the stone,” Jesus said. Martha, the dead man’s sister, objected, “Lord, by now there will be a terrible odor, because he has been dead four days.”
+JHN 11:40	Jesus replied, “Didn’t I tell you that if you believe, you will see the glory of God?”
+JHN 11:41	So they took away the stone. Then Jesus looked up and said, “Father, I thank you that you have heard me.
+JHN 11:42	I knew that you always hear me, but I said this for the benefit of the crowd standing here, so that they may believe that you sent me.”
+JHN 11:43	After he said this, he called out in a loud voice, “Lazarus, come out!”
+JHN 11:44	The man who had died came out, his hands and feet wrapped with strips of linen, and a cloth tied around his face. Jesus told them, “Unwrap him and let him go.”
+JHN 11:45	Because of this, many of the Jewish people who had come to visit Mary and had seen what Jesus did believed in him.
+JHN 11:46	But some of them went to the Pharisees and reported what Jesus had done.
+JHN 11:47	So the chief priests and the Pharisees called a meeting of the high council. “What are we doing?” they asked. “This man is performing many miraculous signs.
+JHN 11:48	If we let him go on like this, everyone will believe in him, and then the Romans will come and take away both our sacred place and our nation.”
+JHN 11:49	One of them, named Caiaphas, who was high priest that year, spoke up: “You know nothing at all!
+JHN 11:50	Don’t you realize that it is better for you that one man die for the people than for the whole nation to be destroyed?”
+JHN 11:51	He did not say this on his own; rather, as high priest that year, he prophesied that Jesus was about to die for the Jewish nation—
+JHN 11:52	and not only for that nation, but also to gather together and unite the scattered children of God.
+JHN 11:53	So from that day on, they plotted to kill him.
+JHN 11:54	As a result, Jesus no longer moved about publicly among the Jewish leaders. Instead, he withdrew to a region near the wilderness, to a town called Ephraim, where he stayed with his disciples.
+JHN 11:55	Now the Jewish Passover was approaching, and many people from the countryside went up to Jerusalem ahead of the festival to purify themselves.
+JHN 11:56	They kept looking for Jesus, and as they stood in the temple courts they asked one another, “What do you think? Surely he won’t come to the festival, will he?”
+JHN 11:57	Meanwhile, the chief priests and the Pharisees had given orders that anyone who found out where Jesus was must report it, so that they could arrest him.
+
 == John 12 ==
 JHN 12:1	Six days before the Passover, Jesus came to Bethany, the hometown of Lazarus, whom he had raised from the dead.
 JHN 12:2	They prepared a dinner for Jesus there. Martha served the meal, and Lazarus was among those reclining at the table with him.
@@ -278,6 +612,46 @@ JHN 12:47	"If anyone hears my words and does not keep them, I do not condemn the
 JHN 12:48	There is a judge for the one who rejects me and does not accept my words; the very message I have spoken will condemn them on the last day.
 JHN 12:49	For I have not spoken on my own authority; instead, the Father who sent me personally commanded me what to say and how to speak.
 JHN 12:50	And I know that his command leads to eternal life. So whatever I say, I speak just as the Father told me."
+
+== John 13 ==
+JHN 13:1	Before the Passover festival began, Jesus knew that his time had come to leave this world and go to the Father. He had always loved his own followers who were in the world, and now he loved them completely to the very end.
+JHN 13:2	The evening meal was underway, and the devil had already put the thought of betraying Jesus into the heart of Judas, the son of Simon Iscariot.
+JHN 13:3	Jesus knew that the Father had placed everything into his hands, and that he had come from God and was returning to God.
+JHN 13:4	So he got up from the meal, took off his outer clothes, picked up a towel, and tied it around his waist.
+JHN 13:5	Then he poured water into a washbasin and began to wash the disciples' feet, drying them with the towel wrapped around him.
+JHN 13:6	When he came to Simon Peter, Peter asked him, "Lord, are you going to wash my feet?"
+JHN 13:7	Jesus answered him, "You don't understand what I am doing right now, but you will understand later."
+JHN 13:8	"No!" Peter told him. "You will never wash my feet!" Jesus answered him, "Unless I wash you, you have no share with me."
+JHN 13:9	Simon Peter replied, "Lord, then don't wash just my feet, wash my hands and my head too!"
+JHN 13:10	Jesus told him, "Someone who has bathed is completely clean and only needs to wash their feet. And you are clean, though not every one of you."
+JHN 13:11	Jesus knew who was going to betray him, and that is why he said, "Not every one of you is clean."
+JHN 13:12	After he washed their feet, put his outer clothes back on, and reclined at the table again, he asked them, "Do you understand what I have done for you?
+JHN 13:13	You call me 'Teacher' and 'Lord,' and rightly so, because that is who I am.
+JHN 13:14	So if I, your Lord and Teacher, have washed your feet, you also ought to wash one another's feet.
+JHN 13:15	I have given you an example so that you should do just as I have done for you.
+JHN 13:16	I tell you the truth, a servant is not greater than his master, and a messenger is not greater than the one who sent him.
+JHN 13:17	Now that you know these things, you will be blessed if you practice them.
+JHN 13:18	I am not talking about all of you; I know the ones I have chosen. But this is to fulfill the Scripture: 'The one who shared my bread has turned against me.'
+JHN 13:19	I am telling you now before it happens, so that when it does happen, you will believe that I am who I am.
+JHN 13:20	I tell you the truth, whoever welcomes anyone I send welcomes me, and whoever welcomes me welcomes the one who sent me."
+JHN 13:21	After saying this, Jesus was deeply troubled in spirit. He spoke plainly and declared, "I tell you the truth, one of you is going to betray me."
+JHN 13:22	The disciples stared at one another, completely at a loss as to whom he meant.
+JHN 13:23	One of his disciples, the one Jesus loved, was reclining right next to him at the table.
+JHN 13:24	Simon Peter motioned to this disciple to ask Jesus whom he was talking about.
+JHN 13:25	Leaning back against Jesus' chest, that disciple asked him, "Lord, who is it?"
+JHN 13:26	Jesus answered, "It is the one to whom I give this piece of bread after I dip it." Then he dipped the piece of bread and gave it to Judas, the son of Simon Iscariot.
+JHN 13:27	As soon as Judas took the bread, Satan entered into him. So Jesus told him, "What you are about to do, do quickly."
+JHN 13:28	None of the others reclining at the table understood why Jesus said this to him.
+JHN 13:29	Since Judas was in charge of the money box, some thought Jesus was telling him, "Buy what we need for the festival," or that he should give something to the poor.
+JHN 13:30	As soon as Judas took the bread, he went out immediately. And it was night.
+JHN 13:31	When Judas was gone, Jesus said, "Now the Son of Man is glorified, and God is glorified through him.
+JHN 13:32	And God will glorify the Son in himself, and will glorify him right away.
+JHN 13:33	Dear children, I am with you only a little longer. You will look for me, and just as I told the Jewish leaders, so I tell you now: 'Where I am going, you cannot come.'
+JHN 13:34	I am giving you a new command: Love one another. Just as I have loved you, you must also love one another.
+JHN 13:35	By this everyone will know that you are my disciples, if you have love for one another."
+JHN 13:36	Simon Peter asked him, "Lord, where are you going?" Jesus answered him, "Where I am going, you cannot follow me now, though you will follow later."
+JHN 13:37	Peter asked him, "Lord, why can't I follow you right now? I will lay down my life for you!"
+JHN 13:38	Jesus answered, "Will you really lay down your life for me? I tell you the truth, a rooster will not crow until you have denied me three times."
 
 == John 14 ==
 JHN 14:1	Do not let your hearts be troubled. You trust in God; trust also in me.
@@ -340,6 +714,41 @@ JHN 15:24	If I had not done works among them that no one else ever did, they wou
 JHN 15:25	This has happened to fulfill what is written in their Law: ‘They hated me without any reason.’
 JHN 15:26	When the Advocate comes—the Spirit of truth who comes from the Father, whom I will send to you from the Father—he will testify about me.
 JHN 15:27	And you also will testify about me, because you have been with me from the very beginning.
+
+== John 16 ==
+JHN 16:1	I have told you all this so that you will not lose your faith and fall away.
+JHN 16:2	People will throw you out of the synagogues. In fact, a time is coming when anyone who kills you will think they are offering sacred service to God.
+JHN 16:3	They will do these things because they have never known the Father or me.
+JHN 16:4	I have told you these things ahead of time so that when that hour arrives, you will remember that I warned you. I did not need to tell you this from the beginning, because I was right here with you.
+JHN 16:5	Now I am going back to the One who sent me, yet none of you asks me, ‘Where are you going?’
+JHN 16:6	Instead, your hearts are filled with grief because of what I have said.
+JHN 16:7	Yet I am telling you the truth: it is actually for your good that I am going away. Unless I go away, the Advocate will not come to you. But if I go, I will send him to you.
+JHN 16:8	When he comes, he will convict the world concerning sin, righteousness, and judgment:
+JHN 16:9	concerning sin, because people do not believe in me;
+JHN 16:10	concerning righteousness, because I am going to the Father and you will no longer see me;
+JHN 16:11	and concerning judgment, because the ruler of this world already stands condemned.
+JHN 16:12	I still have much more to say to you, more than you are able to bear right now.
+JHN 16:13	However, when the Spirit of truth comes, he will guide you into all truth. He will not speak on his own authority; he will speak only what he hears, and he will tell you about the things that are to come.
+JHN 16:14	He will bring glory to me by taking what is mine and making it known to you.
+JHN 16:15	Everything that belongs to the Father is mine. That is why I said that the Spirit takes from what is mine and will make it known to you.
+JHN 16:16	In a little while you will no longer see me; and then after a little while, you will see me again.”
+JHN 16:17	At this, some of his disciples asked one another, “What does he mean by telling us, ‘In a little while you will not see me, and then after a little while you will see me again,’ and, ‘Because I am going to the Father’?”
+JHN 16:18	They kept asking, “What does he mean by ‘a little while’? We don’t understand what he is talking about.”
+JHN 16:19	Jesus knew that they wanted to question him, so he said to them, “Are you asking each other what I meant when I said, ‘In a little while you will not see me, and then after a little while you will see me again’?
+JHN 16:20	I tell you the truth, you will weep and mourn while the world rejoices. You will be deeply grieved, yet your grief will turn into joy.
+JHN 16:21	When a woman is giving birth, she is in pain because her time has come. Yet as soon as her baby is born, she forgets the anguish because of her joy that a child has been brought into the world.
+JHN 16:22	In the same way, you are grieving right now. Yet I will see you again, and your hearts will rejoice, and no one will ever take your joy away from you.
+JHN 16:23	When that day comes, you will not need to ask me any more questions. I tell you the truth, my Father will give you whatever you ask of him in my name.
+JHN 16:24	Until now you have not asked for anything in my name. Ask and you will receive, so that your joy may be complete.
+JHN 16:25	I have spoken to you about these things using figures of speech. A time is coming when I will no longer use figures of speech, bit will tell you plainly about the Father.
+JHN 16:26	In that day you will ask in my name. I am not saying that I will ask the Father on your behalf,
+JHN 16:27	for the Father himself dearly loves you, because you have loved me and have believed that I came from God.
+JHN 16:28	I came from the Father and entered the world; now I am leaving the world and returning to the Father.”
+JHN 16:29	His disciples said, “Look, now you are speaking plainly and not using any figures of speech at all!
+JHN 16:30	Now we know for certain that you know everything and don’t even need anyone to ask you their questions. Because of this, we believe that you came from God.”
+JHN 16:31	Jesus answered them, “Do you believe now?
+JHN 16:32	Listen, an hour is coming—in fact, it has already arrived—when you will be scattered, each to your own home, leaving me all alone. Yet I am not really alone, because the Father is with me.
+JHN 16:33	I have told you these things so that in me you may have peace. In this world you face trouble and hardship. But take courage—I have conquered the world!”
 
 == John 17 ==
 JHN 17:1	After Jesus said these things, he looked up toward heaven and prayed, “Father, the time has come. Glorify your Son so that your Son may glorify you.
