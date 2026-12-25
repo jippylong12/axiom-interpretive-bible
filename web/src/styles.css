@@ -113,9 +113,14 @@ body {
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--paper);
   border-block-end: 1px solid var(--rule);
+}
+
+@media (width < 640px) {
+  .masthead {
+    position: relative;
+  }
 }
 
 .masthead-inner {
@@ -212,11 +217,11 @@ body {
 
 .tool-btn {
   appearance: none;
-  inline-size: 34px;
-  block-size: 34px;
+  inline-size: 36px;
+  block-size: 36px;
   border-radius: 6px;
-  border: 1px solid var(--rule);
-  background: transparent;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
   color: var(--ink-secondary);
   display: inline-flex;
   align-items: center;
@@ -509,25 +514,70 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* 6 Facet Selector Row */
-.facet-bar {
+/* 6-Version AIB Switcher & Live Axiom Explainer */
+.version-switcher-box {
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 13px 15px;
+  margin-block-end: 22px;
+}
+
+.version-switcher-head {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-block-end: 24px;
+  margin-block-end: 9px;
+}
+
+.version-switcher-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.version-switcher-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.facet-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-block-end: 10px;
+}
+
+@media (width < 520px) {
+  .facet-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facet-btn {
+    padding: 6px 7px;
+    font-size: 11.5px;
+  }
 }
 
 .facet-btn {
   appearance: none;
   border: 1px solid var(--rule);
-  background: transparent;
+  background: var(--paper);
   color: var(--ink-secondary);
-  padding: 5px 10px;
-  border-radius: 4px;
+  padding: 7px 9px;
+  border-radius: 5px;
   font-family: var(--font-sans);
   font-size: 12.5px;
+  text-align: start;
+  white-space: nowrap;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -539,8 +589,59 @@ body {
 .facet-btn[aria-pressed="true"] {
   border-color: var(--terracotta);
   background: var(--terracotta-soft);
-  color: var(--terracotta);
+  color: var(--ink);
+}
+
+.facet-btn-code {
   font-weight: 700;
+  color: var(--terracotta);
+}
+
+.facet-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--paper-sunken);
+  color: var(--ink-muted);
+  flex: none;
+}
+
+.facet-badge.active {
+  background: var(--terracotta);
+  color: light-dark(#fdfbf7, #141311);
+}
+
+.active-axiom-explainer {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  padding-block-start: 9px;
+  border-block-start: 1px solid var(--rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.axiom-sample-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--terracotta);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.axiom-sample-link:hover {
+  text-decoration: underline;
 }
 
 /* Editorial Buttons */
@@ -897,81 +998,323 @@ body {
   position: sticky;
   inset-block-start: var(--masthead-h);
   z-index: 30;
-  background: color-mix(in srgb, var(--paper-elevated) 94%, transparent);
-  backdrop-filter: blur(8px);
-  border-block-end: 1px solid var(--rule);
+  /* 100% solid opaque surface so scrolled scripture text never ghosts or bleeds behind controls */
+  background: var(--paper-elevated);
+  border-block-end: 1px solid var(--rule-strong);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.08);
 }
 
 .reader-bar-inner {
-  max-inline-size: 980px;
+  max-inline-size: 1240px;
   margin-inline: auto;
-  padding: 9px 20px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
+  gap: 10px 14px;
   flex-wrap: wrap;
 }
 
 .reader-selectors {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex: 1 1 auto;
+  flex-wrap: wrap;
   min-inline-size: 0;
 }
 
-#reader-book-select {
-  flex: 0 1 200px;
-  min-inline-size: 112px;
+/* Branded Custom Select Styling (Modern Web Guidance `branded-select-styling` + single-arrow fallback) */
+select,
+.brand-select {
+  appearance: none;
+  -webkit-appearance: none;
+  block-size: 36px;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  padding-block: 0;
+  padding-inline: 11px 32px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 34px;
+  white-space: nowrap;
+  overflow: hidden;
   text-overflow: ellipsis;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888073' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+@supports (appearance: base-select) {
+  select,
+  .brand-select,
+  select::picker(select),
+  .brand-select::picker(select) {
+    appearance: base-select;
+  }
+
+  select,
+  .brand-select {
+    background-image: none;
+    padding-inline: 11px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
+  select::picker-icon,
+  .brand-select::picker-icon {
+    color: var(--ink-muted);
+    flex: none;
+  }
+
+  select::picker(select),
+  .brand-select::picker(select) {
+    background: var(--paper-elevated);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: 7px;
+    padding: 5px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
+  }
+
+  select option,
+  .brand-select option {
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  select option:hover,
+  .brand-select option:hover {
+    background: var(--terracotta-soft);
+  }
+
+  select option::checkmark,
+  .brand-select option::checkmark {
+    color: var(--terracotta);
+  }
+}
+
+select:hover,
+.brand-select:hover {
+  border-color: var(--terracotta);
+}
+
+select:focus-visible,
+.brand-select:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 1px;
+}
+
+#reader-version-select {
+  border-color: color-mix(in srgb, var(--terracotta) 55%, var(--rule-strong));
+  background-color: color-mix(in srgb, var(--terracotta-soft) 45%, var(--paper));
+  flex: 0 1 auto;
+  min-inline-size: 188px;
+}
+
+#reader-book-select {
+  flex: 0 1 auto;
+  min-inline-size: 148px;
 }
 
 .chapter-stepper-group {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex: none;
 }
 
 #reader-ch-select {
-  min-inline-size: 94px;
+  min-inline-size: 112px;
+}
+
+@media (width < 640px) {
+  .reader-bar {
+    inset-block-start: 0;
+  }
+  .reader-bar-inner {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .reader-selectors,
+  .reader-options {
+    display: contents;
+  }
+  #reader-version-select {
+    flex: 1 1 46%;
+    min-inline-size: 0;
+    font-size: 12.5px;
+  }
+  #reader-book-select {
+    flex: 1 1 44%;
+    min-inline-size: 0;
+    font-size: 12.5px;
+  }
+  #reader-ch-select {
+    min-inline-size: 76px;
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .tool-btn {
+    inline-size: 32px;
+    block-size: 32px;
+  }
+  .reader-bar select,
+  .reader-bar .brand-select,
+  .reader-bar .text-toggle-btn {
+    block-size: 32px;
+    line-height: 30px;
+  }
+  .text-toggle-btn {
+    padding-inline: 7px;
+    font-size: 11.5px;
+  }
 }
 
 .reader-options {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   flex-wrap: wrap;
-}
-
-select {
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--rule-strong);
-  border-radius: 5px;
-  padding: 6px 11px;
-  font-family: var(--font-sans);
-  font-size: 14px;
 }
 
 .text-toggle-btn {
   appearance: none;
-  border: 1px solid var(--rule);
-  background: transparent;
+  block-size: 36px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
   color: var(--ink-secondary);
-  border-radius: 5px;
-  padding: 5px 11px;
+  border-radius: 6px;
+  padding-inline: 12px;
   font-family: var(--font-sans);
   font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.text-toggle-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--ink);
 }
 
 .text-toggle-btn[aria-pressed="true"] {
   border-color: var(--terracotta);
   color: var(--terracotta);
   background: var(--terracotta-soft);
+}
+
+/* Reader Version Pill Bar & Active Axiom Banner */
+.reader-version-banner {
+  max-inline-size: 64ch;
+  margin: 0 auto 26px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper-elevated);
+  font-family: var(--font-sans);
+}
+
+.reader-version-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-block-end: 10px;
+}
+
+.rv-pill {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-secondary);
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rv-pill:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.rv-pill[aria-pressed="true"] {
+  border-color: var(--terracotta);
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+}
+
+.rv-wip-dot {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.reader-axiom-summary {
+  font-size: 13px;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+
+.reader-axiom-details {
+  margin-block-start: 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.reader-axiom-details summary {
+  cursor: pointer;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.wip-notice-card {
+  border: 1px solid var(--rule-strong);
+  border-inline-start: 3.5px solid var(--terracotta);
+  border-radius: 6px;
+  background: var(--paper-elevated);
+  padding: 18px 20px;
+  margin-block: 18px 24px;
+  font-family: var(--font-sans);
+}
+
+.wip-notice-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-book);
+  font-size: 20px;
+}
+
+.wip-notice-card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.wip-jump-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .reader-paper {

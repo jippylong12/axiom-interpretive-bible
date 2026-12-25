@@ -137,6 +137,17 @@ def build_public_site_data(output_public_dir: Path | None = None) -> Dict[str, A
     (dl_dir / "AIBM_en.json").write_text(format_as_json(aibm_payload), encoding="utf-8")
     (dl_dir / "AIBM_en.compact.json").write_text(compact_json_str, encoding="utf-8")
 
+    # Also export WIP sample packs (.txt & .json) for the other 5 Axiom editions (Galatians, Philemon & Benchmarks)
+    for wip_slug in ("anchor-literal", "patristic-byzantine", "catholic-literary", "messianic-hebraic", "plain-global"):
+        wip_payload = export_flavor_data(wip_slug, target_language_code="en", model_id="gemini-4-carbon")
+        for v_item in wip_payload["verses"]:
+            bm = BY_NUMBER[v_item["book_number"]]
+            v_item["book"] = bm.code
+            v_item["book_name"] = bm.name
+        sc = wip_payload["flavor"]["short_code"]
+        (dl_dir / f"{sc}_en_samples.txt").write_text(format_as_txt(wip_payload), encoding="utf-8")
+        (dl_dir / f"{sc}_en_samples.json").write_text(format_as_json(wip_payload), encoding="utf-8")
+
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT * FROM flavors ORDER BY sort_order, slug")

@@ -95,8 +95,15 @@
             </div>
           </div>
 
-          <!-- 6 Minimal Roman-Numeral Hexagon Side Buttons -->
-          <div class="facet-bar" id="hero-facet-bar" role="group" aria-label="Six sides of the Axiom Hexagon"></div>
+          <!-- Explicit 6-Version AIB Switcher + Live Axiom Explanation -->
+          <div class="version-switcher-box">
+            <div class="version-switcher-head">
+              <span class="version-switcher-title">Switch AIB Version (6 Interpretive Axiom Lenses):</span>
+              <span class="version-switcher-hint">Click any version or spin the 3D Hexagon</span>
+            </div>
+            <div class="facet-bar" id="hero-facet-bar" role="group" aria-label="Six AIB Axiom Versions"></div>
+            <div class="active-axiom-explainer" id="hero-axiom-explainer"></div>
+          </div>
 
           <!-- Primary Call-to-Action: Grab & Read Immediately -->
           <div class="hero-cta-row">
@@ -224,20 +231,23 @@
     <div class="reader-bar">
       <div class="reader-bar-inner">
         <div class="reader-selectors">
+          <label class="sr-only" for="reader-version-select">AIB Version</label>
+          <select id="reader-version-select" class="brand-select version-select" title="Switch between the 6 AIB Axiom Versions"></select>
+
           <label class="sr-only" for="reader-book-select">Book</label>
-          <select id="reader-book-select"></select>
+          <select id="reader-book-select" class="brand-select"></select>
 
           <div class="chapter-stepper-group">
             <button type="button" class="tool-btn" id="reader-prev-ch" title="Previous Chapter" aria-label="Previous Chapter">←</button>
             <label class="sr-only" for="reader-ch-select">Chapter</label>
-            <select id="reader-ch-select"></select>
+            <select id="reader-ch-select" class="brand-select"></select>
             <button type="button" class="tool-btn" id="reader-next-ch" title="Next Chapter" aria-label="Next Chapter">→</button>
           </div>
         </div>
 
         <div class="reader-options">
+          <button type="button" class="text-toggle-btn" id="reader-compare-btn" aria-pressed="false" title="Compare all 6 AIB Axiom versions side-by-side">Compare All 6</button>
           <button type="button" class="text-toggle-btn" id="reader-flowing-btn" aria-pressed="true">Paragraphs</button>
-          <button type="button" class="text-toggle-btn" id="reader-compare-btn" aria-pressed="false" hidden>Compare 6 Axioms</button>
           <a id="reader-dl-link" href="./downloads/AIBM_en.txt" download class="text-toggle-btn" style="text-decoration:none;">↓ .txt</a>
         </div>
       </div>

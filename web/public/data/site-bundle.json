@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T05:52:15.423546+00:00",
+  "generated_at": "2026-12-25T06:12:04.567531+00:00",
   "project": {
     "name": "Axiom Interpretive Bible",
     "short_name": "AIB",
@@ -16,22 +16,22 @@
     "canonical_books": 66,
     "root_manuscript_tokens": 580647,
     "root_manuscript_verses": 47019,
-    "aibm_verses_published": 3355,
+    "aibm_verses_published": 3407,
     "aibm_books_with_text": 9,
     "aibm_complete_books": 3,
-    "paid_api_runs": 171,
-    "total_verses_generated_all_tests": 4624,
+    "paid_api_runs": 172,
+    "total_verses_generated_all_tests": 4676,
     "carbon_mean_creed_score": 2.36,
-    "actual_billed_spend_usd": 8.9502
+    "actual_billed_spend_usd": 9.0233
   },
   "economics": {
-    "per_verse_flex_usd": 0.00152,
-    "per_verse_standard_usd": 0.00304,
+    "per_verse_flex_usd": 0.001519,
+    "per_verse_standard_usd": 0.003038,
     "gospels_1x_flex_usd": 5.73,
-    "nt_1x_flex_usd": 12.09,
-    "ot_1x_flex_usd": 35.18,
-    "full_bible_1x_flex_usd": 47.27,
-    "full_bible_6x_flex_usd": 283.62,
+    "nt_1x_flex_usd": 12.08,
+    "ot_1x_flex_usd": 35.15,
+    "full_bible_1x_flex_usd": 47.23,
+    "full_bible_6x_flex_usd": 283.38,
     "models": [
       {
         "model_id": "gemini-4-carbon",
@@ -39,13 +39,13 @@
         "tier": "Frontier Reasoning",
         "input_per_1m_usd": 4.0,
         "output_per_1m_usd": 20.0,
-        "chapters_run": 147,
-        "verses_translated": 4348,
-        "actual_spend_usd": 8.4834,
-        "projected_1_nt_standard_usd": 23.94,
-        "projected_1_nt_batch_usd": 12.09,
-        "projected_1_full_bible_batch_usd": 47.27,
-        "projected_6_flavors_full_bible_batch_usd": 283.63
+        "chapters_run": 148,
+        "verses_translated": 4400,
+        "actual_spend_usd": 8.5565,
+        "projected_1_nt_standard_usd": 23.92,
+        "projected_1_nt_batch_usd": 12.08,
+        "projected_1_full_bible_batch_usd": 47.23,
+        "projected_6_flavors_full_bible_batch_usd": 283.37
       },
       {
         "model_id": "gemini-4-neon",
@@ -426,8 +426,8 @@
       "testament": "NT",
       "chapter_count": 24,
       "canonical_verses": 1151,
-      "translated_chapters": 21,
-      "translated_verses": 1001,
+      "translated_chapters": 22,
+      "translated_verses": 1053,
       "is_complete": false,
       "multi_flavor_sample": false,
       "flavors_count": 1,

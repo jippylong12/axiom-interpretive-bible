@@ -1,0 +1,232 @@
+# Anchor Literal (AIBL) — Axiom Interpretive Bible (AIB)
+# License: CC0 1.0 Universal (Public Domain Dedication — Free to copy, print, modify, and use commercially)
+# Tradition / Charter: Formal Equivalence · Evangelical-Reformed Study
+# Root Manuscripts: NT=SRGNT, OT=WLC | Language: en
+
+
+== Psalms 23 ==
+PSA 23:1	A psalm of David. Yahweh is my shepherd; I shall not lack.
+PSA 23:2	In pastures of tender grass He makes me lie down; beside waters of resting places He leads me.
+PSA 23:3	My soul He restores; He guides me in tracks of righteousness for the sake of His name.
+PSA 23:4	Even when I walk in the valley of the shadow of death, I will fear no evil, because You are with me; Your rod and Your staff, they comfort me.
+PSA 23:5	You arrange before me a table in the presence of my adversaries; You have made my head fat with oil; my cup is saturation.
+PSA 23:6	Surely goodness and steadfast covenant love will pursue me all the days of my life, and I shall dwell in the house of Yahweh for length of days.
+
+== John 1 ==
+JHN 1:1	In the beginning was the Word, and the Word was with God, and the Word was God.
+JHN 1:2	This one was in the beginning with God.
+JHN 1:3	All things came into being through him, and apart from him not even one thing came into being that has come into being.
+JHN 1:4	In him was life, and the life was the light of men.
+JHN 1:5	And the light shines in the darkness, and the darkness did not overtake it.
+
+== John 3 ==
+JHN 3:16	For in this way God loved the world, so that he gave his only-begotten Son, in order that everyone believing into him might not perish, but have eternal life.
+JHN 3:17	For God did not send the Son into the world in order that he might judge the world, but in order that the world might be saved through him.
+JHN 3:18	The one believing into him is not judged. But the one not believing has already been judged, because he has not believed into the name of the only-begotten Son of God.
+JHN 3:19	Now this is the judgment, that the light has come into the world, and men loved the darkness rather than the light, for their works were evil.
+JHN 3:20	For everyone practicing worthless things hates the light, and does not come toward the light, in order that his works might not be exposed.
+JHN 3:21	But the one doing the truth comes toward the light, in order that his works might be made manifest, that they have been worked in God.”
+
+== Romans 8 ==
+ROM 8:28	And we know that for those loving God, God works all things together unto good, for those being called according to purpose.
+ROM 8:29	Because those whom He foreknew, He also predestined to be conformed to the image of His Son, unto His being firstborn among many brothers.
+ROM 8:30	And those whom He predestined, these He also called; and those whom He called, these He also justified; and those whom He justified, these He also glorified.
+ROM 8:31	What therefore shall we say to these things? If God is for us, who is against us?
+ROM 8:32	He who indeed did not spare His own Son, but delivered Him over for us all, how will He not also with Him graciously grant to us all things?
+
+== Galatians 1 ==
+GAL 1:1	Paul, an apostle—not from men nor through man, but through Jesus Christ and God the Father, who raised him from the dead—
+GAL 1:2	and all the brothers with me, to the churches of Galatia:
+GAL 1:3	Grace to you and peace from God the Father and our Lord Jesus Christ,
+GAL 1:4	who gave himself concerning our sins, so that he might rescue us out of the present evil age, according to the will of our God and Father,
+GAL 1:5	to whom be the glory forever and ever. Amen.
+GAL 1:6	I am amazed that you are so quickly deserting from him who called you in the grace of Christ to a different gospel,
+GAL 1:7	which is not another, except there are some who are troubling you and wanting to distort the gospel of Christ.
+GAL 1:8	But even if we or an angel out of heaven should proclaim the gospel to you contrary to what we proclaimed to you, let him be accursed!
+GAL 1:9	As we have said before, now also I say again: If anyone is proclaiming the gospel to you contrary to what you received, let him be accursed!
+GAL 1:10	For am I now persuading men, or God? Or am I seeking to please men? If I were still pleasing men, I would not be a bondservant of Christ.
+GAL 1:11	For I make known to you, brothers, the gospel proclaimed by me, that it is not according to man.
+GAL 1:12	For neither did I receive it from man, nor was I taught it, but through a revelation of Jesus Christ.
+GAL 1:13	For you heard of my former conduct in Judaism, that beyond measure I was persecuting the church of God and was ravaging it.
+GAL 1:14	And I was advancing in Judaism beyond many contemporaries among my own people, being far more exceedingly a zealot for my ancestral traditions.
+GAL 1:15	But when he who set me apart from my mother's womb and called me through his grace was pleased
+GAL 1:16	to reveal his Son in me, in order that I might proclaim him among the Gentiles, immediately I did not consult with flesh and blood,
+GAL 1:17	nor did I go up to Jerusalem to those who were apostles before me, but I went away into Arabia, and returned again to Damascus.
+GAL 1:18	Then after three years I went up to Jerusalem to visit Cephas, and remained with him fifteen days.
+GAL 1:19	But I did not see any other of the apostles except James, the brother of the Lord.
+GAL 1:20	Now as to the things I am writing to you, behold, before God, that I am not lying.
+GAL 1:21	Then I came into the regions of Syria and of Cilicia.
+GAL 1:22	And I was still unknown by face to the churches of Judea that are in Christ,
+GAL 1:23	but they only kept hearing, "He who once was persecuting us is now proclaiming the faith that he once was ravaging."
+GAL 1:24	And they were glorifying God in me.
+
+== Galatians 2 ==
+GAL 2:1	Then after fourteen years I went up again to Jerusalem with Barnabas, taking Titus along also.
+GAL 2:2	Now I went up according to a revelation, and I laid before them the gospel that I preach among the Gentiles—but privately before those who seemed influential—lest somehow I might be running, or had run, in vain.
+GAL 2:3	Yet not even Titus, who was with me, though being a Greek, was compelled to be circumcised.
+GAL 2:4	Now this was because of the secretly brought-in false brothers, who slipped in to spy out our freedom that we have in Christ Jesus, in order that they might enslave us;
+GAL 2:5	to whom we did not yield in submission even for an hour, so that the truth of the gospel might remain with you.
+GAL 2:6	Now from those who seemed to be something—whatever they once were makes no difference to me; God does not accept the face of man—for those who seemed influential added nothing to me.
+GAL 2:7	But on the contrary, seeing that I have been entrusted with the gospel to the uncircumcised, just as Peter was to the circumcised—
+GAL 2:8	for the One who worked in Peter for apostleship to the circumcised worked also in me for the Gentiles—
+GAL 2:9	and recognizing the grace that was given to me, James and Cephas and John, who seemed to be pillars, gave to me and Barnabas the right hands of fellowship, so that we should go to the Gentiles, and they to the circumcised;
+GAL 2:10	only they asked that we keep remembering the poor, which very thing I was also eager to do.
+GAL 2:11	But when Cephas came to Antioch, I opposed him to his face, because he stood condemned.
+GAL 2:12	For before certain men came from James, he used to eat with the Gentiles; but when they came, he began drawing back and separating himself, fearing those of the circumcision.
+GAL 2:13	And the rest of the Jews also joined with him in hypocrisy, so that even Barnabas was carried away with their hypocrisy.
+GAL 2:14	But when I saw that they were not walking straightforwardly toward the truth of the gospel, I said to Cephas before all, "If you, being a Jew, live like a Gentile and not like a Jew, how do you compel the Gentiles to live like Jews?"
+GAL 2:15	We are Jews by nature and not sinners from among the Gentiles;
+GAL 2:16	yet knowing that a man is not justified by works of the law except through faith in Jesus Christ, even we believed in Christ Jesus, so that we might be justified by faith in Christ and not by works of the law, because by works of the law no flesh will be justified.
+GAL 2:17	But if, while seeking to be justified in Christ, we ourselves also were found to be sinners, is Christ then a servant of sin? May it never be!
+GAL 2:18	For if I build up again these things that I tore down, I prove myself to be a transgressor.
+GAL 2:19	For through the law I died to the law, so that I might live to God.
+GAL 2:20	I have been crucified with Christ; and it is no longer I who live, but Christ lives in me; and that which I now live in the flesh, I live by faith in the Son of God, who loved me and handed himself over for me.
+GAL 2:21	I do not nullify the grace of God; for if righteousness is through the law, then Christ died needlessly.
+
+== Galatians 3 ==
+GAL 3:1	O foolish Galatians! Who has bewitched you, before whose eyes Jesus Christ was publicly portrayed as crucified?
+GAL 3:2	This only I want to learn from you: Did you receive the Spirit by works of the law, or by hearing with faith?
+GAL 3:3	Are you so foolish? Having begun by the Spirit, are you now being perfected by the flesh?
+GAL 3:4	Did you suffer so many things in vain—if indeed it was even in vain?
+GAL 3:5	Therefore, does he who supplies the Spirit to you and works miracles among you do so by works of the law, or by hearing with faith?
+GAL 3:6	Just as Abraham “believed God, and it was credited to him as righteousness.”
+GAL 3:7	Know then that those who are of faith, these are sons of Abraham.
+GAL 3:8	Now the Scripture, foreseeing that God would justify the Gentiles by faith, preached the gospel beforehand to Abraham, saying, “In you shall all the nations be blessed.”
+GAL 3:9	So then, those who are of faith are blessed along with faithful Abraham.
+GAL 3:10	For all who are of works of the law are under a curse; for it is written, “Cursed is everyone who does not abide by all things written in the book of the law, to do them.”
+GAL 3:11	Now that by the law no one is justified before God is evident, because, “The righteous shall live by faith.”
+GAL 3:12	But the law is not of faith; rather, “The one who does them shall live by them.”
+GAL 3:13	Christ redeemed us from the curse of the law, having become a curse for us—because it is written, “Cursed is everyone who hangs on a tree”—
+GAL 3:14	so that in Christ Jesus the blessing of Abraham might come to the Gentiles, so that we might receive the promise of the Spirit through faith.
+GAL 3:15	Brothers, I speak according to human custom: even with a person's ratified covenant, no one sets it aside or adds conditions to it.
+GAL 3:16	Now the promises were spoken to Abraham and to his seed. It does not say, “And to seeds,” as referring to many, but referring to one, “And to your seed,” who is Christ.
+GAL 3:17	Now this I say: a covenant previously ratified by God, the law, which came four hundred and thirty years later, does not annul, so as to abolish the promise.
+GAL 3:18	For if the inheritance is from the law, it is no longer from promise; but God has graciously granted it to Abraham through promise.
+GAL 3:19	Why then the law? It was added on account of transgressions, until the seed should come to whom the promise had been made, having been ordained through angels by the hand of a mediator.
+GAL 3:20	Now a mediator is not of one party, whereas God is one.
+GAL 3:21	Is the law therefore against the promises of God? May it never be! For if a law had been given that was able to make alive, then righteousness would indeed have been from the law.
+GAL 3:22	But the Scripture imprisoned all things under sin, so that the promise by faith in Jesus Christ might be given to those who believe.
+GAL 3:23	Now before faith came, we were kept under guard under the law, being imprisoned until the faith that was about to be revealed.
+GAL 3:24	So then, the law has become our guardian until Christ, so that we might be justified by faith.
+GAL 3:25	But now that faith has come, we are no longer under a guardian.
+GAL 3:26	For you are all sons of God through faith in Christ Jesus.
+GAL 3:27	For as many of you as were baptized into Christ have clothed yourselves with Christ.
+GAL 3:28	There is neither Jew nor Greek, there is neither slave nor free, there is no male and female; for you are all one in Christ Jesus.
+GAL 3:29	And if you are Christ's, then you are Abraham's seed, heirs according to promise.
+
+== Galatians 4 ==
+GAL 4:1	Now I say, for as much time as the heir is a minor, he differs nothing from a bondservant, though being master of all,
+GAL 4:2	but he is under guardians and stewards until the time appointed by the father.
+GAL 4:3	So also we, when we were minors, were enslaved under the elemental principles of the world.
+GAL 4:4	But when the fullness of the time came, God sent out his Son, born of a woman, born under the law,
+GAL 4:5	in order that he might redeem those under the law, in order that we might receive the adoption as sons.
+GAL 4:6	And because you are sons, God sent out the Spirit of his Son into our hearts, crying out, “Abba, Father!”
+GAL 4:7	Therefore you are no longer a bondservant, but a son; and if a son, then also an heir through God.
+GAL 4:8	Yet at that time, indeed not knowing God, you served as bondservants to those that by nature are not gods;
+GAL 4:9	but now, having come to know God, or rather having been known by God, how do you turn back again to the weak and impoverished elemental principles, to which you desire to serve as bondservants all over again?
+GAL 4:10	You observe days and months and seasons and years.
+GAL 4:11	I fear for you, lest somehow I have labored toward you in vain.
+GAL 4:12	Become as I am, because I also became as you are, brothers, I plead with you. You wronged me in nothing;
+GAL 4:13	but you know that on account of a weakness of the flesh I preached the gospel to you at the first.
+GAL 4:14	And your trial in my flesh you did not despise nor spit out in disdain, but as an angel of God you received me, as Christ Jesus.
+GAL 4:15	Where therefore is your blessing of yourselves? For I testify to you that, if possible, having gouged out your eyes, you would have given them to me.
+GAL 4:16	So then have I become your enemy by speaking the truth to you?
+GAL 4:17	They zealously court you, not commendably, but they desire to shut you out, in order that you may zealously court them.
+GAL 4:18	Now it is commendable to be zealously courted in a commendable matter always, and not only in my being present with you.
+GAL 4:19	My children, with whom I am again in labor pains until Christ is formed in you—
+GAL 4:20	but I could wish to be present with you right now and to change my tone, because I am perplexed about you.
+GAL 4:21	Tell me, you who desire to be under the law, do you not hear the law?
+GAL 4:22	For it is written that Abraham had two sons, one by the servant woman and one by the free woman.
+GAL 4:23	Yet the one by the servant woman has been born according to the flesh, while the one by the free woman was born through promise.
+GAL 4:24	Which things are spoken allegorically, for these women are two covenants: one indeed from Mount Sinai bearing children into bondage, which is Hagar.
+GAL 4:25	Now this Hagar is Mount Sinai in Arabia, and corresponds to the present Jerusalem, for she is in bondage with her children.
+GAL 4:26	But the Jerusalem above is free, which is our mother.
+GAL 4:27	For it is written, “Rejoice, barren woman who does not bear; break out and shout, you who are not in labor pains, because many are the children of the desolate woman rather than of her who has the husband.”
+GAL 4:28	Now you, brothers, like Isaac, are children of promise.
+GAL 4:29	Yet just as at that time the one born according to the flesh persecuted the one born according to the Spirit, so also it is now.
+GAL 4:30	Nevertheless, what does the Scripture say? “Cast out the servant woman and her son, for the son of the servant woman shall certainly not inherit with the son of the free woman.”
+GAL 4:31	Therefore, brothers, we are not children of a servant woman, but of the free woman.
+
+== Galatians 5 ==
+GAL 5:1	For freedom Christ set us free; stand firm therefore, and do not again be subject to a yoke of slavery.
+GAL 5:2	Look, I, Paul, say to you that if you are circumcised, Christ will benefit you nothing.
+GAL 5:3	Now I testify again to every man who is being circumcised that he is a debtor to do the whole law.
+GAL 5:4	You have been severed from Christ, you who are seeking to be justified by law; you have fallen from grace.
+GAL 5:5	For we, through the Spirit, by faith, eagerly await the hope of righteousness.
+GAL 5:6	For in Christ Jesus neither circumcision avails anything nor uncircumcision, but faith working through love.
+GAL 5:7	You were running well; who hindered you from obeying the truth?
+GAL 5:8	This persuasion is not from him who calls you.
+GAL 5:9	A little leaven leavens the whole lump of dough.
+GAL 5:10	I am confident in you in the Lord that you will think nothing otherwise; but the one troubling you will bear the judgment, whoever he may be.
+GAL 5:11	But as for me, brothers, if I still proclaim circumcision, why am I still persecuted? In that case the stumbling block of the cross has been abolished.
+GAL 5:12	Would that those who are unsettling you would even mutilate themselves!
+GAL 5:13	For you were called to freedom, brothers; only do not turn your freedom into an opportunity for the flesh, but through love serve one another as slaves.
+GAL 5:14	For the whole law has been fulfilled in one word, in this: “You shall love your neighbor as yourself.”
+GAL 5:15	But if you bite and devour one another, watch out that you are not consumed by one another.
+GAL 5:16	But I say, walk by the Spirit, and you will by no means carry out the desire of the flesh.
+GAL 5:17	For the flesh desires against the Spirit, and the Spirit against the flesh; for these are opposed to one another, so that you may not do whatever things you wish.
+GAL 5:18	But if you are led by the Spirit, you are not under law.
+GAL 5:19	Now the works of the flesh are evident, which are sexual immorality, impurity, sensuality,
+GAL 5:20	idolatry, sorcery, enmities, strife, jealousy, outbursts of wrath, selfish ambitions, dissensions, factions,
+GAL 5:21	envyings, drunkenness, carousing, and things like these, of which I forewarn you, just as I forewarned you, that those who practice such things will not inherit the kingdom of God.
+GAL 5:22	But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness,
+GAL 5:23	gentleness, self-control; against such things there is no law.
+GAL 5:24	Now those who belong to Christ Jesus crucified the flesh with its passions and desires.
+GAL 5:25	If we live by the Spirit, let us also keep in step with the Spirit.
+GAL 5:26	Let us not become conceited, provoking one another, envying one another.
+
+== Galatians 6 ==
+GAL 6:1	Brothers, even if a man is overtaken in any trespass, you who are spiritual restore such a one in a spirit of gentleness, keeping watch on yourself, lest you also be tempted.
+GAL 6:2	Bear one another's burdens, and so fulfill the law of Christ.
+GAL 6:3	For if anyone thinks himself to be something, being nothing, he deceives himself.
+GAL 6:4	But let each one test his own work, and then he will have his boast in regard to himself alone, and not in regard to the other.
+GAL 6:5	For each one will bear his own load.
+GAL 6:6	Now let the one who is instructed in the word share in all good things with the one who instructs.
+GAL 6:7	Do not be deceived: God is not mocked. For whatever a man sows, this he will also reap.
+GAL 6:8	Because the one sowing to his own flesh will from the flesh reap corruption, but the one sowing to the Spirit will from the Spirit reap eternal life.
+GAL 6:9	Now in doing good let us not lose heart, for in due season we will reap, not growing weary.
+GAL 6:10	So then, as we have opportunity, let us work what is good toward all, and especially toward those of the household of the faith.
+GAL 6:11	See with what large letters I have written to you with my own hand.
+GAL 6:12	As many as desire to make a good showing in the flesh, these compel you to be circumcised, only so that they may not be persecuted for the cross of Christ Jesus.
+GAL 6:13	For not even those who are circumcised themselves keep the law, but they desire you to be circumcised so that they may boast in your flesh.
+GAL 6:14	But as for me, may it never be that I boast, except in the cross of our Lord Jesus Christ, through which the world has been crucified to me, and I to the world.
+GAL 6:15	For neither is circumcision anything, nor uncircumcision, but a new creation.
+GAL 6:16	And as many as will walk in line with this rule, peace be upon them and mercy, and upon the Israel of God.
+GAL 6:17	From now on let no one cause me troubles, for I bear in my body the brand-marks of Jesus.
+GAL 6:18	The grace of our Lord Jesus Christ be with your spirit, brothers. Amen.
+
+== Philippians 2 ==
+PHP 2:5	Have this mindset among yourselves, which was also in Christ Jesus,
+PHP 2:6	who, existing in the form of God, did not consider being equal with God a thing to be grasped,
+PHP 2:7	but emptied himself, having taken the form of a bondservant, having come to be in the likeness of men. And having been found in outward appearance as a man,
+PHP 2:8	he humbled himself, having become obedient up to death, even death on a cross.
+PHP 2:9	Therefore God also highly exalted him and graciously granted to him the name that is above every name,
+PHP 2:10	so that at the name of Jesus every knee should bow, of those in heaven and of those on earth and of those under the earth,
+PHP 2:11	and every tongue should openly confess that Jesus Christ is Lord, to the glory of God the Father.
+
+== Philemon 1 ==
+PHM 1:1	Paul, a prisoner of Christ Jesus, and Timothy our brother, to Philemon our beloved and fellow worker,
+PHM 1:2	and to Apphia our sister, and to Archippus our fellow soldier, and to the church in your house:
+PHM 1:3	Grace to you and peace from God our Father and the Lord Jesus Christ.
+PHM 1:4	I thank my God always, making mention of you in my prayers,
+PHM 1:5	because I hear of your love and of the faith that you have toward the Lord Jesus and toward all the saints,
+PHM 1:6	so that the fellowship of your faith may become effective in the full knowledge of every good thing that is in us for Christ.
+PHM 1:7	For I had much joy and encouragement over your love, because the affections of the saints have been refreshed through you, brother.
+PHM 1:8	Therefore, though having much boldness in Christ to command you to do what is fitting,
+PHM 1:9	for love's sake I rather appeal to you—being such a person as Paul, an aged man and now also a prisoner of Christ Jesus—
+PHM 1:10	I appeal to you concerning my child, whom I fathered in my chains, Onesimus,
+PHM 1:11	who formerly was useless to you, but now is useful both to you and to me,
+PHM 1:12	whom I have sent back to you in person—that is, my own affections—
+PHM 1:13	whom I myself was wishing to keep with me, in order that on your behalf he might minister to me in the chains of the gospel;
+PHM 1:14	but apart from your consent I wished to do nothing, so that your good deed might not be as by necessity, but of free will.
+PHM 1:15	For perhaps because of this he was separated from you for an hour, in order that you might have him back forever,
+PHM 1:16	no longer as a slave, but more than a slave, a beloved brother—especially to me, yet how much more to you, both in the flesh and in the Lord.
+PHM 1:17	If, therefore, you regard me as a partner, welcome him as you would me.
+PHM 1:18	But if he has wronged you in anything or owes you anything, charge this to my account.
+PHM 1:19	I, Paul, write this with my own hand: I myself will repay it—not to mention to you that you owe me even your own self besides.
+PHM 1:20	Yes, brother, may I have benefit from you in the Lord; refresh my affections in Christ.
+PHM 1:21	Being confident of your obedience, I write to you, knowing that you will do even beyond what I say.
+PHM 1:22	At the same time also prepare a guest room for me, for I hope that through your prayers I will be graciously granted to you.
+PHM 1:23	Epaphras, my fellow captive in Christ Jesus, greets you,
+PHM 1:24	as do Mark, Aristarchus, Demas, and Luke, my fellow workers.
+PHM 1:25	The grace of our Lord Jesus Christ be with your spirit. Amen!
