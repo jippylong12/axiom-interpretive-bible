@@ -1,4 +1,4 @@
-"""Static CC0 data & download bundle generator for the public AIB website (`aib.jippylong12.xyz`)."""
+"""Static CC0 data & download bundle generator for the public AIB website (`aibproject.org`)."""
 
 from __future__ import annotations
 from datetime import datetime, timezone
@@ -443,7 +443,7 @@ def build_public_site_data(output_public_dir: Path | None = None) -> Dict[str, A
             "decision_auditor_model": "gemini-decision-2",
             "license": "CC0-1.0",
             "github_url": "https://github.com/jippylong12/axiom-interpretive-bible",
-            "domain": "https://aib.jippylong12.xyz",
+            "domain": "https://aibproject.org",
         },
         "corpus": {
             "canonical_books": len(BOOKS),

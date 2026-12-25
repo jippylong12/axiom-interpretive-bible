@@ -508,6 +508,36 @@ class OpenBibleVerificationTests(unittest.TestCase):
             self.assertIn("CC0 1.0 Universal", txt)
             self.assertNotIn("Crossway", txt)
 
+    def test_wlc_ketiv_qere_and_ot_english_versification(self) -> None:
+        from openbible.db import get_conn
+
+        with get_conn() as conn:
+            with conn.cursor() as cur:
+                # 1 Kings 4 has 34 verses (1Kgs 5:1-14 shifted to 4:21-34), 1 Kings 5 has 18, 1 Kings 22 has 53
+                for ch, expected_v in [(4, 34), (5, 18), (22, 53)]:
+                    cur.execute(
+                        "SELECT COUNT(*) AS n, MAX(verse) AS mv FROM source_verses WHERE edition_code='WLC' AND book_number=11 AND chapter=%s",
+                        (ch,),
+                    )
+                    row = cur.fetchone()
+                    self.assertEqual(row["n"], expected_v)
+                    self.assertEqual(row["mv"], expected_v)
+
+                # 1 Kings 1:27 & 5:3 resolve Masoretic Qere vocalized words and record Ketiv provenance
+                cur.execute(
+                    "SELECT surface, syntax_role FROM source_tokens WHERE edition_code='WLC' AND book_number=11 AND chapter=1 AND verse=27 AND syntax_role LIKE 'qere%%'"
+                )
+                q1 = cur.fetchone()
+                self.assertIsNotNone(q1)
+                self.assertIn("ketiv=", q1["syntax_role"])
+
+                cur.execute(
+                    "SELECT surface, syntax_role FROM source_tokens WHERE edition_code='WLC' AND book_number=11 AND chapter=5 AND verse=3 AND syntax_role LIKE 'qere%%'"
+                )
+                q2 = cur.fetchone()
+                self.assertIsNotNone(q2)
+                self.assertIn("ketiv=", q2["syntax_role"])
+
     def test_esv_live_query_and_parser_quarantine(self) -> None:
         phm = resolve_book("PHM")
         php = resolve_book("PHP")

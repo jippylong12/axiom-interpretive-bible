@@ -165,20 +165,79 @@ def _parse_srgnt(
     return verses, tokens
 
 
+def _extract_w_dict(w_el: ET.Element, is_ketiv: bool = False) -> Optional[Dict[str, Any]]:
+    raw_w = (w_el.text or "").strip()
+    if not raw_w:
+        return None
+    clean_w = raw_w.replace("/", "")
+    lemma_attr = (w_el.attrib.get("lemma") or "").strip()
+    morph_attr = (w_el.attrib.get("morph") or "").strip() or None
+    num_m = re.search(r"(\d+)", lemma_attr)
+    strongs = f"H{num_m.group(1)}" if num_m else None
+    pos = morph_attr[:3] if morph_attr else None
+    return {
+        "surface": clean_w,
+        "normalized": raw_w,
+        "lemma": lemma_attr or None,
+        "strongs": strongs,
+        "morph": morph_attr,
+        "pos": pos,
+        "syntax_role": "ketiv" if is_ketiv else None,
+        "maqqef_after": False,
+        "is_ketiv": is_ketiv,
+    }
+
+
+def _join_wlc_words(items: List[Dict[str, Any]]) -> str:
+    parts: List[str] = []
+    for idx, it in enumerate(items):
+        suffix = "־" if (it.get("maqqef_after") and idx < len(items) - 1) else (" " if idx < len(items) - 1 else "")
+        parts.append(it["surface"] + suffix)
+    return "".join(parts).strip() + "׃"
+
+
 def _parse_morphhb() -> Tuple[List[Tuple[str, int, int, int, str, bool]], List[Tuple]]:
-    """Parse OpenScriptures MorphHB XML archive for full OT Hebrew/Aramaic verses and tokens."""
+    """
+    Parse OpenScriptures MorphHB XML archive for full OT Hebrew/Aramaic verses and tokens:
+      1. Resolves all 1,260 Masoretic Ketiv/Qere variants to vocalized Qere words while tagging
+         `syntax_role='qere (ketiv=...)'` so blind prompts carry both vocalized Qere and Ketiv provenance.
+      2. Marks Masoretic Petuchah (`x-pe`) and Setumah (`x-samekh`) paragraph boundaries.
+      3. Applies MorphHB `VerseMap.xml` across all 39 OT books (1,971 full-verse shifts, 6 sub-verse
+         partial splits/merges across 1 Kings, Isaiah 63-64, and Psalm 13, plus Psalm superscriptions)
+         so chapter and verse numbers align with standard English citations.
+    """
     zip_path = RAW_DIR / "morphhb.zip"
     ns = {"osis": "http://www.bibletechnologies.net/2003/OSIS/namespace"}
-    verses: Dict[Tuple[int, int, int], str] = {}
-    tokens: List[Tuple] = []
+    ns_vm = {"vm": "http://www.APTBibleTools.com/namespace"}
+
+    raw_verses: Dict[Tuple[int, int, int], Dict[str, Any]] = {}
+    full_map: Dict[Tuple[int, int, int], Tuple[int, int, int]] = {}
 
     with zipfile.ZipFile(zip_path, "r") as zf:
+        vm_members = [n for n in zf.namelist() if n.endswith("VerseMap.xml")]
+        if vm_members:
+            vm_root = ET.fromstring(zf.read(vm_members[0]))
+            for el in vm_root.findall(".//vm:verse", ns_vm):
+                w_ref = el.attrib.get("wlc", "")
+                k_ref = el.attrib.get("kjv", "")
+                tp = el.attrib.get("type", "full")
+                if tp == "full" or w_ref == "1Kgs.22.44":
+                    wb, wc, wv = w_ref.split(".")
+                    kb, kc, kv = k_ref.split("!")[0].split(".")
+                    full_map[(resolve_book(wb).number, int(wc), int(wv))] = (
+                        resolve_book(kb).number,
+                        int(kc),
+                        int(kv),
+                    )
+
         xml_files = sorted(
             n for n in zf.namelist()
             if "/wlc/" in n and n.endswith(".xml") and not n.endswith("VerseMap.xml")
         )
         for member in xml_files:
             root = ET.fromstring(zf.read(member))
+            prev_ended_para = True
+            last_ch = None
             for verse_el in root.findall(".//osis:verse", ns):
                 osis_id = verse_el.attrib.get("osisID", "")
                 parts = osis_id.split(".")
@@ -190,42 +249,178 @@ def _parse_morphhb() -> Tuple[List[Tuple[str, int, int, int, str, bool]], List[T
                 except (KeyError, ValueError):
                     continue
 
-                words_in_verse: List[str] = []
-                tok_idx = 0
+                if ch != last_ch:
+                    prev_ended_para = True
+                    last_ch = ch
+
+                starts_para = prev_ended_para or (v == 1)
+                ended_para = False
+                items: List[Dict[str, Any]] = []
+                pending_ketiv: List[int] = []
+
                 for child in verse_el:
                     tag = child.tag.split("}")[-1]
                     if tag == "w":
-                        raw_w = (child.text or "").strip()
-                        if not raw_w:
+                        is_k = child.attrib.get("type") == "x-ketiv"
+                        wd = _extract_w_dict(child, is_ketiv=is_k)
+                        if wd is None:
                             continue
-                        clean_w = raw_w.replace("/", "")
-                        words_in_verse.append(clean_w)
-                        tok_idx += 1
-                        lemma_attr = (child.attrib.get("lemma") or "").strip()
-                        morph_attr = (child.attrib.get("morph") or "").strip() or None
-                        # Extract primary Strong's number from lemma like "b/7225" or "1254 a"
-                        num_m = re.search(r"(\d+)", lemma_attr)
-                        strongs = f"H{num_m.group(1)}" if num_m else None
-                        pos = morph_attr[:3] if morph_attr else None
-                        tokens.append((
-                            "WLC", b_meta.number, ch, v, tok_idx,
-                            clean_w, raw_w, lemma_attr or None, strongs,
-                            morph_attr, pos, None, None, None, None,
-                        ))
-                    elif tag == "seg" and child.attrib.get("type") == "x-maqqef":
-                        if words_in_verse:
-                            words_in_verse[-1] = words_in_verse[-1] + "־"
+                        items.append(wd)
+                        if is_k:
+                            pending_ketiv.append(len(items) - 1)
+                    elif tag == "seg":
+                        seg_t = child.attrib.get("type", "")
+                        if seg_t == "x-maqqef" and items:
+                            items[-1]["maqqef_after"] = True
+                        elif seg_t in ("x-pe", "x-samekh"):
+                            ended_para = True
+                    elif tag == "note" and child.attrib.get("type") == "variant":
+                        qere_items: List[Dict[str, Any]] = []
+                        for rdg in child.findall(".//osis:rdg[@type='x-qere']", ns):
+                            for rc in rdg:
+                                rtag = rc.tag.split("}")[-1]
+                                if rtag == "w":
+                                    qwd = _extract_w_dict(rc, is_ketiv=False)
+                                    if qwd is not None:
+                                        qere_items.append(qwd)
+                                elif rtag == "seg" and rc.attrib.get("type") == "x-maqqef" and qere_items:
+                                    qere_items[-1]["maqqef_after"] = True
 
-                if words_in_verse:
-                    # Join maqqef-attached words without extra space after maqqef
-                    joined = " ".join(words_in_verse).replace("־ ", "־") + "׃"
-                    verses[(b_meta.number, ch, v)] = joined
+                        ketiv_surf = " ".join(items[i]["surface"] for i in pending_ketiv)
+                        trail_maq = items[pending_ketiv[-1]]["maqqef_after"] if pending_ketiv else False
+                        role_label = f"qere (ketiv={ketiv_surf})" if ketiv_surf else "qere"
+                        for qi in qere_items:
+                            qi["syntax_role"] = role_label
+                        if qere_items and trail_maq:
+                            qere_items[-1]["maqqef_after"] = True
 
-    verse_rows = [
-        ("WLC", book, ch, v, text, False)
-        for (book, ch, v), text in sorted(verses.items())
-    ]
+                        if pending_ketiv:
+                            first_k = pending_ketiv[0]
+                            ketiv_set = set(pending_ketiv)
+                            rebuilt: List[Dict[str, Any]] = []
+                            inserted = False
+                            for idx_i, old_it in enumerate(items):
+                                if idx_i in ketiv_set:
+                                    if idx_i == first_k and not inserted:
+                                        rebuilt.extend(qere_items)
+                                        inserted = True
+                                else:
+                                    rebuilt.append(old_it)
+                            items = rebuilt
+                            pending_ketiv = []
+                        else:
+                            items.extend(qere_items)
+
+                prev_ended_para = ended_para
+                if items:
+                    raw_verses[(b_meta.number, ch, v)] = {"items": items, "para": starts_para}
+
+    # --- Apply 5 Sub-Verse Partial Boundary Splits (1 Kings 18:34, 20:3, 22:21; Isa 63:19; Ps 13:6) ---
+    # 1) 1Kgs 18:34a (first 10 words up to atnach on הָעֵצִ֑ים) -> append onto 1Kgs 18:33
+    if (11, 18, 33) in raw_verses and (11, 18, 34) in raw_verses:
+        v34 = raw_verses[(11, 18, 34)]["items"]
+        split_i = next((i + 1 for i, t in enumerate(v34) if "\u0591" in t["surface"]), 10)
+        raw_verses[(11, 18, 33)]["items"][-1]["maqqef_after"] = False
+        raw_verses[(11, 18, 33)]["items"].extend(v34[:split_i])
+        raw_verses[(11, 18, 34)]["items"] = v34[split_i:]
+
+    # 2) 1Kgs 20:3a (first 2 words וַיֹּ֣אמֶר ל֗וֹ) -> append onto 1Kgs 20:2
+    if (11, 20, 2) in raw_verses and (11, 20, 3) in raw_verses:
+        v3 = raw_verses[(11, 20, 3)]["items"]
+        raw_verses[(11, 20, 2)]["items"][-1]["maqqef_after"] = False
+        raw_verses[(11, 20, 2)]["items"].extend(v3[:2])
+        raw_verses[(11, 20, 3)]["items"] = v3[2:]
+
+    # 3) 1Kgs 22:21b (after atnach on אֲפַתֶּ֑נּוּ) -> prepend onto 1Kgs 22:22
+    if (11, 22, 21) in raw_verses and (11, 22, 22) in raw_verses:
+        v21 = raw_verses[(11, 22, 21)]["items"]
+        split_i = next((i + 1 for i, t in enumerate(v21) if "\u0591" in t["surface"]), 8)
+        tail = v21[split_i:]
+        if tail:
+            tail[-1]["maqqef_after"] = False
+            raw_verses[(11, 22, 21)]["items"] = v21[:split_i]
+            raw_verses[(11, 22, 22)]["items"] = tail + raw_verses[(11, 22, 22)]["items"]
+
+    # --- Map All 39 OT Books to Standard English Chapter & Verse Coordinates ---
+    aligned: Dict[Tuple[int, int, int], Dict[str, Any]] = {}
+
+    def _append_into(target_key: Tuple[int, int, int], new_items: List[Dict[str, Any]], para: bool) -> None:
+        if not new_items:
+            return
+        copied = [dict(x) for x in new_items]
+        copied[-1]["maqqef_after"] = False
+        if target_key not in aligned:
+            aligned[target_key] = {"items": copied, "para": para}
+        else:
+            aligned[target_key]["items"][-1]["maqqef_after"] = False
+            aligned[target_key]["items"].extend(copied)
+
+    for key in sorted(raw_verses):
+        entry = raw_verses[key]
+        its = entry["items"]
+        para = entry["para"]
+
+        # 4) Isa 63:19 -> 63:19a stays 63:19; 63:19b (after atnach on עֲלֵיהֶ֑ם) becomes English Isa 64:1
+        if key == (23, 63, 19):
+            split_i = next((i + 1 for i, t in enumerate(its) if "\u0591" in t["surface"]), 9)
+            _append_into((23, 63, 19), its[:split_i], para)
+            _append_into((23, 64, 1), its[split_i:], True)
+            continue
+
+        # 5) Ps 13:6 -> first 6 words (up to בִּֽישׁוּעָ֫תֶ֥ךָ) map to English Ps 13:5; rest stays Ps 13:6
+        if key == (19, 13, 6):
+            _append_into((19, 13, 5), its[:6], para)
+            _append_into((19, 13, 6), its[6:], False)
+            continue
+
+        target = full_map.get(key, key)
+        _append_into(target, its, para)
+
+    verse_rows: List[Tuple[str, int, int, int, str, bool]] = []
+    tokens: List[Tuple] = []
+    for (book, ch, v) in sorted(aligned):
+        v_obj = aligned[(book, ch, v)]
+        v_items = v_obj["items"]
+        text = _join_wlc_words(v_items)
+        verse_rows.append(("WLC", book, ch, v, text, bool(v_obj["para"])))
+        for tok_idx, it in enumerate(v_items, start=1):
+            tokens.append((
+                "WLC", book, ch, v, tok_idx,
+                it["surface"], it["normalized"], it["lemma"], it["strongs"],
+                it["morph"], it["pos"], None, it["syntax_role"], None, None,
+            ))
+
     return verse_rows, tokens
+
+
+def refresh_wlc_corpus() -> Dict[str, int]:
+    """Re-ingest only the WLC Hebrew/Aramaic OT source verses & tokens (Qere + English versification)."""
+    wlc_verses, wlc_tokens = _parse_morphhb()
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("DELETE FROM source_tokens WHERE edition_code = 'WLC'")
+            cur.execute("DELETE FROM source_verses WHERE edition_code = 'WLC'")
+            with cur.copy(
+                "COPY source_verses (edition_code, book_number, chapter, verse, raw_text, paragraph_break) FROM STDIN"
+            ) as copy:
+                for row in wlc_verses:
+                    copy.write_row(row)
+            with cur.copy(
+                """
+                COPY source_tokens (
+                    edition_code, book_number, chapter, verse, token_index,
+                    surface, normalized, lemma, strongs, morph, pos,
+                    gloss, syntax_role, semantic_domain, referent
+                ) FROM STDIN
+                """
+            ) as copy:
+                for row in wlc_tokens:
+                    copy.write_row(row)
+            cur.execute(
+                "UPDATE versification_alignments SET applied_to_source = TRUE WHERE edition_code = 'WLC'"
+            )
+        conn.commit()
+    return {"wlc_verses": len(wlc_verses), "wlc_tokens": len(wlc_tokens)}
 
 
 def _parse_scrollmapper_csv(

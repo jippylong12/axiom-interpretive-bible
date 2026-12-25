@@ -373,8 +373,10 @@ def apply_and_catalog_versification() -> Dict[str, int]:
                         cur.execute(
                             """
                             INSERT INTO versification_alignments (testament, edition_code, alignment_type, book_number, source_ref, english_ref, applied_to_source, notes)
-                            VALUES ('OT', 'WLC', 'ot_wlc_shift', %s, %s, %s, FALSE, %s)
-                            ON CONFLICT DO NOTHING
+                            VALUES ('OT', 'WLC', 'ot_wlc_shift', %s, %s, %s, TRUE, %s)
+                            ON CONFLICT (edition_code, alignment_type, source_ref, english_ref) DO UPDATE SET
+                                applied_to_source = TRUE,
+                                notes = EXCLUDED.notes
                             """,
                             (
                                 b_meta.number,
