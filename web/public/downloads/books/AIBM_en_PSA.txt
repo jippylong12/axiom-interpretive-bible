@@ -1,0 +1,13 @@
+# Clear Modern (AIBM) — Axiom Interpretive Bible (AIB)
+# License: CC0 1.0 Universal (Public Domain Dedication — Free to copy, print, modify, and use commercially)
+# Tradition / Charter: Dynamic Equivalence · Contemporary Everyday
+# Root Manuscripts: NT=SRGNT, OT=WLC | Language: en
+
+
+== Psalms 23 ==
+PSA 23:1	A song of David. The LORD is my shepherd; I lack nothing I need.
+PSA 23:2	He lets me rest in lush green meadows and guides me beside peaceful streams.
+PSA 23:3	He renews my inner strength and leads me along the right paths to honor his name.
+PSA 23:4	Even when I walk through a valley of deepest darkness, I will fear no harm, because you are right beside me. Your shepherd's club and staff give me comfort.
+PSA 23:5	You set a banquet table before me right in front of my enemies. You honor me by pouring rich oil on my head, and my cup brims over.
+PSA 23:6	Surely goodness and unfailing love will pursue me every day of my life, and I will live in the LORD's house for endless days.

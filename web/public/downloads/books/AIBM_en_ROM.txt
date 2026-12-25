@@ -1,0 +1,12 @@
+# Clear Modern (AIBM) — Axiom Interpretive Bible (AIB)
+# License: CC0 1.0 Universal (Public Domain Dedication — Free to copy, print, modify, and use commercially)
+# Tradition / Charter: Dynamic Equivalence · Contemporary Everyday
+# Root Manuscripts: NT=SRGNT, OT=WLC | Language: en
+
+
+== Romans 8 ==
+ROM 8:28	And we know that for those who love God, God works everything together for good—for those who are called according to his purpose.
+ROM 8:29	For those God knew beforehand, he also decided beforehand would be shaped to match the likeness of his Son, so that his Son would be the firstborn among many brothers and sisters.
+ROM 8:30	And those he decided on beforehand, he also called; those he called, he also made right with himself; and those he made right with himself, he also brought into his glory.
+ROM 8:31	What then should we say in response to all this? If God is for us, who can stand against us?
+ROM 8:32	Since God did not hold back even his own Son, but handed him over for us all, how could he not also freely give us everything else along with him?

@@ -14,8 +14,16 @@ from .creeds import FLAVOR_CREEDS, generate_flavor_creed_via_api, seed_flavors_t
 from .db import get_conn
 from .export import export_flavor_data, format_as_json, format_as_txt, format_as_usfm
 from .ingest import import_private_reference, run_full_ingestion
-from .pipeline import ALL_ARENA_MODELS, ARENA_MODELS, run_arena_passage_matrix, translate_book, translate_chapter
+from .pipeline import (
+    ALL_ARENA_MODELS,
+    ARENA_MODELS,
+    run_arena_passage_matrix,
+    translate_book,
+    translate_books_parallel,
+    translate_chapter,
+)
 from .seed_samples import seed_philemon_samples
+from .site_builder import build_public_site_data
 from .versification import apply_and_catalog_versification
 
 console = Console()
@@ -169,31 +177,59 @@ def cmd_arena(args: argparse.Namespace) -> None:
 
 
 def cmd_translate_book(args: argparse.Namespace) -> None:
-    flavors = None if args.flavors == "all" else [f.strip() for f in args.flavors.split(",")]
-    book = resolve_book(args.book)
-    console.print(
-        f"[cyan bold]Translating full book {book.name} ({book.code})[/cyan bold] "
-        f"on [bold]{args.model}[/bold] (tier=[bold]{args.tier}[/bold], workers={args.workers})..."
-    )
-    runs = translate_book(
-        book_id=book.code,
-        flavors=flavors,
-        model_id=args.model,
-        thinking_level=args.thinking,
-        service_tier=args.tier,
-        target_language_code=args.lang,
-        target_language_name=args.lang_name,
-        evaluate_decisions=args.evaluate,
-        force=args.force,
-        max_workers=args.workers,
-    )
-    billed = sum(r["billed_cost_usd"] for r in runs)
-    std_eq = sum(r["standard_cost_usd"] + r["decision_cost_usd"] for r in runs)
-    verses = sum(r["verses"] for r in runs)
-    console.print(
-        f"[green bold]Completed {len(runs)} chapter runs ({verses:,} verses)[/green bold] · "
-        f"Billed ({args.tier}): [bold]${billed:.4f}[/bold] (Standard equiv: ${std_eq:.4f})"
-    )
+    flavors = [f["slug"] for f in FLAVOR_CREEDS] if args.flavors == "all" else [f.strip() for f in args.flavors.split(",")]
+    books = [resolve_book(b.strip()) for b in args.book.split(",") if b.strip()]
+    if len(books) > 1:
+        b_codes = [b.code for b in books]
+        console.print(
+            f"[cyan bold]Translating {len(books)} books in shared parallel pool ({', '.join(b_codes)})[/cyan bold] "
+            f"flavors={flavors} on [bold]{args.model}[/bold] (tier=[bold]{args.tier}[/bold], evaluate=[bold]{args.evaluate}[/bold], workers={args.workers})..."
+        )
+        runs = translate_books_parallel(
+            book_ids=b_codes,
+            flavors=flavors,
+            model_id=args.model,
+            thinking_level=args.thinking,
+            service_tier=args.tier,
+            target_language_code=args.lang,
+            target_language_name=args.lang_name,
+            evaluate_decisions=args.evaluate,
+            force=args.force,
+            max_workers=args.workers,
+        )
+        billed = sum(r["billed_cost_usd"] for r in runs)
+        std_eq = sum(r["standard_cost_usd"] + r["decision_cost_usd"] for r in runs)
+        verses = sum(r["verses"] for r in runs)
+        console.print(
+            f"[green bold]Completed {len(runs)} chapter runs across {', '.join(b_codes)} ({verses:,} verses)[/green bold] · "
+            f"Billed ({args.tier}): [bold]${billed:.4f}[/bold] (Standard equiv: ${std_eq:.4f})"
+        )
+        return
+
+    for book in books:
+        console.print(
+            f"[cyan bold]Translating full book {book.name} ({book.code})[/cyan bold] "
+            f"flavors={flavors} on [bold]{args.model}[/bold] (tier=[bold]{args.tier}[/bold], evaluate=[bold]{args.evaluate}[/bold], workers={args.workers})..."
+        )
+        runs = translate_book(
+            book_id=book.code,
+            flavors=flavors,
+            model_id=args.model,
+            thinking_level=args.thinking,
+            service_tier=args.tier,
+            target_language_code=args.lang,
+            target_language_name=args.lang_name,
+            evaluate_decisions=args.evaluate,
+            force=args.force,
+            max_workers=args.workers,
+        )
+        billed = sum(r["billed_cost_usd"] for r in runs)
+        std_eq = sum(r["standard_cost_usd"] + r["decision_cost_usd"] for r in runs)
+        verses = sum(r["verses"] for r in runs)
+        console.print(
+            f"[green bold]{book.code}: Completed {len(runs)} chapter runs ({verses:,} verses)[/green bold] · "
+            f"Billed ({args.tier}): [bold]${billed:.4f}[/bold] (Standard equiv: ${std_eq:.4f})"
+        )
 
 
 def cmd_audit(args: argparse.Namespace) -> None:
@@ -220,6 +256,11 @@ def cmd_versify(_args: argparse.Namespace) -> None:
     console.print(f"[green bold]Versification catalog & NT boundary alignment complete:[/green bold] {summary}")
 
 
+def cmd_build_site(_args: argparse.Namespace) -> None:
+    summary = build_public_site_data()
+    console.print(f"[green bold]Built public CC0 site bundle & downloads:[/green bold] {summary}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="openbible", description="OpenBible multi-flavor AI translation pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -230,8 +271,8 @@ def main() -> None:
     p_tr = sub.add_parser("translate", help="Run blind root-text Gemini translation on a chapter")
     p_tr.add_argument("--book", required=True, help="Book code, e.g. PHM, PHP, JHN, GEN")
     p_tr.add_argument("--chapter", type=int, required=True)
-    p_tr.add_argument("--flavors", default="all", help="'all' or comma-separated flavor slugs")
-    p_tr.add_argument("--models", default="gemini-helium", help="Comma-separated models: gemini-helium,gemini-4-neon,gemini-4-carbon")
+    p_tr.add_argument("--flavors", default="clear-modern", help="Flavor slug(s), default 'clear-modern' (AIBM), or 'all'")
+    p_tr.add_argument("--models", default="gemini-4-carbon", help="Comma-separated models (default: gemini-4-carbon)")
     p_tr.add_argument("--thinking", default=None, help="minimal | low | medium | high | xhigh")
     p_tr.add_argument("--lang", default="en", help="Target language code, e.g. en, es, sw, tl")
     p_tr.add_argument("--lang-name", default="Modern English", help="Target language human name, e.g. 'Modern Spanish'")
@@ -278,17 +319,17 @@ def main() -> None:
     p_ar.add_argument("--evaluate", action=argparse.BooleanOptionalAction, default=True)
     p_ar.set_defaults(func=cmd_arena)
 
-    p_tb = sub.add_parser("translate-book", help="Translate an entire book across 1 or all 6 flavors (supports 50%-off flex tier)")
-    p_tb.add_argument("--book", required=True, help="Book code, e.g. GAL, ROM, PHP")
-    p_tb.add_argument("--flavors", default="all", help="'all' or comma-separated flavor slugs")
+    p_tb = sub.add_parser("translate-book", help="Translate 1 or comma-separated books (defaults to AIBM 'clear-modern' on 50%-off flex tier + Decision 2)")
+    p_tb.add_argument("--book", required=True, help="Book code(s), e.g. MRK,JHN,MAT,LUK")
+    p_tb.add_argument("--flavors", default="clear-modern", help="Default 'clear-modern' (AIBM) or 'all'")
     p_tb.add_argument("--model", default="gemini-4-carbon")
     p_tb.add_argument("--thinking", default="medium")
     p_tb.add_argument("--tier", default="flex", choices=["flex", "standard"], help="50%-discounted flex tier or standard")
-    p_tb.add_argument("--workers", type=int, default=6)
+    p_tb.add_argument("--workers", type=int, default=8)
     p_tb.add_argument("--lang", default="en")
     p_tb.add_argument("--lang-name", default="Modern English")
     p_tb.add_argument("--force", action="store_true")
-    p_tb.add_argument("--evaluate", action=argparse.BooleanOptionalAction, default=False)
+    p_tb.add_argument("--evaluate", action=argparse.BooleanOptionalAction, default=True)
     p_tb.set_defaults(func=cmd_translate_book)
 
     p_au = sub.add_parser("audit", help="Run automated gotcha & compliance audit on a translated book")
@@ -301,6 +342,7 @@ def main() -> None:
     p_au.set_defaults(func=cmd_audit)
 
     sub.add_parser("versify", help="Catalog all 66-book versification shifts and align NT verse splits to English").set_defaults(func=cmd_versify)
+    sub.add_parser("build-site", help="Generate CC0 static JSON & TXT/USFM/JSON downloads for web/ (aib.jippylong12.xyz)").set_defaults(func=cmd_build_site)
 
     args = parser.parse_args()
     args.func(args)

@@ -1,0 +1,14 @@
+# Clear Modern (AIBM) — Axiom Interpretive Bible (AIB)
+# License: CC0 1.0 Universal (Public Domain Dedication — Free to copy, print, modify, and use commercially)
+# Tradition / Charter: Dynamic Equivalence · Contemporary Everyday
+# Root Manuscripts: NT=SRGNT, OT=WLC | Language: en
+
+
+== Philippians 2 ==
+PHP 2:5	Adopt the same mindset among yourselves that Christ Jesus had.
+PHP 2:6	Though he existed in the very nature of God, he did not consider his equality with God as something to cling to for his own advantage.
+PHP 2:7	Instead, he emptied himself by taking on the nature of a servant and being born as a human being. Appearing in human form,
+PHP 2:8	he humbled himself and became obedient all the way to death—even death on a cross.
+PHP 2:9	For this reason, God raised him to the highest place of honor and graciously gave him the name that stands above every other name,
+PHP 2:10	so that at the name of Jesus every knee will bow—in heaven, on earth, and under the earth—
+PHP 2:11	and every tongue will openly declare that Jesus Christ is Lord, to the glory of God the Father.

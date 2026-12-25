@@ -16,9 +16,18 @@ from .canon import BY_NUMBER, resolve_book
 from .db import PROJECT_ROOT, get_conn
 from .esv_live import clear_esv_cache, fetch_esv_chapter_live, is_esv_configured
 from .export import export_flavor_data, format_as_json, format_as_txt, format_as_usfm
-from .pipeline import ALL_ARENA_MODELS, ARENA_MODELS, SUPPORTED_THINKING_LEVELS, run_arena_passage_matrix, translate_chapter
+from .pipeline import (
+    ACTIVE_DEFAULT_FLAVOR,
+    ALL_ARENA_MODELS,
+    ARENA_MODELS,
+    SUPPORTED_THINKING_LEVELS,
+    get_srgnt_overlay_ranges,
+    run_arena_passage_matrix,
+    translate_chapter,
+)
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+WEB_DIST_DIR = PROJECT_ROOT / "web" / "dist"
 
 
 def _load_dotenv_nonempty(env_path: Path | None = None) -> None:
@@ -35,6 +44,8 @@ _load_dotenv_nonempty()
 
 app = FastAPI(title="AIB · Axiom Interpretive Bible Reader & Cost Bench", version="0.1.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+if WEB_DIST_DIR.exists():
+    app.mount("/site", StaticFiles(directory=str(WEB_DIST_DIR), html=True), name="public_site")
 
 
 class TranslateRequest(BaseModel):
@@ -237,6 +248,31 @@ def get_chapter_comparison(
                 for tok in cur.fetchall():
                     tokens_by_verse.setdefault(tok["verse"], []).append(tok)
 
+            # Overlay MACULA_GREEK root & tokens on SRGNT Gospel pericopes (e.g. Mark 16:9-20, John 7:53-8:11)
+            bracketed_ranges: List[Dict[str, Any]] = []
+            if primary_root == "SRGNT":
+                for (ov_start, ov_end, is_bracketed) in get_srgnt_overlay_ranges(b_meta.code, chapter):
+                    bracketed_ranges.append({"verse_start": ov_start, "verse_end": ov_end, "bracketed": is_bracketed})
+                    for v_num, mac_obj in (sources_by_ed.get("MACULA_GREEK") or {}).items():
+                        if ov_start <= v_num <= ov_end:
+                            sources_by_ed.setdefault("SRGNT", {})[v_num] = mac_obj
+                            all_verse_nums.add(v_num)
+                    if include_tokens:
+                        cur.execute(
+                            """
+                            SELECT verse, token_index, surface, lemma, strongs, morph, pos, gloss, syntax_role
+                            FROM source_tokens
+                            WHERE edition_code = 'MACULA_GREEK'
+                              AND book_number = %s AND chapter = %s AND verse BETWEEN %s AND %s
+                            ORDER BY verse, token_index
+                            """,
+                            (b_meta.number, chapter, ov_start, ov_end),
+                        )
+                        ov_toks: Dict[int, List[Dict[str, Any]]] = {}
+                        for tok in cur.fetchall():
+                            ov_toks.setdefault(tok["verse"], []).append(tok)
+                        tokens_by_verse.update(ov_toks)
+
             # 3. Reference Bibles (BSB, WEB, KJV, YLT + any private imported Bibles)
             cur.execute(
                 """
@@ -324,7 +360,9 @@ def get_chapter_comparison(
         },
         "chapter": chapter,
         "language": lang,
+        "active_default_flavor": ACTIVE_DEFAULT_FLAVOR,
         "primary_root_edition": primary_root,
+        "pericope_overlays": bracketed_ranges,
         "chapter_models": chapter_models,
         "verses": sorted(all_verse_nums),
         "sources": sources_by_ed,

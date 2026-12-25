@@ -1,0 +1,2851 @@
+{
+  "generated_at": "2026-12-25T05:52:15.423546+00:00",
+  "project": {
+    "name": "Axiom Interpretive Bible",
+    "short_name": "AIB",
+    "active_edition_code": "AIBM",
+    "active_edition_slug": "clear-modern",
+    "active_edition_name": "Axiom Modern",
+    "winning_model": "gemini-4-carbon",
+    "decision_auditor_model": "gemini-decision-2",
+    "license": "CC0-1.0",
+    "github_url": "https://github.com/jippylong12/axiom-interpretive-bible",
+    "domain": "https://aib.jippylong12.xyz"
+  },
+  "corpus": {
+    "canonical_books": 66,
+    "root_manuscript_tokens": 580647,
+    "root_manuscript_verses": 47019,
+    "aibm_verses_published": 3355,
+    "aibm_books_with_text": 9,
+    "aibm_complete_books": 3,
+    "paid_api_runs": 171,
+    "total_verses_generated_all_tests": 4624,
+    "carbon_mean_creed_score": 2.36,
+    "actual_billed_spend_usd": 8.9502
+  },
+  "economics": {
+    "per_verse_flex_usd": 0.00152,
+    "per_verse_standard_usd": 0.00304,
+    "gospels_1x_flex_usd": 5.73,
+    "nt_1x_flex_usd": 12.09,
+    "ot_1x_flex_usd": 35.18,
+    "full_bible_1x_flex_usd": 47.27,
+    "full_bible_6x_flex_usd": 283.62,
+    "models": [
+      {
+        "model_id": "gemini-4-carbon",
+        "display_name": "Gemini 4 Carbon",
+        "tier": "Frontier Reasoning",
+        "input_per_1m_usd": 4.0,
+        "output_per_1m_usd": 20.0,
+        "chapters_run": 147,
+        "verses_translated": 4348,
+        "actual_spend_usd": 8.4834,
+        "projected_1_nt_standard_usd": 23.94,
+        "projected_1_nt_batch_usd": 12.09,
+        "projected_1_full_bible_batch_usd": 47.27,
+        "projected_6_flavors_full_bible_batch_usd": 283.63
+      },
+      {
+        "model_id": "gemini-4-neon",
+        "display_name": "Gemini 4 Neon",
+        "tier": "Frontier Fast",
+        "input_per_1m_usd": 3.0,
+        "output_per_1m_usd": 15.0,
+        "chapters_run": 6,
+        "verses_translated": 30,
+        "actual_spend_usd": 0.2129,
+        "projected_1_nt_standard_usd": 56.47,
+        "projected_1_nt_batch_usd": 28.37,
+        "projected_1_full_bible_batch_usd": 110.89,
+        "projected_6_flavors_full_bible_batch_usd": 665.32
+      },
+      {
+        "model_id": "gemini-helium",
+        "display_name": "Gemini Helium",
+        "tier": "Efficient Daily Workhorse",
+        "input_per_1m_usd": 1.5,
+        "output_per_1m_usd": 7.5,
+        "chapters_run": 12,
+        "verses_translated": 66,
+        "actual_spend_usd": 0.2485,
+        "projected_1_nt_standard_usd": 29.96,
+        "projected_1_nt_batch_usd": 15.12,
+        "projected_1_full_bible_batch_usd": 59.11,
+        "projected_6_flavors_full_bible_batch_usd": 354.67
+      },
+      {
+        "model_id": "gemini-3.5-flash-lite",
+        "display_name": "Gemini 3.5 Flash-Lite",
+        "tier": "High-Throughput Lite",
+        "input_per_1m_usd": 0.1,
+        "output_per_1m_usd": 0.4,
+        "chapters_run": 6,
+        "verses_translated": 30,
+        "actual_spend_usd": 0.0054,
+        "projected_1_nt_standard_usd": 1.43,
+        "projected_1_nt_batch_usd": 0.85,
+        "projected_1_full_bible_batch_usd": 3.32,
+        "projected_6_flavors_full_bible_batch_usd": 19.92
+      }
+    ],
+    "world_languages": [
+      {
+        "code": "en",
+        "name": "Modern English",
+        "native": "English",
+        "speakers_m": 1500,
+        "status": "in_progress"
+      },
+      {
+        "code": "es",
+        "name": "Modern Spanish",
+        "native": "Español",
+        "speakers_m": 560,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "zh",
+        "name": "Mandarin Chinese",
+        "native": "现代中文",
+        "speakers_m": 1140,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "hi",
+        "name": "Modern Hindi",
+        "native": "हिन्दी",
+        "speakers_m": 610,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "ar",
+        "name": "Modern Standard Arabic",
+        "native": "العربية",
+        "speakers_m": 380,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "pt",
+        "name": "Modern Portuguese",
+        "native": "Português",
+        "speakers_m": 265,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "bn",
+        "name": "Modern Bengali",
+        "native": "বাংলা",
+        "speakers_m": 275,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "fr",
+        "name": "Modern French",
+        "native": "Français",
+        "speakers_m": 310,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "ru",
+        "name": "Modern Russian",
+        "native": "Русский",
+        "speakers_m": 255,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "sw",
+        "name": "Modern Swahili",
+        "native": "Kiswahili",
+        "speakers_m": 200,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "id",
+        "name": "Modern Indonesian",
+        "native": "Bahasa Indonesia",
+        "speakers_m": 200,
+        "status": "ready_to_sponsor"
+      },
+      {
+        "code": "tl",
+        "name": "Modern Tagalog / Filipino",
+        "native": "Filipino",
+        "speakers_m": 85,
+        "status": "ready_to_sponsor"
+      }
+    ]
+  },
+  "flavors": [
+    {
+      "slug": "anchor-literal",
+      "short_code": "AIBL",
+      "display_name": "Anchor Literal",
+      "tradition_family": "Formal Equivalence · Evangelical-Reformed Study",
+      "source_edition_nt": "SRGNT",
+      "source_edition_ot": "WLC",
+      "target_reading_grade": "Grade 11–12",
+      "tagline": "Word-for-word structural transparency preserving Greek & Hebrew syntax, verbal aspect, and forensic theological precision.",
+      "creed_summary": "Translate as close to the grammatical surface and lexical stability of the root Hebrew, Aramaic, and critical Greek text as clear modern English syntax allows. Preserve concrete metaphors, participial chains, connective particles, and soteriological distinctions rather than smoothing them into paraphrase.",
+      "axioms": [
+        "Preserve logical connectors (γάρ 'for', οὖν 'therefore', δέ 'now/but', ὅτι 'because/that') explicitly so argumentative flow remains traceable.",
+        "Retain concrete bodily and covenantal imagery ('flesh', 'blood', 'walk', 'in Christ', 'hand', 'heart') rather than abstracting them into psychological summaries.",
+        "Maintain strict one-to-one lexical concordance within a book whenever context permits, distinguishing forensic, covenantal, and sacrificial terms.",
+        "Use contemporary standard English grammar (no 'thee/thou/-eth'), while allowing subordinate clauses that mirror Pauline and Hebrew syntactic architecture.",
+        "Preserve concrete metaphors ('flesh', 'blood', 'walk'), but render dead lexical idioms, prepositional idioms (like πιστεύω εἰς -> 'believe in'), and Hebrew predicate nouns into dignified, natural formal English ('richly anointed', 'overflows') rather than wooden interlinear glosses ('made fat', 'is saturation').",
+        "Do not insert words absent from the root manuscript clause unless required by minimal English grammar."
+      ],
+      "glossary_rules": {
+        "σάρξ (sarx)": "flesh",
+        "χάρις (charis)": "grace",
+        "חֶסֶד (chesed)": "steadfast love",
+        "יְהוָה (YHWH)": "the LORD",
+        "πίστις (pistis)": "faith (or 'faithfulness' when listed as an ethical character virtue, e.g. fruit of the Spirit)",
+        "δοῦλος (doulos)": "slave (when contrasted with legally 'free' ἐλεύθερος or literal bondage) / servant or bondservant (when self-designation of apostles)",
+        "δικαιόω (dikaioō)": "justify",
+        "ἀδελφοί (adelphoi)": "brothers (or brothers and sisters when addressing mixed assemblies)",
+        "σπλάγχνα (splanchna)": "affection / heart",
+        "ἐκκλησία (ekklēsia)": "church",
+        "δικαιοσύνη (dikaiosynē)": "righteousness",
+        "πιστεύω εἰς (pisteuō eis)": "believe in",
+        "ἱλαστήριον / ἱλασμός": "propitiation"
+      },
+      "active_focus": false
+    },
+    {
+      "slug": "clear-modern",
+      "short_code": "AIBM",
+      "display_name": "Clear Modern",
+      "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+      "source_edition_nt": "SRGNT",
+      "source_edition_ot": "WLC",
+      "target_reading_grade": "Grade 8",
+      "tagline": "Natural, idiomatic 21st-century prose translating full thought-for-thought meaning with warmth and immediate clarity.",
+      "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+      "axioms": [
+        "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+        "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+        "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+        "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+        "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+      ],
+      "glossary_rules": {
+        "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+        "חֶסֶד (chesed)": "unfailing love",
+        "יְהוָה (YHWH)": "the LORD",
+        "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+        "κοινωνία (koinōnia)": "shared life / partnership",
+        "σπλάγχνα (splanchna)": "deep affection / tender heart",
+        "παρακαλέω (parakaleō)": "encourage / urge",
+        "μακροθυμία (makrothymia)": "patience"
+      },
+      "active_focus": true
+    },
+    {
+      "slug": "patristic-byzantine",
+      "short_code": "AIBP",
+      "display_name": "Patristic & Byzantine",
+      "tradition_family": "Liturgical & Ontological · Eastern Orthodox & Byzantine Stream",
+      "source_edition_nt": "BYZ_RP",
+      "source_edition_ot": "WLC",
+      "target_reading_grade": "Grade 10–11",
+      "tagline": "Modern liturgical English translated from the Byzantine Majority Greek text in harmony with early Patristic Greek thought.",
+      "creed_summary": "Translate the historic Byzantine Majority Greek New Testament (Robinson-Pierpont) and Hebrew Old Testament into noble, chant-worthy modern English that preserves the participatory, therapeutic, and ontological nuances heard by Greek-speaking Christians and the early Church Fathers.",
+      "axioms": [
+        "Follow all readings and word order emphases of the Byzantine Majority Greek text (BYZ_RP) faithfully.",
+        "Craft rhythmic, reverent cadence suited for public liturgical proclamation aloud—dignified and timeless without artificial Tudor archaisms.",
+        "Preserve Greek participatory and transformative nuances (union with God, indwelling energy, healing of the soul, illumination) rather than purely legal metaphors where the Greek encompasses more.",
+        "Render 'metanoia' with transformative fullness, 'mystērion' as 'mystery', and 'kenoō' as 'emptied himself' in keeping with Nicene and Patristic exegesis.",
+        "Honor poetic parallelism and doxological phrasing with elevated diction."
+      ],
+      "glossary_rules": {
+        "δόξα (doxa)": "glory",
+        "λόγος (logos)": "Word",
+        "κενόω (kenoō)": "emptied himself",
+        "יְהוָה (YHWH)": "the LORD",
+        "μετάνοια (metanoia)": "repentance",
+        "εὐσέβεια (eusebeia)": "godly reverence / piety",
+        "σπλάγχνα (splanchna)": "compassionate heart",
+        "μυστήριον (mystērion)": "mystery",
+        "ἐνέργεια / ἐνεργέω": "inworking power / work effectively within"
+      },
+      "active_focus": false
+    },
+    {
+      "slug": "catholic-literary",
+      "short_code": "AIBC",
+      "display_name": "Magisterial Literary",
+      "tradition_family": "Literary & Sacramental · Catholic-Ecumenical Heritage",
+      "source_edition_nt": "SRGNT",
+      "source_edition_ot": "WLC",
+      "target_reading_grade": "Grade 10–11",
+      "tagline": "Elevated literary prose uniting scholarly precision, poetic beauty, and historic Western sacramental and ecclesial vocabulary.",
+      "creed_summary": "Unite rigorous original-language scholarship with refined literary artistry and continuity with historic Western Christian sacramental, moral, and ecclesial terminology, producing a text of enduring beauty for study and lectio divina.",
+      "axioms": [
+        "Prioritize graceful literary cadence, balanced clauses, and rich English prose worthy of classic literature.",
+        "Maintain continuity with historic sacramental and ecclesial terms ('communion', 'charity/love', 'presbyter/elder', 'bishop/overseer', 'tradition handed down', 'grace').",
+        "Render ethical and virtue vocabulary ('humility', 'self-mastery', 'mercy', 'justice/righteousness') with nuance sensitive to both personal holiness and communal justice.",
+        "Keep dialogue natural and dignified without archaic pronouns while preserving solemnity in hymns, prayers, and blessings."
+      ],
+      "glossary_rules": {
+        "χάρις (charis)": "grace",
+        "יְהוָה (YHWH)": "the LORD",
+        "ἀγάπη (agapē)": "love / charity (where self-giving virtue is foregrounded)",
+        "κοινωνία (koinōnia)": "communion",
+        "παράδοσις (paradosis)": "tradition handed down",
+        "ἐπίσκοπος (episkopos)": "bishop / overseer",
+        "δικαιοσύνη (dikaiosynē)": "justice / righteousness (by context)",
+        "πρεσβύτερος (presbyteros)": "presbyter / elder"
+      },
+      "active_focus": false
+    },
+    {
+      "slug": "messianic-hebraic",
+      "short_code": "AIBH",
+      "display_name": "Second-Temple Hebraic",
+      "tradition_family": "Jewish-Roots & First-Century Context · Messianic / Historical",
+      "source_edition_nt": "SRGNT",
+      "source_edition_ot": "WLC",
+      "target_reading_grade": "Grade 9–10",
+      "tagline": "Restores the first-century Jewish, covenantal, and Second-Temple world behind the Greek and Hebrew texts.",
+      "creed_summary": "Translate both Tanakh and the Apostolic Writings inside their shared first-century Jewish and Second-Temple cultural horizon, peeling back later Greco-Latin ecclesiastical labels so readers hear the Jewishness of the text clearly in natural modern English.",
+      "axioms": [
+        "Render titles and covenantal concepts with their true Hebraic meaning rather than anglicized Greek ecclesiastical labels ('Messiah' rather than 'Christ' as a last name; 'immersion' rather than 'baptism'; 'assembly' or 'congregation' rather than 'church').",
+        "Translate 'pistis' / 'emunah' with its Hebraic unity of trusting allegiance and faithfulness, and 'nomos' / 'torah' as 'Torah' or 'instruction' when referring to Moses' teaching.",
+        "Render 'ethnē' as 'the nations' rather than 'Gentiles' where covenantal promise to the nations is in view.",
+        "Keep the prose readable, vivid, and concrete in clean English—avoid overwhelming readers with unintelligible phonetic transliterations of ordinary verbs and nouns."
+      ],
+      "glossary_rules": {
+        "יְהוָה (YHWH)": "ADONAI",
+        "ἅγιοι (hagioi)": "set-apart people / holy ones",
+        "βαπτίζω (baptizō)": "immerse",
+        "ἔθνη / גּוֹיִם": "the nations",
+        "νόμος / תּוֹרָה": "Torah / instruction",
+        "ἐκκλησία (ekklēsia)": "assembly / congregation",
+        "πίστις / אֱמוּנָה": "trusting faithfulness / allegiance",
+        "Χριστός / מָשִׁיחַ": "Messiah / Anointed One",
+        "εὐαγγέλιον (euangelion)": "good news"
+      },
+      "active_focus": false
+    },
+    {
+      "slug": "plain-global",
+      "short_code": "AIBG",
+      "display_name": "Plain Global English",
+      "tradition_family": "Accessible & Cross-Cultural · ESL & Bridge Translation",
+      "source_edition_nt": "SRGNT",
+      "source_edition_ot": "WLC",
+      "target_reading_grade": "Grade 5–6",
+      "tagline": "Crystal-clear 6th-grade Global English with short active sentences—built for youth, ESL readers, and global bridge translation.",
+      "creed_summary": "Express 100% of the root text's meaning using universally understood core vocabulary, short active sentences, and zero culturally locked idioms so second-language readers, young readers, and global Bible translators understand every verse on first reading.",
+      "axioms": [
+        "Prefer active verbs over passive or nominalized constructions ('God showed mercy to us' instead of 'mercy was extended unto us').",
+        "Keep sentences concise (ideally 12–20 words), splitting nested Greek participial chains into clear chronological or logical steps.",
+        "Avoid American/British regional idioms, double negatives, and rare theological words when plain core words state the truth accurately.",
+        "Resolve ambiguous pronouns ('he', 'him', 'they') using the manuscript referent graph when two male or plural actors appear in the same sentence.",
+        "Never dumb down or omit theological truths—express deep truths with simple, concrete, unmistakable words."
+      ],
+      "glossary_rules": {
+        "χάρις (charis)": "undeserved kindness / grace",
+        "יְהוָה (YHWH)": "the LORD",
+        "δοῦλος (doulos)": "servant / slave",
+        "δικαιόω (dikaioō)": "make right with God / declare innocent",
+        "μετάνοια (metanoia)": "turn back to God",
+        "κοινωνία (koinōnia)": "sharing life together",
+        "σπλάγχνα (splanchna)": "deep love and care"
+      },
+      "active_focus": false
+    }
+  ],
+  "books": [
+    {
+      "book_number": 19,
+      "code": "PSA",
+      "name": "Psalms",
+      "testament": "OT",
+      "chapter_count": 150,
+      "canonical_verses": 2461,
+      "translated_chapters": 1,
+      "translated_verses": 6,
+      "is_complete": false,
+      "multi_flavor_sample": true,
+      "flavors_count": 6,
+      "mean_creed_score": 2.53,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_PSA.txt",
+        "usfm": "./downloads/books/AIBM_en_PSA.usfm",
+        "json": "./downloads/books/AIBM_en_PSA.json"
+      }
+    },
+    {
+      "book_number": 40,
+      "code": "MAT",
+      "name": "Matthew",
+      "testament": "NT",
+      "chapter_count": 28,
+      "canonical_verses": 1071,
+      "translated_chapters": 26,
+      "translated_verses": 1006,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.38,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_MAT.txt",
+        "usfm": "./downloads/books/AIBM_en_MAT.usfm",
+        "json": "./downloads/books/AIBM_en_MAT.json"
+      }
+    },
+    {
+      "book_number": 41,
+      "code": "MRK",
+      "name": "Mark",
+      "testament": "NT",
+      "chapter_count": 16,
+      "canonical_verses": 678,
+      "translated_chapters": 16,
+      "translated_verses": 673,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.39,
+      "audit_status": "auto_checked",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_MRK.txt",
+        "usfm": "./downloads/books/AIBM_en_MRK.usfm",
+        "json": "./downloads/books/AIBM_en_MRK.json"
+      }
+    },
+    {
+      "book_number": 42,
+      "code": "LUK",
+      "name": "Luke",
+      "testament": "NT",
+      "chapter_count": 24,
+      "canonical_verses": 1151,
+      "translated_chapters": 21,
+      "translated_verses": 1001,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.38,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_LUK.txt",
+        "usfm": "./downloads/books/AIBM_en_LUK.usfm",
+        "json": "./downloads/books/AIBM_en_LUK.json"
+      }
+    },
+    {
+      "book_number": 43,
+      "code": "JHN",
+      "name": "John",
+      "testament": "NT",
+      "chapter_count": 21,
+      "canonical_verses": 879,
+      "translated_chapters": 14,
+      "translated_verses": 483,
+      "is_complete": false,
+      "multi_flavor_sample": true,
+      "flavors_count": 6,
+      "mean_creed_score": 2.34,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_JHN.txt",
+        "usfm": "./downloads/books/AIBM_en_JHN.usfm",
+        "json": "./downloads/books/AIBM_en_JHN.json"
+      }
+    },
+    {
+      "book_number": 45,
+      "code": "ROM",
+      "name": "Romans",
+      "testament": "NT",
+      "chapter_count": 16,
+      "canonical_verses": 433,
+      "translated_chapters": 1,
+      "translated_verses": 5,
+      "is_complete": false,
+      "multi_flavor_sample": true,
+      "flavors_count": 6,
+      "mean_creed_score": 2.39,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_ROM.txt",
+        "usfm": "./downloads/books/AIBM_en_ROM.usfm",
+        "json": "./downloads/books/AIBM_en_ROM.json"
+      }
+    },
+    {
+      "book_number": 48,
+      "code": "GAL",
+      "name": "Galatians",
+      "testament": "NT",
+      "chapter_count": 6,
+      "canonical_verses": 149,
+      "translated_chapters": 6,
+      "translated_verses": 149,
+      "is_complete": true,
+      "multi_flavor_sample": true,
+      "flavors_count": 6,
+      "mean_creed_score": 2.43,
+      "audit_status": "auto_checked",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_GAL.txt",
+        "usfm": "./downloads/books/AIBM_en_GAL.usfm",
+        "json": "./downloads/books/AIBM_en_GAL.json"
+      }
+    },
+    {
+      "book_number": 50,
+      "code": "PHP",
+      "name": "Philippians",
+      "testament": "NT",
+      "chapter_count": 4,
+      "canonical_verses": 104,
+      "translated_chapters": 1,
+      "translated_verses": 7,
+      "is_complete": false,
+      "multi_flavor_sample": true,
+      "flavors_count": 6,
+      "mean_creed_score": 2.5,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_PHP.txt",
+        "usfm": "./downloads/books/AIBM_en_PHP.usfm",
+        "json": "./downloads/books/AIBM_en_PHP.json"
+      }
+    },
+    {
+      "book_number": 57,
+      "code": "PHM",
+      "name": "Philemon",
+      "testament": "NT",
+      "chapter_count": 1,
+      "canonical_verses": 25,
+      "translated_chapters": 1,
+      "translated_verses": 25,
+      "is_complete": true,
+      "multi_flavor_sample": true,
+      "flavors_count": 6,
+      "mean_creed_score": 2.92,
+      "audit_status": "human_approved",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_PHM.txt",
+        "usfm": "./downloads/books/AIBM_en_PHM.usfm",
+        "json": "./downloads/books/AIBM_en_PHM.json"
+      }
+    }
+  ],
+  "specimens": [
+    {
+      "id": "jhn-1-1-5",
+      "label": "John 1:1–5",
+      "title": "The Logos Prologue",
+      "book": "JHN",
+      "chapter": 1,
+      "verse_start": 1,
+      "verse_end": 5,
+      "highlight_note": "Demonstrates fresh translation of Λόγος (Word), ζωή (life), and κατέλαβεν (overcame/grasped) from blind Greek tokens.",
+      "testament": "NT",
+      "edition": "SRGNT",
+      "rtl": false,
+      "root_verses": {
+        "1": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν Θεόν, καὶ Θεὸς ἦν ὁ λόγος.",
+        "2": "Οὗτος ἦν ἐν ἀρχῇ πρὸς τὸν Θεόν.",
+        "3": "Πάντα διʼ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἕν ὃ γέγονεν.",
+        "4": "Ἐν αὐτῷ ζωὴ ἦν, καὶ ἡ ζωὴ ἦν τὸ φῶς τῶν ἀνθρώπων.",
+        "5": "Καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν."
+      },
+      "tokens": {
+        "1": [
+          {
+            "s": "Ἐν",
+            "l": "ἐν",
+            "id": "G1722",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἀρχῇ",
+            "l": "ἀρχή",
+            "id": "G746",
+            "m": "....DFS",
+            "r": null
+          },
+          {
+            "s": "ἦν",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IIA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "λόγος,",
+            "l": "λόγος",
+            "id": "G3056",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "καὶ",
+            "l": "καί",
+            "id": "G2532",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "λόγος",
+            "l": "λόγος",
+            "id": "G3056",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "ἦν",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IIA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "πρὸς",
+            "l": "πρός",
+            "id": "G4314",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "Θεόν,",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "καὶ",
+            "l": "καί",
+            "id": "G2532",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "Θεὸς",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....NMS",
+            "r": "p"
+          },
+          {
+            "s": "ἦν",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IIA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "λόγος.",
+            "l": "λόγος",
+            "id": "G3056",
+            "m": "....NMS",
+            "r": null
+          }
+        ],
+        "2": [
+          {
+            "s": "Οὗτος",
+            "l": "οὗτος",
+            "id": "G3778",
+            "m": "....NMS",
+            "r": "s"
+          },
+          {
+            "s": "ἦν",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IIA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "ἐν",
+            "l": "ἐν",
+            "id": "G1722",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἀρχῇ",
+            "l": "ἀρχή",
+            "id": "G746",
+            "m": "....DFS",
+            "r": null
+          },
+          {
+            "s": "πρὸς",
+            "l": "πρός",
+            "id": "G4314",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "Θεόν.",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....AMS",
+            "r": null
+          }
+        ],
+        "3": [
+          {
+            "s": "Πάντα",
+            "l": "πᾶς",
+            "id": "G3956",
+            "m": "....NNP",
+            "r": "s"
+          },
+          {
+            "s": "διʼ",
+            "l": "διά",
+            "id": "G1223",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "αὐτοῦ",
+            "l": "αὐτός",
+            "id": "G846",
+            "m": "...3GMS",
+            "r": null
+          },
+          {
+            "s": "ἐγένετο,",
+            "l": "γίνομαι",
+            "id": "G1096",
+            "m": "IAM3..S",
+            "r": "v"
+          },
+          {
+            "s": "καὶ",
+            "l": "καί",
+            "id": "G2532",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "χωρὶς",
+            "l": "χωρίς",
+            "id": "G5565",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "αὐτοῦ",
+            "l": "αὐτός",
+            "id": "G846",
+            "m": "...3GMS",
+            "r": null
+          },
+          {
+            "s": "ἐγένετο",
+            "l": "γίνομαι",
+            "id": "G1096",
+            "m": "IAM3..S",
+            "r": "v"
+          },
+          {
+            "s": "οὐδὲ",
+            "l": "οὐδέ",
+            "id": "G3761",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "ἕν",
+            "l": "εἷς",
+            "id": "G1520",
+            "m": "....NNS",
+            "r": null
+          },
+          {
+            "s": "ὃ",
+            "l": "ὅς",
+            "id": "G3739",
+            "m": "....NNS",
+            "r": "s"
+          },
+          {
+            "s": "γέγονεν.",
+            "l": "γίνομαι",
+            "id": "G1096",
+            "m": "IEA3..S",
+            "r": "v"
+          }
+        ],
+        "4": [
+          {
+            "s": "Ἐν",
+            "l": "ἐν",
+            "id": "G1722",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "αὐτῷ",
+            "l": "αὐτός",
+            "id": "G846",
+            "m": "...3DMS",
+            "r": null
+          },
+          {
+            "s": "ζωὴ",
+            "l": "ζωή",
+            "id": "G2222",
+            "m": "....NFS",
+            "r": "s"
+          },
+          {
+            "s": "ἦν,",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IIA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "καὶ",
+            "l": "καί",
+            "id": "G2532",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἡ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "ζωὴ",
+            "l": "ζωή",
+            "id": "G2222",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "ἦν",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IIA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "τὸ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NNS",
+            "r": null
+          },
+          {
+            "s": "φῶς",
+            "l": "φῶς",
+            "id": "G5457",
+            "m": "....NNS",
+            "r": null
+          },
+          {
+            "s": "τῶν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GMP",
+            "r": null
+          },
+          {
+            "s": "ἀνθρώπων.",
+            "l": "ἄνθρωπος",
+            "id": "G444",
+            "m": "....GMP",
+            "r": null
+          }
+        ],
+        "5": [
+          {
+            "s": "Καὶ",
+            "l": "καί",
+            "id": "G2532",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τὸ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NNS",
+            "r": null
+          },
+          {
+            "s": "φῶς",
+            "l": "φῶς",
+            "id": "G5457",
+            "m": "....NNS",
+            "r": null
+          },
+          {
+            "s": "ἐν",
+            "l": "ἐν",
+            "id": "G1722",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τῇ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....DFS",
+            "r": null
+          },
+          {
+            "s": "σκοτίᾳ",
+            "l": "σκοτία",
+            "id": "G4653",
+            "m": "....DFS",
+            "r": null
+          },
+          {
+            "s": "φαίνει,",
+            "l": "φαίνω",
+            "id": "G5316",
+            "m": "IPA3..S",
+            "r": "v"
+          },
+          {
+            "s": "καὶ",
+            "l": "καί",
+            "id": "G2532",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἡ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "σκοτία",
+            "l": "σκοτία",
+            "id": "G4653",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "αὐτὸ",
+            "l": "αὐτός",
+            "id": "G846",
+            "m": "...3ANS",
+            "r": "o"
+          },
+          {
+            "s": "οὐ",
+            "l": "οὐ",
+            "id": "G3756",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "κατέλαβεν.",
+            "l": "καταλαμβάνω",
+            "id": "G2638",
+            "m": "IAA3..S",
+            "r": "v"
+          }
+        ]
+      },
+      "blind_packet_preview": "SOURCE MANUSCRIPT STREAM: Koine Greek (Anonymized Passage — book/chapter citations & English glosses stripped)\n[V1] [PARAGRAPH_START] ROOT: Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν Θεόν, καὶ Θεὸς ἦν ὁ λόγος.\n  PARSE: Ἐν(lem=ἐν, G1722, m=.......) | ἀρχῇ(lem=ἀρχή, G746, m=....DFS) | ἦν(lem=εἰμί, G1510, m=IIA3..S) | ὁ(lem=ὁ, G3588, m=....NMS) | λόγος,(lem=λόγος, G3056, m=....NMS) | καὶ(lem=καί, G2532, m=.......) | ὁ(lem=ὁ, G3588, m=....NMS) | λόγος(lem=λόγος, G3056, m=....NMS) | ἦν(lem=εἰμί, G1510, m=IIA3..S) | πρὸς(lem=πρός, G4314, m=.......) | ...\n[V2] ROOT: Οὗτος ἦν ἐν ἀρχῇ πρὸς τὸν Θεόν.\n  PARSE: Οὗτος(lem=οὗτος, G3778, m=....NMS) | ἦν(lem=εἰμί, G1510, m=IIA3..S) | ἐν(lem=ἐν, G1722, m=.......) | ἀρχῇ(lem=ἀρχή, G746, m=....DFS) | πρὸς(lem=πρός, G4314, m=.......) | τὸν(lem=ὁ, G3588, m=....AMS) | Θεόν.(lem=θεός, G2316, m=....AMS)\n[V3] ROOT: Πάντα διʼ αὐτοῦ ἐγένετο, καὶ χωρὶς αὐτοῦ ἐγένετο οὐδὲ ἕν ὃ γέγονεν.\n  PARSE: Πάντα(lem=πᾶς, G3956, m=....NNP) | διʼ(lem=διά, G1223, m=.......) | αὐτοῦ(lem=αὐτός, G846, m=...3GMS) | ἐγένετο,(lem=γίνομαι, G1096, m=IAM3..S) | καὶ(lem=καί, G2532, m=.......) | χωρὶς(lem=χωρίς, G5565, m=.......) | αὐτοῦ(lem=αὐτός, G846, m=...3GMS) | ἐγένετο(lem=γίνομαι, G1096, m=IAM3..S) | οὐδὲ(lem=οὐδέ, G3761, m=.......) | ἕν(lem=εἷς, G1520, m=....NNS) | ...\n[V4] ROOT: Ἐν αὐτῷ ζωὴ ἦν, καὶ ἡ ζωὴ ἦν τὸ φῶς τῶν ἀνθρώπων.\n  PARSE: Ἐν(lem=ἐν, G1722, m=.......) | αὐτῷ(lem=αὐτός, G846, m=...3DMS) | ζωὴ(lem=ζωή, G2222, m=....NFS) | ἦν,(lem=εἰμί, G1510, m=IIA3..S) | καὶ(lem=καί, G2532, m=.......) | ἡ(lem=ὁ, G3588, m=....NFS) | ζωὴ(lem=ζωή, G2222, m=....NFS) | ἦν(lem=εἰμί, G1510, m=IIA3..S) | τὸ(lem=ὁ, G3588, m=....NNS) | φῶς(lem=φῶς, G5457, m=....NNS) | ...\n[V5] ROOT: Καὶ τὸ φῶς ἐν τῇ σκοτίᾳ φαίνει, καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν.\n  PARSE: Καὶ(lem=καί, G2532, m=.......) | τὸ(lem=ὁ, G3588, m=....NNS) | φῶς(lem=φῶς, G5457, m=....NNS) | ἐν(lem=ἐν, G1722, m=.......) | τῇ(lem=ὁ, G3588, m=....DFS) | σκοτίᾳ(lem=σκοτία, G4653, m=....DFS) | φαίνει,(lem=φαίνω, G5316, m=IPA3..S) | καὶ(lem=καί, G2532, m=.......) | ἡ(lem=ὁ, G3588, m=....NFS) | σκοτία(lem=σκοτία, G4653, m=....NFS) | ...",
+      "flavors": {
+        "anchor-literal": {
+          "verses": {
+            "1": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+            "2": "This one was in the beginning with God.",
+            "3": "All things came into being through him, and apart from him not even one thing came into being that has come into being.",
+            "4": "In him was life, and the life was the light of men.",
+            "5": "And the light shines in the darkness, and the darkness did not overtake it."
+          },
+          "scores": {
+            "1": 2.341,
+            "2": 2.358,
+            "3": 2.603,
+            "4": 2.325,
+            "5": 2.385
+          }
+        },
+        "catholic-literary": {
+          "verses": {
+            "1": "In the beginning was the Word, and the Word was in the presence of God, and the Word was God.",
+            "2": "He was in the beginning with God.",
+            "3": "All things came into being through him, and apart from him not a single thing came to be that has come into being.",
+            "4": "In him was life, and that life was the light of humanity.",
+            "5": "The light shines in the darkness, and the darkness has not overcome it."
+          },
+          "scores": {
+            "1": 2.332,
+            "2": 1.911,
+            "3": 1.88,
+            "4": 2.075,
+            "5": 1.989
+          }
+        },
+        "clear-modern": {
+          "verses": {
+            "1": "In the beginning, the Word already existed. The Word was with God, and the Word was God.",
+            "2": "He was with God from the very beginning.",
+            "3": "Everything came into being through him; not a single thing that exists was made without him.",
+            "4": "Life itself was in him, and that life became the light for all humanity.",
+            "5": "The light shines in the darkness, and the darkness has never overcome it."
+          },
+          "scores": {
+            "1": 2.431,
+            "2": 2.5,
+            "3": 2.534,
+            "4": 2.498,
+            "5": 2.413
+          }
+        },
+        "messianic-hebraic": {
+          "verses": {
+            "1": "At the very beginning the Word already was; the Word was face-to-face with God, and the Word was God.",
+            "2": "He was there at the beginning in the presence of God.",
+            "3": "Everything came into being through him, and apart from him not even one thing came to be that has been made.",
+            "4": "Life resided within him, and that life was the light of humanity.",
+            "5": "The light keeps shining in the darkness, and the darkness has not overpowered it."
+          },
+          "scores": {
+            "1": 1.839,
+            "2": 1.665,
+            "3": 1.678,
+            "4": 1.723,
+            "5": 1.765
+          }
+        },
+        "patristic-byzantine": {
+          "verses": {
+            "1": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+            "2": "This One was in the beginning with God.",
+            "3": "All things came into being through him, and apart from him not even one thing came into being that has come to be.",
+            "4": "In him was life, and that life was the light of mankind.",
+            "5": "And the light shines within the darkness, and the darkness did not overtake it."
+          },
+          "scores": {
+            "1": 2.092,
+            "2": 2.233,
+            "3": 2.17,
+            "4": 2.064,
+            "5": 2.124
+          }
+        },
+        "plain-global": {
+          "verses": {
+            "1": "When time began, the Word already existed. The Word was with God, and the Word was God.",
+            "2": "The Word was with God from the very beginning.",
+            "3": "God made everything through him. Nothing that exists was made without him.",
+            "4": "True life was in him, and that life was the light for all people.",
+            "5": "The light shines in the darkness, and the darkness has never put it out."
+          },
+          "scores": {
+            "1": 2.54,
+            "2": 2.52,
+            "3": 2.394,
+            "4": 2.427,
+            "5": 2.444
+          }
+        }
+      }
+    },
+    {
+      "id": "jhn-3-16-18",
+      "label": "John 3:16–18",
+      "title": "Memorization-Resistance & Prepositions",
+      "book": "JHN",
+      "chapter": 3,
+      "verse_start": 16,
+      "verse_end": 18,
+      "highlight_note": "Shows how blind [V#] packets let AIBL preserve Greek directional εἰς ('into him') while AIBM renders natural contemporary English ('believes in him' / 'condemn the world').",
+      "testament": "NT",
+      "edition": "SRGNT",
+      "rtl": false,
+      "root_verses": {
+        "16": "Οὕτως γὰρ ἠγάπησεν ὁ Θεὸς τὸν κόσμον, ὥστε τὸν Υἱὸν τὸν μονογενῆ ἔδωκεν, ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν μὴ ἀπόληται, ἀλλʼ ἔχῃ ζωὴν αἰώνιον.",
+        "17": "Οὐ γὰρ ἀπέστειλεν ὁ Θεὸς τὸν Υἱὸν εἰς τὸν κόσμον, ἵνα κρίνῃ τὸν κόσμον, ἀλλʼ ἵνα σωθῇ ὁ κόσμος διʼ αὐτοῦ.",
+        "18": "Ὁ πιστεύων εἰς αὐτὸν οὐ κρίνεται. Ὁ δὲ μὴ πιστεύων, ἤδη κέκριται, ὅτι μὴ πεπίστευκεν εἰς τὸ ὄνομα τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ."
+      },
+      "tokens": {
+        "16": [
+          {
+            "s": "Οὕτως",
+            "l": "οὕτως",
+            "id": "G3779",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "γὰρ",
+            "l": "γάρ",
+            "id": "G1063",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἠγάπησεν",
+            "l": "ἀγαπάω",
+            "id": "G25",
+            "m": "IAA3..S",
+            "r": "v"
+          },
+          {
+            "s": "ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "Θεὸς",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "κόσμον,",
+            "l": "κόσμος",
+            "id": "G2889",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "ὥστε",
+            "l": "ὥστε",
+            "id": "G5620",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "Υἱὸν",
+            "l": "υἱός",
+            "id": "G5207",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "μονογενῆ",
+            "l": "μονογενής",
+            "id": "G3439",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "ἔδωκεν,",
+            "l": "δίδωμι",
+            "id": "G1325",
+            "m": "IAA3..S",
+            "r": "v"
+          },
+          {
+            "s": "ἵνα",
+            "l": "ἵνα",
+            "id": "G2443",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "πᾶς",
+            "l": "πᾶς",
+            "id": "G3956",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "πιστεύων",
+            "l": "πιστεύω",
+            "id": "G4100",
+            "m": "PPA.NMS",
+            "r": "v"
+          },
+          {
+            "s": "εἰς",
+            "l": "εἰς",
+            "id": "G1519",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "αὐτὸν",
+            "l": "αὐτός",
+            "id": "G846",
+            "m": "...3AMS",
+            "r": null
+          },
+          {
+            "s": "μὴ",
+            "l": "μή",
+            "id": "G3361",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "ἀπόληται,",
+            "l": "ἀπολλύω",
+            "id": "G622",
+            "m": "SAM3..S",
+            "r": null
+          },
+          {
+            "s": "ἀλλʼ",
+            "l": "ἀλλά",
+            "id": "G235",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἔχῃ",
+            "l": "ἔχω",
+            "id": "G2192",
+            "m": "SPA3..S",
+            "r": "v"
+          },
+          {
+            "s": "ζωὴν",
+            "l": "ζωή",
+            "id": "G2222",
+            "m": "....AFS",
+            "r": null
+          },
+          {
+            "s": "αἰώνιον.",
+            "l": "αἰώνιος",
+            "id": "G166",
+            "m": "....AFS",
+            "r": null
+          }
+        ],
+        "17": [
+          {
+            "s": "Οὐ",
+            "l": "οὐ",
+            "id": "G3756",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "γὰρ",
+            "l": "γάρ",
+            "id": "G1063",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἀπέστειλεν",
+            "l": "ἀποστέλλω",
+            "id": "G649",
+            "m": "IAA3..S",
+            "r": "v"
+          },
+          {
+            "s": "ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "Θεὸς",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "Υἱὸν",
+            "l": "υἱός",
+            "id": "G5207",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "εἰς",
+            "l": "εἰς",
+            "id": "G1519",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "κόσμον,",
+            "l": "κόσμος",
+            "id": "G2889",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "ἵνα",
+            "l": "ἵνα",
+            "id": "G2443",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "κρίνῃ",
+            "l": "κρίνω",
+            "id": "G2919",
+            "m": "SAA3..S",
+            "r": "v"
+          },
+          {
+            "s": "τὸν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "κόσμον,",
+            "l": "κόσμος",
+            "id": "G2889",
+            "m": "....AMS",
+            "r": null
+          },
+          {
+            "s": "ἀλλʼ",
+            "l": "ἀλλά",
+            "id": "G235",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἵνα",
+            "l": "ἵνα",
+            "id": "G2443",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "σωθῇ",
+            "l": "σῴζω",
+            "id": "G4982",
+            "m": "SAP3..S",
+            "r": "v"
+          },
+          {
+            "s": "ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "κόσμος",
+            "l": "κόσμος",
+            "id": "G2889",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "διʼ",
+            "l": "διά",
+            "id": "G1223",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "αὐτοῦ.",
+            "l": "αὐτός",
+            "id": "G846",
+            "m": "...3GMS",
+            "r": null
+          }
+        ],
+        "18": [
+          {
+            "s": "Ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "πιστεύων",
+            "l": "πιστεύω",
+            "id": "G4100",
+            "m": "PPA.NMS",
+            "r": "v"
+          },
+          {
+            "s": "εἰς",
+            "l": "εἰς",
+            "id": "G1519",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "αὐτὸν",
+            "l": "αὐτός",
+            "id": "G846",
+            "m": "...3AMS",
+            "r": null
+          },
+          {
+            "s": "οὐ",
+            "l": "οὐ",
+            "id": "G3756",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "κρίνεται.",
+            "l": "κρίνω",
+            "id": "G2919",
+            "m": "IPP3..S",
+            "r": "v"
+          },
+          {
+            "s": "Ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "δὲ",
+            "l": "δέ",
+            "id": "G1161",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "μὴ",
+            "l": "μή",
+            "id": "G3361",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "πιστεύων,",
+            "l": "πιστεύω",
+            "id": "G4100",
+            "m": "PPA.NMS",
+            "r": "v"
+          },
+          {
+            "s": "ἤδη",
+            "l": "ἤδη",
+            "id": "G2235",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "κέκριται,",
+            "l": "κρίνω",
+            "id": "G2919",
+            "m": "IEP3..S",
+            "r": "v"
+          },
+          {
+            "s": "ὅτι",
+            "l": "ὅτι",
+            "id": "G3754",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "μὴ",
+            "l": "μή",
+            "id": "G3361",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "πεπίστευκεν",
+            "l": "πιστεύω",
+            "id": "G4100",
+            "m": "IEA3..S",
+            "r": "v"
+          },
+          {
+            "s": "εἰς",
+            "l": "εἰς",
+            "id": "G1519",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τὸ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....ANS",
+            "r": null
+          },
+          {
+            "s": "ὄνομα",
+            "l": "ὄνομα",
+            "id": "G3686",
+            "m": "....ANS",
+            "r": null
+          },
+          {
+            "s": "τοῦ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "μονογενοῦς",
+            "l": "μονογενής",
+            "id": "G3439",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "Υἱοῦ",
+            "l": "υἱός",
+            "id": "G5207",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "τοῦ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "Θεοῦ.",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....GMS",
+            "r": null
+          }
+        ]
+      },
+      "blind_packet_preview": "SOURCE MANUSCRIPT STREAM: Koine Greek (Anonymized Passage — book/chapter citations & English glosses stripped)\n[V16] [PARAGRAPH_START] ROOT: Οὕτως γὰρ ἠγάπησεν ὁ Θεὸς τὸν κόσμον, ὥστε τὸν Υἱὸν τὸν μονογενῆ ἔδωκεν, ἵνα πᾶς ὁ πιστεύων εἰς αὐτὸν μὴ ἀπόληται, ἀλλʼ ἔχῃ ζωὴν αἰώνιον.\n  PARSE: Οὕτως(lem=οὕτως, G3779, m=.......) | γὰρ(lem=γάρ, G1063, m=.......) | ἠγάπησεν(lem=ἀγαπάω, G25, m=IAA3..S) | ὁ(lem=ὁ, G3588, m=....NMS) | Θεὸς(lem=θεός, G2316, m=....NMS) | τὸν(lem=ὁ, G3588, m=....AMS) | κόσμον,(lem=κόσμος, G2889, m=....AMS) | ὥστε(lem=ὥστε, G5620, m=.......) | τὸν(lem=ὁ, G3588, m=....AMS) | Υἱὸν(lem=υἱός, G5207, m=....AMS) | ...\n[V17] ROOT: Οὐ γὰρ ἀπέστειλεν ὁ Θεὸς τὸν Υἱὸν εἰς τὸν κόσμον, ἵνα κρίνῃ τὸν κόσμον, ἀλλʼ ἵνα σωθῇ ὁ κόσμος διʼ αὐτοῦ.\n  PARSE: Οὐ(lem=οὐ, G3756, m=.......) | γὰρ(lem=γάρ, G1063, m=.......) | ἀπέστειλεν(lem=ἀποστέλλω, G649, m=IAA3..S) | ὁ(lem=ὁ, G3588, m=....NMS) | Θεὸς(lem=θεός, G2316, m=....NMS) | τὸν(lem=ὁ, G3588, m=....AMS) | Υἱὸν(lem=υἱός, G5207, m=....AMS) | εἰς(lem=εἰς, G1519, m=.......) | τὸν(lem=ὁ, G3588, m=....AMS) | κόσμον,(lem=κόσμος, G2889, m=....AMS) | ...\n[V18] ROOT: Ὁ πιστεύων εἰς αὐτὸν οὐ κρίνεται. Ὁ δὲ μὴ πιστεύων, ἤδη κέκριται, ὅτι μὴ πεπίστευκεν εἰς τὸ ὄνομα τοῦ μονογενοῦς Υἱοῦ τοῦ Θεοῦ.\n  PARSE: Ὁ(lem=ὁ, G3588, m=....NMS) | πιστεύων(lem=πιστεύω, G4100, m=PPA.NMS) | εἰς(lem=εἰς, G1519, m=.......) | αὐτὸν(lem=αὐτός, G846, m=...3AMS) | οὐ(lem=οὐ, G3756, m=.......) | κρίνεται.(lem=κρίνω, G2919, m=IPP3..S) | Ὁ(lem=ὁ, G3588, m=....NMS) | δὲ(lem=δέ, G1161, m=.......) | μὴ(lem=μή, G3361, m=.......) | πιστεύων,(lem=πιστεύω, G4100, m=PPA.NMS) | ...",
+      "flavors": {
+        "anchor-literal": {
+          "verses": {
+            "16": "For in this way God loved the world, so that he gave his only-begotten Son, in order that everyone believing into him might not perish, but have eternal life.",
+            "17": "For God did not send the Son into the world in order that he might judge the world, but in order that the world might be saved through him.",
+            "18": "The one believing into him is not judged. But the one not believing has already been judged, because he has not believed into the name of the only-begotten Son of God."
+          },
+          "scores": {
+            "16": 2.533,
+            "17": 2.653,
+            "18": 2.541
+          }
+        },
+        "catholic-literary": {
+          "verses": {
+            "16": "For in this manner did God love the world, that he gave his only-begotten Son, so that everyone who believes in him might not perish, but possess eternal life.",
+            "17": "For God did not send the Son into the world to judge the world, but that through him the world might be saved.",
+            "18": "Whoever believes in him is not judged; yet whoever does not believe stands judged already, because he has not placed his faith in the name of the only-begotten Son of God."
+          },
+          "scores": {
+            "16": 2.355,
+            "17": 2.086,
+            "18": 2.279
+          }
+        },
+        "clear-modern": {
+          "verses": {
+            "16": "For this is how God loved the world: he gave his one and only Son, so that everyone who believes in him will not perish but have eternal life.",
+            "17": "God did not send his Son into the world to condemn the world, but to rescue the world through him.",
+            "18": "Anyone who believes in him is not condemned. Anyone who does not believe stands condemned already, because they have not believed in the name of God’s one and only Son."
+          },
+          "scores": {
+            "16": 2.306,
+            "17": 2.381,
+            "18": 2.422
+          }
+        },
+        "messianic-hebraic": {
+          "verses": {
+            "16": "For this is how God loved the world: He gave His one-of-a-kind Son, so that everyone who places trusting allegiance in Him will not perish, but have the life of the age to come.",
+            "17": "For God did not send the Son into the world to pass judgment on the world, but so that the world might be rescued through Him.",
+            "18": "The one who places trusting allegiance in Him does not come under judgment; but the one who refuses to trust stands judged already, because he has not placed his faithful trust in the name of the one-of-a-kind Son of God."
+          },
+          "scores": {
+            "16": 2.582,
+            "17": 2.235,
+            "18": 2.564
+          }
+        },
+        "patristic-byzantine": {
+          "verses": {
+            "16": "For in this manner did God love the world, that he gave his only-begotten Son, so that everyone who believes in him might not perish, but possess eternal life.",
+            "17": "For God did not send forth his Son into the world in order to judge the world, but rather that the world might be saved through him.",
+            "18": "Whoever believes in him does not come under judgment; yet whoever does not believe stands judged already, because he has not placed his faith in the name of the only-begotten Son of God."
+          },
+          "scores": {
+            "16": 2.303,
+            "17": 2.238,
+            "18": 2.075
+          }
+        },
+        "plain-global": {
+          "verses": {
+            "16": "God loved the people of the world in this way: He gave his one and only Son. Now everyone who trusts in the Son will not die forever, but will have life that never ends.",
+            "17": "God did not send his Son into the world to judge the world guilty. Instead, God sent his Son to save the world through him.",
+            "18": "God does not judge guilty anyone who trusts in the Son. But God has already judged guilty anyone who does not trust, because that person has not trusted in the name of God's one and only Son."
+          },
+          "scores": {
+            "16": 2.556,
+            "17": 2.562,
+            "18": 2.533
+          }
+        }
+      }
+    },
+    {
+      "id": "gal-2-20",
+      "label": "Galatians 2:19–20",
+      "title": "Crucified With Christ (Clause Alignment)",
+      "book": "GAL",
+      "chapter": 2,
+      "verse_start": 19,
+      "verse_end": 20,
+      "highlight_note": "Illustrates SRGNT-to-English clause alignment ('Χριστῷ συνεσταύρωμαι·' shifted from 2:19b to 2:20a) before blind translation.",
+      "testament": "NT",
+      "edition": "SRGNT",
+      "rtl": false,
+      "root_verses": {
+        "19": "Ἐγὼ γὰρ διὰ νόμου νόμῳ ἀπέθανον, ἵνα Θεῷ ζήσω.",
+        "20": "Χριστῷ συνεσταύρωμαι· ζῶ δὲ, οὐκέτι ἐγώ, ζῇ δὲ ἐν ἐμοὶ Χριστός· ὃ δὲ νῦν ζῶ ἐν σαρκί, ἐν πίστει ζῶ τῇ τοῦ Υἱοῦ τοῦ Θεοῦ, τοῦ ἀγαπήσαντός με, καὶ παραδόντος ἑαυτὸν ὑπὲρ ἐμοῦ."
+      },
+      "tokens": {
+        "19": [
+          {
+            "s": "Ἐγὼ",
+            "l": "ἐγώ",
+            "id": "G1473",
+            "m": "...1N.S",
+            "r": "s"
+          },
+          {
+            "s": "γὰρ",
+            "l": "γάρ",
+            "id": "G1063",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "διὰ",
+            "l": "διά",
+            "id": "G1223",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "νόμου",
+            "l": "νόμος",
+            "id": "G3551",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "νόμῳ",
+            "l": "νόμος",
+            "id": "G3551",
+            "m": "....DMS",
+            "r": "adv"
+          },
+          {
+            "s": "ἀπέθανον,",
+            "l": "ἀποθνῄσκω",
+            "id": "G599",
+            "m": "IAA1..S",
+            "r": "v"
+          },
+          {
+            "s": "ἵνα",
+            "l": "ἵνα",
+            "id": "G2443",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "Θεῷ",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....DMS",
+            "r": "adv"
+          },
+          {
+            "s": "ζήσω.",
+            "l": "ζάω",
+            "id": "G2198",
+            "m": "SAA1..S",
+            "r": "v"
+          }
+        ],
+        "20": [
+          {
+            "s": "Χριστῷ",
+            "l": "χριστός",
+            "id": "G5547",
+            "m": "....DMS",
+            "r": null
+          },
+          {
+            "s": "συνεσταύρωμαι·",
+            "l": "συσταυρόω",
+            "id": "G4957",
+            "m": "IEP1..S",
+            "r": "v"
+          },
+          {
+            "s": "ζῶ",
+            "l": "ζάω",
+            "id": "G2198",
+            "m": "IPA1..S",
+            "r": "v"
+          },
+          {
+            "s": "δὲ,",
+            "l": "δέ",
+            "id": "G1161",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "οὐκέτι",
+            "l": "οὐκέτι",
+            "id": "G3765",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "ἐγώ,",
+            "l": "ἐγώ",
+            "id": "G1473",
+            "m": "...1N.S",
+            "r": "s"
+          },
+          {
+            "s": "ζῇ",
+            "l": "ζάω",
+            "id": "G2198",
+            "m": "IPA3..S",
+            "r": "v"
+          },
+          {
+            "s": "δὲ",
+            "l": "δέ",
+            "id": "G1161",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἐν",
+            "l": "ἐν",
+            "id": "G1722",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἐμοὶ",
+            "l": "ἐγώ",
+            "id": "G1473",
+            "m": "...1D.S",
+            "r": null
+          },
+          {
+            "s": "Χριστός·",
+            "l": "χριστός",
+            "id": "G5547",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "ὃ",
+            "l": "ὅς",
+            "id": "G3739",
+            "m": "....ANS",
+            "r": "o"
+          },
+          {
+            "s": "δὲ",
+            "l": "δέ",
+            "id": "G1161",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "νῦν",
+            "l": "νῦν",
+            "id": "G3568",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "ζῶ",
+            "l": "ζάω",
+            "id": "G2198",
+            "m": "IPA1..S",
+            "r": "v"
+          },
+          {
+            "s": "ἐν",
+            "l": "ἐν",
+            "id": "G1722",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "σαρκί,",
+            "l": "σάρξ",
+            "id": "G4561",
+            "m": "....DFS",
+            "r": null
+          },
+          {
+            "s": "ἐν",
+            "l": "ἐν",
+            "id": "G1722",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "πίστει",
+            "l": "πίστις",
+            "id": "G4102",
+            "m": "....DFS",
+            "r": null
+          },
+          {
+            "s": "ζῶ",
+            "l": "ζάω",
+            "id": "G2198",
+            "m": "IPA1..S",
+            "r": "v"
+          },
+          {
+            "s": "τῇ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....DFS",
+            "r": null
+          },
+          {
+            "s": "τοῦ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "Υἱοῦ",
+            "l": "υἱός",
+            "id": "G5207",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "τοῦ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "Θεοῦ,",
+            "l": "θεός",
+            "id": "G2316",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "τοῦ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GMS",
+            "r": null
+          },
+          {
+            "s": "ἀγαπήσαντός",
+            "l": "ἀγαπάω",
+            "id": "G25",
+            "m": "PAA.GMS",
+            "r": "v"
+          },
+          {
+            "s": "με,",
+            "l": "ἐγώ",
+            "id": "G1473",
+            "m": "...1A.S",
+            "r": "o"
+          },
+          {
+            "s": "καὶ",
+            "l": "καί",
+            "id": "G2532",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "παραδόντος",
+            "l": "παραδίδωμι",
+            "id": "G3860",
+            "m": "PAA.GMS",
+            "r": "v"
+          },
+          {
+            "s": "ἑαυτὸν",
+            "l": "ἑαυτοῦ",
+            "id": "G1438",
+            "m": "...3AMS",
+            "r": "o"
+          },
+          {
+            "s": "ὑπὲρ",
+            "l": "ὑπέρ",
+            "id": "G5228",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "ἐμοῦ.",
+            "l": "ἐγώ",
+            "id": "G1473",
+            "m": "...1G.S",
+            "r": null
+          }
+        ]
+      },
+      "blind_packet_preview": "SOURCE MANUSCRIPT STREAM: Koine Greek (Anonymized Passage — book/chapter citations & English glosses stripped)\n[V19] ROOT: Ἐγὼ γὰρ διὰ νόμου νόμῳ ἀπέθανον, ἵνα Θεῷ ζήσω.\n  PARSE: Ἐγὼ(lem=ἐγώ, G1473, m=...1N.S) | γὰρ(lem=γάρ, G1063, m=.......) | διὰ(lem=διά, G1223, m=.......) | νόμου(lem=νόμος, G3551, m=....GMS) | νόμῳ(lem=νόμος, G3551, m=....DMS) | ἀπέθανον,(lem=ἀποθνῄσκω, G599, m=IAA1..S) | ἵνα(lem=ἵνα, G2443, m=.......) | Θεῷ(lem=θεός, G2316, m=....DMS) | ζήσω.(lem=ζάω, G2198, m=SAA1..S)\n[V20] ROOT: Χριστῷ συνεσταύρωμαι· ζῶ δὲ, οὐκέτι ἐγώ, ζῇ δὲ ἐν ἐμοὶ Χριστός· ὃ δὲ νῦν ζῶ ἐν σαρκί, ἐν πίστει ζῶ τῇ τοῦ Υἱοῦ τοῦ Θεοῦ, τοῦ ἀγαπήσαντός με, καὶ παραδόντος ἑαυτὸν ὑπὲρ ἐμοῦ.\n  PARSE: Χριστῷ(lem=χριστός, G5547, m=....DMS) | συνεσταύρωμαι·(lem=συσταυρόω, G4957, m=IEP1..S) | ζῶ(lem=ζάω, G2198, m=IPA1..S) | δὲ,(lem=δέ, G1161, m=.......) | οὐκέτι(lem=οὐκέτι, G3765, m=.......) | ἐγώ,(lem=ἐγώ, G1473, m=...1N.S) | ζῇ(lem=ζάω, G2198, m=IPA3..S) | δὲ(lem=δέ, G1161, m=.......) | ἐν(lem=ἐν, G1722, m=.......) | ἐμοὶ(lem=ἐγώ, G1473, m=...1D.S) | ...",
+      "flavors": {
+        "anchor-literal": {
+          "verses": {
+            "19": "For through the law I died to the law, so that I might live to God.",
+            "20": "I have been crucified with Christ; and it is no longer I who live, but Christ lives in me; and that which I now live in the flesh, I live by faith in the Son of God, who loved me and handed himself over for me."
+          },
+          "scores": {
+            "19": 2.617,
+            "20": 2.446
+          }
+        },
+        "catholic-literary": {
+          "verses": {
+            "19": "For through the law I died to the law, that I might live to God. I have been crucified with Christ;",
+            "20": "and it is no longer I who live, but Christ who lives in me. And the life I now live in the flesh I live by faith in the Son of God, who loved me and handed himself over for my sake."
+          },
+          "scores": {
+            "19": 2.1,
+            "20": 2.351
+          }
+        },
+        "clear-modern": {
+          "verses": {
+            "19": "For through the law I died to the law, so that I might live for God.",
+            "20": "I have been crucified with Christ. It is no longer I who live, but Christ who lives in me. And the life I now live in this physical body, I live by faith in the Son of God, who loved me and gave himself up for me."
+          },
+          "scores": {
+            "19": 2.006,
+            "20": 2.141
+          }
+        },
+        "messianic-hebraic": {
+          "verses": {
+            "19": "For through Torah I died to Torah, so that I might live to God. I have been crucified together with the Messiah;",
+            "20": "and I live—yet no longer I, for the Messiah lives in me. And the life I now live in the flesh, I live in the trusting faithfulness of the Son of God, who loved me and handed himself over on my behalf."
+          },
+          "scores": {
+            "19": 2.308,
+            "20": 2.452
+          }
+        },
+        "patristic-byzantine": {
+          "verses": {
+            "19": "For through the law I died to the law, so that I might live to God.",
+            "20": "I have been crucified with Christ; and it is no longer I who live, rather Christ lives within me. And the life I now live in the flesh, I live by faith in the Son of God, who loved me and gave himself up for my sake."
+          },
+          "scores": {
+            "19": 1.641,
+            "20": 2.16
+          }
+        },
+        "plain-global": {
+          "verses": {
+            "19": "For through the law, I died to the law so that I might live for God. I have been nailed to the cross with Christ.",
+            "20": "I no longer live for myself, because Christ lives in me. The life I now live in this body, I live by trusting in the Son of God. He loved me and gave himself up to die for me."
+          },
+          "scores": {
+            "19": 1.892,
+            "20": 2.277
+          }
+        }
+      }
+    },
+    {
+      "id": "gal-5-22-23",
+      "label": "Galatians 5:22–23",
+      "title": "Fruit of the Spirit (Lexical Axiom Precision)",
+      "book": "GAL",
+      "chapter": 5,
+      "verse_start": 22,
+      "verse_end": 23,
+      "highlight_note": "Enforces the AIBM lexical distinction between μακροθυμία ('patience') and ὑπομονή ('steadfast endurance').",
+      "testament": "NT",
+      "edition": "SRGNT",
+      "rtl": false,
+      "root_verses": {
+        "22": "Ὁ δὲ καρπὸς τοῦ Πνεύματός ἐστιν ἀγάπη, χαρά, εἰρήνη, μακροθυμία, χρηστότης, ἀγαθωσύνη, πίστις,",
+        "23": "πραΰτης, ἐγκράτεια· κατὰ τῶν τοιούτων, οὐκ ἔστιν νόμος."
+      },
+      "tokens": {
+        "22": [
+          {
+            "s": "Ὁ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "δὲ",
+            "l": "δέ",
+            "id": "G1161",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "καρπὸς",
+            "l": "καρπός",
+            "id": "G2590",
+            "m": "....NMS",
+            "r": null
+          },
+          {
+            "s": "τοῦ",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GNS",
+            "r": null
+          },
+          {
+            "s": "Πνεύματός",
+            "l": "πνεῦμα",
+            "id": "G4151",
+            "m": "....GNS",
+            "r": null
+          },
+          {
+            "s": "ἐστιν",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IPA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "ἀγάπη,",
+            "l": "ἀγάπη",
+            "id": "G26",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "χαρά,",
+            "l": "χαρά",
+            "id": "G5479",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "εἰρήνη,",
+            "l": "εἰρήνη",
+            "id": "G1515",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "μακροθυμία,",
+            "l": "μακροθυμία",
+            "id": "G3115",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "χρηστότης,",
+            "l": "χρηστότης",
+            "id": "G5544",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "ἀγαθωσύνη,",
+            "l": "ἀγαθωσύνη",
+            "id": "G19",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "πίστις,",
+            "l": "πίστις",
+            "id": "G4102",
+            "m": "....NFS",
+            "r": null
+          }
+        ],
+        "23": [
+          {
+            "s": "πραΰτης,",
+            "l": "πραΰτης",
+            "id": "G4240",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "ἐγκράτεια·",
+            "l": "ἐγκράτεια",
+            "id": "G1466",
+            "m": "....NFS",
+            "r": null
+          },
+          {
+            "s": "κατὰ",
+            "l": "κατά",
+            "id": "G2596",
+            "m": ".......",
+            "r": null
+          },
+          {
+            "s": "τῶν",
+            "l": "ὁ",
+            "id": "G3588",
+            "m": "....GNP",
+            "r": null
+          },
+          {
+            "s": "τοιούτων,",
+            "l": "τοιοῦτος",
+            "id": "G5108",
+            "m": "....GNP",
+            "r": null
+          },
+          {
+            "s": "οὐκ",
+            "l": "οὐ",
+            "id": "G3756",
+            "m": ".......",
+            "r": "adv"
+          },
+          {
+            "s": "ἔστιν",
+            "l": "εἰμί",
+            "id": "G1510",
+            "m": "IPA3..S",
+            "r": "vc"
+          },
+          {
+            "s": "νόμος.",
+            "l": "νόμος",
+            "id": "G3551",
+            "m": "....NMS",
+            "r": "s"
+          }
+        ]
+      },
+      "blind_packet_preview": "SOURCE MANUSCRIPT STREAM: Koine Greek (Anonymized Passage — book/chapter citations & English glosses stripped)\n[V22] [PARAGRAPH_START] ROOT: Ὁ δὲ καρπὸς τοῦ Πνεύματός ἐστιν ἀγάπη, χαρά, εἰρήνη, μακροθυμία, χρηστότης, ἀγαθωσύνη, πίστις,\n  PARSE: Ὁ(lem=ὁ, G3588, m=....NMS) | δὲ(lem=δέ, G1161, m=.......) | καρπὸς(lem=καρπός, G2590, m=....NMS) | τοῦ(lem=ὁ, G3588, m=....GNS) | Πνεύματός(lem=πνεῦμα, G4151, m=....GNS) | ἐστιν(lem=εἰμί, G1510, m=IPA3..S) | ἀγάπη,(lem=ἀγάπη, G26, m=....NFS) | χαρά,(lem=χαρά, G5479, m=....NFS) | εἰρήνη,(lem=εἰρήνη, G1515, m=....NFS) | μακροθυμία,(lem=μακροθυμία, G3115, m=....NFS) | ...\n[V23] ROOT: πραΰτης, ἐγκράτεια· κατὰ τῶν τοιούτων, οὐκ ἔστιν νόμος.\n  PARSE: πραΰτης,(lem=πραΰτης, G4240, m=....NFS) | ἐγκράτεια·(lem=ἐγκράτεια, G1466, m=....NFS) | κατὰ(lem=κατά, G2596, m=.......) | τῶν(lem=ὁ, G3588, m=....GNP) | τοιούτων,(lem=τοιοῦτος, G5108, m=....GNP) | οὐκ(lem=οὐ, G3756, m=.......) | ἔστιν(lem=εἰμί, G1510, m=IPA3..S) | νόμος.(lem=νόμος, G3551, m=....NMS)",
+      "flavors": {
+        "anchor-literal": {
+          "verses": {
+            "22": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness,",
+            "23": "gentleness, self-control; against such things there is no law."
+          },
+          "scores": {
+            "22": 2.688,
+            "23": 2.622
+          }
+        },
+        "catholic-literary": {
+          "verses": {
+            "22": "Yet the fruit of the Spirit is charity, joy, peace, patient endurance, kindness, goodness, faithfulness,",
+            "23": "gentleness, and self-mastery; against such things there is no law."
+          },
+          "scores": {
+            "22": 2.628,
+            "23": 2.605
+          }
+        },
+        "clear-modern": {
+          "verses": {
+            "22": "On the other hand, the fruit that the Spirit produces is love, joy, peace, patience, kindness, goodness, faithfulness,",
+            "23": "gentleness, and self-control. There is no law against things like these."
+          },
+          "scores": {
+            "22": 2.583,
+            "23": 2.543
+          }
+        },
+        "messianic-hebraic": {
+          "verses": {
+            "22": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness,",
+            "23": "gentleness, self-control; against such things there is no Torah."
+          },
+          "scores": {
+            "22": 1.861,
+            "23": 2.152
+          }
+        },
+        "patristic-byzantine": {
+          "verses": {
+            "22": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness,",
+            "23": "gentleness, self-control; against such things there is no law."
+          },
+          "scores": {
+            "22": 1.607,
+            "23": 1.677
+          }
+        },
+        "plain-global": {
+          "verses": {
+            "22": "But the Spirit produces this kind of fruit in us: love, joy, peace, patience, kindness, goodness, faithfulness,",
+            "23": "gentleness, and self-control. There is no law against things like these."
+          },
+          "scores": {
+            "22": 2.484,
+            "23": 2.558
+          }
+        }
+      }
+    },
+    {
+      "id": "psa-23-1-6",
+      "label": "Psalm 23:1–6",
+      "title": "The Shepherd Psalm (Hebrew WLC + MorphHB)",
+      "book": "PSA",
+      "chapter": 23,
+      "verse_start": 1,
+      "verse_end": 6,
+      "highlight_note": "Demonstrates right-to-left Masoretic Hebrew root tokens, maqqef compounds, and covenant חֶסֶד (chesed) rendering across traditions.",
+      "testament": "OT",
+      "edition": "WLC",
+      "rtl": true,
+      "root_verses": {
+        "1": "מִזְמ֥וֹר לְדָוִ֑ד יְהוָ֥ה רֹ֝עִ֗י לֹ֣א אֶחְסָֽר׃",
+        "2": "בִּנְא֣וֹת דֶּ֭שֶׁא יַרְבִּיצֵ֑נִי עַל־מֵ֖י מְנֻח֣וֹת יְנַהֲלֵֽנִי׃",
+        "3": "נַפְשִׁ֥י יְשׁוֹבֵ֑ב יַֽנְחֵ֥נִי בְמַעְגְּלֵי־צֶ֝֗דֶק לְמַ֣עַן שְׁמֽוֹ׃",
+        "4": "גַּ֤ם כִּֽי־אֵלֵ֨ךְ בְּגֵ֪יא צַלְמָ֡וֶת לֹא־אִ֘ירָ֤א רָ֗ע כִּי־אַתָּ֥ה עִמָּדִ֑י שִׁבְטְךָ֥ וּ֝מִשְׁעַנְתֶּ֗ךָ הֵ֣מָּה יְנַֽחֲמֻֽנִי׃",
+        "5": "תַּעֲרֹ֬ךְ לְפָנַ֨י שֻׁלְחָ֗ן נֶ֥גֶד צֹרְרָ֑י דִּשַּׁ֖נְתָּ בַשֶּׁ֥מֶן רֹ֝אשִׁ֗י כּוֹסִ֥י רְוָיָֽה׃",
+        "6": "אַ֤ךְ ט֤וֹב וָחֶ֣סֶד יִ֭רְדְּפוּנִי כָּל־יְמֵ֣י חַיָּ֑י וְשַׁבְתִּ֥י בְּבֵית־יְ֝הוָ֗ה לְאֹ֣רֶךְ יָמִֽים׃"
+      },
+      "tokens": {
+        "1": [
+          {
+            "s": "מִזְמ֥וֹר",
+            "l": "4210",
+            "id": "H4210",
+            "m": "HNcmsa",
+            "r": null
+          },
+          {
+            "s": "לְדָוִ֑ד",
+            "l": "l/1732",
+            "id": "H1732",
+            "m": "HR/Np",
+            "r": null
+          },
+          {
+            "s": "יְהוָ֥ה",
+            "l": "3068",
+            "id": "H3068",
+            "m": "HNp",
+            "r": null
+          },
+          {
+            "s": "רֹ֝עִ֗י",
+            "l": "7462 b",
+            "id": "H7462",
+            "m": "HVqrmsc/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "לֹ֣א",
+            "l": "3808",
+            "id": "H3808",
+            "m": "HTn",
+            "r": null
+          },
+          {
+            "s": "אֶחְסָֽר",
+            "l": "2637",
+            "id": "H2637",
+            "m": "HVqi1cs",
+            "r": null
+          }
+        ],
+        "2": [
+          {
+            "s": "בִּנְא֣וֹת",
+            "l": "b/4999",
+            "id": "H4999",
+            "m": "HR/Ncfpc",
+            "r": null
+          },
+          {
+            "s": "דֶּ֭שֶׁא",
+            "l": "1877",
+            "id": "H1877",
+            "m": "HNcmsa",
+            "r": null
+          },
+          {
+            "s": "יַרְבִּיצֵ֑נִי",
+            "l": "7257",
+            "id": "H7257",
+            "m": "HVhi3ms/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "עַל",
+            "l": "5921 a",
+            "id": "H5921",
+            "m": "HR",
+            "r": null
+          },
+          {
+            "s": "מֵ֖י",
+            "l": "4325",
+            "id": "H4325",
+            "m": "HNcmpc",
+            "r": null
+          },
+          {
+            "s": "מְנֻח֣וֹת",
+            "l": "4496",
+            "id": "H4496",
+            "m": "HNcbpa",
+            "r": null
+          },
+          {
+            "s": "יְנַהֲלֵֽנִי",
+            "l": "5095",
+            "id": "H5095",
+            "m": "HVpi3ms/Sp1cs",
+            "r": null
+          }
+        ],
+        "3": [
+          {
+            "s": "נַפְשִׁ֥י",
+            "l": "5315",
+            "id": "H5315",
+            "m": "HNcbsc/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "יְשׁוֹבֵ֑ב",
+            "l": "7725",
+            "id": "H7725",
+            "m": "HVoi3ms",
+            "r": null
+          },
+          {
+            "s": "יַֽנְחֵ֥נִי",
+            "l": "5148",
+            "id": "H5148",
+            "m": "HVhi3ms/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "בְמַעְגְּלֵי",
+            "l": "b/4570",
+            "id": "H4570",
+            "m": "HR/Ncmpc",
+            "r": null
+          },
+          {
+            "s": "צֶ֝֗דֶק",
+            "l": "6664",
+            "id": "H6664",
+            "m": "HNcmsa",
+            "r": null
+          },
+          {
+            "s": "לְמַ֣עַן",
+            "l": "4616",
+            "id": "H4616",
+            "m": "HR",
+            "r": null
+          },
+          {
+            "s": "שְׁמֽוֹ",
+            "l": "8034",
+            "id": "H8034",
+            "m": "HNcmsc/Sp3ms",
+            "r": null
+          }
+        ],
+        "4": [
+          {
+            "s": "גַּ֤ם",
+            "l": "1571",
+            "id": "H1571",
+            "m": "HTa",
+            "r": null
+          },
+          {
+            "s": "כִּֽי",
+            "l": "3588 a",
+            "id": "H3588",
+            "m": "HC",
+            "r": null
+          },
+          {
+            "s": "אֵלֵ֨ךְ",
+            "l": "3212",
+            "id": "H3212",
+            "m": "HVqi1cs",
+            "r": null
+          },
+          {
+            "s": "בְּגֵ֪יא",
+            "l": "b/1516",
+            "id": "H1516",
+            "m": "HR/Ncbsc",
+            "r": null
+          },
+          {
+            "s": "צַלְמָ֡וֶת",
+            "l": "6757",
+            "id": "H6757",
+            "m": "HNcmsa",
+            "r": null
+          },
+          {
+            "s": "לֹא",
+            "l": "3808",
+            "id": "H3808",
+            "m": "HTn",
+            "r": null
+          },
+          {
+            "s": "אִ֘ירָ֤א",
+            "l": "3372",
+            "id": "H3372",
+            "m": "HVqi1cs",
+            "r": null
+          },
+          {
+            "s": "רָ֗ע",
+            "l": "7451 b",
+            "id": "H7451",
+            "m": "HAamsa",
+            "r": null
+          },
+          {
+            "s": "כִּי",
+            "l": "3588 a",
+            "id": "H3588",
+            "m": "HC",
+            "r": null
+          },
+          {
+            "s": "אַתָּ֥ה",
+            "l": "859 a",
+            "id": "H859",
+            "m": "HPp2ms",
+            "r": null
+          },
+          {
+            "s": "עִמָּדִ֑י",
+            "l": "5978",
+            "id": "H5978",
+            "m": "HR/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "שִׁבְטְךָ֥",
+            "l": "7626",
+            "id": "H7626",
+            "m": "HNcmsc/Sp2ms",
+            "r": null
+          },
+          {
+            "s": "וּ֝מִשְׁעַנְתֶּ֗ךָ",
+            "l": "c/4938 b",
+            "id": "H4938",
+            "m": "HC/Ncfsc/Sp2ms",
+            "r": null
+          },
+          {
+            "s": "הֵ֣מָּה",
+            "l": "1992",
+            "id": "H1992",
+            "m": "HPp3mp",
+            "r": null
+          },
+          {
+            "s": "יְנַֽחֲמֻֽנִי",
+            "l": "5162",
+            "id": "H5162",
+            "m": "HVpi3mp/Sp1cs",
+            "r": null
+          }
+        ],
+        "5": [
+          {
+            "s": "תַּעֲרֹ֬ךְ",
+            "l": "6186 a",
+            "id": "H6186",
+            "m": "HVqi2ms",
+            "r": null
+          },
+          {
+            "s": "לְפָנַ֨י",
+            "l": "l/6440",
+            "id": "H6440",
+            "m": "HR/Ncbpc/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "שֻׁלְחָ֗ן",
+            "l": "7979",
+            "id": "H7979",
+            "m": "HNcmsa",
+            "r": null
+          },
+          {
+            "s": "נֶ֥גֶד",
+            "l": "5048",
+            "id": "H5048",
+            "m": "HR",
+            "r": null
+          },
+          {
+            "s": "צֹרְרָ֑י",
+            "l": "6887 d",
+            "id": "H6887",
+            "m": "HVqrmpc/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "דִּשַּׁ֖נְתָּ",
+            "l": "1878",
+            "id": "H1878",
+            "m": "HVpp2ms",
+            "r": null
+          },
+          {
+            "s": "בַשֶּׁ֥מֶן",
+            "l": "b/8081",
+            "id": "H8081",
+            "m": "HRd/Ncmsa",
+            "r": null
+          },
+          {
+            "s": "רֹ֝אשִׁ֗י",
+            "l": "7218 a",
+            "id": "H7218",
+            "m": "HNcmsc/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "כּוֹסִ֥י",
+            "l": "3563 a",
+            "id": "H3563",
+            "m": "HNcfsc/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "רְוָיָֽה",
+            "l": "7310",
+            "id": "H7310",
+            "m": "HNcfsa",
+            "r": null
+          }
+        ],
+        "6": [
+          {
+            "s": "אַ֤ךְ",
+            "l": "389",
+            "id": "H389",
+            "m": "HTa",
+            "r": null
+          },
+          {
+            "s": "ט֤וֹב",
+            "l": "2896 b",
+            "id": "H2896",
+            "m": "HAamsa",
+            "r": null
+          },
+          {
+            "s": "וָחֶ֣סֶד",
+            "l": "c/2617 a",
+            "id": "H2617",
+            "m": "HC/Ncmsa",
+            "r": null
+          },
+          {
+            "s": "יִ֭רְדְּפוּנִי",
+            "l": "7291",
+            "id": "H7291",
+            "m": "HVpi3mp/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "כָּל",
+            "l": "3605",
+            "id": "H3605",
+            "m": "HNcmsc",
+            "r": null
+          },
+          {
+            "s": "יְמֵ֣י",
+            "l": "3117",
+            "id": "H3117",
+            "m": "HNcmpc",
+            "r": null
+          },
+          {
+            "s": "חַיָּ֑י",
+            "l": "2416 e",
+            "id": "H2416",
+            "m": "HNcmpc/Sp1cs",
+            "r": null
+          },
+          {
+            "s": "וְשַׁבְתִּ֥י",
+            "l": "c/3427",
+            "id": "H3427",
+            "m": "HC/Vqq1cs",
+            "r": null
+          },
+          {
+            "s": "בְּבֵית",
+            "l": "b/1004 b",
+            "id": "H1004",
+            "m": "HR/Ncmsc",
+            "r": null
+          },
+          {
+            "s": "יְ֝הוָ֗ה",
+            "l": "3068",
+            "id": "H3068",
+            "m": "HNp",
+            "r": null
+          },
+          {
+            "s": "לְאֹ֣רֶךְ",
+            "l": "l/753",
+            "id": "H753",
+            "m": "HR/Ncmsc",
+            "r": null
+          },
+          {
+            "s": "יָמִֽים",
+            "l": "3117",
+            "id": "H3117",
+            "m": "HNcmpa",
+            "r": null
+          }
+        ]
+      },
+      "blind_packet_preview": "SOURCE MANUSCRIPT STREAM: Biblical Hebrew (Anonymized Passage — book/chapter citations & English glosses stripped)\n[V1] ROOT: מִזְמ֥וֹר לְדָוִ֑ד יְהוָ֥ה רֹ֝עִ֗י לֹ֣א אֶחְסָֽר׃\n  PARSE: מִזְמ֥וֹר(lem=4210, H4210, m=HNcmsa) | לְדָוִ֑ד(lem=l/1732, H1732, m=HR/Np) | יְהוָ֥ה(lem=3068, H3068, m=HNp) | רֹ֝עִ֗י(lem=7462 b, H7462, m=HVqrmsc/Sp1cs) | לֹ֣א(lem=3808, H3808, m=HTn) | אֶחְסָֽר(lem=2637, H2637, m=HVqi1cs)\n[V2] ROOT: בִּנְא֣וֹת דֶּ֭שֶׁא יַרְבִּיצֵ֑נִי עַל־מֵ֖י מְנֻח֣וֹת יְנַהֲלֵֽנִי׃\n  PARSE: בִּנְא֣וֹת(lem=b/4999, H4999, m=HR/Ncfpc) | דֶּ֭שֶׁא(lem=1877, H1877, m=HNcmsa) | יַרְבִּיצֵ֑נִי(lem=7257, H7257, m=HVhi3ms/Sp1cs) | עַל(lem=5921 a, H5921, m=HR) | מֵ֖י(lem=4325, H4325, m=HNcmpc) | מְנֻח֣וֹת(lem=4496, H4496, m=HNcbpa) | יְנַהֲלֵֽנִי(lem=5095, H5095, m=HVpi3ms/Sp1cs)\n[V3] ROOT: נַפְשִׁ֥י יְשׁוֹבֵ֑ב יַֽנְחֵ֥נִי בְמַעְגְּלֵי־צֶ֝֗דֶק לְמַ֣עַן שְׁמֽוֹ׃\n  PARSE: נַפְשִׁ֥י(lem=5315, H5315, m=HNcbsc/Sp1cs) | יְשׁוֹבֵ֑ב(lem=7725, H7725, m=HVoi3ms) | יַֽנְחֵ֥נִי(lem=5148, H5148, m=HVhi3ms/Sp1cs) | בְמַעְגְּלֵי(lem=b/4570, H4570, m=HR/Ncmpc) | צֶ֝֗דֶק(lem=6664, H6664, m=HNcmsa) | לְמַ֣עַן(lem=4616, H4616, m=HR) | שְׁמֽוֹ(lem=8034, H8034, m=HNcmsc/Sp3ms)\n[V4] ROOT: גַּ֤ם כִּֽי־אֵלֵ֨ךְ בְּגֵ֪יא צַלְמָ֡וֶת לֹא־אִ֘ירָ֤א רָ֗ע כִּי־אַתָּ֥ה עִמָּדִ֑י שִׁבְטְךָ֥ וּ֝מִשְׁעַנְתֶּ֗ךָ הֵ֣מָּה יְנַֽחֲמֻֽנִי׃\n  PARSE: גַּ֤ם(lem=1571, H1571, m=HTa) | כִּֽי(lem=3588 a, H3588, m=HC) | אֵלֵ֨ךְ(lem=3212, H3212, m=HVqi1cs) | בְּגֵ֪יא(lem=b/1516, H1516, m=HR/Ncbsc) | צַלְמָ֡וֶת(lem=6757, H6757, m=HNcmsa) | לֹא(lem=3808, H3808, m=HTn) | אִ֘ירָ֤א(lem=3372, H3372, m=HVqi1cs) | רָ֗ע(lem=7451 b, H7451, m=HAamsa) | כִּי(lem=3588 a, H3588, m=HC) | אַתָּ֥ה(lem=859 a, H859, m=HPp2ms) | ...\n[V5] ROOT: תַּעֲרֹ֬ךְ לְפָנַ֨י שֻׁלְחָ֗ן נֶ֥גֶד צֹרְרָ֑י דִּשַּׁ֖נְתָּ בַשֶּׁ֥מֶן רֹ֝אשִׁ֗י כּוֹסִ֥י רְוָיָֽה׃\n  PARSE: תַּעֲרֹ֬ךְ(lem=6186 a, H6186, m=HVqi2ms) | לְפָנַ֨י(lem=l/6440, H6440, m=HR/Ncbpc/Sp1cs) | שֻׁלְחָ֗ן(lem=7979, H7979, m=HNcmsa) | נֶ֥גֶד(lem=5048, H5048, m=HR) | צֹרְרָ֑י(lem=6887 d, H6887, m=HVqrmpc/Sp1cs) | דִּשַּׁ֖נְתָּ(lem=1878, H1878, m=HVpp2ms) | בַשֶּׁ֥מֶן(lem=b/8081, H8081, m=HRd/Ncmsa) | רֹ֝אשִׁ֗י(lem=7218 a, H7218, m=HNcmsc/Sp1cs) | כּוֹסִ֥י(lem=3563 a, H3563, m=HNcfsc/Sp1cs) | רְוָיָֽה(lem=7310, H7310, m=HNcfsa)\n[V6] ROOT: אַ֤ךְ ט֤וֹב וָחֶ֣סֶד יִ֭רְדְּפוּנִי כָּל־יְמֵ֣י חַיָּ֑י וְשַׁבְתִּ֥י בְּבֵית־יְ֝הוָ֗ה לְאֹ֣רֶךְ יָמִֽים׃\n  PARSE: אַ֤ךְ(lem=389, H389, m=HTa) | ט֤וֹב(lem=2896 b, H2896, m=HAamsa) | וָחֶ֣סֶד(lem=c/2617 a, H2617, m=HC/Ncmsa) | יִ֭רְדְּפוּנִי(lem=7291, H7291, m=HVpi3mp/Sp1cs) | כָּל(lem=3605, H3605, m=HNcmsc) | יְמֵ֣י(lem=3117, H3117, m=HNcmpc) | חַיָּ֑י(lem=2416 e, H2416, m=HNcmpc/Sp1cs) | וְשַׁבְתִּ֥י(lem=c/3427, H3427, m=HC/Vqq1cs) | בְּבֵית(lem=b/1004 b, H1004, m=HR/Ncmsc) | יְ֝הוָ֗ה(lem=3068, H3068, m=HNp) | ...",
+      "flavors": {
+        "anchor-literal": {
+          "verses": {
+            "1": "A psalm of David. Yahweh is my shepherd; I shall not lack.",
+            "2": "In pastures of tender grass He makes me lie down; beside waters of resting places He leads me.",
+            "3": "My soul He restores; He guides me in tracks of righteousness for the sake of His name.",
+            "4": "Even when I walk in the valley of the shadow of death, I will fear no evil, because You are with me; Your rod and Your staff, they comfort me.",
+            "5": "You arrange before me a table in the presence of my adversaries; You have made my head fat with oil; my cup is saturation.",
+            "6": "Surely goodness and steadfast covenant love will pursue me all the days of my life, and I shall dwell in the house of Yahweh for length of days."
+          },
+          "scores": {
+            "1": 2.516,
+            "2": 2.542,
+            "3": 2.596,
+            "4": 2.576,
+            "5": 2.35,
+            "6": 2.601
+          }
+        },
+        "catholic-literary": {
+          "verses": {
+            "1": "A psalm of David. The LORD is my shepherd; I shall lack nothing.",
+            "2": "In pastures of tender grass he causes me to repose; beside waters of quiet rest he gently guides me.",
+            "3": "He revives my soul; he leads me along pathways of righteousness for the sake of his name.",
+            "4": "Even when I walk through a valley of deepest shadow, I fear no harm, for you are with me; your rod and your staff—they console me.",
+            "5": "You set a table before me in the sight of my adversaries; you have richly anointed my head with oil; my cup brims over.",
+            "6": "Surely goodness and steadfast mercy shall pursue me all the days of my life, and I shall abide in the house of the LORD through length of days."
+          },
+          "scores": {
+            "1": 1.824,
+            "2": 2.456,
+            "3": 2.411,
+            "4": 2.44,
+            "5": 2.486,
+            "6": 2.488
+          }
+        },
+        "clear-modern": {
+          "verses": {
+            "1": "A song of David. The LORD is my shepherd; I lack nothing I need.",
+            "2": "He lets me rest in lush green meadows and guides me beside peaceful streams.",
+            "3": "He renews my inner strength and leads me along the right paths to honor his name.",
+            "4": "Even when I walk through a valley of deepest darkness, I will fear no harm, because you are right beside me. Your shepherd's club and staff give me comfort.",
+            "5": "You set a banquet table before me right in front of my enemies. You honor me by pouring rich oil on my head, and my cup brims over.",
+            "6": "Surely goodness and unfailing love will pursue me every day of my life, and I will live in the LORD's house for endless days."
+          },
+          "scores": {
+            "1": 2.435,
+            "2": 2.547,
+            "3": 2.579,
+            "4": 2.551,
+            "5": 2.562,
+            "6": 2.5
+          }
+        },
+        "messianic-hebraic": {
+          "verses": {
+            "1": "A psalm of David. ADONAI is my shepherd; I will lack nothing.",
+            "2": "He settles me down in pastures of fresh green grass; he guides me beside restful waters.",
+            "3": "He revives my vitality; he leads me along paths of righteousness for the sake of his name.",
+            "4": "Even when I walk through a ravine of death's shadow, I will fear no harm, because you are with me; your shepherd's club and your staff—they reassure me.",
+            "5": "You set a table before me in full view of my adversaries; you generously anoint my head with oil; my cup brims with abundance.",
+            "6": "Surely goodness and covenant love will pursue me all the days of my life, and I will dwell in the house of ADONAI for long days to come."
+          },
+          "scores": {
+            "1": 2.369,
+            "2": 2.205,
+            "3": 2.363,
+            "4": 2.33,
+            "5": 2.395,
+            "6": 2.452
+          }
+        },
+        "patristic-byzantine": {
+          "verses": {
+            "1": "A Psalm of David. The LORD shepherds me; I shall lack nothing.",
+            "2": "In pastures of tender grass He makes me lie down; beside waters of repose He gently guides me.",
+            "3": "He restores my soul; He leads me along paths of righteousness for the sake of His name.",
+            "4": "Even though I walk through a valley of deep shadow and death, I will fear no harm, for You are with me; Your rod and Your staff—they themselves bring me comfort.",
+            "5": "You prepare a table before me in the sight of those who afflict me; You richly anoint my head with oil; my cup is brimming full.",
+            "6": "Truly, goodness and steadfast mercy shall pursue me all the days of my life, and my dwelling shall be in the house of the LORD for length of days."
+          },
+          "scores": {
+            "1": 1.928,
+            "2": 2.268,
+            "3": 1.706,
+            "4": 2.093,
+            "5": 2.181,
+            "6": 2.233
+          }
+        },
+        "plain-global": {
+          "verses": {
+            "1": "A song of David. The LORD is my shepherd. I have everything I need.",
+            "2": "He lets me rest in fields of fresh green grass. He leads me beside quiet, peaceful water.",
+            "3": "He brings my strength back to life. He guides me on the right paths to bring honor to his name.",
+            "4": "Even when I walk through a valley as dark as death, I will not fear any harm, because you are with me. Your shepherd's club and walking stick comfort me.",
+            "5": "You prepare a meal for me right in front of my enemies. You welcome me by pouring olive oil on my head. My cup is completely full and spilling over.",
+            "6": "Truly, your goodness and faithful love will follow me every day of my life. And I will live in the LORD's house forever."
+          },
+          "scores": {
+            "1": 2.593,
+            "2": 2.627,
+            "3": 2.555,
+            "4": 2.567,
+            "5": 2.579,
+            "6": 2.465
+          }
+        }
+      }
+    }
+  ],
+  "full_downloads": {
+    "txt": "./downloads/AIBM_en.txt",
+    "usfm": "./downloads/AIBM_en.usfm",
+    "json": "./downloads/AIBM_en.json",
+    "compact_json": "./downloads/AIBM_en.compact.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  // Static-assets Cloudflare Worker serving https://aib.jippylong12.xyz/
+  "name": "jippylong12-aib",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "aib.jippylong12.xyz/*",
+      "zone_id": "875fe6840a261507e1213fe0d8d162f6"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  }
+}

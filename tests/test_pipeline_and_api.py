@@ -25,6 +25,7 @@ from openbible.esv_live import build_esv_passage_query, parse_esv_numbered_passa
 from openbible.ingest import apply_schema_migrations, import_private_reference
 from openbible.pipeline import (
     ALL_ARENA_MODELS,
+    apply_tradition_brackets,
     compute_run_costs,
     fetch_blind_chapter_packet,
     translate_book,
@@ -32,6 +33,7 @@ from openbible.pipeline import (
 )
 from openbible.seed_samples import seed_philemon_samples
 from openbible.server import _load_dotenv_nonempty, _upsert_dotenv_key, app
+from openbible.site_builder import build_public_site_data
 from openbible.versification import _strip_anchored_phrase, apply_and_catalog_versification
 
 
@@ -463,6 +465,48 @@ class OpenBibleVerificationTests(unittest.TestCase):
 
         arena_html = self.client.get("/arena").text
         self.assertIn("Compare ${shownModels.length} Models", arena_html)
+
+    def test_gospel_pericope_overlays_and_tradition_brackets(self) -> None:
+        mrk_verses, mrk_pkt = fetch_blind_chapter_packet(resolve_book("MRK"), 16, "SRGNT")
+        self.assertEqual(len(mrk_verses), 20)
+        self.assertIn("[V9]", mrk_pkt)
+        self.assertIn("[V20]", mrk_pkt)
+        self.assertNotIn("Mark", mrk_pkt)
+
+        jhn8_verses, jhn8_pkt = fetch_blind_chapter_packet(resolve_book("JHN"), 8, "SRGNT")
+        self.assertEqual(len(jhn8_verses), 59)
+        self.assertIn("[V1]", jhn8_pkt)
+        self.assertIn("[V10]", jhn8_pkt)
+        self.assertNotIn("John", jhn8_pkt)
+
+        mat16_verses, _ = fetch_blind_chapter_packet(resolve_book("MAT"), 16, "SRGNT")
+        self.assertEqual(len(mat16_verses), 28)
+        v2_txt = next(r["raw_text"] for r in mat16_verses if r["verse"] == 2)
+        self.assertIn("Εὐδία", v2_txt)
+
+        sample = {8: "They were afraid.", 9: "Now after he rose early...", 15: "Go into all the world.", 20: "...accompanying signs."}
+        aibm = apply_tradition_brackets("MRK", 16, "clear-modern", sample)
+        self.assertEqual(aibm[8], "They were afraid.")
+        self.assertTrue(aibm[9].startswith("[[Now"))
+        self.assertEqual(aibm[15], "Go into all the world.")
+        self.assertTrue(aibm[20].endswith("signs.]]"))
+
+        aibc = apply_tradition_brackets("MRK", 16, "catholic-literary", sample)
+        self.assertFalse(aibc[9].startswith("[["))
+        self.assertFalse(aibc[20].endswith("]]"))
+
+    def test_public_site_builder_exports_cc0_bundle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            pub = Path(tmpdir) / "public"
+            summary = build_public_site_data(output_public_dir=pub)
+            self.assertGreaterEqual(summary["aibm_verses"], 190)
+            self.assertTrue((pub / "data" / "site-bundle.json").exists())
+            self.assertTrue((pub / "downloads" / "AIBM_en.txt").exists())
+            self.assertTrue((pub / "downloads" / "AIBM_en.usfm").exists())
+            self.assertTrue((pub / "downloads" / "AIBM_en.json").exists())
+            txt = (pub / "downloads" / "AIBM_en.txt").read_text(encoding="utf-8")
+            self.assertIn("CC0 1.0 Universal", txt)
+            self.assertNotIn("Crossway", txt)
 
     def test_esv_live_query_and_parser_quarantine(self) -> None:
         phm = resolve_book("PHM")

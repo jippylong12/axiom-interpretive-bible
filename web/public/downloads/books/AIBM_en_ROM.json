@@ -1,0 +1,85 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 45,
+      "chapter": 8,
+      "verse": 28,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "And we know that for those who love God, God works everything together for good—for those who are called according to his purpose.",
+      "creed_score": "2.243",
+      "book": "ROM",
+      "book_name": "Romans"
+    },
+    {
+      "book_number": 45,
+      "chapter": 8,
+      "verse": 29,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "For those God knew beforehand, he also decided beforehand would be shaped to match the likeness of his Son, so that his Son would be the firstborn among many brothers and sisters.",
+      "creed_score": "2.353",
+      "book": "ROM",
+      "book_name": "Romans"
+    },
+    {
+      "book_number": 45,
+      "chapter": 8,
+      "verse": 30,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "And those he decided on beforehand, he also called; those he called, he also made right with himself; and those he made right with himself, he also brought into his glory.",
+      "creed_score": "2.225",
+      "book": "ROM",
+      "book_name": "Romans"
+    },
+    {
+      "book_number": 45,
+      "chapter": 8,
+      "verse": 31,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "What then should we say in response to all this? If God is for us, who can stand against us?",
+      "creed_score": "2.588",
+      "book": "ROM",
+      "book_name": "Romans"
+    },
+    {
+      "book_number": 45,
+      "chapter": 8,
+      "verse": 32,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Since God did not hold back even his own Son, but handed him over for us all, how could he not also freely give us everything else along with him?",
+      "creed_score": "2.555",
+      "book": "ROM",
+      "book_name": "Romans"
+    }
+  ]
+}

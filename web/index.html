@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("aib-color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>Axiom Interpretive Bible (AIB) — Open-Source Modern Scripture</title>
+  <meta name="description" content="The Word of God translated freshly from ancient Greek and Hebrew manuscripts through explicit, open-source interpretive axioms—dedicated to the worldwide Public Domain (CC0 1.0)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Axiom Interpretive Bible (AIB)" />
+  <meta property="og:description" content="Modern English Scripture without licensing walls. Translated from blind Greek &amp; Hebrew root manuscripts under CC0 1.0." />
+  <meta property="og:url" content="https://aib.jippylong12.xyz/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <!-- Quiet Editorial Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="./?page=home" class="brand-home" data-nav-page="home">
+        <svg class="hex-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <polygon points="14,2 25,8.2 25,19.8 14,26 3,19.8 3,8.2" stroke="currentColor" stroke-width="1.75" />
+          <line x1="14" y1="2" x2="14" y2="26" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.45" />
+          <line x1="3" y1="8.2" x2="25" y2="19.8" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.45" />
+          <line x1="25" y1="8.2" x2="3" y2="19.8" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.45" />
+        </svg>
+        <span class="brand-wordmark">Axiom Interpretive Bible</span>
+      </a>
+
+      <nav class="editorial-nav" aria-label="Primary navigation">
+        <a href="./?page=home" class="nav-link" data-nav-page="home" aria-current="page">Axioms &amp; Word</a>
+        <a href="./?page=read" class="nav-link" data-nav-page="read">Read</a>
+        <a href="./?page=methodology" class="nav-link" data-nav-page="methodology">Methodology</a>
+        <a href="./?page=home#download" class="nav-link" id="nav-download-jump">Download</a>
+      </nav>
+
+      <div class="masthead-tools">
+        <button type="button" class="tool-btn" id="motion-toggle-btn" title="Pause 3D Hexagon &amp; verse motion" aria-label="Pause 3D Hexagon and verse motion">
+          <svg id="motion-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="0.8"/><rect x="13.5" y="5" width="3.5" height="14" rx="0.8"/></svg>
+          <svg id="motion-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden><polygon points="7 5 19 12 7 19 7 5"/></svg>
+        </button>
+
+        <button type="button" class="tool-btn" id="theme-toggle-btn" title="Switch Light or Dark paper theme" aria-label="Switch Light or Dark paper theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+
+        <a href="https://github.com/jippylong12/axiom-interpretive-bible" target="_blank" rel="noopener" class="tool-btn" title="Open-Source Repository on GitHub" aria-label="Open GitHub Repository">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56v-2.01c-3.2.7-3.87-1.39-3.87-1.39-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       PAGE 1: EDITORIAL HOME — LIVING VERSE, 3D HEXAGON PRISM & DOWNLOADS
+       ===================================================================== -->
+  <main id="page-home" class="home-page">
+    <!-- Scroll-Choreographed 3D Three.js Hexagon Layer (Spins & Whooshes Across Acts I & II) -->
+    <div class="hexagon-scroll-track">
+      <div class="sticky-prism-viewport" id="sticky-prism-viewport">
+        <div class="prism-carrier" id="prism-carrier">
+          <div id="three-hexagon-mount" class="three-hexagon-mount" aria-label="Interactive 3D Six-Sided Axiom Hexagon — drag or click any face to rotate"></div>
+          <p class="prism-caption" id="prism-caption">
+            Drag to spin · Click any of the 6 sides to refract the verse
+          </p>
+        </div>
+      </div>
+
+      <!-- ACT I: ABOVE THE FOLD — Common Verses Transforming + Immediate Download CTA + 3D Hexagon -->
+      <section class="home-act act-hero" id="act-hero">
+        <div class="act-column act-column-left">
+          <p class="kicker">Public Domain Scripture · CC0 1.0 Universal</p>
+          <h1 class="editorial-display">The Word of God, free to read, quote, and build upon.</h1>
+
+          <!-- Animated Beloved Passages Transforming Through the Active Axiom Facet -->
+          <div class="living-verse-stage" aria-live="polite">
+            <div class="verse-selector-bar" id="hero-verse-tabs" role="group" aria-label="Beloved Scripture passages"></div>
+
+            <p class="original-whisper" id="hero-original-line" lang="grc"></p>
+
+            <blockquote class="hero-blockquote" id="hero-english-quote"></blockquote>
+
+            <div class="verse-attribution-row">
+              <span class="verse-ref-label" id="hero-verse-ref">John 1:1–5</span>
+              <span class="axiom-lens-tag" id="hero-axiom-tag">Facet I · Axiom Modern (AIBM)</span>
+            </div>
+          </div>
+
+          <!-- 6 Minimal Roman-Numeral Hexagon Side Buttons -->
+          <div class="facet-bar" id="hero-facet-bar" role="group" aria-label="Six sides of the Axiom Hexagon"></div>
+
+          <!-- Primary Call-to-Action: Grab & Read Immediately -->
+          <div class="hero-cta-row">
+            <a href="./downloads/AIBM_en.txt" download class="btn-editorial solid">
+              Download Plain Text (.txt)
+            </a>
+            <a href="./downloads/AIBM_en.compact.json" download class="btn-editorial outline">
+              Download JSON (.json)
+            </a>
+            <a href="./?page=read" class="btn-editorial quiet" data-nav-page="read">
+              Read Online →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT II: SCROLL CHOREOGRAPHY — Hexagon Whooshes Left While Explaining Why Axioms Matter -->
+      <section class="home-act act-philosophy" id="act-philosophy">
+        <div class="act-column act-column-right">
+          <p class="kicker">Why Six Sides of One Hexagon</p>
+          <h2 class="section-heading">Every translation interprets. Honest translations declare their axioms.</h2>
+          <p class="editorial-prose">
+            For centuries, readers wanting a clear, contemporary English Bible have faced an unspoken trade-off:
+            read seventeenth-century English in the public domain, or accept commercial licenses that cap how many verses
+            a church, publication, audio recording, or software tool may quote and distribute.
+          </p>
+          <p class="editorial-prose">
+            At the same time, no translation moves from ancient Koine Greek or Biblical Hebrew into modern speech without
+            hundreds of interpretive commitments—whether to preserve formal Greek prepositions, follow natural modern English cadence,
+            honor the Byzantine liturgical text, or retain Hebrew covenant terms.
+          </p>
+          <p class="editorial-prose">
+            <strong>Axiom Interpretive Bible (AIB)</strong> turns those hidden assumptions into explicit, inspectable charters—six facets
+            around a single manuscript core. Our active full-canon release focuses on <strong>Side I: Axiom Modern (<code>AIBM</code>)</strong>,
+            crafted for clear, dignified modern reading, while preserving all six benchmarked charters in the open repository so any community
+            or language can build freely.
+          </p>
+
+          <div class="six-facets-ledger" id="six-facets-ledger"></div>
+
+          <div style="margin-top: 24px;">
+            <a href="./?page=methodology" class="btn-editorial outline" data-nav-page="methodology">
+              Inspect Full Pipeline &amp; Figures →
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ACT III: CLEAN DOWNLOAD & DEVELOPER JSON INTEGRATION -->
+    <section class="download-sanctuary" id="download">
+      <div class="sanctuary-inner">
+        <div class="sanctuary-header">
+          <div>
+            <p class="kicker">No Royalties · No Attribution Walls · CC0 1.0</p>
+            <h2 class="section-heading">Grab the readable text—or drop the JSON straight into code.</h2>
+            <p class="editorial-prose" style="max-inline-size: 66ch;">
+              Every verse is dedicated to the worldwide Public Domain. Download human-readable text for study and printing,
+              USFM 3.0 for Bible typesetting tools, or clean structured JSON ready to parse in three lines of code.
+            </p>
+          </div>
+          <div class="format-strip">
+            <a href="./downloads/AIBM_en.txt" download class="btn-editorial solid">↓ Full Text (.txt)</a>
+            <a href="./downloads/AIBM_en.compact.json" download class="btn-editorial outline">↓ Compact JSON (.json)</a>
+            <a href="./downloads/AIBM_en.usfm" download class="btn-editorial outline">↓ USFM 3.0 (.usfm)</a>
+          </div>
+        </div>
+
+        <!-- Adjacent Text vs Developer JSON Integration Preview -->
+        <div class="dual-preview-grid">
+          <div class="preview-pane">
+            <div class="pane-topbar">
+              <span class="pane-title">Human-Readable Text (<code>AIBM_en.txt</code>)</span>
+              <a href="./downloads/AIBM_en.txt" download class="pane-action">Download .txt</a>
+            </div>
+            <pre class="code-sheet" id="preview-txt-sheet"></pre>
+          </div>
+
+          <div class="preview-pane">
+            <div class="pane-topbar">
+              <span class="pane-title">Adjacent Parser JSON (<code>AIBM_en.compact.json</code>)</span>
+              <button type="button" class="pane-action" id="copy-json-btn">Copy JSON</button>
+            </div>
+            <pre class="code-sheet" id="preview-json-sheet"></pre>
+          </div>
+        </div>
+
+        <!-- Clean Per-Book Table -->
+        <div class="books-catalogue-wrap">
+          <h3 id="catalogue-heading" class="sub-heading">Available Books in Axiom Modern (<code>AIBM</code>)</h3>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="catalogue-heading">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th scope="col">Book</th>
+                  <th scope="col" class="num">Chapters</th>
+                  <th scope="col" class="num">Verses</th>
+                  <th scope="col">Edition Scope</th>
+                  <th scope="col" class="num">Direct Files</th>
+                </tr>
+              </thead>
+              <tbody id="home-books-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div class="colophon-inner">
+        <span>Axiom Interpretive Bible (AIB) · Dedicated to the Public Domain under CC0 1.0 Universal.</span>
+        <span>
+          <a href="./?page=methodology" data-nav-page="methodology">Methodology &amp; Cost Figures</a>
+          ·
+          <a href="https://github.com/jippylong12/axiom-interpretive-bible" target="_blank" rel="noopener">GitHub Repository</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       PAGE 2: SERENE BOOK-GRADE SCRIPTURE READER
+       ===================================================================== -->
+  <main id="page-read" class="reader-page" hidden>
+    <div class="reader-bar">
+      <div class="reader-bar-inner">
+        <div class="reader-selectors">
+          <label class="sr-only" for="reader-book-select">Book</label>
+          <select id="reader-book-select"></select>
+
+          <div class="chapter-stepper-group">
+            <button type="button" class="tool-btn" id="reader-prev-ch" title="Previous Chapter" aria-label="Previous Chapter">←</button>
+            <label class="sr-only" for="reader-ch-select">Chapter</label>
+            <select id="reader-ch-select"></select>
+            <button type="button" class="tool-btn" id="reader-next-ch" title="Next Chapter" aria-label="Next Chapter">→</button>
+          </div>
+        </div>
+
+        <div class="reader-options">
+          <button type="button" class="text-toggle-btn" id="reader-flowing-btn" aria-pressed="true">Paragraphs</button>
+          <button type="button" class="text-toggle-btn" id="reader-compare-btn" aria-pressed="false" hidden>Compare 6 Axioms</button>
+          <a id="reader-dl-link" href="./downloads/AIBM_en.txt" download class="text-toggle-btn" style="text-decoration:none;">↓ .txt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reader-paper">
+      <div id="reader-mount"></div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       PAGE 3: METHODOLOGY, ARCHITECTURAL FIGURES & EMPIRICAL COST CHARTS
+       ===================================================================== -->
+  <main id="page-methodology" class="methodology-page" hidden>
+    <article class="monograph">
+      <header class="monograph-header">
+        <p class="kicker">Open-Source Translation Engineering</p>
+        <h1 class="editorial-display">Methodology, Textual Apparatus &amp; Empirical Figures</h1>
+        <p class="monograph-lead">
+          How the Axiom Interpretive Bible translates directly from ancient Greek and Hebrew morphological corpora
+          without echoing copyrighted English Bibles—and why open modern Scripture can now be produced for pennies per chapter.
+        </p>
+      </header>
+
+      <!-- Section 1 + Figure 1: Blind Root-Text Pipeline -->
+      <section class="mono-section">
+        <h2>1. Blind Root-Manuscript Architecture</h2>
+        <p>
+          Large language models have read millions of web pages quoting copyrighted English Bibles. If an AI system is asked to
+          <em>"translate John 3:16 into modern English,"</em> memory recall inevitably bleeds into translation. To defeat memorization at the root,
+          the AIB pipeline never passes book names, chapter numbers, verse citations, or English interlinear glosses to the translation model.
+        </p>
+        <p>
+          Instead, our PostgreSQL corpus ingests open-licensed primary manuscripts—the <strong>Statistical Restoration Greek New Testament (<code>SRGNT</code>, CC BY 4.0)</strong>,
+          <strong>Clear Bible Macula Greek Treebank (<code>MACULA_GREEK</code>)</strong>, <strong>Robinson-Pierpont Byzantine Majority Text (<code>BYZ_RP</code>)</strong>,
+          and the <strong>Westminster Leningrad Codex with OpenScriptures MorphHB (<code>WLC</code>)</strong>—comprising <strong>580,647 word-level tokens</strong>.
+          Each chapter is anonymized into numbered <code>[V1]…[VN]</code> root packets containing only polytonic Greek or pointed Hebrew words paired with their lemma, Strong's number, morphology, and syntactic role.
+        </p>
+
+        <figure class="mono-figure" aria-labelledby="fig1-cap">
+          <div class="svg-frame" id="fig1-pipeline-svg">
+            <!-- Horizontal 5-stage schematic for >= 620px -->
+            <svg class="fig1-svg-wide" viewBox="0 0 880 214" role="img" aria-label="Five-stage pipeline schematic from Greek and Hebrew manuscripts through blind V-packet anonymization, Axiom Charter, Gemini 4 Carbon translation, to Decision 2 verification">
+              <defs>
+                <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <g class="fig-node">
+                <rect x="12" y="36" width="148" height="132" rx="4" />
+                <text x="86" y="68" text-anchor="middle" class="fig-step">01 · CORPORA</text>
+                <text x="86" y="95" text-anchor="middle" class="fig-title">Greek &amp; Hebrew</text>
+                <text x="86" y="118" text-anchor="middle" class="fig-sub">SRGNT · WLC · Byz</text>
+                <text x="86" y="140" text-anchor="middle" class="fig-sub">580,647 root tokens</text>
+              </g>
+              <line x1="160" y1="102" x2="188" y2="102" class="fig-arrow" marker-end="url(#arrow-head)" />
+
+              <g class="fig-node">
+                <rect x="192" y="36" width="148" height="132" rx="4" />
+                <text x="266" y="68" text-anchor="middle" class="fig-step">02 · BLIND GATE</text>
+                <text x="266" y="95" text-anchor="middle" class="fig-title">[V1]…[VN] Strip</text>
+                <text x="266" y="118" text-anchor="middle" class="fig-sub">0 book/ch citations</text>
+                <text x="266" y="140" text-anchor="middle" class="fig-sub">0 English glosses</text>
+              </g>
+              <line x1="340" y1="102" x2="368" y2="102" class="fig-arrow" marker-end="url(#arrow-head)" />
+
+              <g class="fig-node fig-node-accent">
+                <rect x="372" y="24" width="154" height="156" rx="4" />
+                <text x="449" y="58" text-anchor="middle" class="fig-step">03 · AXIOM HEXAGON</text>
+                <text x="449" y="88" text-anchor="middle" class="fig-title">Axiom Creed</text>
+                <text x="449" y="112" text-anchor="middle" class="fig-sub">Explicit syntax rules</text>
+                <text x="449" y="132" text-anchor="middle" class="fig-sub">&amp; lexical glossary</text>
+                <text x="449" y="156" text-anchor="middle" class="fig-code">Side I: AIBM</text>
+              </g>
+              <line x1="526" y1="102" x2="554" y2="102" class="fig-arrow" marker-end="url(#arrow-head)" />
+
+              <g class="fig-node">
+                <rect x="558" y="36" width="142" height="132" rx="4" />
+                <text x="629" y="68" text-anchor="middle" class="fig-step">04 · TRANSLATOR</text>
+                <text x="629" y="95" text-anchor="middle" class="fig-title">Gemini 4 Carbon</text>
+                <text x="629" y="118" text-anchor="middle" class="fig-sub">Medium thinking</text>
+                <text x="629" y="140" text-anchor="middle" class="fig-sub">Structured JSON</text>
+              </g>
+              <line x1="700" y1="102" x2="728" y2="102" class="fig-arrow" marker-end="url(#arrow-head)" />
+
+              <g class="fig-node">
+                <rect x="732" y="36" width="136" height="132" rx="4" />
+                <text x="800" y="68" text-anchor="middle" class="fig-step">05 · AUDIT &amp; CC0</text>
+                <text x="800" y="95" text-anchor="middle" class="fig-title">Decision 2 + QA</text>
+                <text x="800" y="118" text-anchor="middle" class="fig-sub">0–3 Creed rubric</text>
+                <text x="800" y="140" text-anchor="middle" class="fig-sub">TXT · JSON · USFM</text>
+              </g>
+            </svg>
+
+            <!-- Vertical 5-stage schematic for < 620px mobile screens -->
+            <svg class="fig1-svg-vertical" viewBox="0 0 320 490" role="img" aria-label="Vertical five-stage blind manuscript pipeline schematic">
+              <defs>
+                <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <g class="fig-node">
+                <rect x="16" y="10" width="288" height="72" rx="4" />
+                <text x="160" y="32" text-anchor="middle" class="fig-step">01 · OPEN CORPORA</text>
+                <text x="160" y="53" text-anchor="middle" class="fig-title">Greek &amp; Hebrew (580,647 tokens)</text>
+                <text x="160" y="71" text-anchor="middle" class="fig-sub">SRGNT · WLC · Macula · Byz RP</text>
+              </g>
+              <line x1="160" y1="82" x2="160" y2="104" class="fig-arrow" marker-end="url(#arrow-down)" />
+
+              <g class="fig-node">
+                <rect x="16" y="108" width="288" height="72" rx="4" />
+                <text x="160" y="130" text-anchor="middle" class="fig-step">02 · BLIND ANONYMIZER</text>
+                <text x="160" y="151" text-anchor="middle" class="fig-title">[V1]…[VN] Morphological Strip</text>
+                <text x="160" y="169" text-anchor="middle" class="fig-sub">0 book/chapter citations · 0 English glosses</text>
+              </g>
+              <line x1="160" y1="180" x2="160" y2="202" class="fig-arrow" marker-end="url(#arrow-down)" />
+
+              <g class="fig-node fig-node-accent">
+                <rect x="16" y="206" width="288" height="78" rx="4" />
+                <text x="160" y="228" text-anchor="middle" class="fig-step">03 · AXIOM HEXAGON</text>
+                <text x="160" y="250" text-anchor="middle" class="fig-title">Explicit Axiom Creed (Side I: AIBM)</text>
+                <text x="160" y="270" text-anchor="middle" class="fig-sub">Syntax rules &amp; enforced lexical glossary</text>
+              </g>
+              <line x1="160" y1="284" x2="160" y2="306" class="fig-arrow" marker-end="url(#arrow-down)" />
+
+              <g class="fig-node">
+                <rect x="16" y="310" width="288" height="72" rx="4" />
+                <text x="160" y="332" text-anchor="middle" class="fig-step">04 · FRONTIER TRANSLATOR</text>
+                <text x="160" y="353" text-anchor="middle" class="fig-title">Gemini 4 Carbon (Medium Thinking)</text>
+                <text x="160" y="371" text-anchor="middle" class="fig-sub">Fresh translation in structured JSON</text>
+              </g>
+              <line x1="160" y1="382" x2="160" y2="404" class="fig-arrow" marker-end="url(#arrow-down)" />
+
+              <g class="fig-node">
+                <rect x="16" y="408" width="288" height="72" rx="4" />
+                <text x="160" y="430" text-anchor="middle" class="fig-step">05 · AUDIT &amp; CC0 RELEASE</text>
+                <text x="160" y="451" text-anchor="middle" class="fig-title">Gemini Decision 2 + Apparatus QA</text>
+                <text x="160" y="469" text-anchor="middle" class="fig-sub">Public Domain .txt · .json · .usfm</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption id="fig1-cap">
+            <strong>Figure 1.</strong> Five-stage blind manuscript translation pipeline. Anonymizing every chapter to bare <code>[V#]</code> morphological tokens forces fresh lexical reasoning governed strictly by the active Axiom Creed.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 2 + Figure 2: Versification & Textual Apparatus -->
+      <section class="mono-section">
+        <h2>2. Versification Alignment &amp; Tradition-Honoring Apparatus</h2>
+        <p>
+          Critical Greek editions and traditional English Bibles occasionally divide clauses at slightly different verse boundaries
+          or differ on major manuscript additions. Rather than leaving broken verse numbers or silently dropping well-known passages,
+          our pipeline catalogs <strong>2,034 Greek and Hebrew versification shifts</strong> across all 66 books:
+        </p>
+        <ul class="mono-list">
+          <li>
+            <strong>13 New Testament Clause &amp; Verse Alignments:</strong> Shifts such as <em>Galatians 2:19b→2:20a</em>
+            (<code>Χριστῷ συνεσταύρωμαι·</code>, <em>"I have been crucified with Christ"</em>), <em>Romans 7:9–10</em>, <em>2 Corinthians 13:12–14</em>,
+            and <em>Acts 19:40–41</em> are aligned prior to translation so every verse number matches standard English citations.
+          </li>
+          <li>
+            <strong>Tradition-Aware <code>[[Double Brackets]]</code>:</strong> Major later manuscript blocks omitted in the earliest Alexandrian papyri
+            (<em>Mark 16:9–20</em> and <em>John 7:53–8:11</em>) are translated from Greek root tokens and enclosed in <code>[[double brackets]]</code>
+            in <strong>Axiom Modern (<code>AIBM</code>)</strong>—matching the ESV critical convention—while traditions that receive them canonically
+            (such as Byzantine <code>AIBP</code> and Catholic <code>AIBC</code>) render them unbracketed.
+          </li>
+          <li>
+            <strong>Lexical Distinctness Rules:</strong> Each Axiom Charter enforces concrete Greek/Hebrew lexical boundaries—for example, keeping
+            <code>μακροθυμία</code> (<em>patience</em>, Gal 5:22) distinct from <code>ὑπομονή</code> (<em>steadfast endurance</em>) in <code>AIBM</code>.
+          </li>
+        </ul>
+
+        <!-- Live Blind Packet Sample Figure -->
+        <figure class="mono-figure" aria-labelledby="fig2-cap">
+          <pre class="code-sheet" id="fig2-blind-sample"></pre>
+          <figcaption id="fig2-cap">
+            <strong>Figure 2.</strong> Actual anonymized prompt input sent to <code>gemini-4-carbon</code> for John 1:1–3. Note the complete absence of book titles, chapter identifiers, or English gloss words.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Section 3 + Figure 3: Empirical Compute & Cost Chart -->
+      <section class="mono-section">
+        <h2>3. Empirical Compute &amp; The New Cost of Open Scripture</h2>
+        <p>
+          Historically, producing a fresh Bible translation from original languages required millions of dollars in institutional funding,
+          which publishers recouped through decades of copyright licensing. After benchmarking four frontier and lightweight Gemini models
+          side-by-side across Greek and Hebrew test pericopes (<code>gemini-4-carbon</code>, <code>gemini-4-neon</code>, <code>gemini-helium</code>,
+          and <code>gemini-3.5-flash-lite</code>), we selected <strong><code>gemini-4-carbon</code></strong> at medium thinking as our sole production translator
+          for its superior clause nuance—paired with <strong><code>gemini-decision-2</code></strong> ($0.10 per 1M input tokens, zero output tokens) for independent per-verse Creed scoring.
+        </p>
+        <p>
+          Using Google's 50%-discounted off-peak <code>flex</code> inference tier, our measured PostgreSQL ledger shows an average total cost of
+          approximately <strong>$0.00145 per verse</strong>:
+        </p>
+
+        <figure class="mono-figure" aria-labelledby="fig3-cap">
+          <div id="fig3-cost-chart" class="cost-chart-box"></div>
+          <figcaption id="fig3-cap">
+            <strong>Figure 3.</strong> Empirical compute cost on <code>gemini-4-carbon</code> (50% Flex tier + <code>gemini-decision-2</code> rubric audit) measured directly from completed runs in <code>openbible_local</code>.
+            Full token ledgers, SQL schemas, and reproduction scripts are published openly in the
+            <a href="https://github.com/jippylong12/axiom-interpretive-bible" target="_blank" rel="noopener">GitHub repository</a>.
+          </figcaption>
+        </figure>
+      </section>
+    </article>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

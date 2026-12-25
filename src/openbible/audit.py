@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional
 
 from .canon import resolve_book
 from .db import get_conn
+from .pipeline import ACTIVE_DEFAULT_FLAVOR, fetch_effective_source_verses_for_book
 
 BANNED_ARCHAISMS = re.compile(
     r"\b(unto|brethren|wherefore|aught|thou|thee|thy|thine|hath|doth|saith|verily|begotten)\b",
@@ -19,12 +20,13 @@ def audit_translated_book(
     book_id: str | int,
     model_id: str = "gemini-4-carbon",
     lang: str = "en",
+    flavors_filter: Optional[List[str]] = None,
     persist: bool = True,
     mark_status: Optional[str] = None,
     agent_notes: Optional[str] = None,
     axioms_adjusted: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Scan all translated chapters/flavors of a book and persist results into `book_audits`."""
+    """Scan translated chapters/flavors of a book and persist results into `book_audits`."""
     book = resolve_book(book_id)
     findings: List[Dict[str, Any]] = []
     per_flavor_stats: List[Dict[str, Any]] = []
@@ -32,20 +34,26 @@ def audit_translated_book(
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT slug, short_code, source_edition_nt, source_edition_ot FROM flavors ORDER BY sort_order")
-            flavors = cur.fetchall()
+            all_flavors = cur.fetchall()
+            if flavors_filter:
+                flavors = [f for f in all_flavors if f["slug"] in flavors_filter]
+            else:
+                # Audit any flavor that has at least 1 translated verse in this book (or AIBM if none yet)
+                cur.execute(
+                    """
+                    SELECT DISTINCT flavor_slug
+                    FROM v_latest_translations
+                    WHERE book_number = %s AND model_id = %s AND target_language_code = %s
+                    """,
+                    (book.number, model_id, lang),
+                )
+                present_slugs = {r["flavor_slug"] for r in cur.fetchall()}
+                target_set = present_slugs or {ACTIVE_DEFAULT_FLAVOR}
+                flavors = [f for f in all_flavors if f["slug"] in target_set]
 
             for fl in flavors:
                 ed = fl["source_edition_nt"] if book.testament == "NT" else fl["source_edition_ot"]
-                cur.execute(
-                    """
-                    SELECT chapter, verse, raw_text
-                    FROM source_verses
-                    WHERE edition_code = %s AND book_number = %s
-                    ORDER BY chapter, verse
-                    """,
-                    (ed, book.number),
-                )
-                src_rows = {(r["chapter"], r["verse"]): r["raw_text"] for r in cur.fetchall()}
+                src_rows = fetch_effective_source_verses_for_book(cur, ed, book)
 
                 cur.execute(
                     """

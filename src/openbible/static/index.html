@@ -784,7 +784,8 @@
           <button type="button" role="tab" id="tab-costs" data-tab="costs" aria-selected="false">Cost &amp; Model Telemetry</button>
           <button type="button" role="tab" id="tab-audits" data-tab="audits" aria-selected="false">Audit &amp; Versification</button>
         </div>
-        <a href="/arena" class="icon-btn primary" style="text-decoration:none; font-size:12.5px;" title="Open Dedicated 4-Model × 6-Flavor Famous Passages Shootout">Model Shootout →</a>
+        <a href="/arena" class="icon-btn" style="text-decoration:none; font-size:12.5px;" title="Open Dedicated 4-Model × 6-Flavor Famous Passages Shootout">Arena</a>
+        <a href="/site/" class="icon-btn primary" style="text-decoration:none; font-size:12.5px;" title="Open Public Showcase &amp; Download Website Preview (aib.jippylong12.xyz)">Public Site ↗</a>
       </div>
 
       <div class="controls-cluster" id="reader-controls">
@@ -885,9 +886,9 @@
         <div class="form-row">
           <label>Gemini Models to Compare</label>
           <div class="checkbox-grid">
-            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-helium" checked> Helium ($1.50/$7.50)</label>
+            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-4-carbon" checked> Carbon ($4/$20 · Winner)</label>
+            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-helium"> Helium ($1.50/$7.50)</label>
             <label class="check-item"><input type="checkbox" name="run_model" value="gemini-4-neon"> Neon ($3/$15)</label>
-            <label class="check-item"><input type="checkbox" name="run_model" value="gemini-4-carbon"> Carbon ($4/$20)</label>
             <label class="check-item"><input type="checkbox" name="run_model" value="gemini-3.5-flash-lite"> 3.5 Flash-Lite</label>
           </div>
         </div>
@@ -980,24 +981,21 @@
     const DEFAULT_COLS = [
       "ROOT",
       "ESV_LIVE",
-      "anchor-literal",
       "clear-modern",
-      "patristic-byzantine",
-      "messianic-hebraic",
-      "plain-global"
+      "BSB"
     ];
 
     const state = {
       meta: null,
       tab: "reader",
-      book: "PHM",
+      book: "GAL",
       chapter: 1,
       lang: "en",
       model: "latest",
       cols: [...DEFAULT_COLS],
       flowingMode: false,
       diffMode: false,
-      selectedCreedSlug: "anchor-literal",
+      selectedCreedSlug: "clear-modern",
       chapterData: null,
       costsData: null,
     };
@@ -1093,7 +1091,7 @@
       }
 
       document.getElementById("run-flavors-checks").innerHTML = state.meta.flavors.map(f =>
-        `<label class="check-item"><input type="checkbox" name="run_flavor" value="${esc(f.slug)}" checked> ${esc(f.short_code)}</label>`
+        `<label class="check-item"><input type="checkbox" name="run_flavor" value="${esc(f.slug)}" ${f.slug === "clear-modern" ? "checked" : ""}> ${esc(f.short_code)}${f.slug === "clear-modern" ? " (Active)" : ""}</label>`
       ).join("");
 
       const banner = document.getElementById("api-key-banner");

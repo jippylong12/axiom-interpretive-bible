@@ -15,6 +15,103 @@ from .canon import BookMeta, resolve_book
 from .db import get_conn
 
 
+ACTIVE_DEFAULT_FLAVOR = "clear-modern"
+
+# Gospel pericopes omitted or truncated in ultra-minimalist SRGNT where modern Bibles
+# (ESV, NIV, NABRE, BSB) include the verses and Public Domain MACULA_GREEK (Nestle 1904)
+# provides clean polytonic Greek + morphological tokens.
+# Tuple: (book_code, chapter, verse_start, verse_end, bracket_in_critical_traditions)
+SRGNT_GOSPEL_OVERLAYS: List[Tuple[str, int, int, int, bool]] = [
+    ("MAT", 16, 2, 3, False),   # Weather-signs proverb (SRGNT truncates 16:2 & omits 16:3; ESV unbracketed)
+    ("MRK", 16, 9, 20, True),   # Longer Ending of Mark (ESV [[double-bracketed]]; Catholic/Byzantine unbracketed)
+    ("LUK", 22, 43, 44, False), # Angel & sweat like drops of blood in Gethsemane (ESV unbracketed)
+    ("JHN", 7, 53, 53, True),   # Pericope Adulterae start (ESV [[double-bracketed]])
+    ("JHN", 8, 1, 11, True),    # Pericope Adulterae continuation (ESV [[double-bracketed]])
+]
+
+# Ecclesial traditions that receive Mark 16:9-20 and John 7:53-8:11 as unbracketed canonical text
+UNBRACKETED_PERICOPE_FLAVORS = {"patristic-byzantine", "catholic-literary"}
+
+
+def get_srgnt_overlay_ranges(book_code: str, chapter: int) -> List[Tuple[int, int, bool]]:
+    return [
+        (v_start, v_end, bracketed)
+        for (b_code, ch, v_start, v_end, bracketed) in SRGNT_GOSPEL_OVERLAYS
+        if b_code == book_code and ch == chapter
+    ]
+
+
+def apply_tradition_brackets(
+    book_code: str,
+    chapter: int,
+    flavor_slug: str,
+    translated_map: Dict[int, str],
+) -> Dict[int, str]:
+    """
+    Wrap major non-original pericopes (Mark 16:9-20, John 7:53, John 8:1-11) in [[double brackets]]
+    for critical-text/ESV-aligned traditions (AIBM, AIBL, AIBH, AIBG), while leaving them unbracketed
+    in Byzantine (AIBP) and Catholic (AIBC) traditions.
+    """
+    overlays = get_srgnt_overlay_ranges(book_code, chapter)
+    if not overlays:
+        return translated_map
+
+    out = dict(translated_map)
+    for (v_start, v_end, should_bracket) in overlays:
+        if not should_bracket:
+            continue
+        present = [v for v in sorted(out) if v_start <= v <= v_end]
+        if not present:
+            continue
+        # Strip any model-emitted outer brackets first to prevent [[[[...]]]]
+        for v in present:
+            cleaned = out[v].strip()
+            if cleaned.startswith("[["):
+                cleaned = cleaned[2:].lstrip()
+            if cleaned.endswith("]]"):
+                cleaned = cleaned[:-2].rstrip()
+            out[v] = cleaned
+        if flavor_slug not in UNBRACKETED_PERICOPE_FLAVORS:
+            out[present[0]] = f"[[{out[present[0]]}"
+            out[present[-1]] = f"{out[present[-1]]}]]"
+    return out
+
+
+def fetch_effective_source_verses_for_book(
+    cur,
+    edition_code: str,
+    book: BookMeta,
+) -> Dict[Tuple[int, int], str]:
+    """Return {(chapter, verse): raw_text} for an edition, overlaying MACULA_GREEK for SRGNT Gospel pericopes."""
+    cur.execute(
+        """
+        SELECT chapter, verse, raw_text
+        FROM source_verses
+        WHERE edition_code = %s AND book_number = %s
+        ORDER BY chapter, verse
+        """,
+        (edition_code, book.number),
+    )
+    rows = {(r["chapter"], r["verse"]): r["raw_text"] for r in cur.fetchall()}
+    if edition_code == "SRGNT":
+        for (b_code, ch, v_start, v_end, _) in SRGNT_GOSPEL_OVERLAYS:
+            if b_code != book.code:
+                continue
+            cur.execute(
+                """
+                SELECT chapter, verse, raw_text
+                FROM source_verses
+                WHERE edition_code = 'MACULA_GREEK'
+                  AND book_number = %s AND chapter = %s AND verse BETWEEN %s AND %s
+                ORDER BY verse
+                """,
+                (book.number, ch, v_start, v_end),
+            )
+            for r in cur.fetchall():
+                rows[(r["chapter"], r["verse"])] = r["raw_text"]
+    return rows
+
+
 SUPPORTED_THINKING_LEVELS: Dict[str, List[str]] = {
     "gemini-4-carbon": ["low", "medium", "high"],
     "gemini-4-neon": ["low", "medium", "high", "xhigh"],
@@ -95,6 +192,44 @@ def fetch_blind_chapter_packet(
             tokens_by_verse: Dict[int, List[Dict[str, Any]]] = {}
             for tok in cur.fetchall():
                 tokens_by_verse.setdefault(tok["verse"], []).append(tok)
+
+            if edition_code == "SRGNT":
+                overlays = get_srgnt_overlay_ranges(book.code, chapter)
+                if overlays:
+                    verses_by_num = {v["verse"]: dict(v) for v in verses}
+                    for (ov_start, ov_end, _) in overlays:
+                        eff_start = max(ov_start, verse_start) if verse_start is not None else ov_start
+                        eff_end = min(ov_end, verse_end) if verse_end is not None else ov_end
+                        if eff_start > eff_end:
+                            continue
+                        cur.execute(
+                            """
+                            SELECT verse, raw_text, paragraph_break
+                            FROM source_verses
+                            WHERE edition_code = 'MACULA_GREEK'
+                              AND book_number = %s AND chapter = %s AND verse BETWEEN %s AND %s
+                            ORDER BY verse
+                            """,
+                            (book.number, chapter, eff_start, eff_end),
+                        )
+                        for ov_row in cur.fetchall():
+                            verses_by_num[ov_row["verse"]] = dict(ov_row)
+
+                        cur.execute(
+                            """
+                            SELECT verse, token_index, surface, lemma, strongs, morph, pos, gloss, syntax_role
+                            FROM source_tokens
+                            WHERE edition_code = 'MACULA_GREEK'
+                              AND book_number = %s AND chapter = %s AND verse BETWEEN %s AND %s
+                            ORDER BY verse, token_index
+                            """,
+                            (book.number, chapter, eff_start, eff_end),
+                        )
+                        ov_toks: Dict[int, List[Dict[str, Any]]] = {}
+                        for tok in cur.fetchall():
+                            ov_toks.setdefault(tok["verse"], []).append(tok)
+                        tokens_by_verse.update(ov_toks)
+                    verses = [verses_by_num[k] for k in sorted(verses_by_num)]
 
     lines: List[str] = []
     lang_label = "Koine Greek" if book.testament == "NT" else "Biblical Hebrew / Aramaic"
@@ -298,13 +433,14 @@ def translate_chapter(
 
     effective_tier = service_tier if service_tier in ("standard", "flex") else "standard"
     if effective_tier == "flex":
-        client = genai.Client(http_options={"api_version": "v1beta", "timeout": 600_000})
+        client = genai.Client(http_options={"api_version": "v1beta", "timeout": 900_000})
     else:
         client = genai.Client()
 
     t0 = time.perf_counter()
     interaction = None
-    for attempt in range(3):
+    max_attempts = 5 if effective_tier == "flex" else 3
+    for attempt in range(max_attempts):
         try:
             create_kwargs: Dict[str, Any] = {
                 "model": model_id,
@@ -323,14 +459,17 @@ def translate_chapter(
             break
         except Exception as exc:  # noqa: BLE001
             err_s = str(exc)
-            if attempt < 2 and any(code in err_s for code in ("429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED")):
-                time.sleep(2.5 * (attempt + 1))
+            if attempt < (max_attempts - 1) and any(
+                code in err_s for code in ("429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "DEADLINE_EXCEEDED", " timed out", "Timeout")
+            ):
+                time.sleep(min(32.0, 3.5 * (2 ** attempt)))
                 continue
             raise
     latency_ms = int((time.perf_counter() - t0) * 1000)
 
     parsed = ChapterTranslationOutput.model_validate_json(interaction.output_text)
-    translated_map: Dict[int, str] = {item.v: item.text.strip() for item in parsed.verses}
+    raw_translated_map: Dict[int, str] = {item.v: item.text.strip() for item in parsed.verses}
+    translated_map = apply_tradition_brackets(book.code, chapter, flavor_slug, raw_translated_map)
 
     # Ensure every source verse was returned
     missing = [sv["verse"] for sv in source_verses if sv["verse"] not in translated_map]
@@ -451,11 +590,11 @@ def translate_book(
     service_tier: str = "flex",
     target_language_code: str = "en",
     target_language_name: str = "Modern English",
-    evaluate_decisions: bool = False,
+    evaluate_decisions: bool = True,
     force: bool = False,
     max_workers: int = 6,
 ) -> List[Dict[str, Any]]:
-    """Translate an entire Bible book across 1 or all 6 flavors in parallel (resumable, skips completed chapters)."""
+    """Translate an entire Bible book across requested flavor(s) (defaults to AIBM `clear-modern`) in parallel."""
     book = resolve_book(book_id)
 
     with get_conn() as conn:
@@ -472,21 +611,16 @@ def translate_book(
             if flavors:
                 target_flavors = flavors
             else:
-                target_flavors = [r["slug"] for r in all_flavor_rows]
+                target_flavors = [ACTIVE_DEFAULT_FLAVOR]
 
             done_chapters: set[Tuple[int, str]] = set()
             if not force:
                 needed_editions = list({flavor_editions.get(fl, "SRGNT" if book.testament == "NT" else "WLC") for fl in target_flavors})
-                cur.execute(
-                    """
-                    SELECT edition_code, chapter, COUNT(*) AS cnt
-                    FROM source_verses
-                    WHERE book_number = %s AND edition_code = ANY(%s)
-                    GROUP BY edition_code, chapter
-                    """,
-                    (book.number, needed_editions),
-                )
-                expected_by_ed_ch = {(r["edition_code"], r["chapter"]): r["cnt"] for r in cur.fetchall()}
+                expected_by_ed_ch: Dict[Tuple[str, int], int] = {}
+                for ed_code in needed_editions:
+                    eff_rows = fetch_effective_source_verses_for_book(cur, ed_code, book)
+                    for (c_num, _v_num) in eff_rows:
+                        expected_by_ed_ch[(ed_code, c_num)] = expected_by_ed_ch.get((ed_code, c_num), 0) + 1
 
                 for ch in range(1, ch_count + 1):
                     cur.execute(
@@ -515,26 +649,169 @@ def translate_book(
         return []
 
     results: List[Dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futs = {
-            pool.submit(
-                translate_chapter,
-                book_id=book.code,
-                chapter=ch,
-                flavor_slug=fl,
-                model_id=model_id,
-                thinking_level=thinking_level,
-                target_language_code=target_language_code,
-                target_language_name=target_language_name,
-                evaluate_decisions=evaluate_decisions,
-                service_tier=service_tier,
-            ): (ch, fl)
-            for (ch, fl) in jobs
-        }
-        for fut in as_completed(futs):
-            results.append(fut.result())
+    failed_jobs: List[Tuple[int, str, str]] = []
+    total_jobs = len(jobs)
+
+    def _run_pool(pending: List[Tuple[int, str]], workers: int) -> List[Tuple[int, str, str]]:
+        failures: List[Tuple[int, str, str]] = []
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = {
+                pool.submit(
+                    translate_chapter,
+                    book_id=book.code,
+                    chapter=ch,
+                    flavor_slug=fl,
+                    model_id=model_id,
+                    thinking_level=thinking_level,
+                    target_language_code=target_language_code,
+                    target_language_name=target_language_name,
+                    evaluate_decisions=evaluate_decisions,
+                    service_tier=service_tier,
+                ): (ch, fl)
+                for (ch, fl) in pending
+            }
+            for fut in as_completed(futs):
+                ch, fl = futs[fut]
+                try:
+                    res = fut.result()
+                    results.append(res)
+                    creed_s = f"{res['avg_creed_score']:.2f}/3" if res.get("avg_creed_score") is not None else "—"
+                    print(
+                        f"  [{len(results)}/{total_jobs}] {book.code} {ch} ({fl}) · "
+                        f"{res.get('verses', 0)}v · ${res.get('billed_cost_usd', 0.0):.4f} · creed={creed_s} · {res.get('latency_ms', 0)/1000:.1f}s",
+                        flush=True,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  [WARN] {book.code} {ch} ({fl}) failed pass: {exc}", flush=True)
+                    failures.append((ch, fl, str(exc)))
+        return failures
+
+    remaining = list(jobs)
+    for round_idx in range(4):
+        if not remaining:
+            break
+        if round_idx > 0:
+            print(
+                f"  [RETRY wave {round_idx}/3] Waiting 25s then retrying {len(remaining)} chapter(s) for {book.code}...",
+                flush=True,
+            )
+            time.sleep(25.0)
+        workers_for_round = max_workers if round_idx == 0 else min(6, max_workers)
+        failed_tuples = _run_pool(remaining, workers_for_round)
+        remaining = [(ch, fl) for (ch, fl, _) in failed_tuples]
+
+    if remaining:
+        raise RuntimeError(f"Failed chapters in {book.code} after 4 waves: {remaining}")
 
     results.sort(key=lambda r: (r["chapter"], r["flavor"]))
+    return results
+
+
+def translate_books_parallel(
+    book_ids: List[str | int],
+    flavors: Optional[List[str]] = None,
+    model_id: str = "gemini-4-carbon",
+    thinking_level: str = "medium",
+    service_tier: str = "flex",
+    target_language_code: str = "en",
+    target_language_name: str = "Modern English",
+    evaluate_decisions: bool = True,
+    force: bool = False,
+    max_workers: int = 24,
+) -> List[Dict[str, Any]]:
+    """Pool chapters across multiple books into a single concurrent worker pool (ideal for 50%-off Flex queues)."""
+    books = [resolve_book(b) for b in book_ids]
+    target_flavors = flavors or [ACTIVE_DEFAULT_FLAVOR]
+
+    jobs: List[Tuple[str, int, str]] = []
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT slug, source_edition_nt, source_edition_ot FROM flavors ORDER BY sort_order")
+            all_fl = cur.fetchall()
+            for book in books:
+                cur.execute("SELECT chapter_count FROM books WHERE book_number = %s", (book.number,))
+                ch_count = cur.fetchone()["chapter_count"]
+                flavor_editions = {
+                    r["slug"]: (r["source_edition_nt"] if book.testament == "NT" else r["source_edition_ot"])
+                    for r in all_fl
+                }
+                done_chapters: set[Tuple[int, str]] = set()
+                if not force:
+                    needed_eds = list({flavor_editions.get(fl, "SRGNT" if book.testament == "NT" else "WLC") for fl in target_flavors})
+                    expected_by_ed_ch: Dict[Tuple[str, int], int] = {}
+                    for ed_code in needed_eds:
+                        for (c_num, _v_num) in fetch_effective_source_verses_for_book(cur, ed_code, book):
+                            expected_by_ed_ch[(ed_code, c_num)] = expected_by_ed_ch.get((ed_code, c_num), 0) + 1
+                    for ch in range(1, ch_count + 1):
+                        cur.execute(
+                            """
+                            SELECT flavor_slug, COUNT(DISTINCT verse) AS covered
+                            FROM v_latest_translations
+                            WHERE book_number = %s AND chapter = %s
+                              AND model_id = %s AND target_language_code = %s
+                            GROUP BY flavor_slug
+                            """,
+                            (book.number, ch, model_id, target_language_code),
+                        )
+                        for r in cur.fetchall():
+                            fl_ed = flavor_editions.get(r["flavor_slug"], "SRGNT" if book.testament == "NT" else "WLC")
+                            exp_v = expected_by_ed_ch.get((fl_ed, ch), 0)
+                            if exp_v > 0 and r["covered"] >= exp_v:
+                                done_chapters.add((ch, r["flavor_slug"]))
+                for ch in range(1, ch_count + 1):
+                    for fl in target_flavors:
+                        if (ch, fl) not in done_chapters:
+                            jobs.append((book.code, ch, fl))
+
+    if not jobs:
+        return []
+
+    total_jobs = len(jobs)
+    results: List[Dict[str, Any]] = []
+    remaining = list(jobs)
+
+    for round_idx in range(4):
+        if not remaining:
+            break
+        if round_idx > 0:
+            print(f"  [RETRY wave {round_idx}/3] Waiting 25s then retrying {len(remaining)} chapter(s)...", flush=True)
+            time.sleep(25.0)
+        workers = max_workers if round_idx == 0 else min(8, max_workers)
+        next_remaining: List[Tuple[str, int, str]] = []
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = {
+                pool.submit(
+                    translate_chapter,
+                    book_id=b_code,
+                    chapter=ch,
+                    flavor_slug=fl,
+                    model_id=model_id,
+                    thinking_level=thinking_level,
+                    target_language_code=target_language_code,
+                    target_language_name=target_language_name,
+                    evaluate_decisions=evaluate_decisions,
+                    service_tier=service_tier,
+                ): (b_code, ch, fl)
+                for (b_code, ch, fl) in remaining
+            }
+            for fut in as_completed(futs):
+                b_code, ch, fl = futs[fut]
+                try:
+                    res = fut.result()
+                    results.append(res)
+                    creed_s = f"{res['avg_creed_score']:.2f}/3" if res.get("avg_creed_score") is not None else "—"
+                    print(
+                        f"  [{len(results)}/{total_jobs}] {b_code} {ch} ({fl}) · "
+                        f"{res.get('verses', 0)}v · ${res.get('billed_cost_usd', 0.0):.4f} · creed={creed_s} · {res.get('latency_ms', 0)/1000:.1f}s",
+                        flush=True,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  [WARN] {b_code} {ch} ({fl}) failed wave {round_idx + 1}: {exc}", flush=True)
+                    next_remaining.append((b_code, ch, fl))
+        remaining = next_remaining
+
+    if remaining:
+        raise RuntimeError(f"Failed chapters after 4 waves: {remaining}")
     return results
 
 

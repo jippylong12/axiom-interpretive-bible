@@ -6,4 +6,6 @@ data/raw/
 data/private_refs/*
 !data/private_refs/README.md
 exports/
+web/node_modules/
+web/dist/
 .DS_Store

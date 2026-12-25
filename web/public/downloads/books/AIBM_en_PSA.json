@@ -1,0 +1,96 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 19,
+      "chapter": 23,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "A song of David. The LORD is my shepherd; I lack nothing I need.",
+      "creed_score": "2.435",
+      "book": "PSA",
+      "book_name": "Psalms"
+    },
+    {
+      "book_number": 19,
+      "chapter": 23,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "He lets me rest in lush green meadows and guides me beside peaceful streams.",
+      "creed_score": "2.547",
+      "book": "PSA",
+      "book_name": "Psalms"
+    },
+    {
+      "book_number": 19,
+      "chapter": 23,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "He renews my inner strength and leads me along the right paths to honor his name.",
+      "creed_score": "2.579",
+      "book": "PSA",
+      "book_name": "Psalms"
+    },
+    {
+      "book_number": 19,
+      "chapter": 23,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Even when I walk through a valley of deepest darkness, I will fear no harm, because you are right beside me. Your shepherd's club and staff give me comfort.",
+      "creed_score": "2.551",
+      "book": "PSA",
+      "book_name": "Psalms"
+    },
+    {
+      "book_number": 19,
+      "chapter": 23,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "You set a banquet table before me right in front of my enemies. You honor me by pouring rich oil on my head, and my cup brims over.",
+      "creed_score": "2.562",
+      "book": "PSA",
+      "book_name": "Psalms"
+    },
+    {
+      "book_number": 19,
+      "chapter": 23,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Surely goodness and unfailing love will pursue me every day of my life, and I will live in the LORD's house for endless days.",
+      "creed_score": "2.500",
+      "book": "PSA",
+      "book_name": "Psalms"
+    }
+  ]
+}
