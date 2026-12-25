@@ -1,0 +1,173 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack genuinely opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action'), while keeping vivid concrete biblical imagery that is already clear in modern English ('under the soles of his feet', 'footstool', 'shepherd', 'rock', 'chasing after the wind') rather than flattening it into awkward abstractions.",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "From the elder, to the lady chosen by God and to her children. I truly love you all—and not only I, but also everyone who has come to know the truth—",
+      "creed_score": "2.306",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "because of the truth that lives in us and will be with us forever.",
+      "creed_score": "2.471",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Grace, mercy, and peace from God the Father and from Jesus Christ, the Father’s Son, will be with us in truth and love.",
+      "creed_score": "2.442",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I was overjoyed to find some of your children living in the truth, just as the Father commanded us.",
+      "creed_score": "2.488",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "And now, dear lady, I am asking you—not as though I were writing you a new command, but reminding you of the one we have had from the beginning—that we love one another.",
+      "creed_score": "2.480",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "This is what love means: that we live according to God’s commands. And as you have heard from the beginning, his command is that you walk in love.",
+      "creed_score": "1.737",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 7,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "For many deceivers have gone out into the world—people who refuse to acknowledge that Jesus Christ has come in a physical body. Any such person is the deceiver and the antichrist.",
+      "creed_score": "2.434",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 8,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Watch out for yourselves, so that you do not lose what you have worked for, but instead receive your full reward.",
+      "creed_score": "2.257",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 9,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Everyone who goes too far and does not remain in the teaching of Christ does not have God. Whoever remains in that teaching has both the Father and the Son.",
+      "creed_score": "2.269",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 10,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "If anyone comes to you and does not bring this teaching, do not welcome them into your home or even greet them,",
+      "creed_score": "2.455",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 11,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "because anyone who greets such a person shares in their evil work.",
+      "creed_score": "2.443",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 12,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Although I have much to write to you, I would rather not use paper and ink. Instead, I hope to come visit you and talk face to face, so that your joy may be complete.",
+      "creed_score": "2.437",
+      "book": "2JN",
+      "book_name": "2 John"
+    },
+    {
+      "book_number": 63,
+      "chapter": 1,
+      "verse": 13,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "The children of your sister, whom God has also chosen, send you their greetings.",
+      "creed_score": "2.404",
+      "book": "2JN",
+      "book_name": "2 John"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Clear Modern (AIBM) — Axiom Interpretive Bible (AIB)
+# License: CC0 1.0 Universal (Public Domain Dedication — Free to copy, print, modify, and use commercially)
+# Tradition / Charter: Dynamic Equivalence · Contemporary Everyday
+# Root Manuscripts: NT=SRGNT, OT=WLC | Language: en
+
+
+== Ecclesiastes 1 ==
+ECC 1:1	These are the words of the Teacher, son of David, king in Jerusalem.
+ECC 1:2	"Nothing but a fleeting breath," says the Teacher. "Nothing but a fleeting breath! Everything is fleeting."
+ECC 1:3	What do people really gain from all the hard work they do under the sun?
+ECC 1:4	One generation passes away and another arrives, yet the earth stands firm forever.
+ECC 1:5	The sun rises and the sun sets, then hurries eagerly back to the place where it rises again.
+ECC 1:6	The wind blows south and turns north. Round and round it swirls, returning again and again along its familiar paths.
+ECC 1:7	All streams flow into the sea, yet the sea is never full. To the very place the streams flow, they return to flow again.
+ECC 1:8	All things are exhausting—more than anyone can put into words. The eye never gets its fill of seeing, and the ear is never satisfied with hearing.
+ECC 1:9	Whatever has happened before will happen again, and whatever has been done before will be done again. There is nothing at all new under the sun.
+ECC 1:10	Can anyone point to something and say, "Look, this is brand new"? It already existed long ago, in the ages before our time.
+ECC 1:11	No one remembers the people of former times. And in the same way, those yet to come will not be remembered by the generations who follow after them.
+ECC 1:12	I, the Teacher, was king over Israel in Jerusalem.
+ECC 1:13	I set my mind to search out and explore wisely everything that is done under heaven. What a heavy burden God has given human beings to struggle with!
+ECC 1:14	I have observed everything that is done under the sun, and all of it is fleeting—like chasing after the wind.
+ECC 1:15	What is twisted cannot be made straight, and what is missing cannot be counted.
+ECC 1:16	I said to myself, "Look, I have grown far greater in wisdom than anyone who ruled over Jerusalem before me, and I have gained a vast store of wisdom and knowledge."
+ECC 1:17	So I applied my mind to understand wisdom, as well as madness and foolishness. Yet I learned that this too is chasing after the wind.
+ECC 1:18	For with much wisdom comes much frustration, and the more knowledge you gain, the more heartache you carry.

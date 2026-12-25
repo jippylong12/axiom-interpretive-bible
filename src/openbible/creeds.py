@@ -72,7 +72,7 @@ FLAVOR_CREEDS: List[Dict[str, Any]] = [
         "axioms": [
             "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
             "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
-            "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+            "Unpack genuinely opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action'), while keeping vivid concrete biblical imagery that is already clear in modern English ('under the soles of his feet', 'footstool', 'shepherd', 'rock', 'chasing after the wind') rather than flattening it into awkward abstractions.",
             "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
             "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
         ],

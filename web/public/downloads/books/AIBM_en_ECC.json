@@ -1,0 +1,228 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack genuinely opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action'), while keeping vivid concrete biblical imagery that is already clear in modern English ('under the soles of his feet', 'footstool', 'shepherd', 'rock', 'chasing after the wind') rather than flattening it into awkward abstractions.",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "These are the words of the Teacher, son of David, king in Jerusalem.",
+      "creed_score": "2.519",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "\"Nothing but a fleeting breath,\" says the Teacher. \"Nothing but a fleeting breath! Everything is fleeting.\"",
+      "creed_score": "2.360",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "What do people really gain from all the hard work they do under the sun?",
+      "creed_score": "2.638",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "One generation passes away and another arrives, yet the earth stands firm forever.",
+      "creed_score": "2.564",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "The sun rises and the sun sets, then hurries eagerly back to the place where it rises again.",
+      "creed_score": "2.470",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "The wind blows south and turns north. Round and round it swirls, returning again and again along its familiar paths.",
+      "creed_score": "2.513",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 7,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "All streams flow into the sea, yet the sea is never full. To the very place the streams flow, they return to flow again.",
+      "creed_score": "2.520",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 8,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "All things are exhausting—more than anyone can put into words. The eye never gets its fill of seeing, and the ear is never satisfied with hearing.",
+      "creed_score": "2.492",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 9,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Whatever has happened before will happen again, and whatever has been done before will be done again. There is nothing at all new under the sun.",
+      "creed_score": "2.575",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 10,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Can anyone point to something and say, \"Look, this is brand new\"? It already existed long ago, in the ages before our time.",
+      "creed_score": "2.462",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 11,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "No one remembers the people of former times. And in the same way, those yet to come will not be remembered by the generations who follow after them.",
+      "creed_score": "2.482",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 12,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "I, the Teacher, was king over Israel in Jerusalem.",
+      "creed_score": "2.407",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 13,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "I set my mind to search out and explore wisely everything that is done under heaven. What a heavy burden God has given human beings to struggle with!",
+      "creed_score": "2.521",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 14,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "I have observed everything that is done under the sun, and all of it is fleeting—like chasing after the wind.",
+      "creed_score": "2.621",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 15,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "What is twisted cannot be made straight, and what is missing cannot be counted.",
+      "creed_score": "2.406",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 16,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "I said to myself, \"Look, I have grown far greater in wisdom than anyone who ruled over Jerusalem before me, and I have gained a vast store of wisdom and knowledge.\"",
+      "creed_score": "2.470",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 17,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "So I applied my mind to understand wisdom, as well as madness and foolishness. Yet I learned that this too is chasing after the wind.",
+      "creed_score": "2.543",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    },
+    {
+      "book_number": 21,
+      "chapter": 1,
+      "verse": 18,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "For with much wisdom comes much frustration, and the more knowledge you gain, the more heartache you carry.",
+      "creed_score": "2.583",
+      "book": "ECC",
+      "book_name": "Ecclesiastes"
+    }
+  ]
+}

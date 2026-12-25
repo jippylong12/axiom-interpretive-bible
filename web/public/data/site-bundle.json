@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T16:45:27.249212+00:00",
+  "generated_at": "2026-12-25T17:35:03.130970+00:00",
   "project": {
     "name": "Axiom Interpretive Bible",
     "short_name": "AIB",
@@ -16,22 +16,22 @@
     "canonical_books": 66,
     "root_manuscript_tokens": 580657,
     "root_manuscript_verses": 46950,
-    "aibm_verses_published": 7366,
-    "aibm_books_with_text": 25,
-    "aibm_complete_books": 11,
-    "paid_api_runs": 304,
-    "total_verses_generated_all_tests": 8648,
-    "carbon_mean_creed_score": 2.38,
-    "actual_billed_spend_usd": 15.9368
+    "aibm_verses_published": 7924,
+    "aibm_books_with_text": 28,
+    "aibm_complete_books": 12,
+    "paid_api_runs": 333,
+    "total_verses_generated_all_tests": 9224,
+    "carbon_mean_creed_score": 2.37,
+    "actual_billed_spend_usd": 17.2014
   },
   "economics": {
-    "per_verse_flex_usd": 0.001624,
-    "per_verse_standard_usd": 0.003248,
-    "gospels_1x_flex_usd": 6.13,
-    "nt_1x_flex_usd": 12.92,
-    "ot_1x_flex_usd": 37.59,
-    "full_bible_1x_flex_usd": 50.51,
-    "full_bible_6x_flex_usd": 303.06,
+    "per_verse_flex_usd": 0.001655,
+    "per_verse_standard_usd": 0.00331,
+    "gospels_1x_flex_usd": 6.24,
+    "nt_1x_flex_usd": 13.16,
+    "ot_1x_flex_usd": 38.3,
+    "full_bible_1x_flex_usd": 51.46,
+    "full_bible_6x_flex_usd": 308.76,
     "models": [
       {
         "model_id": "gemini-4-carbon",
@@ -39,13 +39,13 @@
         "tier": "Frontier Reasoning",
         "input_per_1m_usd": 4.0,
         "output_per_1m_usd": 20.0,
-        "chapters_run": 280,
-        "verses_translated": 8372,
-        "actual_spend_usd": 15.47,
-        "projected_1_nt_standard_usd": 25.59,
-        "projected_1_nt_batch_usd": 12.92,
-        "projected_1_full_bible_batch_usd": 50.51,
-        "projected_6_flavors_full_bible_batch_usd": 303.03
+        "chapters_run": 309,
+        "verses_translated": 8948,
+        "actual_spend_usd": 16.7346,
+        "projected_1_nt_standard_usd": 26.07,
+        "projected_1_nt_batch_usd": 13.16,
+        "projected_1_full_bible_batch_usd": 51.46,
+        "projected_6_flavors_full_bible_batch_usd": 308.74
       },
       {
         "model_id": "gemini-4-neon",
@@ -226,7 +226,7 @@
       "axioms": [
         "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
         "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
-        "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+        "Unpack genuinely opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action'), while keeping vivid concrete biblical imagery that is already clear in modern English ('under the soles of his feet', 'footstool', 'shepherd', 'rock', 'chasing after the wind') rather than flattening it into awkward abstractions.",
         "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
         "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
       ],
@@ -397,6 +397,46 @@
         "txt": "./downloads/books/AIBM_en_PSA.txt",
         "usfm": "./downloads/books/AIBM_en_PSA.usfm",
         "json": "./downloads/books/AIBM_en_PSA.json"
+      }
+    },
+    {
+      "book_number": 21,
+      "code": "ECC",
+      "name": "Ecclesiastes",
+      "testament": "OT",
+      "chapter_count": 12,
+      "canonical_verses": 222,
+      "translated_chapters": 1,
+      "translated_verses": 18,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.51,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_ECC.txt",
+        "usfm": "./downloads/books/AIBM_en_ECC.usfm",
+        "json": "./downloads/books/AIBM_en_ECC.json"
+      }
+    },
+    {
+      "book_number": 27,
+      "code": "DAN",
+      "name": "Daniel",
+      "testament": "OT",
+      "chapter_count": 12,
+      "canonical_verses": 357,
+      "translated_chapters": 6,
+      "translated_verses": 164,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.34,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_DAN.txt",
+        "usfm": "./downloads/books/AIBM_en_DAN.usfm",
+        "json": "./downloads/books/AIBM_en_DAN.json"
       }
     },
     {
@@ -800,6 +840,26 @@
       }
     },
     {
+      "book_number": 63,
+      "code": "2JN",
+      "name": "2 John",
+      "testament": "NT",
+      "chapter_count": 1,
+      "canonical_verses": 13,
+      "translated_chapters": 1,
+      "translated_verses": 13,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.36,
+      "audit_status": "auto_checked",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_2JN.txt",
+        "usfm": "./downloads/books/AIBM_en_2JN.usfm",
+        "json": "./downloads/books/AIBM_en_2JN.json"
+      }
+    },
+    {
       "book_number": 64,
       "code": "3JN",
       "name": "3 John",
@@ -846,12 +906,12 @@
       "testament": "NT",
       "chapter_count": 22,
       "canonical_verses": 404,
-      "translated_chapters": 1,
-      "translated_verses": 20,
+      "translated_chapters": 21,
+      "translated_verses": 383,
       "is_complete": false,
       "multi_flavor_sample": false,
       "flavors_count": 1,
-      "mean_creed_score": 2.34,
+      "mean_creed_score": 2.36,
       "audit_status": "partial_sample",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_REV.txt",
