@@ -10,7 +10,7 @@ const FACET_ORDER = [
 ];
 
 const VERSION_SHORT_NAME = {
-  "clear-modern": "Modern",
+  "clear-modern": "AIB Modern",
   "anchor-literal": "Literal",
   "patristic-byzantine": "Patristic",
   "catholic-literary": "Literary",
@@ -18,13 +18,33 @@ const VERSION_SHORT_NAME = {
   "plain-global": "Global",
 };
 
+const CODE_TO_SLUG = {
+  AIBM: "clear-modern",
+  AIBL: "anchor-literal",
+  AIBP: "patristic-byzantine",
+  AIBC: "catholic-literary",
+  AIBH: "messianic-hebraic",
+  AIBG: "plain-global",
+};
+
+const SLUG_TO_CODE = {
+  "clear-modern": "AIBM",
+  "anchor-literal": "AIBL",
+  "patristic-byzantine": "AIBP",
+  "catholic-literary": "AIBC",
+  "messianic-hebraic": "AIBH",
+  "plain-global": "AIBG",
+};
+
 const state = {
   bundle: null,
+  prism: null,
   bookCache: new Map(),
-  page: "home", // 'home' | 'read' | 'methodology'
-  facetIdx: 0, // 0..5 around the 6-sided Axiom Hexagon (0 = AIBM)
-  versionSlug: "clear-modern", // Active AIB version inside Reader
+  page: "home", // 'home' | 'read' | 'editions' | 'methodology'
+  facetIdx: 0, // 0..5 around the 6-sided Axiom Hexagon (0 = AIBM Main)
+  versionSlug: "clear-modern", // Global active AIB edition across the entire site
   specimenIdx: 0,
+  compareSpecimenIdx: 0,
   book: "MRK",
   chapter: 1,
   flowing: true,
@@ -43,20 +63,29 @@ function esc(str) {
 function readUrl() {
   const p = new URLSearchParams(window.location.search);
   const pg = p.get("page");
-  if (["home", "read", "methodology"].includes(pg)) state.page = pg;
+  if (["home", "read", "editions", "methodology"].includes(pg)) state.page = pg;
   if (p.get("book")) state.book = p.get("book").toUpperCase();
   const ch = parseInt(p.get("ch") ?? "", 10);
   if (ch >= 1) state.chapter = ch;
-  const f = parseInt(p.get("facet") ?? "", 10);
-  if (f >= 0 && f < 6) {
-    state.facetIdx = f;
-    state.versionSlug = FACET_ORDER[f];
+
+  // Support clean `?edition=AIBM` as well as legacy `?version=` / `?facet=`
+  const ed = (p.get("edition") || "").toUpperCase();
+  if (CODE_TO_SLUG[ed]) {
+    state.versionSlug = CODE_TO_SLUG[ed];
+    state.facetIdx = FACET_ORDER.indexOf(state.versionSlug);
+  } else {
+    const f = parseInt(p.get("facet") ?? "", 10);
+    if (f >= 0 && f < 6) {
+      state.facetIdx = f;
+      state.versionSlug = FACET_ORDER[f];
+    }
+    const ver = p.get("version");
+    if (ver && FACET_ORDER.includes(ver)) {
+      state.versionSlug = ver;
+      state.facetIdx = FACET_ORDER.indexOf(ver);
+    }
   }
-  const ver = p.get("version");
-  if (ver && FACET_ORDER.includes(ver)) {
-    state.versionSlug = ver;
-    state.facetIdx = FACET_ORDER.indexOf(ver);
-  }
+
   if (p.get("flow") === "0") state.flowing = false;
   if (p.get("compare") === "1") state.compareAll = true;
 }
@@ -64,11 +93,10 @@ function readUrl() {
 function syncUrl(push = false) {
   const p = new URLSearchParams();
   if (state.page !== "home") p.set("page", state.page);
-  if (state.page === "home" && state.facetIdx !== 0) {
-    p.set("facet", String(state.facetIdx));
+  if (state.versionSlug !== "clear-modern") {
+    p.set("edition", SLUG_TO_CODE[state.versionSlug] || "AIBM");
   }
   if (state.page === "read") {
-    if (state.versionSlug !== "clear-modern") p.set("version", state.versionSlug);
     p.set("book", state.book);
     p.set("ch", String(state.chapter));
     if (!state.flowing) p.set("flow", "0");
@@ -78,6 +106,38 @@ function syncUrl(push = false) {
   const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
   if (push) window.history.pushState(null, "", next);
   else window.history.replaceState(null, "", next);
+}
+
+/* ==========================================================================
+   Centralized Global Active Edition Switcher (Top Header + 3D Hexagon + All Pages)
+   ========================================================================== */
+function syncGlobalEditionPickerDom() {
+  const sel = document.getElementById("global-edition-select");
+  const wrap = document.getElementById("global-edition-control");
+  if (sel && sel.value !== state.versionSlug) {
+    sel.value = state.versionSlug;
+  }
+  if (wrap) {
+    wrap.dataset.isMain = String(state.versionSlug === "clear-modern");
+  }
+}
+
+async function setActiveEdition(slug, { pushUrl = false, animateHex = false } = {}) {
+  if (!FACET_ORDER.includes(slug)) slug = "clear-modern";
+  state.versionSlug = slug;
+  state.facetIdx = FACET_ORDER.indexOf(slug);
+
+  syncGlobalEditionPickerDom();
+  if (state.prism) {
+    state.prism.selectFacet(state.facetIdx, animateHex);
+  }
+  syncUrl(pushUrl);
+
+  renderHeroVerse(true);
+  renderEditionsPage();
+  if (state.page === "read") {
+    await renderReader();
+  }
 }
 
 /* ==========================================================================
@@ -171,12 +231,10 @@ function setupScrollWhoosh(prism) {
     const rect = track.getBoundingClientRect();
     const scrollable = Math.max(1, rect.height - window.innerHeight);
     const scrolled = Math.max(0, Math.min(scrollable, -rect.top));
-    const progress = scrolled / scrollable; // 0 at Hero top -> 1 at end of Act II
+    const progress = scrolled / scrollable;
 
     prism.setScrollProgress(progress);
 
-    // Complete horizontal crossover from right column (0%) to left column (-127%)
-    // strictly inside the transition window [0.18 .. 0.54] before Act II text enters center-screen!
     if (window.innerWidth >= 1024 && !prism.isPaused()) {
       const t = Math.max(0, Math.min(1, (progress - 0.18) / 0.36));
       const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -196,11 +254,10 @@ function setupScrollWhoosh(prism) {
 }
 
 /* ==========================================================================
-   Act I & II: Animated Common Verses + 6 Hexagon Facets
+   Act I & II: Calm Living Verse Stage + Grouped Main vs WIP Ledger
    ========================================================================== */
 function getHeroPassages() {
   const specimens = state.bundle?.specimens || [];
-  // Focus each specimen on 1-2 crisp, iconic verses so above-the-fold stays effortlessly readable
   const picks = [
     { id: "jhn-1-1-5", verses: ["1", "4", "5"], ref: "John 1:1, 4–5" },
     { id: "jhn-3-16-18", verses: ["16", "17"], ref: "John 3:16–17" },
@@ -224,19 +281,35 @@ function renderHeroVerse(animateWords = true) {
 
   const cur = passages[state.specimenIdx % passages.length];
   const facets = state.bundle.flavors || [];
-  const facetOrder = [
-    "clear-modern",
-    "anchor-literal",
-    "patristic-byzantine",
-    "catholic-literary",
-    "messianic-hebraic",
-    "plain-global",
-  ];
-  const activeSlug = facetOrder[state.facetIdx] || "clear-modern";
+  const activeSlug = FACET_ORDER[state.facetIdx] || "clear-modern";
   const flMeta = facets.find((f) => f.slug === activeSlug) || facets[0];
+  const isMain = activeSlug === "clear-modern";
   const numerals = ["I", "II", "III", "IV", "V", "VI"];
 
-  // Passage selector buttons
+  // Active Edition Header Pill inside the Verse Stage
+  const pillEl = document.getElementById("hero-edition-pill");
+  if (pillEl && flMeta) {
+    const badgeHtml = isMain
+      ? `<span class="edition-role-badge main">★ Main Bible</span>`
+      : `<span class="edition-role-badge wip">WIP Preview</span>`;
+    const titleLabel = isMain ? "AIBM — AIB Modern" : `${flMeta.short_code} — ${flMeta.display_name}`;
+    pillEl.innerHTML = `${badgeHtml} <span>${esc(titleLabel)}</span>`;
+  }
+
+  const resetBtn = document.getElementById("hero-reset-main-btn");
+  if (resetBtn) {
+    resetBtn.hidden = isMain;
+  }
+
+  // Primary Hero Read CTA adapts cleanly to Main vs WIP Preview
+  const primaryReadBtn = document.getElementById("hero-primary-read-btn");
+  if (primaryReadBtn && flMeta) {
+    primaryReadBtn.textContent = isMain
+      ? "Read Main Bible (AIBM) →"
+      : `Read ${flMeta.short_code} Samples (Galatians) →`;
+  }
+
+  // Passage selector tabs
   document.getElementById("hero-verse-tabs").innerHTML = passages
     .map(
       (p, idx) => `
@@ -254,7 +327,7 @@ function renderHeroVerse(animateWords = true) {
   origEl.dir = cur.sp.rtl ? "rtl" : "ltr";
   origEl.lang = cur.sp.rtl ? "he" : "grc";
 
-  // English verse for the active Hexagon facet
+  // English verse for the active Edition
   const flVerses = cur.sp.flavors?.[activeSlug]?.verses || cur.sp.flavors?.["clear-modern"]?.verses || {};
   const englishCombined = cur.verses.map((v) => flVerses[v] || "").filter(Boolean).join(" ");
 
@@ -265,7 +338,7 @@ function renderHeroVerse(animateWords = true) {
     quoteEl.innerHTML = words
       .map(
         (w, i) =>
-          `<span class="verse-word-anim" style="animation-delay:${Math.min(i * 16, 380)}ms">${esc(w)}</span>`
+          `<span class="verse-word-anim" style="animation-delay:${Math.min(i * 15, 360)}ms">${esc(w)}</span>`
       )
       .join(" ");
   } else {
@@ -273,49 +346,15 @@ function renderHeroVerse(animateWords = true) {
   }
 
   document.getElementById("hero-verse-ref").textContent = cur.ref;
-  const primarySuffix = activeSlug === "clear-modern" ? " · Active Primary Version" : " · WIP Sample Version";
-  document.getElementById("hero-axiom-tag").textContent =
-    `${flMeta?.short_code || ""} — ${flMeta?.display_name || activeSlug}${primarySuffix}`;
+  document.getElementById("hero-axiom-tag").textContent = flMeta?.tagline || "";
 
-  // 6 Explicit AIB Version Cards under quote
-  document.getElementById("hero-facet-bar").innerHTML = FACET_ORDER
-    .map((slug, idx) => {
-      const f = facets.find((x) => x.slug === slug);
-      const code = f?.short_code || slug;
-      const isPrimary = slug === "clear-modern";
-      return `
-        <button type="button" class="facet-btn" data-facet-idx="${idx}" aria-pressed="${idx === state.facetIdx}" title="${esc(f?.tagline || "")}">
-          <span><span class="facet-btn-code">${esc(code)}</span> · ${esc(VERSION_SHORT_NAME[slug])}</span>
-          <span class="facet-badge ${isPrimary ? "active" : ""}">${isPrimary ? "Active" : "WIP"}</span>
-        </button>
-      `;
-    })
-    .join("");
-
-  // Live 1-sentence Axiom Lens explanation + direct link to read that version's books/samples
-  const explainerEl = document.getElementById("hero-axiom-explainer");
-  if (explainerEl && flMeta) {
-    const isPrimary = activeSlug === "clear-modern";
-    const sampleBook = isPrimary ? "MRK" : "GAL";
-    const scopeNote = isPrimary
-      ? "Active full-book release (Gospels, Galatians & Philemon)."
-      : "Work-in-Progress preview — full Galatians, Philemon & 5 famous passages translated.";
-    explainerEl.innerHTML = `
-      <span>
-        <strong>${esc(flMeta.short_code)} (${esc(flMeta.display_name)}):</strong>
-        ${esc(flMeta.tagline)} <em>${esc(scopeNote)}</em>
-      </span>
-      <button type="button" class="axiom-sample-link" data-read-version="${esc(activeSlug)}" data-read-book="${sampleBook}">
-        ${isPrimary ? "Read AIBM →" : `Read ${esc(flMeta.short_code)} Samples →`}
-      </button>
-    `;
-  }
-
-  // Sync Act II 6-facet ledger active state
+  // Act II: Clearly separated Main Dedicated Bible vs 5 Specialized WIP Previews
   const ledgerEl = document.getElementById("six-facets-ledger");
   if (ledgerEl) {
-    ledgerEl.innerHTML = FACET_ORDER
-      .map((slug, idx) => {
+    const mainFl = facets.find((x) => x.slug === "clear-modern");
+    const wipRows = FACET_ORDER.slice(1)
+      .map((slug, offset) => {
+        const idx = offset + 1;
         const f = facets.find((x) => x.slug === slug);
         if (!f) return "";
         return `
@@ -323,11 +362,23 @@ function renderHeroVerse(animateWords = true) {
             <span class="ledger-num">${numerals[idx]}</span>
             <span class="ledger-code">${esc(f.short_code)}</span>
             <span class="ledger-desc"><strong>${esc(f.display_name)}</strong> — ${esc(f.tagline)}</span>
-            <span class="ledger-state">${f.active_focus ? "Active Edition" : "WIP · Samples"}</span>
+            <span class="ledger-state">WIP · Samples</span>
           </button>
         `;
       })
       .join("");
+
+    ledgerEl.innerHTML = `
+      <p class="ledger-group-title">★ Dedicated Main Bible (Active Full-Canon Focus)</p>
+      <button type="button" class="ledger-row is-main-row" data-facet-idx="0" aria-pressed="${state.facetIdx === 0}">
+        <span class="ledger-num">I</span>
+        <span class="ledger-code">AIBM</span>
+        <span class="ledger-desc"><strong>AIB Modern</strong> — ${esc(mainFl?.tagline || "")}</span>
+        <span class="ledger-state">Main Bible</span>
+      </button>
+      <p class="ledger-group-title">Five Specialized Axiom Previews (Work-in-Progress Samples)</p>
+      ${wipRows}
+    `;
   }
 }
 
@@ -351,18 +402,177 @@ function stopVerseAutoCycle() {
 }
 
 /* ==========================================================================
-   Act III & Methodology Data Hydration
+   Page 3: Dedicated "6 Editions" Page — Main Spotlight + Comparison + 5 WIP Cards
+   ========================================================================== */
+function renderEditionsPage() {
+  if (!state.bundle) return;
+  const flavors = state.bundle.flavors || [];
+  const corpus = state.bundle.corpus || {};
+  const books = state.bundle.books || [];
+  const passages = getHeroPassages();
+
+  const mainFl = flavors.find((f) => f.slug === "clear-modern");
+  const spotlightEl = document.getElementById("editions-main-spotlight");
+  if (spotlightEl && mainFl) {
+    const completeNames = books
+      .filter((b) => b.translated_chapters > 0)
+      .map((b) => (b.is_complete ? b.name : `${b.name} (${b.translated_chapters}/${b.chapter_count})`))
+      .join(", ");
+
+    const glossaryHtml = Object.entries(mainFl.glossary_rules || {})
+      .slice(0, 6)
+      .map(([k, v]) => `<span class="glossary-chip"><strong>${esc(k)}</strong> → ${esc(v)}</span>`)
+      .join("");
+
+    const axiomsHtml = (mainFl.axioms || [])
+      .map((ax) => `<li>${esc(ax)}</li>`)
+      .join("");
+
+    spotlightEl.innerHTML = `
+      <article class="main-edition-card">
+        <div>
+          <div>
+            <span class="edition-role-badge main">★ Dedicated Main Edition · Active Release</span>
+          </div>
+          <h3 class="main-edition-title">AIB Modern (<code>AIBM</code>)</h3>
+          <p class="main-edition-meta">
+            ${esc(mainFl.tradition_family)} · Manuscripts: <code>${esc(mainFl.source_edition_nt)}</code> (Greek NT) &amp; <code>${esc(mainFl.source_edition_ot)}</code> (Hebrew OT) · Reading Level: ${esc(mainFl.target_reading_grade)}
+          </p>
+          <p class="main-edition-creed">${esc(mainFl.creed_summary)}</p>
+          <p style="font-size:14px; color:var(--ink-secondary); margin:0 0 18px;">
+            <strong>Published right now (${(corpus.aibm_verses_published || 0).toLocaleString()} verses):</strong>
+            ${esc(completeNames)}.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-editorial solid" data-read-version="clear-modern" data-read-book="MRK">
+              ${state.versionSlug === "clear-modern" ? "Read Main Bible (AIBM) →" : "Switch to AIBM & Read →"}
+            </button>
+            <a href="./downloads/AIBM_en.txt" download class="btn-editorial outline">↓ AIBM .txt</a>
+            <a href="./downloads/AIBM_en.compact.json" download class="btn-editorial outline">↓ AIBM .json</a>
+            <a href="./downloads/AIBM_en.usfm" download class="btn-editorial outline">↓ AIBM .usfm</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="ledger-group-title" style="margin-top:0;">Published AIBM Translation Axioms</p>
+          <ul class="axiom-checklist">${axiomsHtml}</ul>
+          <div class="glossary-chip-wrap">${glossaryHtml}</div>
+        </div>
+      </article>
+    `;
+  }
+
+  // Interactive 6-Edition Side-by-Side Comparison
+  if (passages.length) {
+    const cur = passages[state.compareSpecimenIdx % passages.length];
+    document.getElementById("editions-compare-tabs").innerHTML = passages
+      .map(
+        (p, idx) => `
+        <button type="button" class="passage-tab" data-compare-specimen="${idx}" aria-pressed="${idx === state.compareSpecimenIdx}">
+          ${esc(p.ref)}
+        </button>
+      `
+      )
+      .join("");
+
+    const origEl = document.getElementById("editions-compare-orig");
+    origEl.textContent = cur.verses.map((v) => cur.sp.root_verses[v] || "").join(" ");
+    origEl.dir = cur.sp.rtl ? "rtl" : "ltr";
+    origEl.lang = cur.sp.rtl ? "he" : "grc";
+
+    document.getElementById("editions-compare-tbody").innerHTML = FACET_ORDER
+      .map((slug) => {
+        const f = flavors.find((x) => x.slug === slug);
+        if (!f) return "";
+        const isMain = slug === "clear-modern";
+        const isSelected = slug === state.versionSlug;
+        const versesObj = cur.sp.flavors?.[slug]?.verses || {};
+        const combined = cur.verses.map((v) => versesObj[v] || "").filter(Boolean).join(" ");
+        const badge = isMain
+          ? `<span class="edition-role-badge main">★ Main Bible</span>`
+          : `<span class="edition-role-badge wip">WIP Preview</span>`;
+        const targetBook = isMain ? "MRK" : "GAL";
+
+        return `
+          <tr class="${isSelected ? "is-selected-edition" : ""}">
+            <td data-label="Edition">
+              <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-start;">
+                <strong>${esc(f.short_code)} · ${esc(isMain ? "AIB Modern" : f.display_name)}</strong>
+                ${badge}
+              </div>
+            </td>
+            <td data-label="Guiding Axiom" style="font-size:13.5px; color:var(--ink-secondary); max-inline-size:32ch;">
+              ${esc(f.tagline)}
+            </td>
+            <td data-label="Translation">
+              <div class="compare-verse-prose">${esc(combined)}</div>
+            </td>
+            <td data-label="Action" class="num">
+              <button type="button" class="axiom-sample-link" data-read-version="${esc(slug)}" data-read-book="${targetBook}">
+                ${isMain ? "Read AIBM →" : `Read ${esc(f.short_code)} Sample →`}
+              </button>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  // 5 WIP Specialized Preview Cards
+  const wipGrid = document.getElementById("editions-wip-grid");
+  if (wipGrid) {
+    wipGrid.innerHTML = FACET_ORDER.slice(1)
+      .map((slug) => {
+        const f = flavors.find((x) => x.slug === slug);
+        if (!f) return "";
+        const isSelected = slug === state.versionSlug;
+        const glossaryHtml = Object.entries(f.glossary_rules || {})
+          .slice(0, 4)
+          .map(([k, v]) => `<span class="glossary-chip"><strong>${esc(k)}</strong> → ${esc(v)}</span>`)
+          .join("");
+
+        return `
+          <article class="wip-edition-card ${isSelected ? "is-selected-edition" : ""}">
+            <div>
+              <span class="edition-role-badge wip">WIP Preview · Samples Ready</span>
+              <h3 class="wip-card-title">${esc(f.short_code)} — ${esc(f.display_name)}</h3>
+              <p class="wip-card-tradition">
+                ${esc(f.tradition_family)} · NT Base: <code>${esc(f.source_edition_nt)}</code>
+              </p>
+              <p class="wip-card-tagline">${esc(f.creed_summary)}</p>
+              <div class="wip-scope-box">
+                <strong>Available Samples:</strong> Galatians 1–6 (full book), Philemon 1, John 1:1–5, John 3:16–21, Philippians 2:5–11 &amp; Psalm 23.
+              </div>
+              <div class="glossary-chip-wrap">${glossaryHtml}</div>
+            </div>
+
+            <div class="wip-card-actions">
+              <button type="button" class="btn-editorial outline" data-read-version="${esc(slug)}" data-read-book="GAL">
+                Switch &amp; Read Galatians 1 →
+              </button>
+              <a href="./downloads/${esc(f.short_code)}_en_samples.txt" download class="pane-action">
+                ↓ Sample .txt
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+}
+
+/* ==========================================================================
+   Act III & How It Works Data Hydration
    ========================================================================== */
 function renderDownloadsAndMethodology() {
   if (!state.bundle) return;
   const books = state.bundle.books || [];
 
-  // Prefer showing Mark 1 or Galatians 5 in the adjacent Text + JSON preview panes
   const sampleSpec = state.bundle.specimens.find((s) => s.id === "jhn-1-1-5") || state.bundle.specimens[0];
   const sampleVerses = sampleSpec?.flavors?.["clear-modern"]?.verses || {};
 
   const txtSample = [
-    "# Axiom Modern (AIBM) — Axiom Interpretive Bible",
+    "# AIB Modern (AIBM) — Dedicated Main Edition of the Axiom Interpretive Bible",
     "# License: CC0 1.0 Universal (Public Domain — Free for any use)",
     "",
     "== John 1 ==",
@@ -372,6 +582,7 @@ function renderDownloadsAndMethodology() {
 
   const jsonObj = {
     edition: "AIBM",
+    role: "Main Dedicated Edition",
     license: "CC0-1.0",
     books: {
       JHN: {
@@ -394,12 +605,11 @@ function renderDownloadsAndMethodology() {
     } catch (_) {}
   };
 
-  // Available Books Table
   document.getElementById("home-books-tbody").innerHTML = books
     .map((b) => {
       const scope = b.is_complete
-        ? (b.multi_flavor_sample ? "Complete Book (AIBM + 6 Axioms)" : "Complete Book (AIBM)")
-        : `In Progress (${b.translated_chapters} of ${b.chapter_count} chapters)`;
+        ? (b.multi_flavor_sample ? "Complete in AIBM (+ All 5 WIP Editions)" : "Complete Book in AIBM (Main)")
+        : `AIBM In Progress (${b.translated_chapters} of ${b.chapter_count} chapters)`;
       return `
         <tr>
           <td data-label="Book">
@@ -409,7 +619,7 @@ function renderDownloadsAndMethodology() {
           </td>
           <td data-label="Chapters" class="num">${b.translated_chapters} / ${b.chapter_count}</td>
           <td data-label="Verses" class="num">${b.translated_verses.toLocaleString()}</td>
-          <td data-label="Scope">${esc(scope)}</td>
+          <td data-label="Availability">${esc(scope)}</td>
           <td data-label="Direct Files" class="num">
             <a href="${esc(b.downloads.txt)}" download class="file-link">.txt</a>
             <a href="${esc(b.downloads.json)}" download class="file-link">.json</a>
@@ -420,12 +630,10 @@ function renderDownloadsAndMethodology() {
     })
     .join("");
 
-  // Methodology Figure 2: Blind Root Packet Sample
   if (sampleSpec) {
     document.getElementById("fig2-blind-sample").textContent = sampleSpec.blind_packet_preview;
   }
 
-  // Methodology Figure 3: Empirical Compute Cost Bar Chart
   const ec = state.bundle.economics;
   const maxUsd = Math.max(48, ec.full_bible_1x_flex_usd);
   const bars = [
@@ -441,12 +649,12 @@ function renderDownloadsAndMethodology() {
     },
     {
       title: "Complete New Testament (260 chapters · 7,957 verses)",
-      sub: "All 27 NT books in 1 Axiom edition",
+      sub: "All 27 NT books in Main Edition (AIBM)",
       usd: ec.nt_1x_flex_usd,
     },
     {
       title: "Entire 66-Book Bible (1,189 chapters · 31,102 verses)",
-      sub: "Hebrew OT + Greek NT in 1 Axiom edition (~$0.0015 / verse)",
+      sub: "Hebrew OT + Greek NT in Main Edition (~$0.0015 / verse)",
       usd: ec.full_bible_1x_flex_usd,
     },
   ];
@@ -471,7 +679,7 @@ function renderDownloadsAndMethodology() {
 }
 
 /* ==========================================================================
-   Page 2: Serene Book-Grade Scripture Reader
+   Page 2: Serene Book-Grade Scripture Reader (Driven by Top Global Edition Picker)
    ========================================================================== */
 async function loadBookJson(code) {
   if (state.bookCache.has(code)) return state.bookCache.get(code);
@@ -491,16 +699,7 @@ async function renderReader() {
 
   if (!FACET_ORDER.includes(state.versionSlug)) state.versionSlug = "clear-modern";
   const activeFl = flavors.find((f) => f.slug === state.versionSlug) || flavors[0];
-  const isPrimaryVersion = state.versionSlug === "clear-modern";
-
-  // Populate AIB Version Switcher in Reader bar
-  const verSel = document.getElementById("reader-version-select");
-  verSel.innerHTML = FACET_ORDER.map((slug) => {
-    const f = flavors.find((x) => x.slug === slug);
-    const statusLabel = slug === "clear-modern" ? "Active" : "WIP";
-    return `<option value="${esc(slug)}">${esc(f?.short_code || slug)} · ${esc(VERSION_SHORT_NAME[slug])} (${statusLabel})</option>`;
-  }).join("");
-  verSel.value = state.versionSlug;
+  const isMain = state.versionSlug === "clear-modern";
 
   if (!books.some((b) => b.code === state.book)) {
     const preferred = books.find((b) => b.code === "MRK" && b.translated_chapters > 0)
@@ -515,17 +714,17 @@ async function renderReader() {
   bookSel.innerHTML = books
     .map((b) => {
       let note = "";
-      if (isPrimaryVersion) {
+      if (isMain) {
         note = b.is_complete ? "" : ` (${b.translated_chapters}/${b.chapter_count})`;
       } else {
-        note = b.multi_flavor_sample ? " · Sample" : " · AIBM";
+        note = b.multi_flavor_sample ? " ★ Sample" : " (AIBM only)";
       }
       return `<option value="${esc(b.code)}">${esc(b.name)}${esc(note)}</option>`;
     })
     .join("");
   bookSel.value = state.book;
 
-  document.getElementById("reader-dl-link").href = isPrimaryVersion
+  document.getElementById("reader-dl-link").href = isMain
     ? bkMeta.downloads.txt
     : `./downloads/${activeFl.short_code}_en_samples.txt`;
 
@@ -536,7 +735,7 @@ async function renderReader() {
   if (!chList.includes(state.chapter)) state.chapter = chList[0] || 1;
 
   const chSel = document.getElementById("reader-ch-select");
-  chSel.innerHTML = chList.map((c) => `<option value="${c}">Chapter ${c}</option>`).join("");
+  chSel.innerHTML = chList.map((c) => `<option value="${c}">Ch. ${c}</option>`).join("");
   chSel.value = String(state.chapter);
 
   const idx = chList.indexOf(state.chapter);
@@ -559,45 +758,30 @@ async function renderReader() {
     ? `<aside class="apparatus-marginalia">
          <strong>Textual Note (${esc(bookData.name)} ${state.chapter}:${bracket.verse_start}–${bracket.verse_end}):</strong>
          The earliest surviving Greek manuscripts omit these verses. Following the ESV critical-text convention,
-         Axiom Modern retains them inside <code>[[double brackets]]</code>.
+         AIB Modern (<code>AIBM</code>) retains them inside <code>[[double brackets]]</code>.
        </aside>`
     : "";
 
-  // Build always-visible 6-Version Pill Switcher & Axiom Charter Explainer Banner
-  const pillsHtml = FACET_ORDER.map((slug) => {
-    const f = flavors.find((x) => x.slug === slug);
-    const hasDataHere = Boolean(chObj.flavors?.[slug] && Object.keys(chObj.flavors[slug]).length > 0);
-    const tag = slug === "clear-modern" ? "" : `<span class="rv-wip-dot">· ${hasDataHere ? "Sample" : "WIP"}</span>`;
-    return `
-      <button type="button" class="rv-pill" data-switch-version="${esc(slug)}" aria-pressed="${slug === state.versionSlug}">
-        <span>${esc(f?.short_code || slug)} · ${esc(VERSION_SHORT_NAME[slug])}</span> ${tag}
-      </button>
-    `;
-  }).join("");
-
-  const axiomsListHtml = (activeFl?.axioms || [])
-    .slice(0, 4)
-    .map((ax) => `<li>${esc(ax)}</li>`)
-    .join("");
-
-  const versionBannerHtml = `
-    <section class="reader-version-banner" aria-label="Active AIB Version and Interpretive Axioms">
-      <div class="reader-version-pills" role="group" aria-label="Switch AIB Version">${pillsHtml}</div>
-      <div class="reader-axiom-summary">
-        <strong>${esc(activeFl.short_code)} — ${esc(activeFl.display_name)}</strong>
-        (${isPrimaryVersion ? "Active Primary Release" : "Work-in-Progress Sample Edition"}):
-        ${esc(activeFl.creed_summary)}
-      </div>
-      <details class="reader-axiom-details">
-        <summary>Inspect ${esc(activeFl.short_code)} Translation Axioms &amp; Tradition (${esc(activeFl.tradition_family)})</summary>
-        <ul style="margin:8px 0 0; padding-inline-start:18px; line-height:1.5;">${axiomsListHtml}</ul>
-      </details>
-    </section>
-  `;
+  // Quiet, non-intrusive 1-line edition eyebrow right above the chapter heading
+  const editionEyebrowHtml = isMain
+    ? `<div class="folio-edition-eyebrow">
+         <span class="edition-role-badge main">★ Main Bible</span>
+         <span><strong>AIBM · AIB Modern</strong> · CC0 Public Domain</span>
+         <span>·</span>
+         <a href="./?page=editions" data-nav-page="editions">About our 6 Editions</a>
+       </div>`
+    : `<div class="folio-edition-eyebrow">
+         <span class="edition-role-badge wip">WIP Preview</span>
+         <span><strong>${esc(activeFl.short_code)} · ${esc(activeFl.display_name)}</strong></span>
+         <span>·</span>
+         <button type="button" class="axiom-sample-link" data-switch-version="clear-modern" style="font-size:12.5px;">Switch to Main (AIBM)</button>
+         <span>·</span>
+         <a href="./?page=editions" data-nav-page="editions">Edition Axioms</a>
+       </div>`;
 
   const sampleJumpButtonsHtml = `
     <div class="wip-jump-grid">
-      <button type="button" class="btn-editorial solid" data-jump-sample="GAL:1">Read Galatians 1–6 (All 6 Versions)</button>
+      <button type="button" class="btn-editorial solid" data-jump-sample="GAL:1">Read Galatians 1–6 (All 6 Editions)</button>
       <button type="button" class="btn-editorial outline" data-jump-sample="PHM:1">Philemon 1</button>
       <button type="button" class="btn-editorial outline" data-jump-sample="JHN:1">John 1:1–5</button>
       <button type="button" class="btn-editorial outline" data-jump-sample="JHN:3">John 3:16–21</button>
@@ -610,17 +794,17 @@ async function renderReader() {
     if (!chapterHasMulti) {
       mount.innerHTML = `
         <article class="book-folio">
-          ${versionBannerHtml}
+          ${editionEyebrowHtml}
+          <h1 class="folio-title">${esc(bookData.name)} ${state.chapter}</h1>
           <div class="wip-notice-card">
-            <h3>6-Version Parallel Comparison on ${esc(bookData.name)} ${state.chapter} is WIP</h3>
+            <h3>6-Edition Parallel Comparison on ${esc(bookData.name)} ${state.chapter} is WIP</h3>
             <p>
-              Full-book batching is currently focused on <strong>AIBM (Axiom Modern)</strong> first.
-              To compare all <strong>6 AIB Axiom Versions (<code>AIBM</code>, <code>AIBL</code>, <code>AIBP</code>, <code>AIBC</code>, <code>AIBH</code>, <code>AIBG</code>)</strong>
-              side-by-side right now, jump to any of our completed 6-version sample chapters below—or switch back to single-column reading for ${esc(bookData.name)} ${state.chapter}:
+              Full-book translation is focused on our dedicated main Bible, <strong>AIB Modern (<code>AIBM</code>)</strong>, first.
+              To compare all <strong>6 Editions (<code>AIBM</code> Main + 5 WIP Previews)</strong> side-by-side right now, open any of our completed 6-edition sample chapters:
             </p>
             ${sampleJumpButtonsHtml}
             <div style="margin-top:12px;">
-              <button type="button" class="axiom-sample-link" data-exit-compare="1">← Back to reading ${esc(bookData.name)} ${state.chapter} in AIBM</button>
+              <button type="button" class="axiom-sample-link" data-exit-compare="1">← Return to reading ${esc(bookData.name)} ${state.chapter} in AIBM</button>
             </div>
           </div>
         </article>
@@ -628,7 +812,9 @@ async function renderReader() {
       return;
     }
 
-    const shownFlavors = flavors.filter((f) => chObj.flavors[f.slug]);
+    const shownFlavors = FACET_ORDER
+      .map((slug) => flavors.find((f) => f.slug === slug))
+      .filter((f) => f && chObj.flavors[f.slug]);
     const allV = new Set();
     for (const f of shownFlavors) {
       for (const k of Object.keys(chObj.flavors[f.slug] || {})) allV.add(Number(k));
@@ -636,7 +822,10 @@ async function renderReader() {
     const sortedV = [...allV].sort((a, b) => a - b);
     const ths = [
       `<th scope="col" class="v-col-sticky">${esc(bookData.code)} ${state.chapter}</th>`,
-      ...shownFlavors.map((f) => `<th scope="col">${esc(f.short_code)} · ${esc(f.display_name)}</th>`),
+      ...shownFlavors.map((f) => {
+        const tag = f.slug === "clear-modern" ? " ★ Main" : " (WIP)";
+        return `<th scope="col">${esc(f.short_code)} · ${esc(f.slug === "clear-modern" ? "AIB Modern" : f.display_name)}${tag}</th>`;
+      }),
     ].join("");
     const trs = sortedV
       .map((vn) => {
@@ -650,8 +839,8 @@ async function renderReader() {
     mount.innerHTML = `
       <div class="parallel-wide-wrap">
         ${apparatusHtml}
-        <p class="parallel-scroll-hint">Comparing all 6 AIB Axiom Versions on ${esc(bookData.name)} ${state.chapter} · scroll horizontally or vertically</p>
-        <div class="table-wrapper parallel-scroller" tabindex="0" role="region" aria-label="Six-Axiom Parallel Scripture Comparison">
+        <p class="parallel-scroll-hint">Comparing Main Edition (AIBM) + 5 WIP Previews on ${esc(bookData.name)} ${state.chapter}</p>
+        <div class="table-wrapper parallel-scroller" tabindex="0" role="region" aria-label="Six-Edition Parallel Scripture Comparison">
           <table class="clean-table parallel-table">
             <thead><tr>${ths}</tr></thead>
             <tbody>${trs}</tbody>
@@ -669,40 +858,41 @@ async function renderReader() {
     .sort((a, b) => a - b);
   const aibmCount = Object.keys(aibmVersesMap).length;
 
-  // If the user selected a WIP version on a chapter that only has AIBM so far, explain clearly & offer 1-click sample jumps!
+  // If a WIP edition is active in the Top Picker on an AIBM-only chapter, explain cleanly & offer 1-click actions
   if (!vNums.length) {
     mount.innerHTML = `
       <article class="book-folio">
-        ${versionBannerHtml}
+        ${editionEyebrowHtml}
+        <h1 class="folio-title">${esc(bookData.name)} ${state.chapter}</h1>
         <div class="wip-notice-card">
-          <h3>${esc(activeFl.short_code)} (${esc(activeFl.display_name)}) — Work in Progress on ${esc(bookData.name)} ${state.chapter}</h3>
+          <h3>${esc(bookData.name)} ${state.chapter} is available in Main Edition (<code>AIBM</code>)</h3>
           <p>
-            We are translating the full New Testament in <strong>AIBM (Axiom Modern)</strong> first so a complete, free modern Bible is ready quickly.
-            <strong>${esc(activeFl.short_code)}</strong> already has complete sample translations ready to read on <strong>Galatians (Ch. 1–6)</strong>,
-            <strong>Philemon</strong>, and <strong>5 Famous Benchmark Passages</strong>:
+            Your top <strong>Edition picker</strong> is currently set to <strong>${esc(activeFl.short_code)} (${esc(activeFl.display_name)})</strong>,
+            one of our five Work-in-Progress preview editions. Switch back to <strong>AIBM (Main)</strong> to read ${esc(bookData.name)} ${state.chapter} right now,
+            or jump to one of <strong>${esc(activeFl.short_code)}</strong>'s completed sample chapters:
           </p>
-          ${sampleJumpButtonsHtml}
-          <div style="margin-top:14px;">
-            <button type="button" class="axiom-sample-link" data-switch-version="clear-modern">
-              ← Read ${esc(bookData.name)} ${state.chapter} in AIBM (Axiom Modern) right now
+          <div class="wip-jump-grid" style="margin-block-end: 12px;">
+            <button type="button" class="btn-editorial solid" data-switch-version="clear-modern">
+              ★ Read ${esc(bookData.name)} ${state.chapter} in Main Edition (AIBM)
             </button>
           </div>
+          ${sampleJumpButtonsHtml}
         </div>
       </article>
     `;
     return;
   }
 
-  const partialSampleBanner = (!isPrimaryVersion && aibmCount > vNums.length)
+  const partialSampleBanner = (!isMain && aibmCount > vNums.length)
     ? `<div class="wip-notice-card">
-         <h3>Benchmark Passage Sample (${esc(bookData.name)} ${state.chapter}:${vNums[0]}–${vNums[vNums.length - 1]} in ${esc(activeFl.short_code)})</h3>
+         <h3>WIP Passage Sample (${esc(bookData.name)} ${state.chapter}:${vNums[0]}–${vNums[vNums.length - 1]} in ${esc(activeFl.short_code)})</h3>
          <p>
-           Showing the ${vNums.length} benchmarked verses translated in <strong>${esc(activeFl.short_code)}</strong> for this chapter.
-           For full-chapter samples of ${esc(activeFl.short_code)}, open <strong>Galatians 1–6</strong> or <strong>Philemon</strong>—or switch to <strong>AIBM</strong> to read all ${aibmCount} verses of ${esc(bookData.name)} ${state.chapter}.
+           Showing the ${vNums.length} sample verses translated in <strong>${esc(activeFl.short_code)}</strong> for this chapter.
+           Read full-chapter samples of ${esc(activeFl.short_code)} in <strong>Galatians 1–6</strong>, or switch the top Edition picker to <strong>AIBM (Main)</strong> for all ${aibmCount} verses of ${esc(bookData.name)} ${state.chapter}:
          </p>
          <div class="wip-jump-grid">
+           <button type="button" class="btn-editorial solid" data-switch-version="clear-modern">★ All ${aibmCount} Verses in Main (AIBM)</button>
            <button type="button" class="btn-editorial outline" data-jump-sample="GAL:1">Full Galatians 1–6 in ${esc(activeFl.short_code)}</button>
-           <button type="button" class="btn-editorial outline" data-switch-version="clear-modern">All ${aibmCount} Verses in AIBM</button>
          </div>
        </div>`
     : "";
@@ -718,8 +908,7 @@ async function renderReader() {
 
   mount.innerHTML = `
     <article class="book-folio">
-      ${versionBannerHtml}
-      <p class="folio-book-kicker">${esc(activeFl.short_code)} · ${esc(activeFl.display_name)} · CC0 Public Domain</p>
+      ${editionEyebrowHtml}
       <h1 class="folio-title">${esc(bookData.name)} ${state.chapter}</h1>
       ${apparatusHtml}
       ${partialSampleBanner}
@@ -736,10 +925,16 @@ async function renderReader() {
    Page Router & Event Wiring
    ========================================================================== */
 async function showPage(pageName, push = true) {
+  if (!["home", "read", "editions", "methodology"].includes(pageName)) pageName = "home";
   state.page = pageName;
   document.getElementById("page-home").hidden = pageName !== "home";
   document.getElementById("page-read").hidden = pageName !== "read";
+  document.getElementById("page-editions").hidden = pageName !== "editions";
   document.getElementById("page-methodology").hidden = pageName !== "methodology";
+
+  // Motion toggle button only applies on Home where 3D Hexagon & living verse cycle run
+  const motionBtn = document.getElementById("motion-toggle-btn");
+  if (motionBtn) motionBtn.hidden = pageName !== "home";
 
   for (const link of document.querySelectorAll(".editorial-nav [data-nav-page]")) {
     if (link.dataset.navPage === pageName) link.setAttribute("aria-current", "page");
@@ -751,6 +946,8 @@ async function showPage(pageName, push = true) {
 
   if (pageName === "read") {
     await renderReader();
+  } else if (pageName === "editions") {
+    renderEditionsPage();
   }
 }
 
@@ -758,14 +955,13 @@ async function init() {
   readUrl();
 
   const prism = createHexagonPrismScene(document.getElementById("three-hexagon-mount"), {
-    onFacetSelect(_facet, idx) {
-      state.facetIdx = idx;
-      state.versionSlug = FACET_ORDER[idx] || "clear-modern";
+    async onFacetSelect(_facet, idx) {
       stopVerseAutoCycle();
-      syncUrl(false);
-      renderHeroVerse(true);
+      const slug = FACET_ORDER[idx] || "clear-modern";
+      await setActiveEdition(slug, { pushUrl: false, animateHex: false });
     },
   });
+  state.prism = prism;
 
   setupMastheadHeightObserver();
   setupThemeAndMotion(prism);
@@ -774,17 +970,42 @@ async function init() {
   const res = await fetch("./data/site-bundle.json");
   state.bundle = await res.json();
 
+  syncGlobalEditionPickerDom();
   prism.selectFacet(state.facetIdx, false);
   renderHeroVerse(false);
+  renderEditionsPage();
   renderDownloadsAndMethodology();
   startVerseAutoCycle();
+
+  // Persistent Top Global Active Edition Picker
+  document.getElementById("global-edition-select").addEventListener("change", async (e) => {
+    stopVerseAutoCycle();
+    state.compareAll = false;
+    await setActiveEdition(e.target.value, { pushUrl: true, animateHex: false });
+  });
+
+  // Hero Primary Read CTA
+  document.getElementById("hero-primary-read-btn").addEventListener("click", async () => {
+    state.compareAll = false;
+    if (state.versionSlug !== "clear-modern") {
+      state.book = "GAL";
+      state.chapter = 1;
+    }
+    await showPage("read", true);
+  });
+
+  // Hero Reset to Main (AIBM) button
+  document.getElementById("hero-reset-main-btn").addEventListener("click", async () => {
+    stopVerseAutoCycle();
+    await setActiveEdition("clear-modern", { pushUrl: false, animateHex: false });
+  });
 
   // Global delegated clicks
   document.addEventListener("click", async (e) => {
     const navEl = e.target.closest("[data-nav-page]");
     if (navEl) {
       e.preventDefault();
-      window.history.replaceState(null, "", window.location.pathname);
+      window.location.hash = "";
       await showPage(navEl.dataset.navPage, true);
       return;
     }
@@ -804,36 +1025,37 @@ async function init() {
       return;
     }
 
+    const cmpSpBtn = e.target.closest("[data-compare-specimen]");
+    if (cmpSpBtn) {
+      state.compareSpecimenIdx = Number(cmpSpBtn.dataset.compareSpecimen);
+      renderEditionsPage();
+      return;
+    }
+
     const facetBtn = e.target.closest("[data-facet-idx]");
     if (facetBtn) {
       stopVerseAutoCycle();
       const idx = Number(facetBtn.dataset.facetIdx);
-      state.facetIdx = idx;
-      state.versionSlug = FACET_ORDER[idx] || "clear-modern";
-      prism.selectFacet(idx, false);
-      syncUrl(false);
-      renderHeroVerse(true);
+      const slug = FACET_ORDER[idx] || "clear-modern";
+      await setActiveEdition(slug, { pushUrl: false, animateHex: false });
       return;
     }
 
     const readVerBtn = e.target.closest("[data-read-version]");
     if (readVerBtn) {
-      state.versionSlug = readVerBtn.dataset.readVersion;
-      state.facetIdx = Math.max(0, FACET_ORDER.indexOf(state.versionSlug));
-      state.book = readVerBtn.dataset.readBook || "GAL";
+      const slug = readVerBtn.dataset.readVersion;
+      state.book = readVerBtn.dataset.readBook || (slug === "clear-modern" ? "MRK" : "GAL");
       state.chapter = 1;
       state.compareAll = false;
+      await setActiveEdition(slug, { pushUrl: false, animateHex: false });
       await showPage("read", true);
       return;
     }
 
     const swVer = e.target.closest("[data-switch-version]");
     if (swVer) {
-      state.versionSlug = swVer.dataset.switchVersion;
-      state.facetIdx = Math.max(0, FACET_ORDER.indexOf(state.versionSlug));
       state.compareAll = false;
-      syncUrl(true);
-      await renderReader();
+      await setActiveEdition(swVer.dataset.switchVersion, { pushUrl: true, animateHex: false });
       return;
     }
 
@@ -857,8 +1079,10 @@ async function init() {
 
     const openBk = e.target.closest("[data-open-book]");
     if (openBk) {
+      await setActiveEdition("clear-modern", { pushUrl: false, animateHex: false });
       state.book = openBk.dataset.openBook;
       state.chapter = 1;
+      state.compareAll = false;
       await showPage("read", true);
       return;
     }
@@ -873,14 +1097,6 @@ async function init() {
   });
 
   // Reader toolbar controls
-  document.getElementById("reader-version-select").addEventListener("change", async (e) => {
-    state.versionSlug = e.target.value;
-    state.facetIdx = Math.max(0, FACET_ORDER.indexOf(state.versionSlug));
-    state.compareAll = false;
-    syncUrl(true);
-    await renderReader();
-  });
-
   document.getElementById("reader-book-select").addEventListener("change", async (e) => {
     state.book = e.target.value;
     state.chapter = 1;
@@ -930,8 +1146,10 @@ async function init() {
 
   window.addEventListener("popstate", async () => {
     readUrl();
+    syncGlobalEditionPickerDom();
     prism.selectFacet(state.facetIdx, false);
     renderHeroVerse(false);
+    renderEditionsPage();
     await showPage(state.page, false);
   });
 

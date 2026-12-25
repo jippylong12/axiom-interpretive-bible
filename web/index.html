@@ -14,7 +14,7 @@
   <meta name="description" content="The Word of God translated freshly from ancient Greek and Hebrew manuscripts through explicit, open-source interpretive axioms—dedicated to the worldwide Public Domain (CC0 1.0)." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Axiom Interpretive Bible (AIB)" />
-  <meta property="og:description" content="Modern English Scripture without licensing walls. Translated from blind Greek &amp; Hebrew root manuscripts under CC0 1.0." />
+  <meta property="og:description" content="Modern English Scripture without licensing walls. AIB Modern (AIBM) dedicated main Bible + 5 specialized open-source axiom preview editions under CC0 1.0." />
   <meta property="og:url" content="https://aib.jippylong12.xyz/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="./src/styles.css" />
 </head>
 <body>
-  <!-- Quiet Editorial Masthead -->
+  <!-- Persistent Global Masthead with Always-Visible Active Edition Picker -->
   <header class="masthead">
     <div class="masthead-inner">
       <a href="./?page=home" class="brand-home" data-nav-page="home">
@@ -33,17 +33,41 @@
           <line x1="3" y1="8.2" x2="25" y2="19.8" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.45" />
           <line x1="25" y1="8.2" x2="3" y2="19.8" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.45" />
         </svg>
+        <span class="brand-acronym">AIB</span>
         <span class="brand-wordmark">Axiom Interpretive Bible</span>
       </a>
 
       <nav class="editorial-nav" aria-label="Primary navigation">
-        <a href="./?page=home" class="nav-link" data-nav-page="home" aria-current="page">Axioms &amp; Word</a>
+        <a href="./?page=home" class="nav-link" data-nav-page="home" aria-current="page">Home</a>
         <a href="./?page=read" class="nav-link" data-nav-page="read">Read</a>
-        <a href="./?page=methodology" class="nav-link" data-nav-page="methodology">Methodology</a>
+        <a href="./?page=editions" class="nav-link" data-nav-page="editions">6 Editions</a>
+        <a href="./?page=methodology" class="nav-link" data-nav-page="methodology">How It Works</a>
         <a href="./?page=home#download" class="nav-link" id="nav-download-jump">Download</a>
       </nav>
 
       <div class="masthead-tools">
+        <!-- Global Active Edition Picker (Always at the Top Across Every Page) -->
+        <div class="global-edition-control" id="global-edition-control" data-is-main="true">
+          <label class="edition-picker-label" for="global-edition-select">Edition</label>
+          <select
+            id="global-edition-select"
+            name="edition"
+            class="brand-select global-edition-select"
+            title="Switch active AIB Edition across the entire site (AIBM is the dedicated Main Bible; 5 others are WIP previews)"
+          >
+            <optgroup label="★ Dedicated Main Bible (Active)">
+              <option value="clear-modern" selected>AIBM — Modern (Main)</option>
+            </optgroup>
+            <optgroup label="Specialized Previews (WIP Samples)">
+              <option value="anchor-literal">AIBL — Literal (WIP)</option>
+              <option value="patristic-byzantine">AIBP — Patristic (WIP)</option>
+              <option value="catholic-literary">AIBC — Literary (WIP)</option>
+              <option value="messianic-hebraic">AIBH — Hebraic (WIP)</option>
+              <option value="plain-global">AIBG — Global (WIP)</option>
+            </optgroup>
+          </select>
+        </div>
+
         <button type="button" class="tool-btn" id="motion-toggle-btn" title="Pause 3D Hexagon &amp; verse motion" aria-label="Pause 3D Hexagon and verse motion">
           <svg id="motion-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="0.8"/><rect x="13.5" y="5" width="3.5" height="14" rx="0.8"/></svg>
           <svg id="motion-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden><polygon points="7 5 19 12 7 19 7 5"/></svg>
@@ -61,28 +85,41 @@
   </header>
 
   <!-- =====================================================================
-       PAGE 1: EDITORIAL HOME — LIVING VERSE, 3D HEXAGON PRISM & DOWNLOADS
+       PAGE 1: EDITORIAL HOME — CLEAR MENTAL MODEL, LIVING VERSE & 3D HEXAGON
        ===================================================================== -->
   <main id="page-home" class="home-page">
     <!-- Scroll-Choreographed 3D Three.js Hexagon Layer (Spins & Whooshes Across Acts I & II) -->
     <div class="hexagon-scroll-track">
       <div class="sticky-prism-viewport" id="sticky-prism-viewport">
         <div class="prism-carrier" id="prism-carrier">
-          <div id="three-hexagon-mount" class="three-hexagon-mount" aria-label="Interactive 3D Six-Sided Axiom Hexagon — drag or click any face to rotate"></div>
+          <div id="three-hexagon-mount" class="three-hexagon-mount" aria-label="Interactive 3D Six-Sided Axiom Hexagon — drag or click any face to switch edition"></div>
           <p class="prism-caption" id="prism-caption">
-            Drag to spin · Click any of the 6 sides to refract the verse
+            Drag to spin · Click any of the 6 sides (or use <strong>Edition</strong> at top) to switch
           </p>
         </div>
       </div>
 
-      <!-- ACT I: ABOVE THE FOLD — Common Verses Transforming + Immediate Download CTA + 3D Hexagon -->
+      <!-- ACT I: ABOVE THE FOLD — Unmistakable Hierarchy + Living Verse + Direct CTA -->
       <section class="home-act act-hero" id="act-hero">
         <div class="act-column act-column-left">
-          <p class="kicker">Public Domain Scripture · CC0 1.0 Universal</p>
-          <h1 class="editorial-display">The Word of God, free to read, quote, and build upon.</h1>
+          <p class="kicker">Axiom Interpretive Bible (AIB) · Public Domain (CC0 1.0)</p>
+          <h1 class="editorial-display">Modern English Scripture, free from licensing walls.</h1>
 
-          <!-- Animated Beloved Passages Transforming Through the Active Axiom Facet -->
+          <p class="hero-mental-model">
+            <strong>AIB</strong> translates directly from ancient Greek and Hebrew manuscripts using explicit, published translation rules (<em>axioms</em>).
+            <strong>AIB Modern (<code>AIBM</code>)</strong> is our <strong>dedicated main Bible</strong> for everyday reading—alongside
+            <a href="./?page=editions" data-nav-page="editions">5 specialized preview editions (WIP)</a> you can test anytime from the <strong>Edition picker</strong> above.
+          </p>
+
+          <!-- Animated Beloved Passages Transforming Through the Active Edition -->
           <div class="living-verse-stage" aria-live="polite">
+            <div class="verse-stage-toprow">
+              <div class="active-edition-banner-pill" id="hero-edition-pill"></div>
+              <button type="button" class="reset-main-link" id="hero-reset-main-btn" hidden>
+                ← Back to Main (AIBM)
+              </button>
+            </div>
+
             <div class="verse-selector-bar" id="hero-verse-tabs" role="group" aria-label="Beloved Scripture passages"></div>
 
             <p class="original-whisper" id="hero-original-line" lang="grc"></p>
@@ -90,63 +127,56 @@
             <blockquote class="hero-blockquote" id="hero-english-quote"></blockquote>
 
             <div class="verse-attribution-row">
-              <span class="verse-ref-label" id="hero-verse-ref">John 1:1–5</span>
-              <span class="axiom-lens-tag" id="hero-axiom-tag">Facet I · Axiom Modern (AIBM)</span>
+              <span class="verse-ref-label" id="hero-verse-ref">John 1:1, 4–5</span>
+              <span class="axiom-lens-tag" id="hero-axiom-tag"></span>
             </div>
           </div>
 
-          <!-- Explicit 6-Version AIB Switcher + Live Axiom Explanation -->
-          <div class="version-switcher-box">
-            <div class="version-switcher-head">
-              <span class="version-switcher-title">Switch AIB Version (6 Interpretive Axiom Lenses):</span>
-              <span class="version-switcher-hint">Click any version or spin the 3D Hexagon</span>
-            </div>
-            <div class="facet-bar" id="hero-facet-bar" role="group" aria-label="Six AIB Axiom Versions"></div>
-            <div class="active-axiom-explainer" id="hero-axiom-explainer"></div>
-          </div>
-
-          <!-- Primary Call-to-Action: Grab & Read Immediately -->
+          <!-- Primary Call-to-Action: Read Main Bible or Grab Files Immediately -->
           <div class="hero-cta-row">
-            <a href="./downloads/AIBM_en.txt" download class="btn-editorial solid">
-              Download Plain Text (.txt)
+            <button type="button" class="btn-editorial solid" id="hero-primary-read-btn">
+              Read Main Bible (AIBM) →
+            </button>
+            <a href="./downloads/AIBM_en.txt" download class="btn-editorial outline">
+              Download AIBM (.txt)
             </a>
             <a href="./downloads/AIBM_en.compact.json" download class="btn-editorial outline">
-              Download JSON (.json)
+              JSON (.json)
             </a>
-            <a href="./?page=read" class="btn-editorial quiet" data-nav-page="read">
-              Read Online →
+            <a href="./?page=editions" class="btn-editorial quiet" data-nav-page="editions">
+              Compare 6 Editions →
             </a>
           </div>
         </div>
       </section>
 
-      <!-- ACT II: SCROLL CHOREOGRAPHY — Hexagon Whooshes Left While Explaining Why Axioms Matter -->
+      <!-- ACT II: SCROLL CHOREOGRAPHY — Hexagon Whooshes Left While Explaining Main Bible vs 5 Previews -->
       <section class="home-act act-philosophy" id="act-philosophy">
         <div class="act-column act-column-right">
-          <p class="kicker">Why Six Sides of One Hexagon</p>
-          <h2 class="section-heading">Every translation interprets. Honest translations declare their axioms.</h2>
+          <p class="kicker">One Principle · One Main Bible · Five Previews</p>
+          <h2 class="section-heading">Every translation interprets. Honest translations publish their rules.</h2>
           <p class="editorial-prose">
             For centuries, readers wanting a clear, contemporary English Bible have faced an unspoken trade-off:
-            read seventeenth-century English in the public domain, or accept commercial licenses that cap how many verses
-            a church, publication, audio recording, or software tool may quote and distribute.
+            read seventeenth-century English in the public domain, or accept commercial copyright licenses that cap how many verses
+            a church, publication, audio recording, or app may quote and distribute.
           </p>
           <p class="editorial-prose">
-            At the same time, no translation moves from ancient Koine Greek or Biblical Hebrew into modern speech without
-            hundreds of interpretive commitments—whether to preserve formal Greek prepositions, follow natural modern English cadence,
-            honor the Byzantine liturgical text, or retain Hebrew covenant terms.
+            At the same time, no translation moves from Koine Greek or Biblical Hebrew into modern English without hundreds of interpretive rules—whether
+            to translate thought-for-thought or word-for-word, follow earliest papyri or the Byzantine church text, or preserve Hebrew covenant terms.
           </p>
           <p class="editorial-prose">
-            <strong>Axiom Interpretive Bible (AIB)</strong> turns those hidden assumptions into explicit, inspectable charters—six facets
-            around a single manuscript core. Our active full-canon release focuses on <strong>Side I: Axiom Modern (<code>AIBM</code>)</strong>,
-            crafted for clear, dignified modern reading, while preserving all six benchmarked charters in the open repository so any community
-            or language can build freely.
+            <strong>Axiom Interpretive Bible (AIB)</strong> publishes those rules openly in code. We focus full-Bible production on our dedicated flagship edition,
+            <strong>AIB Modern (<code>AIBM</code>)</strong>, while offering five specialized axiom editions as <strong>Work-in-Progress samples</strong>:
           </p>
 
           <div class="six-facets-ledger" id="six-facets-ledger"></div>
 
-          <div style="margin-top: 24px;">
+          <div class="hero-cta-row" style="margin-top: 24px;">
+            <a href="./?page=editions" class="btn-editorial solid" data-nav-page="editions">
+              Explore All 6 Editions &amp; Samples →
+            </a>
             <a href="./?page=methodology" class="btn-editorial outline" data-nav-page="methodology">
-              Inspect Full Pipeline &amp; Figures →
+              How the Pipeline Works →
             </a>
           </div>
         </div>
@@ -158,15 +188,15 @@
       <div class="sanctuary-inner">
         <div class="sanctuary-header">
           <div>
-            <p class="kicker">No Royalties · No Attribution Walls · CC0 1.0</p>
-            <h2 class="section-heading">Grab the readable text—or drop the JSON straight into code.</h2>
+            <p class="kicker">Main Edition Downloads · No Royalties · CC0 1.0</p>
+            <h2 class="section-heading">Grab AIB Modern (<code>AIBM</code>) as text—or drop JSON straight into code.</h2>
             <p class="editorial-prose" style="max-inline-size: 66ch;">
-              Every verse is dedicated to the worldwide Public Domain. Download human-readable text for study and printing,
-              USFM 3.0 for Bible typesetting tools, or clean structured JSON ready to parse in three lines of code.
+              Every verse is dedicated to the worldwide Public Domain. Download our dedicated main edition (<code>AIBM</code>) as human-readable plain text
+              for reading and printing, USFM 3.0 for typesetting tools, or clean structured JSON ready to parse in three lines of code.
             </p>
           </div>
           <div class="format-strip">
-            <a href="./downloads/AIBM_en.txt" download class="btn-editorial solid">↓ Full Text (.txt)</a>
+            <a href="./downloads/AIBM_en.txt" download class="btn-editorial solid">↓ AIBM Text (.txt)</a>
             <a href="./downloads/AIBM_en.compact.json" download class="btn-editorial outline">↓ Compact JSON (.json)</a>
             <a href="./downloads/AIBM_en.usfm" download class="btn-editorial outline">↓ USFM 3.0 (.usfm)</a>
           </div>
@@ -184,7 +214,7 @@
 
           <div class="preview-pane">
             <div class="pane-topbar">
-              <span class="pane-title">Adjacent Parser JSON (<code>AIBM_en.compact.json</code>)</span>
+              <span class="pane-title">Developer JSON (<code>AIBM_en.compact.json</code>)</span>
               <button type="button" class="pane-action" id="copy-json-btn">Copy JSON</button>
             </div>
             <pre class="code-sheet" id="preview-json-sheet"></pre>
@@ -193,7 +223,7 @@
 
         <!-- Clean Per-Book Table -->
         <div class="books-catalogue-wrap">
-          <h3 id="catalogue-heading" class="sub-heading">Available Books in Axiom Modern (<code>AIBM</code>)</h3>
+          <h3 id="catalogue-heading" class="sub-heading">Published Books in Main Edition: AIB Modern (<code>AIBM</code>)</h3>
           <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="catalogue-heading">
             <table class="clean-table">
               <thead>
@@ -201,7 +231,7 @@
                   <th scope="col">Book</th>
                   <th scope="col" class="num">Chapters</th>
                   <th scope="col" class="num">Verses</th>
-                  <th scope="col">Edition Scope</th>
+                  <th scope="col">Availability</th>
                   <th scope="col" class="num">Direct Files</th>
                 </tr>
               </thead>
@@ -216,7 +246,9 @@
       <div class="colophon-inner">
         <span>Axiom Interpretive Bible (AIB) · Dedicated to the Public Domain under CC0 1.0 Universal.</span>
         <span>
-          <a href="./?page=methodology" data-nav-page="methodology">Methodology &amp; Cost Figures</a>
+          <a href="./?page=editions" data-nav-page="editions">6 Editions</a>
+          ·
+          <a href="./?page=methodology" data-nav-page="methodology">How It Works &amp; Cost Figures</a>
           ·
           <a href="https://github.com/jippylong12/axiom-interpretive-bible" target="_blank" rel="noopener">GitHub Repository</a>
         </span>
@@ -225,30 +257,27 @@
   </main>
 
   <!-- =====================================================================
-       PAGE 2: SERENE BOOK-GRADE SCRIPTURE READER
+       PAGE 2: SERENE BOOK-GRADE SCRIPTURE READER (CLEAN SINGLE TOOLBAR)
        ===================================================================== -->
   <main id="page-read" class="reader-page" hidden>
     <div class="reader-bar">
       <div class="reader-bar-inner">
         <div class="reader-selectors">
-          <label class="sr-only" for="reader-version-select">AIB Version</label>
-          <select id="reader-version-select" class="brand-select version-select" title="Switch between the 6 AIB Axiom Versions"></select>
-
           <label class="sr-only" for="reader-book-select">Book</label>
-          <select id="reader-book-select" class="brand-select"></select>
+          <select id="reader-book-select" name="book" class="brand-select"></select>
 
           <div class="chapter-stepper-group">
             <button type="button" class="tool-btn" id="reader-prev-ch" title="Previous Chapter" aria-label="Previous Chapter">←</button>
             <label class="sr-only" for="reader-ch-select">Chapter</label>
-            <select id="reader-ch-select" class="brand-select"></select>
+            <select id="reader-ch-select" name="chapter" class="brand-select"></select>
             <button type="button" class="tool-btn" id="reader-next-ch" title="Next Chapter" aria-label="Next Chapter">→</button>
           </div>
         </div>
 
         <div class="reader-options">
-          <button type="button" class="text-toggle-btn" id="reader-compare-btn" aria-pressed="false" title="Compare all 6 AIB Axiom versions side-by-side">Compare All 6</button>
-          <button type="button" class="text-toggle-btn" id="reader-flowing-btn" aria-pressed="true">Paragraphs</button>
-          <a id="reader-dl-link" href="./downloads/AIBM_en.txt" download class="text-toggle-btn" style="text-decoration:none;">↓ .txt</a>
+          <button type="button" class="text-toggle-btn" id="reader-compare-btn" aria-pressed="false" title="Compare all 6 AIB Editions side-by-side on sample chapters">Compare 6</button>
+          <button type="button" class="text-toggle-btn" id="reader-flowing-btn" aria-pressed="true" title="Toggle paragraph prose or verse-by-verse lines">Paragraphs</button>
+          <a id="reader-dl-link" href="./downloads/AIBM_en.txt" download class="text-toggle-btn reader-dl-btn" title="Download Plain Text (.txt)">↓ .txt</a>
         </div>
       </div>
     </div>
@@ -259,13 +288,80 @@
   </main>
 
   <!-- =====================================================================
-       PAGE 3: METHODOLOGY, ARCHITECTURAL FIGURES & EMPIRICAL COST CHARTS
+       PAGE 3: DEDICATED "6 EDITIONS" PAGE — MAIN BIBLE VS 5 WIP PREVIEWS
+       ===================================================================== -->
+  <main id="page-editions" class="editions-page" hidden>
+    <div class="editions-shell">
+      <header class="editions-header">
+        <p class="kicker">How AIB Organizes Its Translations</p>
+        <h1 class="editorial-display">One Dedicated Main Bible, Plus Five Specialized Axiom Previews</h1>
+        <p class="monograph-lead">
+          <strong>Axiom Interpretive Bible (AIB)</strong> is the open-source framework and principle: translating directly from blind Greek and Hebrew manuscripts
+          using explicit, inspectable rules (<em>axioms</em>). To deliver a complete modern Bible quickly without sacrificing depth, AIB separates
+          <strong>one dedicated main Bible (<code>AIBM</code>)</strong> from <strong>five specialized Work-in-Progress preview editions</strong>.
+        </p>
+      </header>
+
+      <!-- 1. Flagship Main Edition Spotlight -->
+      <section class="editions-section" aria-labelledby="main-edition-heading">
+        <div class="section-eyebrow-row">
+          <h2 id="main-edition-heading" class="sub-heading">1. The Dedicated Main Bible (Active Full-Canon Release)</h2>
+        </div>
+        <div id="editions-main-spotlight"></div>
+      </section>
+
+      <!-- 2. Interactive 6-Edition Side-by-Side Passage Comparison -->
+      <section class="editions-section" aria-labelledby="compare-editions-heading">
+        <div class="editions-compare-head">
+          <div>
+            <h2 id="compare-editions-heading" class="sub-heading">2. Compare All 6 Editions Side-by-Side</h2>
+            <p class="editions-subnote">
+              See how the exact same blind Greek or Hebrew manuscript clause refracts across <strong>Main Edition (<code>AIBM</code>)</strong> and the five specialized axiom lenses:
+            </p>
+          </div>
+          <div class="verse-selector-bar" id="editions-compare-tabs" role="group" aria-label="Choose passage to compare across all 6 editions"></div>
+        </div>
+
+        <div class="editions-root-box">
+          <span class="editions-root-label">Root Manuscript Clause:</span>
+          <p class="original-whisper" id="editions-compare-orig" style="margin:4px 0 0;"></p>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="compare-editions-heading">
+          <table class="clean-table editions-compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Edition</th>
+                <th scope="col">Role &amp; Guiding Axiom</th>
+                <th scope="col">Translation</th>
+                <th scope="col" class="num">Action</th>
+              </tr>
+            </thead>
+            <tbody id="editions-compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Five Specialized Preview Editions (WIP Samples) -->
+      <section class="editions-section" aria-labelledby="wip-editions-heading">
+        <h2 id="wip-editions-heading" class="sub-heading">3. Five Specialized Axiom Editions (Work-in-Progress Samples)</h2>
+        <p class="editions-subnote" style="margin-block-end: 20px;">
+          These five companion editions are currently paused for full-Bible batching while <code>AIBM</code> is completed first.
+          Each already includes complete sample translations of <strong>Galatians (Chapters 1–6)</strong>, <strong>Philemon</strong>, and <strong>5 benchmark passages</strong>—click any edition to set it active in the top bar and read its samples:
+        </p>
+        <div class="wip-editions-grid" id="editions-wip-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       PAGE 4: HOW IT WORKS — PIPELINE, TEXTUAL APPARATUS & COST CHARTS
        ===================================================================== -->
   <main id="page-methodology" class="methodology-page" hidden>
     <article class="monograph">
       <header class="monograph-header">
         <p class="kicker">Open-Source Translation Engineering</p>
-        <h1 class="editorial-display">Methodology, Textual Apparatus &amp; Empirical Figures</h1>
+        <h1 class="editorial-display">How AIB Works: Manuscripts, Axioms &amp; Empirical Costs</h1>
         <p class="monograph-lead">
           How the Axiom Interpretive Bible translates directly from ancient Greek and Hebrew morphological corpora
           without echoing copyrighted English Bibles—and why open modern Scripture can now be produced for pennies per chapter.
@@ -316,11 +412,11 @@
 
               <g class="fig-node fig-node-accent">
                 <rect x="372" y="24" width="154" height="156" rx="4" />
-                <text x="449" y="58" text-anchor="middle" class="fig-step">03 · AXIOM HEXAGON</text>
-                <text x="449" y="88" text-anchor="middle" class="fig-title">Axiom Creed</text>
-                <text x="449" y="112" text-anchor="middle" class="fig-sub">Explicit syntax rules</text>
+                <text x="449" y="58" text-anchor="middle" class="fig-step">03 · AXIOM CHARTER</text>
+                <text x="449" y="88" text-anchor="middle" class="fig-title">Explicit Axioms</text>
+                <text x="449" y="112" text-anchor="middle" class="fig-sub">Published syntax rules</text>
                 <text x="449" y="132" text-anchor="middle" class="fig-sub">&amp; lexical glossary</text>
-                <text x="449" y="156" text-anchor="middle" class="fig-code">Side I: AIBM</text>
+                <text x="449" y="156" text-anchor="middle" class="fig-code">Main: AIBM</text>
               </g>
               <line x1="526" y1="102" x2="554" y2="102" class="fig-arrow" marker-end="url(#arrow-head)" />
 
@@ -367,8 +463,8 @@
 
               <g class="fig-node fig-node-accent">
                 <rect x="16" y="206" width="288" height="78" rx="4" />
-                <text x="160" y="228" text-anchor="middle" class="fig-step">03 · AXIOM HEXAGON</text>
-                <text x="160" y="250" text-anchor="middle" class="fig-title">Explicit Axiom Creed (Side I: AIBM)</text>
+                <text x="160" y="228" text-anchor="middle" class="fig-step">03 · AXIOM CHARTER</text>
+                <text x="160" y="250" text-anchor="middle" class="fig-title">Explicit Axioms (Main: AIBM)</text>
                 <text x="160" y="270" text-anchor="middle" class="fig-sub">Syntax rules &amp; enforced lexical glossary</text>
               </g>
               <line x1="160" y1="284" x2="160" y2="306" class="fig-arrow" marker-end="url(#arrow-down)" />
@@ -390,7 +486,7 @@
             </svg>
           </div>
           <figcaption id="fig1-cap">
-            <strong>Figure 1.</strong> Five-stage blind manuscript translation pipeline. Anonymizing every chapter to bare <code>[V#]</code> morphological tokens forces fresh lexical reasoning governed strictly by the active Axiom Creed.
+            <strong>Figure 1.</strong> Five-stage blind manuscript translation pipeline. Anonymizing every chapter to bare <code>[V#]</code> morphological tokens forces fresh lexical reasoning governed strictly by the active Axiom Charter.
           </figcaption>
         </figure>
       </section>
@@ -412,7 +508,7 @@
           <li>
             <strong>Tradition-Aware <code>[[Double Brackets]]</code>:</strong> Major later manuscript blocks omitted in the earliest Alexandrian papyri
             (<em>Mark 16:9–20</em> and <em>John 7:53–8:11</em>) are translated from Greek root tokens and enclosed in <code>[[double brackets]]</code>
-            in <strong>Axiom Modern (<code>AIBM</code>)</strong>—matching the ESV critical convention—while traditions that receive them canonically
+            in <strong>AIB Modern (<code>AIBM</code>)</strong>—matching the ESV critical convention—while traditions that receive them canonically
             (such as Byzantine <code>AIBP</code> and Catholic <code>AIBC</code>) render them unbracketed.
           </li>
           <li>

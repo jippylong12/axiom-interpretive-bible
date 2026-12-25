@@ -18,8 +18,8 @@ const FACET_DEFS = [
     slug: "clear-modern",
     code: "AIBM",
     numeral: "I",
-    title: "Axiom Modern",
-    axiom: "Natural Contemporary Cadence",
+    title: "AIB Modern (Main)",
+    axiom: "Dedicated Main English Bible",
     glyph: "Λόγος",
     translit: "LOGOS · LIVING WORD",
     active: true,
@@ -306,10 +306,10 @@ function makeHiDefFacetMaps(facet, isDark, isSelected, maxAnisotropy) {
   ctx.font = '700 46px "Atkinson Hyperlegible", sans-serif';
   if (facet.active) {
     ctx.fillStyle = isDark ? "#ECC074" : "#9A421E";
-    ctx.fillText("PRIMARY EDITION  ·  CC0 1.0", W / 2, 2092);
+    ctx.fillText("★ MAIN BIBLE  ·  CC0 1.0", W / 2, 2092);
   } else {
     ctx.fillStyle = isDark ? "rgba(184, 176, 162, 0.68)" : "rgba(96, 86, 74, 0.72)";
-    ctx.fillText("CHARTERED AXIOM LENS", W / 2, 2092);
+    ctx.fillText("PREVIEW EDITION  ·  WIP SAMPLE", W / 2, 2092);
   }
 
   const mapTex = new THREE.CanvasTexture(colorCanvas);
