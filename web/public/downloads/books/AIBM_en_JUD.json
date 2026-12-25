@@ -1,0 +1,305 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "From Jude, a servant of Jesus Christ and a brother of James. To those who have been called, who are deeply loved in God the Father and kept safe for Jesus Christ:",
+      "creed_score": "2.363",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "May mercy, peace, and love be yours in overflowing measure.",
+      "creed_score": "2.521",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Dear friends, although I was very eager to write to you about the salvation we share, I found it necessary to write and urge you to fight hard for the faith that was entrusted once for all to God's holy people.",
+      "creed_score": "2.440",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "For certain godless people have secretly slipped in among you. Long ago it was written that they would face this condemnation. They twist the grace of our God into an excuse for shameless living, and they deny Jesus Christ, our only Master and Lord.",
+      "creed_score": "2.549",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Even though you already know all these things, I want to remind you that Jesus first rescued a people out of the land of Egypt, and later destroyed those who did not trust him.",
+      "creed_score": "2.407",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "And remember the angels who did not stay within their rightful position of authority, but abandoned their proper home: he has kept them locked in eternal chains under deep gloom for the judgment of the great day.",
+      "creed_score": "2.221",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 7,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "In a similar way, Sodom and Gomorrah and the surrounding towns gave themselves over to sexual immorality and pursued unnatural desires. They stand before us as a warning, suffering the punishment of eternal fire.",
+      "creed_score": "2.307",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 8,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Yet in the very same way, these dreamers pollute their own bodies, reject rightful authority, and slander glorious heavenly beings.",
+      "creed_score": "2.165",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 9,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Even Michael the archangel, when he argued with the devil and disputed over the body of Moses, did not dare to bring a slanderous accusation against him, but simply said, \"May the Lord rebuke you!\"",
+      "creed_score": "2.415",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 10,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "These people, however, slander whatever they do not understand. And the things they know only by instinct, like unreasoning animals, are the very things that destroy them.",
+      "creed_score": "2.454",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 11,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "How terrible it will be for them! They have walked the path of Cain; for the sake of money they have plunged headlong into Balaam's error; and they have been destroyed in Korah's rebellion.",
+      "creed_score": "2.465",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 12,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "These people are dangerous hidden reefs at your fellowship meals, feasting shamelessly alongside you while caring only for themselves. They are waterless clouds blown along by the winds. They are late autumn trees without fruit—twice dead and pulled up by the roots.",
+      "creed_score": "2.451",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 13,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "They are wild waves of the sea, foaming up their own shameful deeds. They are wandering stars, for whom the deepest black darkness has been reserved forever.",
+      "creed_score": "2.449",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 14,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Enoch, in the seventh generation from Adam, also prophesied about them when he said, \"Look! The Lord came with tens of thousands of his holy ones",
+      "creed_score": "2.347",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 15,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "to bring judgment on everyone, and to convict all the godless of every godless act they have committed in their defiance, and of every harsh word that godless sinners have spoken against him.\"",
+      "creed_score": "2.414",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 16,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "These people are constant grumblers and complainers who live only to satisfy their own desires. Their mouths boast arrogantly, and they flatter others just to get what they want.",
+      "creed_score": "2.533",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 17,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "But you, dear friends, must remember the words spoken beforehand by the apostles of our Lord Jesus Christ.",
+      "creed_score": "2.406",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 18,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "They told you, \"In the last times there will be mockers who follow their own godless desires.\"",
+      "creed_score": "2.487",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 19,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "These are the people who cause divisions; they are driven by natural instincts and do not have the Spirit.",
+      "creed_score": "2.473",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 20,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "But you, dear friends, keep building yourselves up on your most holy faith and praying in the Holy Spirit.",
+      "creed_score": "2.382",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 21,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Keep yourselves in God's love as you eagerly wait for the mercy of our Lord Jesus Christ to bring you to eternal life.",
+      "creed_score": "2.518",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 22,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Show mercy to those who are wavering in doubt.",
+      "creed_score": "2.452",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 23,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Save others by snatching them out of the fire. To still others, show mercy mixed with reverent caution, hating even the clothing stained by corrupted human nature.",
+      "creed_score": "2.472",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 24,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Now to him who is able to keep you from stumbling and to bring you faultless and full of joy into his glorious presence—",
+      "creed_score": "2.501",
+      "book": "JUD",
+      "book_name": "Jude"
+    },
+    {
+      "book_number": 65,
+      "chapter": 1,
+      "verse": 25,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "to the only God our Savior, through Jesus Christ our Lord, belong glory, majesty, power, and authority, before all time, now, and forevermore. Amen!",
+      "creed_score": "2.438",
+      "book": "JUD",
+      "book_name": "Jude"
+    }
+  ]
+}

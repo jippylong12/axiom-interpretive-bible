@@ -1,0 +1,250 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "This is the revelation of Jesus Christ, which God gave him to show his servants what must soon take place. He made it known by sending his angel to his servant John,",
+      "creed_score": "2.293",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "who testified to everything he saw—that is, to the message from God and the testimony of Jesus Christ.",
+      "creed_score": "2.273",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Blessed is the one who reads aloud the words of this prophecy, and blessed are those who listen to it and obey what is written in it, because the time is near.",
+      "creed_score": "2.359",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "From John, to the seven churches in the province of Asia: Grace and peace to you from the One who is, who was, and who is coming, and from the seven spirits before his throne,",
+      "creed_score": "2.308",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "and from Jesus Christ—the faithful witness, the firstborn from the dead, and the ruler of the kings of the earth. To him who loves us and has set us free from our sins by his blood—",
+      "creed_score": "2.417",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "he has made us a kingdom, priests to serve his God and Father. To him be glory and power forever and ever. Amen!",
+      "creed_score": "2.307",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 7,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Look! He is coming with the clouds, and every eye will see him, even those who pierced him; and all the peoples of the earth will mourn because of him. Yes, amen!",
+      "creed_score": "2.385",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 8,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "\"I am the Alpha and the Omega,\" says the Lord God, \"the One who is, who was, and who is coming, the Almighty.\"",
+      "creed_score": "2.339",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 9,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I, John, your brother and your partner in the suffering, the kingdom, and the steadfast endurance that are ours in Jesus, was on the island called Patmos because of God's message and my testimony about Jesus.",
+      "creed_score": "2.470",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 10,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "On the Lord's Day I was in the Spirit, and I heard behind me a loud voice like a trumpet,",
+      "creed_score": "2.244",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 11,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "saying, \"Write down on a scroll what you see and send it to the seven churches: to Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, and Laodicea.\"",
+      "creed_score": "2.424",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 12,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I turned around to see whose voice was speaking to me. When I turned, I saw seven golden lampstands,",
+      "creed_score": "2.167",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 13,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "and standing among the lampstands was someone like a Son of Man, dressed in a robe reaching down to his feet and wearing a golden sash around his chest.",
+      "creed_score": "2.294",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 14,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "The hair on his head was bright white, like white wool, as white as snow, and his eyes were like a blazing fire.",
+      "creed_score": "2.272",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 15,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "His feet were like fine bronze glowing in a furnace, and his voice sounded like rushing waters.",
+      "creed_score": "2.371",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 16,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "In his right hand he held seven stars, and coming out of his mouth was a sharp, double-edged sword. His face shone like the sun at full strength.",
+      "creed_score": "2.335",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 17,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "When I saw him, I fell at his feet as though dead. Then he placed his right hand on me and said, \"Do not be afraid. I am the First and the Last,",
+      "creed_score": "2.424",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 18,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "and the Living One. I died, and look—I am alive forever and ever! And I hold the keys of death and the grave.",
+      "creed_score": "2.314",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 19,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "So write down what you have seen, what is happening now, and what will take place after this.",
+      "creed_score": "2.405",
+      "book": "REV",
+      "book_name": "Revelation"
+    },
+    {
+      "book_number": 66,
+      "chapter": 1,
+      "verse": 20,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Here is the hidden meaning of the seven stars that you saw in my right hand and of the seven golden lampstands: the seven stars are the angels of the seven churches, and the seven lampstands are the seven churches.\"",
+      "creed_score": "2.323",
+      "book": "REV",
+      "book_name": "Revelation"
+    }
+  ]
+}

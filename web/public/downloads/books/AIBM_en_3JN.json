@@ -1,0 +1,184 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "From the Elder, to my dear friend Gaius, whom I truly love.",
+      "creed_score": "2.318",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Dear friend, I pray that all may go well with you and that you may enjoy good health, just as it is going well with your soul.",
+      "creed_score": "2.280",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "It brought me great joy when some believers arrived and testified about your faithfulness to the truth, telling me how you continue to live in the truth.",
+      "creed_score": "2.459",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Nothing gives me greater joy than hearing that my children are living in the truth.",
+      "creed_score": "2.454",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Dear friend, you show true faithfulness in everything you do for our fellow believers, even when they are strangers to you.",
+      "creed_score": "2.480",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "They have told the church here all about your love. Please do a good thing by helping them continue their journey in a way that honors God.",
+      "creed_score": "2.042",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 7,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "For they set out for the sake of the Name, accepting no support from unbelievers.",
+      "creed_score": "2.474",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 8,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "So we ought to support people like them, so that we may become partners in working for the truth.",
+      "creed_score": "2.413",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 9,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I wrote a brief letter to the church, but Diotrephes, who loves to put himself first among them, refuses to recognize our authority.",
+      "creed_score": "2.384",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 10,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "So if I come, I will point out what he is doing—spreading malicious nonsense about us. And as if that were not enough, he refuses to welcome fellow believers himself, stops those who want to welcome them, and throws them out of the church.",
+      "creed_score": "2.560",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 11,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Dear friend, do not imitate what is evil, but imitate what is good. Anyone who does what is good belongs to God; anyone who does what is evil has never truly known God.",
+      "creed_score": "2.216",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 12,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Everyone speaks well of Demetrius—and so does the truth itself. We also vouch for him, and you know that our testimony is true.",
+      "creed_score": "2.533",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 13,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I have much more to say to you, but I would rather not write it down with pen and ink.",
+      "creed_score": "2.145",
+      "book": "3JN",
+      "book_name": "3 John"
+    },
+    {
+      "book_number": 64,
+      "chapter": 1,
+      "verse": 14,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Instead, I hope to see you very soon, and then we will talk face to face. Peace be with you. Your friends here send you their greetings. Greet each of our friends there by name.",
+      "creed_score": "2.444",
+      "book": "3JN",
+      "book_name": "3 John"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "My dear children, I am writing this to you so that you will not sin. But if anyone does sin, we have an advocate who pleads our case before the Father—Jesus Christ, the righteous one.",
+      "creed_score": "2.522",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "He himself is the sacrifice that atones for our sins, and not only for ours, but also for the sins of the whole world.",
+      "creed_score": "2.487",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "This is how we can be sure that we truly know him: if we obey his commands.",
+      "creed_score": "2.573",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Anyone who claims, \"I know him,\" while refusing to obey his commands is a liar, and the truth is not in that person.",
+      "creed_score": "2.493",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "But whoever obeys his word is someone in whom God's love has truly reached its full purpose. This is how we know that we belong to him:",
+      "creed_score": "2.517",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "anyone who claims to live in him must live the same way Jesus lived.",
+      "creed_score": "2.491",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 7,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Dear friends, I am not writing you a new command, but an old one that you have had from the very beginning. This old command is the message you have already heard.",
+      "creed_score": "2.533",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 8,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Yet in another sense, I am writing you a new command. Its truth is seen in him and in you, because the darkness is fading away and the true light is already shining.",
+      "creed_score": "2.420",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 9,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Anyone who claims to be in the light while hating a fellow believer is still in the darkness right now.",
+      "creed_score": "2.350",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 10,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Whoever loves a fellow believer lives in the light, and there is nothing in them to make them stumble.",
+      "creed_score": "1.766",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 11,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "But whoever hates a fellow believer is in the darkness and stumbles around in the dark. They do not know where they are going, because the darkness has blinded their eyes.",
+      "creed_score": "2.397",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 12,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I am writing to you, dear children, because your sins have been forgiven on account of his name.",
+      "creed_score": "2.255",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 13,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I am writing to you, fathers, because you know him who has existed from the beginning. I am writing to you, young people, because you have defeated the evil one. I have written to you, children, because you know the Father.",
+      "creed_score": "2.150",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 14,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I have written to you, fathers, because you know him who has existed from the beginning. I have written to you, young people, because you are strong, the word of God lives in you, and you have defeated the evil one.",
+      "creed_score": "2.418",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 15,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Do not love this world or the things it offers. If anyone loves the world, love for the Father is not in them.",
+      "creed_score": "2.474",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 16,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "For everything that belongs to the world—the cravings of our selfish human nature, the greedy desires for what our eyes see, and arrogant boasting about our possessions and status—comes not from the Father, but from the world.",
+      "creed_score": "2.636",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 17,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "This world and all its cravings are passing away, but whoever does the will of God remains forever.",
+      "creed_score": "2.527",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 18,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Children, this is the final hour. Just as you heard that the antichrist is coming, many antichrists have already appeared. That is how we know this is the final hour.",
+      "creed_score": "2.408",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 19,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "They left our community, though they never truly belonged to us. If they had belonged to us, they would have stayed with us. Their leaving made it clear that none of them truly belonged to us.",
+      "creed_score": "1.663",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 20,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "You, however, have received an anointing from the Holy One, and all of you know the truth.",
+      "creed_score": "2.256",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 21,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I have not written to you because you do not know the truth, but because you do know it, and because you know that no lie comes from the truth.",
+      "creed_score": "2.442",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 22,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "Who is the liar? It is whoever denies that Jesus is the Christ. Anyone who does this is the antichrist, denying both the Father and the Son.",
+      "creed_score": "2.254",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 23,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "No one who denies the Son has the Father; whoever openly acknowledges the Son has the Father as well.",
+      "creed_score": "2.555",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 24,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "As for you, let the message you heard from the beginning remain in your hearts. If what you heard from the beginning remains in you, then you too will remain in the Son and in the Father.",
+      "creed_score": "2.439",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 25,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "And this is what he himself has promised us—eternal life.",
+      "creed_score": "2.525",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 26,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "I have written these things to warn you about those who are trying to deceive you.",
+      "creed_score": "2.501",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 27,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "As for you, the anointing you received from him remains within you, so you do not need anyone to teach you. Instead, because his anointing teaches you about everything—and what it teaches is true, not counterfeit—remain in him, just as it has taught you.",
+      "creed_score": "2.538",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 28,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "And now, dear children, remain in him, so that when he appears we may have confidence and not shrink back from him in shame when he arrives.",
+      "creed_score": "2.530",
+      "book": "1JN",
+      "book_name": "1 John"
+    },
+    {
+      "book_number": 62,
+      "chapter": 2,
+      "verse": 29,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "SRGNT",
+      "translated_text": "If you know that he is righteous, you can be sure that everyone who practices what is right has been born of him.",
+      "creed_score": "2.487",
+      "book": "1JN",
+      "book_name": "1 John"
+    }
+  ]
+}
