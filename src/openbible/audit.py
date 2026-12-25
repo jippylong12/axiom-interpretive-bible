@@ -1,8 +1,9 @@
 """Automated pre- and post-batching gotcha auditor for translated Bible books."""
 
 from __future__ import annotations
+import json
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from .canon import resolve_book
 from .db import get_conn
@@ -18,10 +19,15 @@ def audit_translated_book(
     book_id: str | int,
     model_id: str = "gemini-4-carbon",
     lang: str = "en",
+    persist: bool = True,
+    mark_status: Optional[str] = None,
+    agent_notes: Optional[str] = None,
+    axioms_adjusted: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Scan all translated chapters/flavors of a book for missing verses, archaisms, length anomalies, and glossary compliance."""
+    """Scan all translated chapters/flavors of a book and persist results into `book_audits`."""
     book = resolve_book(book_id)
     findings: List[Dict[str, Any]] = []
+    per_flavor_stats: List[Dict[str, Any]] = []
 
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -52,14 +58,17 @@ def audit_translated_book(
                 )
                 tr_rows = {(r["chapter"], r["verse"]): r for r in cur.fetchall()}
 
+                fl_findings: List[Dict[str, Any]] = []
                 missing = [f"{c}:{v}" for (c, v) in sorted(src_rows) if (c, v) not in tr_rows]
                 if missing:
-                    findings.append({
+                    item = {
                         "severity": "ERROR",
                         "flavor": fl["short_code"],
                         "check": "missing_verses",
                         "detail": f"Missing {len(missing)} verse(s): {', '.join(missing[:8])}",
-                    })
+                    }
+                    findings.append(item)
+                    fl_findings.append(item)
 
                 for (ch, v), row in sorted(tr_rows.items()):
                     txt = row["translated_text"]
@@ -67,63 +76,112 @@ def audit_translated_book(
                     src_words = max(1, len(src_txt.split()))
                     tr_words = len(txt.split())
 
-                    # Allow 'begotten' only when 'only-begotten' is intentional in traditional flavors
                     arch_matches = [
                         m.group(0) for m in BANNED_ARCHAISMS.finditer(txt)
                         if m.group(0).lower() != "begotten"
                     ]
                     if arch_matches:
-                        findings.append({
+                        item = {
                             "severity": "WARN",
                             "flavor": fl["short_code"],
                             "ref": f"{book.code} {ch}:{v}",
                             "check": "archaism_leak",
                             "detail": f"Found banned archaic word(s) {arch_matches}: {txt[:90]}",
-                        })
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
 
                     if LEAKED_MARKUP.search(txt):
-                        findings.append({
+                        item = {
                             "severity": "ERROR",
                             "flavor": fl["short_code"],
                             "ref": f"{book.code} {ch}:{v}",
                             "check": "markup_leak",
                             "detail": f"Leaked prompt marker or bracket: {txt[:90]}",
-                        })
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
 
-                    # Compression check (< 45% of Greek/Hebrew word count on >= 8-word root verse flags possible dropped clause)
                     if src_words >= 8 and (tr_words / src_words) < 0.45:
-                        findings.append({
+                        item = {
                             "severity": "WARN",
                             "flavor": fl["short_code"],
                             "ref": f"{book.code} {ch}:{v}",
                             "check": "possible_dropped_clause",
                             "detail": f"Short output ({tr_words} en words vs {src_words} root tokens): {txt}",
-                        })
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
 
-                    # Expansion check (> 3.2x Greek word count flags possible commentary expansion)
                     if src_words >= 6 and (tr_words / src_words) > 3.2:
-                        findings.append({
+                        item = {
                             "severity": "WARN",
                             "flavor": fl["short_code"],
                             "ref": f"{book.code} {ch}:{v}",
                             "check": "possible_over_expansion",
                             "detail": f"High expansion ({tr_words} en words vs {src_words} root tokens): {txt[:100]}",
-                        })
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
 
-                    # Hebraic flavor check: ensure 'Christ' wasn't left untranslated when Messiah is required
                     if fl["slug"] == "messianic-hebraic" and re.search(r"\bChrist\b", txt):
-                        findings.append({
+                        item = {
                             "severity": "WARN",
                             "flavor": fl["short_code"],
                             "ref": f"{book.code} {ch}:{v}",
                             "check": "glossary_drift",
                             "detail": f"'Christ' appeared instead of 'Messiah' in AIBH: {txt[:90]}",
-                        })
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
+
+                if persist and len(tr_rows) > 0:
+                    has_err = any(x["severity"] == "ERROR" for x in fl_findings)
+                    status = mark_status or ("needs_fix" if has_err else "auto_checked")
+                    cur.execute(
+                        """
+                        INSERT INTO book_audits (
+                            book_number, flavor_slug, model_id, target_language_code,
+                            audit_status, verses_expected, verses_translated,
+                            automated_issues, findings_json, agent_notes, axioms_adjusted, audited_at
+                        ) VALUES (
+                            %s, %s, %s, %s,
+                            %s, %s, %s,
+                            %s, %s::jsonb, %s, %s, NOW()
+                        )
+                        ON CONFLICT (book_number, flavor_slug, model_id, target_language_code) DO UPDATE SET
+                            audit_status = COALESCE(%s, EXCLUDED.audit_status),
+                            verses_expected = EXCLUDED.verses_expected,
+                            verses_translated = EXCLUDED.verses_translated,
+                            automated_issues = EXCLUDED.automated_issues,
+                            findings_json = EXCLUDED.findings_json,
+                            agent_notes = COALESCE(%s, book_audits.agent_notes),
+                            axioms_adjusted = COALESCE(%s, book_audits.axioms_adjusted),
+                            audited_at = NOW()
+                        """,
+                        (
+                            book.number, fl["slug"], model_id, lang,
+                            status, len(src_rows), len(tr_rows),
+                            len(fl_findings), json.dumps(fl_findings, ensure_ascii=False),
+                            agent_notes, axioms_adjusted,
+                            mark_status, agent_notes, axioms_adjusted,
+                        ),
+                    )
+                per_flavor_stats.append({
+                    "flavor": fl["short_code"],
+                    "verses_expected": len(src_rows),
+                    "verses_translated": len(tr_rows),
+                    "issues": len(fl_findings),
+                })
+
+        if persist:
+            conn.commit()
 
     return {
         "book": book.code,
         "book_name": book.name,
         "model": model_id,
         "issue_count": len(findings),
+        "per_flavor": per_flavor_stats,
         "findings": findings,
     }

@@ -16,6 +16,7 @@ from .export import export_flavor_data, format_as_json, format_as_txt, format_as
 from .ingest import import_private_reference, run_full_ingestion
 from .pipeline import ARENA_MODELS, run_arena_passage_matrix, translate_book, translate_chapter
 from .seed_samples import seed_philemon_samples
+from .versification import apply_and_catalog_versification
 
 console = Console()
 
@@ -186,7 +187,14 @@ def cmd_translate_book(args: argparse.Namespace) -> None:
 
 
 def cmd_audit(args: argparse.Namespace) -> None:
-    report = audit_translated_book(args.book, model_id=args.model, lang=args.lang)
+    report = audit_translated_book(
+        args.book,
+        model_id=args.model,
+        lang=args.lang,
+        mark_status=args.status,
+        agent_notes=args.notes,
+        axioms_adjusted=args.axioms,
+    )
     console.print(
         f"[bold]Audit for {report['book_name']} ({report['book']}) [{report['model']}]:[/bold] "
         f"{report['issue_count']} finding(s)"
@@ -195,6 +203,11 @@ def cmd_audit(args: argparse.Namespace) -> None:
         color = "red" if f["severity"] == "ERROR" else "yellow"
         ref = f.get("ref", report["book"])
         console.print(f"  [{color}]{f['severity']}[/{color}] [{f['flavor']}] {ref} ({f['check']}): {f['detail']}")
+
+
+def cmd_versify(_args: argparse.Namespace) -> None:
+    summary = apply_and_catalog_versification()
+    console.print(f"[green bold]Versification catalog & NT boundary alignment complete:[/green bold] {summary}")
 
 
 def main() -> None:
@@ -271,7 +284,12 @@ def main() -> None:
     p_au.add_argument("--book", required=True, help="Book code, e.g. GAL, ROM")
     p_au.add_argument("--model", default="gemini-4-carbon")
     p_au.add_argument("--lang", default="en")
+    p_au.add_argument("--status", default=None, choices=["auto_checked", "agent_reviewed", "human_approved", "needs_fix"])
+    p_au.add_argument("--notes", default=None)
+    p_au.add_argument("--axioms", default=None)
     p_au.set_defaults(func=cmd_audit)
+
+    sub.add_parser("versify", help="Catalog all 66-book versification shifts and align NT verse splits to English").set_defaults(func=cmd_versify)
 
     args = parser.parse_args()
     args.func(args)

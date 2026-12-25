@@ -783,3 +783,52 @@ def api_cast_arena_vote(req: ArenaVoteRequest) -> Dict[str, Any]:
             )
         conn.commit()
     return {"ok": True}
+
+
+@app.get("/api/audits")
+def get_audits_and_versification() -> Dict[str, Any]:
+    """Return book_audits ledger across books/flavors plus the 66-book versification catalog."""
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT ba.book_number, b.code AS book_code, b.name AS book_name, b.testament,
+                       ba.flavor_slug, fl.short_code, ba.model_id, ba.audit_status,
+                       ba.verses_expected, ba.verses_translated, ba.automated_issues,
+                       ba.agent_notes, ba.axioms_adjusted, ba.audited_at
+                FROM book_audits ba
+                JOIN books b ON b.book_number = ba.book_number
+                JOIN flavors fl ON fl.slug = ba.flavor_slug
+                ORDER BY ba.book_number, fl.sort_order
+                """
+            )
+            audits = cur.fetchall()
+
+            cur.execute(
+                """
+                SELECT alignment_type, edition_code, COUNT(*) AS count,
+                       SUM(CASE WHEN applied_to_source THEN 1 ELSE 0 END) AS applied_count
+                FROM versification_alignments
+                GROUP BY alignment_type, edition_code
+                ORDER BY alignment_type
+                """
+            )
+            versification_summary = cur.fetchall()
+
+            cur.execute(
+                """
+                SELECT va.alignment_type, va.edition_code, b.code AS book_code,
+                       va.source_ref, va.english_ref, va.applied_to_source, va.notes
+                FROM versification_alignments va
+                JOIN books b ON b.book_number = va.book_number
+                WHERE va.testament = 'NT'
+                ORDER BY va.alignment_type, va.book_number, va.id
+                """
+            )
+            nt_alignments = cur.fetchall()
+
+    return {
+        "audits": audits,
+        "versification_summary": versification_summary,
+        "nt_alignments": nt_alignments,
+    }

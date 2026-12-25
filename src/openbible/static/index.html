@@ -782,6 +782,7 @@
           <button type="button" role="tab" id="tab-reader" data-tab="reader" aria-selected="true" focusgroupstart>Side-by-Side Reader</button>
           <button type="button" role="tab" id="tab-creeds" data-tab="creeds" aria-selected="false">Flavor Creeds (6)</button>
           <button type="button" role="tab" id="tab-costs" data-tab="costs" aria-selected="false">Cost &amp; Model Telemetry</button>
+          <button type="button" role="tab" id="tab-audits" data-tab="audits" aria-selected="false">Audit &amp; Versification</button>
         </div>
         <a href="/arena" class="icon-btn primary" style="text-decoration:none; font-size:12.5px;" title="Open Dedicated 4-Model × 6-Flavor Famous Passages Shootout">Model Shootout →</a>
       </div>
@@ -852,6 +853,11 @@
       <!-- Panel 3: Cost & Model Telemetry -->
       <div role="tabpanel" id="panel-costs" aria-labelledby="tab-costs" hidden>
         <div class="telemetry-pane" id="costs-mount"></div>
+      </div>
+
+      <!-- Panel 4: Book Audit & Versification Ledger -->
+      <div role="tabpanel" id="panel-audits" aria-labelledby="tab-audits" hidden>
+        <div class="telemetry-pane" id="audits-mount"></div>
       </div>
     </main>
   </div>
@@ -1533,6 +1539,7 @@
       document.getElementById("panel-reader").hidden = tabName !== "reader";
       document.getElementById("panel-creeds").hidden = tabName !== "creeds";
       document.getElementById("panel-costs").hidden = tabName !== "costs";
+      document.getElementById("panel-audits").hidden = tabName !== "audits";
 
       document.getElementById("column-subbar").style.display = tabName === "reader" ? "flex" : "none";
 
@@ -1544,7 +1551,86 @@
         renderCreedsTab();
       } else if (tabName === "costs") {
         await loadAndRenderCostsTab();
+      } else if (tabName === "audits") {
+        await loadAndRenderAuditsTab();
       }
+    }
+
+    async function loadAndRenderAuditsTab() {
+      const res = await fetch("/api/audits");
+      const data = await res.json();
+
+      const auditRows = (data.audits || []).map(a => `
+        <tr>
+          <td><strong>${esc(a.book_name)}</strong> (${esc(a.book_code)})</td>
+          <td><strong>${esc(a.short_code)}</strong></td>
+          <td>${esc(a.audit_status)}</td>
+          <td class="num">${a.verses_translated} / ${a.verses_expected}</td>
+          <td class="num">${a.automated_issues}</td>
+          <td style="white-space:normal; max-inline-size:380px;">${esc(a.agent_notes || "—")}</td>
+          <td style="white-space:normal; max-inline-size:280px;">${esc(a.axioms_adjusted || "—")}</td>
+        </tr>
+      `).join("");
+
+      const vSumRows = (data.versification_summary || []).map(v => `
+        <tr>
+          <td><strong>${esc(v.alignment_type)}</strong></td>
+          <td>${esc(v.edition_code)}</td>
+          <td class="num">${v.count}</td>
+          <td class="num">${v.applied_count}</td>
+        </tr>
+      `).join("");
+
+      const ntRows = (data.nt_alignments || []).filter(x => x.applied_to_source).map(x => `
+        <tr>
+          <td><strong>${esc(x.book_code)}</strong></td>
+          <td>${esc(x.alignment_type)}</td>
+          <td>${esc(x.source_ref)} → <strong>${esc(x.english_ref)}</strong></td>
+          <td style="white-space:normal;">${esc(x.notes)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("audits-mount").innerHTML = `
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15px;">Book-by-Book Exegetical &amp; Automated Audit Ledger</h3>
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Book Audits Ledger">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Book</th>
+                  <th>Flavor</th>
+                  <th>Status</th>
+                  <th class="num">Verses</th>
+                  <th class="num">Auto Flags</th>
+                  <th>Agent Exegetical Review Notes</th>
+                  <th>Axiom / Text Fixes Applied</th>
+                </tr>
+              </thead>
+              <tbody>${auditRows || '<tr><td colspan="7">No book audits recorded yet.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15px;">66-Book Versification Alignment Summary (Greek &amp; Hebrew → English)</h3>
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Versification Summary">
+            <table class="data-table">
+              <thead><tr><th>Category</th><th>Manuscript</th><th class="num">Cataloged Shifts</th><th class="num">Applied to Root DB</th></tr></thead>
+              <tbody>${vSumRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 8px; font-size:15px;">13 Applied New Testament Verse &amp; Clause-Split Alignments (SRGNT → English)</h3>
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="Applied NT Alignments">
+            <table class="data-table">
+              <thead><tr><th>Book</th><th>Type</th><th>Shift</th><th>Alignment Note</th></tr></thead>
+              <tbody>${ntRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
     function bindEvents() {
