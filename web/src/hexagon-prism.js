@@ -230,13 +230,13 @@ function makeHiDefFacetMaps(facet, isDark, isSelected, maxAnisotropy) {
   ctx.fillStyle = isSelected
     ? (isDark ? "#ECC074" : "#9A421E")
     : (isDark ? "#A9A092" : "#6A6053");
-  ctx.font = '600 68px "Literata", Georgia, serif';
-  ctx.fillText(`AXIOM  ${facet.numeral}`, W / 2, 272);
+  ctx.font = '600 66px "Literata", Georgia, serif';
+  ctx.fillText(`EDITION  ${facet.numeral}`, W / 2, 272);
 
   bctx.textAlign = "center";
   bctx.fillStyle = "#C8C8C8";
-  bctx.font = '600 68px "Literata", Georgia, serif';
-  bctx.fillText(`AXIOM  ${facet.numeral}`, W / 2, 272);
+  bctx.font = '600 66px "Literata", Georgia, serif';
+  bctx.fillText(`EDITION  ${facet.numeral}`, W / 2, 272);
 
   // Fine diamond rule beneath header
   ctx.strokeStyle = goldInk;

@@ -643,9 +643,9 @@ function renderDownloadsAndMethodology() {
       usd: 0.94,
     },
     {
-      title: "All Four Gospels (89 chapters · 3,773 verses)",
-      sub: "47.5% of the entire New Testament",
-      usd: ec.gospels_1x_flex_usd,
+      title: "All Four Gospels (89 chapters · 3,768 verses)",
+      sub: "Measured completed run on Gemini 4 Carbon Flex + Decision 2 (47.4% of NT)",
+      usd: 5.68,
     },
     {
       title: "Complete New Testament (260 chapters · 7,957 verses)",
@@ -754,13 +754,22 @@ async function renderReader() {
   flowBtn.textContent = state.flowing ? "Paragraphs" : "Verses";
 
   const bracket = (bookData.bracketed_pericopes || []).find((bp) => bp.chapter === state.chapter);
-  const apparatusHtml = bracket
-    ? `<aside class="apparatus-marginalia">
-         <strong>Textual Note (${esc(bookData.name)} ${state.chapter}:${bracket.verse_start}–${bracket.verse_end}):</strong>
-         The earliest surviving Greek manuscripts omit these verses. Following the ESV critical-text convention,
-         AIB Modern (<code>AIBM</code>) retains them inside <code>[[double brackets]]</code>.
-       </aside>`
-    : "";
+  const makeFootnoteHtml = () => {
+    if (!bracket) return "";
+    const isSingleVerse = bracket.verse_start === bracket.verse_end;
+    const rangeNums = isSingleVerse
+      ? `${bracket.verse_start}`
+      : `${bracket.verse_start}–${bracket.verse_end}`;
+    const noun = isSingleVerse ? `verse ${rangeNums}` : `verses ${rangeNums}`;
+    return `
+      <footer class="folio-footnotes" id="fn-apparatus" aria-label="Textual footnotes">
+        <p class="folio-footnote-item">
+          <span class="fn-star-mark" aria-hidden="true">*</span>
+          <span><strong>${esc(bookData.name)} ${state.chapter}:${rangeNums}</strong> — Some of the earliest surviving Greek manuscripts do not include ${noun}.</span>
+        </p>
+      </footer>
+    `;
+  };
 
   // Quiet, non-intrusive 1-line edition eyebrow right above the chapter heading
   const editionEyebrowHtml = isMain
@@ -838,14 +847,13 @@ async function renderReader() {
 
     mount.innerHTML = `
       <div class="parallel-wide-wrap">
-        ${apparatusHtml}
-        <p class="parallel-scroll-hint">Comparing Main Edition (AIBM) + 5 WIP Previews on ${esc(bookData.name)} ${state.chapter}</p>
         <div class="table-wrapper parallel-scroller" tabindex="0" role="region" aria-label="Six-Edition Parallel Scripture Comparison">
           <table class="clean-table parallel-table">
             <thead><tr>${ths}</tr></thead>
             <tbody>${trs}</tbody>
           </table>
         </div>
+        ${makeFootnoteHtml()}
       </div>
     `;
     return;
@@ -867,13 +875,12 @@ async function renderReader() {
         <div class="wip-notice-card">
           <h3>${esc(bookData.name)} ${state.chapter} is available in Main Edition (<code>AIBM</code>)</h3>
           <p>
-            Your top <strong>Edition picker</strong> is currently set to <strong>${esc(activeFl.short_code)} (${esc(activeFl.display_name)})</strong>,
-            one of our five Work-in-Progress preview editions. Switch back to <strong>AIBM (Main)</strong> to read ${esc(bookData.name)} ${state.chapter} right now,
-            or jump to one of <strong>${esc(activeFl.short_code)}</strong>'s completed sample chapters:
+            Full-book translation is focused on <strong>AIB Modern (<code>AIBM</code>)</strong> first.
+            <strong>${esc(activeFl.short_code)} (${esc(activeFl.display_name)})</strong> currently includes sample chapters below:
           </p>
           <div class="wip-jump-grid" style="margin-block-end: 12px;">
             <button type="button" class="btn-editorial solid" data-switch-version="clear-modern">
-              ★ Read ${esc(bookData.name)} ${state.chapter} in Main Edition (AIBM)
+              ★ Read ${esc(bookData.name)} ${state.chapter} in AIBM
             </button>
           </div>
           ${sampleJumpButtonsHtml}
@@ -887,32 +894,43 @@ async function renderReader() {
     ? `<div class="wip-notice-card">
          <h3>WIP Passage Sample (${esc(bookData.name)} ${state.chapter}:${vNums[0]}–${vNums[vNums.length - 1]} in ${esc(activeFl.short_code)})</h3>
          <p>
-           Showing the ${vNums.length} sample verses translated in <strong>${esc(activeFl.short_code)}</strong> for this chapter.
-           Read full-chapter samples of ${esc(activeFl.short_code)} in <strong>Galatians 1–6</strong>, or switch the top Edition picker to <strong>AIBM (Main)</strong> for all ${aibmCount} verses of ${esc(bookData.name)} ${state.chapter}:
+           Showing ${vNums.length} benchmarked verses in <strong>${esc(activeFl.short_code)}</strong>.
          </p>
          <div class="wip-jump-grid">
-           <button type="button" class="btn-editorial solid" data-switch-version="clear-modern">★ All ${aibmCount} Verses in Main (AIBM)</button>
-           <button type="button" class="btn-editorial outline" data-jump-sample="GAL:1">Full Galatians 1–6 in ${esc(activeFl.short_code)}</button>
+           <button type="button" class="btn-editorial solid" data-switch-version="clear-modern">★ All ${aibmCount} Verses in AIBM</button>
+           <button type="button" class="btn-editorial outline" data-jump-sample="GAL:1">Galatians 1–6 in ${esc(activeFl.short_code)}</button>
          </div>
        </div>`
     : "";
 
+  const hasBracketMarker = Boolean(
+    bracket && String(versesMap[String(bracket.verse_start)] || "").includes("[[")
+  );
+  const renderVerseHtml = (vn) => {
+    const raw = esc(versesMap[String(vn)]);
+    const star = hasBracketMarker && vn === bracket.verse_start
+      ? `<a href="#fn-apparatus" class="fn-star" data-scroll-fn="1" title="See manuscript footnote" aria-label="See manuscript footnote">*</a>`
+      : "";
+    return `<span class="v-num">${vn}</span>${star}${raw}`;
+  };
+
   const bodyHtml = state.flowing
-    ? `<p style="margin:0;">${vNums.map((vn) => `<span class="v-num">${vn}</span>${esc(versesMap[String(vn)])} `).join("")}</p>`
+    ? `<p style="margin:0;">${vNums.map((vn) => `${renderVerseHtml(vn)} `).join("")}</p>`
     : vNums
-        .map((vn) => `<div class="folio-verse-block"><span class="v-num">${vn}</span>${esc(versesMap[String(vn)])}</div>`)
+        .map((vn) => `<div class="folio-verse-block">${renderVerseHtml(vn)}</div>`)
         .join("");
 
   const prevCh = idx > 0 ? chList[idx - 1] : null;
   const nextCh = idx >= 0 && idx < chList.length - 1 ? chList[idx + 1] : null;
+  const footnoteHtml = hasBracketMarker ? makeFootnoteHtml() : "";
 
   mount.innerHTML = `
     <article class="book-folio">
       ${editionEyebrowHtml}
       <h1 class="folio-title">${esc(bookData.name)} ${state.chapter}</h1>
-      ${apparatusHtml}
       ${partialSampleBanner}
       ${bodyHtml}
+      ${footnoteHtml}
       <nav class="folio-chapter-nav" aria-label="Chapter pagination">
         ${prevCh ? `<button type="button" class="text-toggle-btn" data-step-ch="${prevCh}">← Chapter ${prevCh}</button>` : `<span></span>`}
         ${nextCh ? `<button type="button" class="text-toggle-btn" data-step-ch="${nextCh}">Chapter ${nextCh} →</button>` : `<span></span>`}
@@ -1084,6 +1102,12 @@ async function init() {
       state.chapter = 1;
       state.compareAll = false;
       await showPage("read", true);
+      return;
+    }
+
+    if (e.target.closest("[data-scroll-fn]")) {
+      e.preventDefault();
+      document.getElementById("fn-apparatus")?.scrollIntoView({ behavior: "smooth" });
       return;
     }
 

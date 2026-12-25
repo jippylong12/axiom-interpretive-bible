@@ -1391,15 +1391,52 @@ select:focus-visible,
   gap: 8px;
 }
 
-.apparatus-marginalia {
+/* Traditional Bottom-of-Chapter Asterisk Textual Footnotes */
+.fn-star {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--terracotta);
+  vertical-align: super;
+  text-decoration: none;
+  margin-inline-end: 3px;
+  cursor: pointer;
+}
+
+.fn-star:hover {
+  text-decoration: underline;
+}
+
+.folio-footnotes {
+  margin-block-start: 34px;
+  padding-block-start: 14px;
+  position: relative;
   font-family: var(--font-sans);
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--ink-secondary);
-  border-inline-start: 2.5px solid var(--terracotta);
-  padding: 8px 14px;
-  margin-block: 0 24px;
-  background: var(--paper-sunken);
+}
+
+.folio-footnotes::before {
+  content: "";
+  display: block;
+  inline-size: 72px;
+  block-size: 1px;
+  background: var(--rule-strong);
+  margin-block-end: 12px;
+}
+
+.folio-footnote-item {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.fn-star-mark {
+  font-weight: 700;
+  color: var(--terracotta);
+  flex: none;
 }
 
 .v-num {
