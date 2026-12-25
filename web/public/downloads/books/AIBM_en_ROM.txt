@@ -102,6 +102,33 @@ ROM 3:29	Or is God the God of Jewish people only? Is he not the God of other nat
 ROM 3:30	since there is only one God. He will make circumcised people right with himself by faith, and uncircumcised people right through that same faith.
 ROM 3:31	Do we, then, abolish the law through this faith? Of course not! Instead, we uphold the law.
 
+== Romans 4 ==
+ROM 4:1	What then shall we say that Abraham, our ancestor by physical descent, discovered in this matter?
+ROM 4:2	If Abraham was made right with God through his own actions, he would have something to boast about—though not before God.
+ROM 4:3	After all, what does Scripture say? "Abraham believed God, and it was credited to him as righteousness."
+ROM 4:4	Now when people work, their pay is not counted as a gift, but as something owed to them.
+ROM 4:5	However, for those who do not rely on their own works, but trust the One who declares the ungodly to be right with him, their faith is credited as righteousness.
+ROM 4:6	In the same way, David speaks of the blessing given to the person whom God counts as righteous apart from works:
+ROM 4:7	"Blessed are those whose lawless acts are forgiven, and whose sins are covered over.
+ROM 4:8	Blessed is the person whose sin the Lord will never count against them."
+ROM 4:9	Is this blessing only for those who are circumcised, or is it also for the uncircumcised? We have already said that Abraham's faith was credited to him as righteousness.
+ROM 4:10	How then was it credited to him? Was it while he was circumcised, or while he was still uncircumcised? It was not while he was circumcised, but while he was uncircumcised.
+ROM 4:11	He received the sign of circumcision later as a seal of the righteousness he already had by faith while still uncircumcised. The purpose was to make him the father of all who believe without being circumcised, so that righteousness would be credited to them as well.
+ROM 4:12	And it was also to make him the father of the circumcised—not merely those who are physically circumcised, but those who also walk in the footsteps of the faith our father Abraham had before he was circumcised.
+ROM 4:13	For the promise to Abraham and his descendants that he would inherit the world did not come through the law, but through the righteousness that comes by faith.
+ROM 4:14	If those who rely on the law are the heirs, faith has become meaningless and the promise has been canceled.
+ROM 4:15	For the law brings God's wrath; and where there is no law, there is no violation.
+ROM 4:16	That is why the promise comes through faith, so that it may rest on grace and be guaranteed to all Abraham's descendants—not only to those who have the law, but also to those who share the faith of Abraham. He is the father of us all,
+ROM 4:17	just as it is written: "I have made you the father of many nations." He is our father in the sight of the God in whom he believed—the God who gives life to the dead and calls things that do not exist as though they did.
+ROM 4:18	When there was no reason for hope, Abraham believed in hope, and so became the father of many nations, just as he had been told: "So will your descendants be."
+ROM 4:19	Without weakening in his faith, he faced the fact that his own body was already as good as dead—since he was about a hundred years old—and that Sarah's womb was also lifeless.
+ROM 4:20	Yet when he looked at God's promise, he did not waver in unbelief. Instead, he grew strong in faith and gave glory to God,
+ROM 4:21	fully convinced that God was able to do whatever he had promised.
+ROM 4:22	That is why "it was credited to him as righteousness."
+ROM 4:23	Now the words "it was credited to him" were not written for his sake alone,
+ROM 4:24	but also for ours. Righteousness will be credited to us as well—to us who believe in the One who raised Jesus our Lord from the dead.
+ROM 4:25	He was handed over to death because of our wrongdoings, and he was raised to life to make us right with God.
+
 == Romans 5 ==
 ROM 5:1	Therefore, since we have been made right with God through faith, let us have peace with him through our Lord Jesus Christ.
 ROM 5:2	Through Christ, our faith has also brought us into this place of grace where we now stand, and we joyfully boast in the hope of sharing God's glory.
@@ -178,11 +205,45 @@ ROM 7:24	What a miserable person I am! Who will rescue me from this body that is
 ROM 7:25	Thank God—he does it through Jesus Christ our Lord! So then, in my mind I myself serve God's law, even while in my human nature I am subject to the law of sin.
 
 == Romans 8 ==
-ROM 8:28	And we know that for those who love God, God works everything together for good—for those who are called according to his purpose.
-ROM 8:29	For those God knew beforehand, he also decided beforehand would be shaped to match the likeness of his Son, so that his Son would be the firstborn among many brothers and sisters.
-ROM 8:30	And those he decided on beforehand, he also called; those he called, he also made right with himself; and those he made right with himself, he also brought into his glory.
-ROM 8:31	What then should we say in response to all this? If God is for us, who can stand against us?
-ROM 8:32	Since God did not hold back even his own Son, but handed him over for us all, how could he not also freely give us everything else along with him?
+ROM 8:1	So now there is no condemnation for those who belong to Christ Jesus.
+ROM 8:2	For in Christ Jesus, the life-giving law of the Spirit has set you free from the law of sin and death.
+ROM 8:3	God did what the law could not do because our sinful human nature made it weak. He sent his own Son in a human body like ours—the kind used by sin—and as an offering for sin. In this way, God condemned sin right within human nature.
+ROM 8:4	He did this so that the righteous requirement of the law would be fully met in us, since we live according to the Spirit rather than our selfish human impulses.
+ROM 8:5	Those who live according to their sinful human nature fix their minds on what that nature desires, while those who live according to the Spirit fix their minds on what the Spirit desires.
+ROM 8:6	A mindset controlled by sinful human nature leads to death, but a mindset controlled by the Spirit brings life and peace.
+ROM 8:7	The mindset controlled by sinful human nature is hostile toward God; it does not submit to God's law, and in fact, it cannot.
+ROM 8:8	Those who are ruled by their sinful human nature cannot please God.
+ROM 8:9	You, however, are not ruled by your sinful human nature, but by the Spirit—if indeed the Spirit of God lives in you. And if anyone does not have the Spirit of Christ, that person does not belong to him.
+ROM 8:10	But if Christ is in you, even though your body is subject to death because of sin, the Spirit gives you life because you have been made right with God.
+ROM 8:11	And if the Spirit of the one who raised Jesus from the dead lives in you, the one who raised Christ Jesus from the dead will also give life to your mortal bodies through his Spirit living in you.
+ROM 8:12	So then, brothers and sisters, we have an obligation—not to our sinful human nature, to live by its impulses.
+ROM 8:13	For if you live according to your sinful human nature, you are going to die; but if by the Spirit you put to death the misdeeds of the body, you will live.
+ROM 8:14	For all who are led by the Spirit of God are God's children.
+ROM 8:15	The Spirit you received does not make you slaves, bringing you back into fear. Instead, you received the Spirit who adopts you as God's own children, and by him we cry out, "Abba, Father!"
+ROM 8:16	The Spirit himself testifies together with our spirit that we are God's children.
+ROM 8:17	And if we are children, then we are also heirs—heirs of God and co-heirs with Christ—if indeed we share in his sufferings so that we may also share in his glory.
+ROM 8:18	I consider our present sufferings not worth comparing to the glory that is going to be revealed to us.
+ROM 8:19	For all creation is waiting in eager expectation for God's children to be revealed.
+ROM 8:20	Creation was subjected to frustration, not by its own choice, but by the will of the one who subjected it, in the hope
+ROM 8:21	that creation itself will also be set free from its bondage to decay and brought into the glorious freedom of God's children.
+ROM 8:22	We know that the whole creation has been groaning together as if in the pains of childbirth right up to the present time.
+ROM 8:23	Not only that, but we ourselves, who have the Spirit as the firstfruits of what is to come, also groan inwardly as we eagerly wait for our full adoption—the redemption of our bodies.
+ROM 8:24	For in this hope we were saved. Now hope that is already seen is not hope at all—why would anyone hope for what they already see?
+ROM 8:25	But if we hope for what we do not yet see, we wait for it eagerly with steadfast endurance.
+ROM 8:26	In the same way, the Spirit also helps us in our weakness. We do not know what we ought to pray for, but the Spirit himself intercedes for us with groans too deep for words.
+ROM 8:27	And God, who searches our hearts, knows the mind of the Spirit, because the Spirit intercedes for God's people in harmony with God's will.
+ROM 8:28	And we know that for those who love God, he works all things together for good—for those who are called according to his purpose.
+ROM 8:29	For those God foreknew, he also predestined to be shaped into the likeness of his Son, so that his Son might be the firstborn among many brothers and sisters.
+ROM 8:30	And those he predestined, he also called; those he called, he also declared righteous; and those he declared righteous, he also glorified.
+ROM 8:31	What then should we say in response to these things? If God is for us, who can be against us?
+ROM 8:32	He did not spare his own Son, but gave him up for us all—how will he not also, along with him, graciously give us everything?
+ROM 8:33	Who will bring any charge against those whom God has chosen? God is the one who declares them righteous.
+ROM 8:34	Who is left to condemn them? Christ Jesus is the one who died—and even more, who was raised to life—who is at the right hand of God and is also interceding for us.
+ROM 8:35	Who will separate us from the love of Christ? Will trouble, or hardship, or persecution, or famine, or destitution, or danger, or the sword?
+ROM 8:36	As it is written: "For your sake we face death all day long; we are treated like sheep to be slaughtered."
+ROM 8:37	Yet in all these things we win a sweeping victory through him who loved us.
+ROM 8:38	For I am convinced that neither death nor life, neither angels nor spiritual rulers, neither the present nor the future, nor any powers,
+ROM 8:39	neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.
 
 == Romans 9 ==
 ROM 9:1	Because I belong to Christ, I am speaking the truth—I am not lying. My conscience, guided by the Holy Spirit, confirms that this is true:
@@ -319,6 +380,31 @@ ROM 13:12	The night is nearly over, and the day is almost here. So let us put as
 ROM 13:13	Let us live decently, as people who belong to the daytime—not in wild parties and drunkenness, not in sexual immorality and shameless behavior, not in quarreling and jealousy.
 ROM 13:14	Instead, clothe yourselves with the Lord Jesus Christ, and make no plans to gratify the cravings of your selfish impulses.
 
+== Romans 14 ==
+ROM 14:1	Welcome anyone whose faith is weak, without arguing over disputed opinions.
+ROM 14:2	One person’s faith allows them to eat anything, while another person whose faith is weak eats only vegetables.
+ROM 14:3	The one who eats everything must not look down on the one who abstains, and the one who abstains must not pass judgment on the one who eats everything, because God has welcomed them.
+ROM 14:4	Who are you to judge someone else’s household servant? It is before their own master that they stand or fall. And they will stand, because the Lord is able to make them stand.
+ROM 14:5	One person considers one day more sacred than another, while someone else considers every day alike. Each person should be fully convinced in their own mind.
+ROM 14:6	Whoever observes a special day does so to honor the Lord. Whoever eats anything does so to honor the Lord, since they give thanks to God; and whoever abstains from certain foods does so to honor the Lord and also gives thanks to God.
+ROM 14:7	For none of us lives for ourselves alone, and none of us dies for ourselves alone.
+ROM 14:8	If we live, we live for the Lord, and if we die, we die for the Lord. So whether we live or die, we belong to the Lord.
+ROM 14:9	This is the very reason Christ died and came back to life: so that he might be Lord of both the dead and the living.
+ROM 14:10	Why, then, do you pass judgment on your brother or sister? Or why do you look down on your brother or sister? For we will all stand before God’s judgment seat.
+ROM 14:11	As it is written: “‘As surely as I live,’ says the Lord, ‘every knee will bow to me, and every tongue will acknowledge God.’”
+ROM 14:12	So then, each of us will give an account of ourselves to God.
+ROM 14:13	Therefore let us stop passing judgment on one another. Instead, make up your mind not to put any stumbling block or trap in the way of a brother or sister.
+ROM 14:14	I know and am convinced in the Lord Jesus that nothing is unclean in itself. Still, if someone considers something to be unclean, then for that person it is unclean.
+ROM 14:15	If your brother or sister is distressed because of what you eat, you are no longer living in love. Do not let your food ruin someone for whom Christ died.
+ROM 14:16	Do not allow what you know is good to be spoken of as evil.
+ROM 14:17	For the kingdom of God is not a matter of eating and drinking, but of righteousness, peace, and joy in the Holy Spirit.
+ROM 14:18	Whoever serves Christ in this way is pleasing to God and earns the respect of other people.
+ROM 14:19	So let us pursue everything that promotes peace and builds one another up.
+ROM 14:20	Do not tear down God’s work over food. All food is clean, of course, but it is wrong for anyone to eat something that causes another person to stumble.
+ROM 14:21	It is better not to eat meat or drink wine or do anything else that causes your brother or sister to stumble, fall into sin, or grow weak.
+ROM 14:22	Keep whatever conviction you have about these things between yourself and God. Blessed is the one who does not condemn themselves by what they choose to approve.
+ROM 14:23	Whoever has doubts, however, stands condemned if they eat, because their eating does not come from faith; and everything that does not come from faith is sin.
+
 == Romans 15 ==
 ROM 15:1	Those of us who are strong have an obligation to help carry the weaknesses of those who are not strong, rather than just pleasing ourselves.
 ROM 15:2	Each of us should please our neighbor for their good, to build them up.
@@ -357,9 +443,9 @@ ROM 15:33	May the God of peace be with all of you. Amen!
 == Romans 16 ==
 ROM 16:1	I commend to you our sister Phoebe, who serves as a deacon of the church in Cenchreae.
 ROM 16:2	Welcome her in the Lord in a way worthy of God's people, and give her whatever help she may need from you, for she has been a great supporter of many people, including me.
-ROM 16:3	Give my greetings to Prisca and Aquila, my coworkers in Christ Jesus.
-ROM 16:4	They risked their own lives to save mine. Not only am I grateful to them, edit—so are all the Gentile churches.
-ROM 16:5	Greet the church that meets in their home as well. Greet my dear friend Epaenetus, who was the first person in the province of Asia to follow Christ.
+ROM 16:3	Give my greetings to Prisca and Aquila, my coworkers in the service of Christ Jesus.
+ROM 16:4	They risked their own necks to save my life. I am not the only one grateful to them; so are all the non-Jewish churches.
+ROM 16:5	Greet the church that meets in their home as well. Greet my dear friend Epaenetus, who was the very first person in the province of Asia to follow Christ.
 ROM 16:6	Greet Mary, who has worked so hard for you.
 ROM 16:7	Greet Andronicus and Junia, my fellow Jews who were in prison with me. They are well respected among the apostles, and they belonged to Christ before I did.
 ROM 16:8	Greet Ampliatus, my dear friend in the Lord.

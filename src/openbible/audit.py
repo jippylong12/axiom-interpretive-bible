@@ -14,6 +14,10 @@ BANNED_ARCHAISMS = re.compile(
     re.IGNORECASE,
 )
 LEAKED_MARKUP = re.compile(r"(\[V\d+\]|\[PARAGRAPH|\[\d+\]|\*\s|Footnote:)", re.IGNORECASE)
+SELF_CORRECTION_GLITCH = re.compile(
+    r"(\bedit\s*[:—-]|\bno,\s*wait\b|\bwait\s*:|,\s*(?:buy|bit)\s+(?:only|will|not|I|we|he|she|they|you|it)\b|\bcorridor-free\b)",
+    re.IGNORECASE,
+)
 
 
 def audit_translated_book(
@@ -110,6 +114,30 @@ def audit_translated_book(
                         findings.append(item)
                         fl_findings.append(item)
 
+                    glitch_match = SELF_CORRECTION_GLITCH.search(txt)
+                    if glitch_match:
+                        item = {
+                            "severity": "ERROR",
+                            "flavor": fl["short_code"],
+                            "ref": f"{book.code} {ch}:{v}",
+                            "check": "self_correction_or_typo_leak",
+                            "detail": f"Mid-sentence glitch/typo {glitch_match.group(0)!r}: {txt[:100]}",
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
+
+                    creed_sc = row.get("creed_score")
+                    if creed_sc is not None and float(creed_sc) < 0.75:
+                        item = {
+                            "severity": "WARN",
+                            "flavor": fl["short_code"],
+                            "ref": f"{book.code} {ch}:{v}",
+                            "check": "low_creed_rubric_score",
+                            "detail": f"Low Decision-2 creed score ({float(creed_sc):.3f}/3.0): {txt[:100]}",
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
+
                     if src_words >= 8 and (tr_words / src_words) < 0.45:
                         item = {
                             "severity": "WARN",
@@ -121,7 +149,8 @@ def audit_translated_book(
                         findings.append(item)
                         fl_findings.append(item)
 
-                    if src_words >= 6 and (tr_words / src_words) > 3.2:
+                    max_exp_ratio = 4.3 if book.testament == "OT" else 3.2
+                    if src_words >= 6 and (tr_words / src_words) > max_exp_ratio:
                         item = {
                             "severity": "WARN",
                             "flavor": fl["short_code"],

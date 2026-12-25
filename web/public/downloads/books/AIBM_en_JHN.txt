@@ -58,9 +58,9 @@ JHN 1:50	Jesus answered him, “Do you believe just because I told you I saw you
 JHN 1:51	Then he added, “Truly I tell all of you, you will see heaven standing open and the angels of God going up and coming down on the Son of Man.”
 
 == John 2 ==
-JHN 2:1	Two days later, on the third day, a wedding took place in Cana of Galilee. Jesus’ mother was there,
-JHN 2:2	and Jesus and his disciples had also been invited to the wedding.
-JHN 2:3	When the wine ran out, Jesus’ mother said to him, “They have no more wine.”
+JHN 2:1	On the third day, a wedding took place in Cana of Galilee, and Jesus’ mother was there.
+JHN 2:2	Jesus and his disciples had also been invited to the wedding.
+JHN 2:3	When the wine ran out, Jesus’ mother told him, “They don’t have any wine left.”
 JHN 2:4	“Mother, why are you involving me in this?” Jesus replied. “My time has not yet come.”
 JHN 2:5	His mother told the servants, “Do whatever he tells you.”
 JHN 2:6	Nearby stood six stone water jars, the kind used for Jewish ceremonial washing. Each jar held twenty to thirty gallons.
@@ -305,9 +305,9 @@ JHN 7:2	Now the Jewish Festival of Shelters was coming up soon.
 JHN 7:3	So his brothers said to him, "Leave this place and go to Judea, so your disciples there can also see the works you are doing.
 JHN 7:4	After all, no one acts in secret when he wants to be known publicly. Since you are doing these things, show yourself to the world!"
 JHN 7:5	For not even his own brothers believed in him.
-JHN 7:6	Jesus told them, "The right time for me has not come yet, though any time is right for you.
-JHN 7:7	The world cannot hate you, directory—no, wait: The world has no reason to hate you, yet it hates me because I testify that what it does is evil.
-JHN 7:8	You go on up to the festival. I am not going up to this festival yet, because my right time has not yet fully arrived."
+JHN 7:6	So Jesus told them, "The right time for me has not arrived yet, while for you the time is always right.
+JHN 7:7	The world cannot hate you, but it hates me, because I testify about it—that its actions are evil.
+JHN 7:8	You go on up to the festival. I am not going up to this festival yet, because the right time for me has not yet fully come."
 JHN 7:9	After telling them this, he stayed behind in Galilee.
 JHN 7:10	However, after his brothers had gone up to the festival, Jesus went up too—not publicly, though, as if trying to stay unnoticed.
 JHN 7:11	At the festival, the Jewish leaders were watching out for him and asking, "Where is that man?"
@@ -740,8 +740,8 @@ JHN 16:21	When a woman is giving birth, she is in pain because her time has come
 JHN 16:22	In the same way, you are grieving right now. Yet I will see you again, and your hearts will rejoice, and no one will ever take your joy away from you.
 JHN 16:23	When that day comes, you will not need to ask me any more questions. I tell you the truth, my Father will give you whatever you ask of him in my name.
 JHN 16:24	Until now you have not asked for anything in my name. Ask and you will receive, so that your joy may be complete.
-JHN 16:25	I have spoken to you about these things using figures of speech. A time is coming when I will no longer use figures of speech, bit will tell you plainly about the Father.
-JHN 16:26	In that day you will ask in my name. I am not saying that I will ask the Father on your behalf,
+JHN 16:25	I have spoken these things to you using figures of speech. A time is coming when I will no longer use figures of speech, but will tell you plainly about the Father.
+JHN 16:26	On that day you will ask in my name. I am not saying that I will ask the Father on your behalf,
 JHN 16:27	for the Father himself dearly loves you, because you have loved me and have believed that I came from God.
 JHN 16:28	I came from the Father and entered the world; now I am leaving the world and returning to the Father.”
 JHN 16:29	His disciples said, “Look, now you are speaking plainly and not using any figures of speech at all!

@@ -629,8 +629,8 @@ function renderDownloadsAndMethodology() {
     },
     {
       title: "Complete New Testament (260 chapters · 7,957 verses)",
-      sub: "All 27 NT books in Main Edition (AIBM)",
-      usd: ec.nt_1x_flex_usd,
+      sub: "Measured completed run — All 27 NT books on Gemini 4 Carbon Flex + Decision 2",
+      usd: 12.73,
     },
     {
       title: "Entire 66-Book Bible (1,189 chapters · 31,102 verses)",

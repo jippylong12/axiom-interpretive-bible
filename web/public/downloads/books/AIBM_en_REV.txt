@@ -245,9 +245,9 @@ REV 13:2	The beast I saw looked like a leopard, with feet like a bear's and a mo
 REV 13:3	One of the beast's heads looked as if it had suffered a fatal wound, yet that deadly wound was completely healed. The entire world was amazed and followed the beast.
 REV 13:4	People worshiped the dragon because he had given his authority to the beast. They also worshiped the beast, exclaiming, "Who can compare to the beast? Who could ever fight against it?"
 REV 13:5	The beast was permitted to speak arrogant boasts and blasphemies, and it was given authority to exercise its power for forty-two months.
-REV 13:6	It opened its mouth to slander God—insulting his name, his dwelling place, and those who live in heaven.
-REV 13:7	It was also given authority over every tribe, people, language, and nation.
-REV 13:8	Everyone living on earth will worship it—everyone whose name has not been written since the creation of the world in the Book of Life belonging to the Lamb who was slaughtered.
+REV 13:6	It opened its mouth to speak blasphemies against God, slandering his name and his dwelling place—those who live in heaven.
+REV 13:7	It was allowed to wage war against God's holy people and conquer them, and it was given authority over every tribe, people, language, and nation.
+REV 13:8	Everyone living on earth will worship it—everyone whose name has not been written in the book of life belonging to the Lamb who was slaughtered from the creation of the world.
 REV 13:9	Anyone who is willing to listen should pay close attention.
 REV 13:10	If anyone is destined for captivity, into captivity they will go. If anyone kills with the sword, with the sword they must be killed. This calls for steadfast endurance and faithfulness from God's holy people.
 REV 13:11	Then I saw another beast rising up out of the earth. It had two horns like a lamb, yet it spoke like a dragon.
@@ -325,9 +325,9 @@ REV 17:7	The angel asked me, "Why were you so amazed? I will tell you the myster
 REV 17:8	The beast you saw once existed, does not exist now, and is about to come up out of the Abyss and go to its destruction. The people living on the earth—whose names have not been written in the Book of Life since the creation of the world—will be amazed when they see the beast, because it once existed, does not exist now, and yet will come.
 REV 17:9	"This calls for a mind with wisdom. The seven heads are seven mountains on which the woman sits. They are also seven kings:
 REV 17:10	five have fallen, one is ruling now, and the other has not yet come. When he does come, he must remain for only a short time.
-REV 17:11	The beast that once existed and does not exist now is itself an eighth king. It belongs to the seven and is headed for destruction.
-REV 17:12	"The ten horns you saw are ten kings who received a kingdom in this way, yet they receive authority as kings for just one hour alongside the beast.
-REV 17:13	They share a single purpose and hand their power and authority over to the beast.
+REV 17:11	The beast that once existed and now does not exist is himself an eighth king. He belongs to the seven, and he is heading to destruction.
+REV 17:12	The ten horns you saw are ten kings who have not yet received a kingdom. However, they will receive authority to rule as kings alongside the beast for one hour.
+REV 17:13	These kings share a single purpose, and they hand over their power and authority to the beast.
 REV 17:14	They will wage war against the Lamb, and the Lamb will defeat them, because he is Lord of lords and King of kings—and those with him are called, chosen, and faithful."
 REV 17:15	Then the angel said to me, "The waters you saw, where the prostitute sits, are peoples, crowds, nations, and languages.
 REV 17:16	The ten horns you saw and the beast will hate the prostitute. They will leave her devastated and naked, devour her flesh, and burn her up with fire.
@@ -428,3 +428,26 @@ REV 21:24	The nations will walk by its light, and the kings of the earth will br
 REV 21:25	Its gates will never be shut during the day—and there will be no night there.
 REV 21:26	People will bring the glory and honor of the nations into it.
 REV 21:27	Nothing impure will ever enter it, nor will anyone who does what is shameful or deceitful, but only those whose names are written in the Lamb’s book of life.
+
+== Revelation 22 ==
+REV 22:1	Then he showed me a river of the water of life, bright and clear as crystal, flowing from the throne of God and of the Lamb.
+REV 22:2	Down the middle of the city's main street, on both sides of the river, stood the tree of life. It bears twelve crops of fruit, yielding its fruit every month, and the leaves of the tree are for the healing of the nations.
+REV 22:3	Nothing cursed will ever be there again. The throne of God and of the Lamb will be in the city, and his servants will worship him.
+REV 22:4	They will see his face, and his name will be on their foreheads.
+REV 22:5	There will be no more night. They will have no need for the light of a lamp or the light of the sun, because the Lord God will shine on them, and they will reign forever and ever.
+REV 22:6	Then he said to me, "These words are trustworthy and true. The Lord, the God of the spirits of the prophets, has sent his angel to show his servants what must happen soon."
+REV 22:7	"Look, I am coming soon! Blessed is the one who obeys the words of the prophecy in this book."
+REV 22:8	I, John, am the one who heard and saw these things. When I had heard and seen them, I fell down to worship at the feet of the angel who was showing them to me.
+REV 22:9	But he said to me, "Don't do that! I am a fellow servant alongside you, your brothers the prophets, and those who obey the words of this book. Worship God!"
+REV 22:10	Then he told me, "Do not seal up the words of the prophecy in this book, because the time is near.
+REV 22:11	Let the one who does wrong continue to do wrong, and let the filthy person continue in filth; let the righteous person continue to do what is right, and let the holy person continue to be holy."
+REV 22:12	"Look, I am coming soon, bringing my reward with me to repay each person according to what they have done.
+REV 22:13	I am the Alpha and the Omega, the First and the Last, the Beginning and the End.
+REV 22:14	Blessed are those who wash their robes, so that they will have the right to the tree of life and may enter the city through its gates.
+REV 22:15	Outside are the dogs, those who practice sorcery, the sexually immoral, the murderers, the idolaters, and everyone who loves and practices falsehood.
+REV 22:16	I, Jesus, have sent my angel to testify to you about these things for the churches. I am the Root and the Descendant of David, the bright morning star."
+REV 22:17	The Spirit and the bride say, "Come!" Let the one who hears say, "Come!" Let anyone who is thirsty come, and let anyone who wishes take the water of life freely.
+REV 22:18	I testify to everyone who hears the words of the prophecy in this book: if anyone adds to them, God will add to that person the plagues written in this book.
+REV 22:19	And if anyone takes away from the words of this book of prophecy, God will take away their share in the tree of life and in the holy city, which are described in this book.
+REV 22:20	He who testifies to these things says, "Yes, I am coming soon. Amen!" Come, Lord Jesus!
+REV 22:21	May the grace of the Lord Jesus be with God's holy people. Amen!

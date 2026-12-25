@@ -22,11 +22,14 @@ ACTIVE_DEFAULT_FLAVOR = "clear-modern"
 # provides clean polytonic Greek + morphological tokens.
 # Tuple: (book_code, chapter, verse_start, verse_end, bracket_in_critical_traditions)
 SRGNT_GOSPEL_OVERLAYS: List[Tuple[str, int, int, int, bool]] = [
-    ("MAT", 16, 2, 3, False),   # Weather-signs proverb (SRGNT truncates 16:2 & omits 16:3; ESV unbracketed)
-    ("MRK", 16, 9, 20, True),   # Longer Ending of Mark (ESV [[double-bracketed]]; Catholic/Byzantine unbracketed)
-    ("LUK", 22, 43, 44, False), # Angel & sweat like drops of blood in Gethsemane (ESV unbracketed)
-    ("JHN", 7, 53, 53, True),   # Pericope Adulterae start (ESV [[double-bracketed]])
-    ("JHN", 8, 1, 11, True),    # Pericope Adulterae continuation (ESV [[double-bracketed]])
+    ("MAT", 16, 2, 3, False),   # Weather-signs proverb (SRGNT truncates 16:2 & omits 16:3)
+    ("MRK", 16, 9, 20, True),   # Longer Ending of Mark ([[double-bracketed]] in critical editions)
+    ("LUK", 22, 43, 44, False), # Angel & sweat like drops of blood in Gethsemane
+    ("LUK", 23, 34, 34, False), # "Father, forgive them..." prayer on the cross (SRGNT omits 23:34a)
+    ("JHN", 7, 53, 53, True),   # Pericope Adulterae start ([[double-bracketed]] in critical editions)
+    ("JHN", 8, 1, 11, True),    # Pericope Adulterae continuation ([[double-bracketed]] in critical editions)
+    ("REV", 13, 7, 7, False),   # War against the saints clause (SRGNT drops 13:7a via homoioteleuton)
+    ("REV", 17, 12, 12, False), # SRGNT 1-letter tau/pi erratum (οὕτω G3779 vs unanimous οὔπω G3768 'not yet')
 ]
 
 # Ecclesial traditions that receive Mark 16:9-20 and John 7:53-8:11 as unbracketed canonical text
@@ -285,7 +288,8 @@ def build_flavor_system_prompt(
         f"FORBIDDEN PATTERNS:\n{forbidden_bullets}\n\n"
         "SAFEGUARD AGAINST MEMORIZATION ECHO:\n"
         "  - Translate freshly and directly from the supplied root Greek/Hebrew text and morphological/lexical parse.\n"
-        "  - Never recite memorized commercial Bible translations. Let your distinct Flavor Creed shape every clause.\n"
+        "  - Never recite memorized commercial Bible translations. Let your distinct Flavor Creed shape every clause naturally, without forcing unnatural word substitutions when plain English connectors ('but', 'yet', 'not', 'only') are the natural rendering of the root particles.\n"
+        "  - Complete all translation deliberation before emitting JSON—never write mid-sentence self-corrections ('edit:', 'no, wait:') or corrupted words.\n"
         "  - Output ONLY pure scripture text per verse [V#] in JSON—never include verse numbers inside the text string, "
         "and never add commentary, footnotes, or explanations."
     )
@@ -471,6 +475,7 @@ def translate_chapter(
                     "Timeout",
                     "Server disconnected",
                     "Connection reset",
+                    "recitation",
                 )
             ):
                 time.sleep(min(32.0, 3.5 * (2 ** attempt)))

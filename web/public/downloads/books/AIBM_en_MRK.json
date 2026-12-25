@@ -5565,8 +5565,8 @@
       "verse": 6,
       "model_id": "gemini-4-carbon",
       "source_edition_code": "SRGNT",
-      "translated_text": "Many will come claiming my name and saying, 'I am the one,' and they will mislead many people.",
-      "creed_score": "2.149",
+      "translated_text": "Many people will come using my name, claiming, 'I am the one!' And they will mislead many.",
+      "creed_score": "2.487",
       "book": "MRK",
       "book_name": "Mark"
     },
@@ -5576,8 +5576,8 @@
       "verse": 7,
       "model_id": "gemini-4-carbon",
       "source_edition_code": "SRGNT",
-      "translated_text": "When you hear of wars and reports of wars, do not panic. These things have to happen, brick by brick, yet the end is still to come.",
-      "creed_score": "0.630",
+      "translated_text": "When you hear of wars and reports of coming wars, do not panic. Such things must take place, but it is not yet the end.",
+      "creed_score": "2.491",
       "book": "MRK",
       "book_name": "Mark"
     },
@@ -5587,7 +5587,7 @@
       "verse": 8,
       "model_id": "gemini-4-carbon",
       "source_edition_code": "SRGNT",
-      "translated_text": "Nation will rise up against nation, and kingdom against kingdom. There will be earthquakes in various places, as well as famines. These are just the beginning of the birth pains.",
+      "translated_text": "Nation will rise up against nation, and kingdom against kingdom. There will be earthquakes in region after region, and there will be famines. These things are just the beginning of the birth pains.",
       "creed_score": "2.457",
       "book": "MRK",
       "book_name": "Mark"

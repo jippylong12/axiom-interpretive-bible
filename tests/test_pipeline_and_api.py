@@ -484,6 +484,14 @@ class OpenBibleVerificationTests(unittest.TestCase):
         v2_txt = next(r["raw_text"] for r in mat16_verses if r["verse"] == 2)
         self.assertIn("Εὐδία", v2_txt)
 
+        luk23_verses, _ = fetch_blind_chapter_packet(resolve_book("LUK"), 23, "SRGNT", verse_start=33, verse_end=35)
+        v34_txt = next(r["raw_text"] for r in luk23_verses if r["verse"] == 34)
+        self.assertIn("Πάτερ", v34_txt)
+
+        rev13_verses, _ = fetch_blind_chapter_packet(resolve_book("REV"), 13, "SRGNT", verse_start=6, verse_end=8)
+        rev7_txt = next(r["raw_text"] for r in rev13_verses if r["verse"] == 7)
+        self.assertIn("πόλεμον", rev7_txt)
+
         sample = {8: "They were afraid.", 9: "Now after he rose early...", 15: "Go into all the world.", 20: "...accompanying signs."}
         aibm = apply_tradition_brackets("MRK", 16, "clear-modern", sample)
         self.assertEqual(aibm[8], "They were afraid.")
@@ -548,6 +556,16 @@ class OpenBibleVerificationTests(unittest.TestCase):
         parsed = parse_esv_numbered_passage(sample)
         self.assertEqual(parsed[1], "Paul, a prisoner for Christ Jesus, and Timothy our brother,")
         self.assertEqual(parsed[2], "and Apphia our sister")
+
+    def test_self_correction_glitch_regex_guardrail(self) -> None:
+        from openbible.audit import SELF_CORRECTION_GLITCH
+
+        self.assertIsNotNone(SELF_CORRECTION_GLITCH.search("weighed down with sleep, edit: when they woke"))
+        self.assertIsNotNone(SELF_CORRECTION_GLITCH.search("cannot hate you, directory—no, wait: The world"))
+        self.assertIsNotNone(SELF_CORRECTION_GLITCH.search("enter the Kingdom, buy only the person"))
+        self.assertIsNotNone(SELF_CORRECTION_GLITCH.search("figures of speech, bit will tell you plainly"))
+        self.assertIsNone(SELF_CORRECTION_GLITCH.search("Take nothing for the journey—no bread, no bag"))
+        self.assertIsNone(SELF_CORRECTION_GLITCH.search("wait patiently for the LORD"))
 
 
 if __name__ == "__main__":
