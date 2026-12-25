@@ -460,7 +460,18 @@ def translate_chapter(
         except Exception as exc:  # noqa: BLE001
             err_s = str(exc)
             if attempt < (max_attempts - 1) and any(
-                code in err_s for code in ("429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "DEADLINE_EXCEEDED", " timed out", "Timeout")
+                code in err_s
+                for code in (
+                    "429",
+                    "503",
+                    "UNAVAILABLE",
+                    "RESOURCE_EXHAUSTED",
+                    "DEADLINE_EXCEEDED",
+                    " timed out",
+                    "Timeout",
+                    "Server disconnected",
+                    "Connection reset",
+                )
             ):
                 time.sleep(min(32.0, 3.5 * (2 ** attempt)))
                 continue

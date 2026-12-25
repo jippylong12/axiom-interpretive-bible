@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T15:41:00.806721+00:00",
+  "generated_at": "2026-12-25T16:39:37.354408+00:00",
   "project": {
     "name": "Axiom Interpretive Bible",
     "short_name": "AIB",
@@ -16,22 +16,22 @@
     "canonical_books": 66,
     "root_manuscript_tokens": 580657,
     "root_manuscript_verses": 46950,
-    "aibm_verses_published": 3960,
-    "aibm_books_with_text": 9,
-    "aibm_complete_books": 6,
-    "paid_api_runs": 184,
-    "total_verses_generated_all_tests": 5235,
-    "carbon_mean_creed_score": 2.36,
-    "actual_billed_spend_usd": 9.9303
+    "aibm_verses_published": 7120,
+    "aibm_books_with_text": 21,
+    "aibm_complete_books": 7,
+    "paid_api_runs": 294,
+    "total_verses_generated_all_tests": 8402,
+    "carbon_mean_creed_score": 2.38,
+    "actual_billed_spend_usd": 15.5047
   },
   "economics": {
-    "per_verse_flex_usd": 0.00153,
-    "per_verse_standard_usd": 0.00306,
-    "gospels_1x_flex_usd": 5.77,
-    "nt_1x_flex_usd": 12.18,
-    "ot_1x_flex_usd": 35.41,
-    "full_bible_1x_flex_usd": 47.59,
-    "full_bible_6x_flex_usd": 285.54,
+    "per_verse_flex_usd": 0.00162,
+    "per_verse_standard_usd": 0.00324,
+    "gospels_1x_flex_usd": 6.11,
+    "nt_1x_flex_usd": 12.89,
+    "ot_1x_flex_usd": 37.49,
+    "full_bible_1x_flex_usd": 50.38,
+    "full_bible_6x_flex_usd": 302.28,
     "models": [
       {
         "model_id": "gemini-4-carbon",
@@ -39,13 +39,13 @@
         "tier": "Frontier Reasoning",
         "input_per_1m_usd": 4.0,
         "output_per_1m_usd": 20.0,
-        "chapters_run": 160,
-        "verses_translated": 4959,
-        "actual_spend_usd": 9.4635,
-        "projected_1_nt_standard_usd": 24.1,
-        "projected_1_nt_batch_usd": 12.18,
-        "projected_1_full_bible_batch_usd": 47.59,
-        "projected_6_flavors_full_bible_batch_usd": 285.56
+        "chapters_run": 270,
+        "verses_translated": 8126,
+        "actual_spend_usd": 15.0379,
+        "projected_1_nt_standard_usd": 25.52,
+        "projected_1_nt_batch_usd": 12.89,
+        "projected_1_full_bible_batch_usd": 50.38,
+        "projected_6_flavors_full_bible_batch_usd": 302.28
       },
       {
         "model_id": "gemini-4-neon",
@@ -360,6 +360,26 @@
   ],
   "books": [
     {
+      "book_number": 11,
+      "code": "1KI",
+      "name": "1 Kings",
+      "testament": "OT",
+      "chapter_count": 22,
+      "canonical_verses": 816,
+      "translated_chapters": 20,
+      "translated_verses": 739,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.38,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_1KI.txt",
+        "usfm": "./downloads/books/AIBM_en_1KI.usfm",
+        "json": "./downloads/books/AIBM_en_1KI.json"
+      }
+    },
+    {
       "book_number": 19,
       "code": "PSA",
       "name": "Psalms",
@@ -460,23 +480,83 @@
       }
     },
     {
+      "book_number": 44,
+      "code": "ACT",
+      "name": "Acts",
+      "testament": "NT",
+      "chapter_count": 28,
+      "canonical_verses": 1007,
+      "translated_chapters": 26,
+      "translated_verses": 935,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.4,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_ACT.txt",
+        "usfm": "./downloads/books/AIBM_en_ACT.usfm",
+        "json": "./downloads/books/AIBM_en_ACT.json"
+      }
+    },
+    {
       "book_number": 45,
       "code": "ROM",
       "name": "Romans",
       "testament": "NT",
       "chapter_count": 16,
       "canonical_verses": 433,
-      "translated_chapters": 1,
-      "translated_verses": 5,
+      "translated_chapters": 14,
+      "translated_verses": 350,
       "is_complete": false,
       "multi_flavor_sample": true,
       "flavors_count": 6,
-      "mean_creed_score": 2.39,
+      "mean_creed_score": 2.42,
       "audit_status": "partial_sample",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_ROM.txt",
         "usfm": "./downloads/books/AIBM_en_ROM.usfm",
         "json": "./downloads/books/AIBM_en_ROM.json"
+      }
+    },
+    {
+      "book_number": 46,
+      "code": "1CO",
+      "name": "1 Corinthians",
+      "testament": "NT",
+      "chapter_count": 16,
+      "canonical_verses": 437,
+      "translated_chapters": 15,
+      "translated_verses": 403,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.39,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_1CO.txt",
+        "usfm": "./downloads/books/AIBM_en_1CO.usfm",
+        "json": "./downloads/books/AIBM_en_1CO.json"
+      }
+    },
+    {
+      "book_number": 47,
+      "code": "2CO",
+      "name": "2 Corinthians",
+      "testament": "NT",
+      "chapter_count": 13,
+      "canonical_verses": 257,
+      "translated_chapters": 9,
+      "translated_verses": 194,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.42,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_2CO.txt",
+        "usfm": "./downloads/books/AIBM_en_2CO.usfm",
+        "json": "./downloads/books/AIBM_en_2CO.json"
       }
     },
     {
@@ -500,23 +580,163 @@
       }
     },
     {
+      "book_number": 49,
+      "code": "EPH",
+      "name": "Ephesians",
+      "testament": "NT",
+      "chapter_count": 6,
+      "canonical_verses": 155,
+      "translated_chapters": 5,
+      "translated_verses": 132,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.4,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_EPH.txt",
+        "usfm": "./downloads/books/AIBM_en_EPH.usfm",
+        "json": "./downloads/books/AIBM_en_EPH.json"
+      }
+    },
+    {
       "book_number": 50,
       "code": "PHP",
       "name": "Philippians",
       "testament": "NT",
       "chapter_count": 4,
       "canonical_verses": 104,
-      "translated_chapters": 1,
-      "translated_verses": 7,
+      "translated_chapters": 2,
+      "translated_verses": 53,
       "is_complete": false,
       "multi_flavor_sample": true,
       "flavors_count": 6,
-      "mean_creed_score": 2.5,
+      "mean_creed_score": 2.49,
       "audit_status": "partial_sample",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_PHP.txt",
         "usfm": "./downloads/books/AIBM_en_PHP.usfm",
         "json": "./downloads/books/AIBM_en_PHP.json"
+      }
+    },
+    {
+      "book_number": 51,
+      "code": "COL",
+      "name": "Colossians",
+      "testament": "NT",
+      "chapter_count": 4,
+      "canonical_verses": 95,
+      "translated_chapters": 2,
+      "translated_verses": 47,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_COL.txt",
+        "usfm": "./downloads/books/AIBM_en_COL.usfm",
+        "json": "./downloads/books/AIBM_en_COL.json"
+      }
+    },
+    {
+      "book_number": 52,
+      "code": "1TH",
+      "name": "1 Thessalonians",
+      "testament": "NT",
+      "chapter_count": 5,
+      "canonical_verses": 89,
+      "translated_chapters": 3,
+      "translated_verses": 43,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.39,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_1TH.txt",
+        "usfm": "./downloads/books/AIBM_en_1TH.usfm",
+        "json": "./downloads/books/AIBM_en_1TH.json"
+      }
+    },
+    {
+      "book_number": 53,
+      "code": "2TH",
+      "name": "2 Thessalonians",
+      "testament": "NT",
+      "chapter_count": 3,
+      "canonical_verses": 47,
+      "translated_chapters": 3,
+      "translated_verses": 47,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.44,
+      "audit_status": "auto_checked",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_2TH.txt",
+        "usfm": "./downloads/books/AIBM_en_2TH.usfm",
+        "json": "./downloads/books/AIBM_en_2TH.json"
+      }
+    },
+    {
+      "book_number": 54,
+      "code": "1TI",
+      "name": "1 Timothy",
+      "testament": "NT",
+      "chapter_count": 6,
+      "canonical_verses": 113,
+      "translated_chapters": 3,
+      "translated_verses": 47,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.26,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_1TI.txt",
+        "usfm": "./downloads/books/AIBM_en_1TI.usfm",
+        "json": "./downloads/books/AIBM_en_1TI.json"
+      }
+    },
+    {
+      "book_number": 55,
+      "code": "2TI",
+      "name": "2 Timothy",
+      "testament": "NT",
+      "chapter_count": 4,
+      "canonical_verses": 83,
+      "translated_chapters": 3,
+      "translated_verses": 66,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.42,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_2TI.txt",
+        "usfm": "./downloads/books/AIBM_en_2TI.usfm",
+        "json": "./downloads/books/AIBM_en_2TI.json"
+      }
+    },
+    {
+      "book_number": 56,
+      "code": "TIT",
+      "name": "Titus",
+      "testament": "NT",
+      "chapter_count": 3,
+      "canonical_verses": 46,
+      "translated_chapters": 1,
+      "translated_verses": 15,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.46,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_TIT.txt",
+        "usfm": "./downloads/books/AIBM_en_TIT.usfm",
+        "json": "./downloads/books/AIBM_en_TIT.json"
       }
     },
     {
@@ -537,6 +757,26 @@
         "txt": "./downloads/books/AIBM_en_PHM.txt",
         "usfm": "./downloads/books/AIBM_en_PHM.usfm",
         "json": "./downloads/books/AIBM_en_PHM.json"
+      }
+    },
+    {
+      "book_number": 58,
+      "code": "HEB",
+      "name": "Hebrews",
+      "testament": "NT",
+      "chapter_count": 13,
+      "canonical_verses": 303,
+      "translated_chapters": 5,
+      "translated_verses": 101,
+      "is_complete": false,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.39,
+      "audit_status": "partial_sample",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_HEB.txt",
+        "usfm": "./downloads/books/AIBM_en_HEB.usfm",
+        "json": "./downloads/books/AIBM_en_HEB.json"
       }
     }
   ],

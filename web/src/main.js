@@ -181,26 +181,6 @@ function setupThemeAndMotion(prism) {
       prism.refreshTheme();
     }
   });
-
-  const motionBtn = document.getElementById("motion-toggle-btn");
-  const pauseIcon = document.getElementById("motion-icon-pause");
-  const playIcon = document.getElementById("motion-icon-play");
-
-  function syncMotionUi(paused) {
-    pauseIcon.hidden = paused;
-    playIcon.hidden = !paused;
-    const label = paused ? "Play 3D Hexagon and verse motion" : "Pause 3D Hexagon and verse motion";
-    motionBtn.title = label;
-    motionBtn.setAttribute("aria-label", label);
-    if (paused) stopVerseAutoCycle();
-    else startVerseAutoCycle();
-  }
-
-  syncMotionUi(prism.isPaused());
-  motionBtn.addEventListener("click", () => {
-    const nowPaused = prism.togglePause();
-    syncMotionUi(nowPaused);
-  });
 }
 
 /* ==========================================================================
@@ -949,10 +929,6 @@ async function showPage(pageName, push = true) {
   document.getElementById("page-read").hidden = pageName !== "read";
   document.getElementById("page-editions").hidden = pageName !== "editions";
   document.getElementById("page-methodology").hidden = pageName !== "methodology";
-
-  // Motion toggle button only applies on Home where 3D Hexagon & living verse cycle run
-  const motionBtn = document.getElementById("motion-toggle-btn");
-  if (motionBtn) motionBtn.hidden = pageName !== "home";
 
   for (const link of document.querySelectorAll(".editorial-nav [data-nav-page]")) {
     if (link.dataset.navPage === pageName) link.setAttribute("aria-current", "page");
