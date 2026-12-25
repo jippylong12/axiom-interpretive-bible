@@ -29,12 +29,16 @@ CREATE TABLE IF NOT EXISTS benchmark_passages (
 );
 
 INSERT INTO benchmark_passages (slug, label, subtitle, book_number, chapter, verse_start, verse_end, sort_order)
-VALUES
-    ('jhn-1-1-5', 'John 1:1–5', 'Prologue · Logos, Creation & Light (Greek NT)', 43, 1, 1, 5, 1),
-    ('jhn-3-16-21', 'John 3:16–21', 'Nicodemus · Ultimate Memorization-Resistance Test (Greek NT)', 43, 3, 16, 21, 2),
-    ('php-2-5-11', 'Philippians 2:5–11', 'The Christ Hymn · Kenosis & Exaltation (Greek NT)', 50, 2, 5, 11, 3),
-    ('rom-8-28-32', 'Romans 8:28–32', 'Golden Chain · Pauline Logic & Forensic Terms (Greek NT)', 45, 8, 28, 32, 4),
-    ('psa-23-1-6', 'Psalm 23:1–6', 'The Shepherd Psalm · Hebrew Poetry & Chesed (Hebrew OT)', 19, 23, 1, 6, 5)
+SELECT v.slug, v.label, v.subtitle, v.book_number, v.chapter, v.verse_start, v.verse_end, v.sort_order
+FROM (
+    VALUES
+        ('jhn-1-1-5', 'John 1:1–5', 'Prologue · Logos, Creation & Light (Greek NT)', 43, 1, 1, 5, 1),
+        ('jhn-3-16-21', 'John 3:16–21', 'Nicodemus · Ultimate Memorization-Resistance Test (Greek NT)', 43, 3, 16, 21, 2),
+        ('php-2-5-11', 'Philippians 2:5–11', 'The Christ Hymn · Kenosis & Exaltation (Greek NT)', 50, 2, 5, 11, 3),
+        ('rom-8-28-32', 'Romans 8:28–32', 'Golden Chain · Pauline Logic & Forensic Terms (Greek NT)', 45, 8, 28, 32, 4),
+        ('psa-23-1-6', 'Psalm 23:1–6', 'The Shepherd Psalm · Hebrew Poetry & Chesed (Hebrew OT)', 19, 23, 1, 6, 5)
+) AS v(slug, label, subtitle, book_number, chapter, verse_start, verse_end, sort_order)
+WHERE EXISTS (SELECT 1 FROM books b WHERE b.book_number = v.book_number)
 ON CONFLICT (slug) DO UPDATE SET
     label = EXCLUDED.label,
     subtitle = EXCLUDED.subtitle,

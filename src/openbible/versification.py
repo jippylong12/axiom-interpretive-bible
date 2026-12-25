@@ -42,6 +42,41 @@ def _reindex_verse_tokens(cur, edition: str, book_num: int, ch: int, verse: int)
         cur.execute("UPDATE source_tokens SET token_index = %s WHERE id = %s", (idx, tok_id))
 
 
+def _strip_anchored_phrase(raw_text: str, phrase: str, anchor: str) -> str | None:
+    """Remove `phrase` strictly from the start ('head') or end ('tail') of `raw_text`."""
+    stripped = raw_text.strip()
+    if anchor == "tail" and stripped.endswith(phrase):
+        return stripped[: -len(phrase)].strip()
+    if anchor == "head" and stripped.startswith(phrase):
+        return stripped[len(phrase) :].strip()
+    return None
+
+
+def _upsert_alignment(
+    cur,
+    testament: str,
+    edition_code: str,
+    alignment_type: str,
+    book_number: int,
+    source_ref: str,
+    english_ref: str,
+    applied: bool,
+    notes: str,
+) -> None:
+    cur.execute(
+        """
+        INSERT INTO versification_alignments (
+            testament, edition_code, alignment_type, book_number, source_ref, english_ref, applied_to_source, notes
+        )
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (edition_code, alignment_type, source_ref, english_ref) DO UPDATE SET
+            applied_to_source = EXCLUDED.applied_to_source,
+            notes = EXCLUDED.notes
+        """,
+        (testament, edition_code, alignment_type, book_number, source_ref, english_ref, applied, notes),
+    )
+
+
 def apply_and_catalog_versification() -> Dict[str, int]:
     """
     1. Align SRGNT NT verse/clause splits (Acts 19:41, 2 Cor 13:13-14, 3 John 14, Rev 12:17,
@@ -58,19 +93,21 @@ def apply_and_catalog_versification() -> Dict[str, int]:
             # --- A. 4 NT Verse-Number Renumberings / Splits in SRGNT ---
             # 1) Acts 19:40 -> split tail 'Καὶ ταῦτα εἰπὼν, ἀπέλυσεν τὴν ἐκκλησίαν.' into 19:41
             act_num = BY_CODE["ACT"].number
+            tail_41 = "Καὶ ταῦτα εἰπὼν, ἀπέλυσεν τὴν ἐκκλησίαν."
             cur.execute(
                 "SELECT raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=19 AND verse=41",
                 (act_num,),
             )
-            if not cur.fetchone():
+            act_41_exists = cur.fetchone() is not None
+            act_applied = act_41_exists
+            if not act_41_exists:
                 cur.execute(
                     "SELECT raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=19 AND verse=40",
                     (act_num,),
                 )
                 r40 = cur.fetchone()
-                tail_41 = "Καὶ ταῦτα εἰπὼν, ἀπέλυσεν τὴν ἐκκλησίαν."
-                if r40 and tail_41 in r40["raw_text"]:
-                    new_40 = r40["raw_text"].replace(tail_41, "").strip()
+                new_40 = _strip_anchored_phrase(r40["raw_text"], tail_41, "tail") if r40 else None
+                if new_40:
                     cur.execute(
                         "UPDATE source_verses SET raw_text=%s WHERE edition_code='SRGNT' AND book_number=%s AND chapter=19 AND verse=40",
                         (new_40, act_num),
@@ -79,7 +116,6 @@ def apply_and_catalog_versification() -> Dict[str, int]:
                         "INSERT INTO source_verses (edition_code, book_number, chapter, verse, raw_text, paragraph_break) VALUES ('SRGNT', %s, 19, 41, %s, FALSE)",
                         (act_num, tail_41),
                     )
-                    # Move trailing 6 tokens to verse 41
                     cur.execute(
                         """
                         SELECT id FROM source_tokens
@@ -92,31 +128,38 @@ def apply_and_catalog_versification() -> Dict[str, int]:
                     cur.execute("UPDATE source_tokens SET verse=41 WHERE id = ANY(%s)", (move_ids,))
                     _reindex_verse_tokens(cur, "SRGNT", act_num, 19, 40)
                     _reindex_verse_tokens(cur, "SRGNT", act_num, 19, 41)
-            cur.execute(
-                """
-                INSERT INTO versification_alignments (testament, edition_code, alignment_type, book_number, source_ref, english_ref, applied_to_source, notes)
-                VALUES ('NT', 'SRGNT', 'nt_verse_renumber', %s, 'ACT 19:40b', 'ACT 19:41', TRUE, 'Split closing 6 Greek words of 19:40 into 19:41 to match English versification.')
-                ON CONFLICT DO NOTHING
-                """,
-                (act_num,),
+                    act_applied = True
+            _upsert_alignment(
+                cur,
+                "NT",
+                "SRGNT",
+                "nt_verse_renumber",
+                act_num,
+                "ACT 19:40b",
+                "ACT 19:41",
+                act_applied,
+                "Split closing 6 Greek words of 19:40 into 19:41 to match English versification.",
             )
-            nt_aligned += 1
+            if act_applied:
+                nt_aligned += 1
 
             # 2) 2 Corinthians 13:12-13 -> 13:12, 13:13, 13:14
             co2_num = BY_CODE["2CO"].number
+            v13_part = "Ἀσπάζονται ὑμᾶς οἱ ἅγιοι πάντες."
             cur.execute(
                 "SELECT raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=13 AND verse=14",
                 (co2_num,),
             )
-            if not cur.fetchone():
+            co2_14_exists = cur.fetchone() is not None
+            co2_applied = co2_14_exists
+            if not co2_14_exists:
                 cur.execute(
                     "SELECT verse, raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=13 AND verse IN (12, 13) ORDER BY verse",
                     (co2_num,),
                 )
                 vrows = {x["verse"]: x["raw_text"] for x in cur.fetchall()}
-                v13_part = "Ἀσπάζονται ὑμᾶς οἱ ἅγιοι πάντες."
-                if 12 in vrows and 13 in vrows and v13_part in vrows[12]:
-                    # Move old 13 -> 14 first
+                new_12 = _strip_anchored_phrase(vrows[12], v13_part, "tail") if (12 in vrows and 13 in vrows) else None
+                if new_12:
                     cur.execute(
                         "UPDATE source_verses SET verse=14 WHERE edition_code='SRGNT' AND book_number=%s AND chapter=13 AND verse=13",
                         (co2_num,),
@@ -125,8 +168,6 @@ def apply_and_catalog_versification() -> Dict[str, int]:
                         "UPDATE source_tokens SET verse=14 WHERE edition_code='SRGNT' AND book_number=%s AND chapter=13 AND verse=13",
                         (co2_num,),
                     )
-                    # Split 12 -> 12 + 13
-                    new_12 = vrows[12].replace(v13_part, "").strip()
                     cur.execute(
                         "UPDATE source_verses SET raw_text=%s WHERE edition_code='SRGNT' AND book_number=%s AND chapter=13 AND verse=12",
                         (new_12, co2_num),
@@ -147,15 +188,20 @@ def apply_and_catalog_versification() -> Dict[str, int]:
                     cur.execute("UPDATE source_tokens SET verse=13 WHERE id = ANY(%s)", (move_ids,))
                     _reindex_verse_tokens(cur, "SRGNT", co2_num, 13, 12)
                     _reindex_verse_tokens(cur, "SRGNT", co2_num, 13, 13)
-            cur.execute(
-                """
-                INSERT INTO versification_alignments (testament, edition_code, alignment_type, book_number, source_ref, english_ref, applied_to_source, notes)
-                VALUES ('NT', 'SRGNT', 'nt_verse_renumber', %s, '2CO 13:12-13', '2CO 13:12-14', TRUE, 'Split 13:12b into 13:13 and shifted benediction to 13:14 to match English Bibles.')
-                ON CONFLICT DO NOTHING
-                """,
-                (co2_num,),
+                    co2_applied = True
+            _upsert_alignment(
+                cur,
+                "NT",
+                "SRGNT",
+                "nt_verse_renumber",
+                co2_num,
+                "2CO 13:12-13",
+                "2CO 13:12-14",
+                co2_applied,
+                "Split 13:12b into 13:13 and shifted benediction to 13:14 to match English Bibles.",
             )
-            nt_aligned += 1
+            if co2_applied:
+                nt_aligned += 1
 
             # 3) 3 John 1:15 -> merge onto 1:14; 4) Rev 12:18 -> merge onto 12:17
             for (b_code, ch, v_keep, v_extra, note) in [
@@ -164,14 +210,15 @@ def apply_and_catalog_versification() -> Dict[str, int]:
             ]:
                 b_num = BY_CODE[b_code].number
                 cur.execute(
-                    "SELECT raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse=%s",
-                    (b_num, ch, v_extra),
+                    "SELECT verse, raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse IN (%s, %s)",
+                    (b_num, ch, v_keep, v_extra),
                 )
-                extra_row = cur.fetchone()
-                if extra_row:
+                pair_rows = {x["verse"]: x["raw_text"] for x in cur.fetchall()}
+                merged_ok = False
+                if v_keep in pair_rows and v_extra in pair_rows:
                     cur.execute(
                         "UPDATE source_verses SET raw_text = raw_text || ' ' || %s WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse=%s",
-                        (extra_row["raw_text"], b_num, ch, v_keep),
+                        (pair_rows[v_extra], b_num, ch, v_keep),
                     )
                     cur.execute(
                         "DELETE FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse=%s",
@@ -182,27 +229,48 @@ def apply_and_catalog_versification() -> Dict[str, int]:
                         (v_keep, b_num, ch, v_extra),
                     )
                     _reindex_verse_tokens(cur, "SRGNT", b_num, ch, v_keep)
-                cur.execute(
-                    """
-                    INSERT INTO versification_alignments (testament, edition_code, alignment_type, book_number, source_ref, english_ref, applied_to_source, notes)
-                    VALUES ('NT', 'SRGNT', 'nt_verse_renumber', %s, %s, %s, TRUE, %s)
-                    ON CONFLICT DO NOTHING
-                    """,
-                    (b_num, f"{b_code} {ch}:{v_extra}", f"{b_code} {ch}:{v_keep}", note),
+                    merged_ok = True
+                elif v_keep in pair_rows and v_extra not in pair_rows:
+                    merged_ok = True
+
+                _upsert_alignment(
+                    cur,
+                    "NT",
+                    "SRGNT",
+                    "nt_verse_renumber",
+                    b_num,
+                    f"{b_code} {ch}:{v_extra}",
+                    f"{b_code} {ch}:{v_keep}",
+                    merged_ok,
+                    note,
                 )
-                nt_aligned += 1
+                if merged_ok:
+                    nt_aligned += 1
 
             # --- B. 9 NT Adjacent Clause-Boundary Splits (Gal 2:19-20, Rom 7:9-10, Phil 2:7-8, etc.) ---
             for (b_code, ch, v_from, v_to, direction, phrase) in NT_CLAUSE_SPLITS:
                 b_num = BY_CODE[b_code].number
                 word_cnt = len(phrase.split())
                 cur.execute(
-                    "SELECT raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse=%s",
-                    (b_num, ch, v_from),
+                    "SELECT verse, raw_text FROM source_verses WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse IN (%s, %s)",
+                    (b_num, ch, v_from, v_to),
                 )
-                from_row = cur.fetchone()
-                if from_row and phrase in from_row["raw_text"]:
-                    updated_from = from_row["raw_text"].replace(phrase, "").strip()
+                pair_rows = {x["verse"]: x["raw_text"] for x in cur.fetchall()}
+                from_txt = pair_rows.get(v_from)
+                to_txt = pair_rows.get(v_to)
+                anchor = "tail" if direction == "tail_to_next" else "head"
+                updated_from = _strip_anchored_phrase(from_txt, phrase, anchor) if (from_txt and to_txt) else None
+
+                already_on_target = bool(
+                    to_txt
+                    and (
+                        (direction == "tail_to_next" and to_txt.strip().startswith(phrase))
+                        or (direction == "head_to_prev" and to_txt.strip().endswith(phrase))
+                    )
+                )
+                split_applied = already_on_target
+
+                if updated_from and not already_on_target:
                     cur.execute(
                         "UPDATE source_verses SET raw_text=%s WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse=%s",
                         (updated_from, b_num, ch, v_from),
@@ -221,7 +289,6 @@ def apply_and_catalog_versification() -> Dict[str, int]:
                             (b_num, ch, v_from, word_cnt),
                         )
                         move_ids = [x["id"] for x in cur.fetchall()]
-                        # Shift target verse tokens up so prepended tokens sort first
                         cur.execute(
                             "UPDATE source_tokens SET token_index = token_index + 200 WHERE edition_code='SRGNT' AND book_number=%s AND chapter=%s AND verse=%s",
                             (b_num, ch, v_to),
@@ -247,21 +314,21 @@ def apply_and_catalog_versification() -> Dict[str, int]:
 
                     _reindex_verse_tokens(cur, "SRGNT", b_num, ch, v_from)
                     _reindex_verse_tokens(cur, "SRGNT", b_num, ch, v_to)
+                    split_applied = True
 
-                cur.execute(
-                    """
-                    INSERT INTO versification_alignments (testament, edition_code, alignment_type, book_number, source_ref, english_ref, applied_to_source, notes)
-                    VALUES ('NT', 'SRGNT', 'nt_clause_split', %s, %s, %s, TRUE, %s)
-                    ON CONFLICT DO NOTHING
-                    """,
-                    (
-                        b_num,
-                        f"{b_code} {ch}:{v_from}",
-                        f"{b_code} {ch}:{v_to}",
-                        f"Moved '{phrase}' ({direction}) to align with standard English verse break.",
-                    ),
+                _upsert_alignment(
+                    cur,
+                    "NT",
+                    "SRGNT",
+                    "nt_clause_split",
+                    b_num,
+                    f"{b_code} {ch}:{v_from}",
+                    f"{b_code} {ch}:{v_to}",
+                    split_applied,
+                    f"Moved '{phrase}' ({direction}) to align with standard English verse break.",
                 )
-                nt_aligned += 1
+                if split_applied:
+                    nt_aligned += 1
 
             # --- C. Catalog All Critical-Text Omitted Verses (e.g. Matt 17:21, Acts 8:37, Rom 16:24) ---
             cur.execute(

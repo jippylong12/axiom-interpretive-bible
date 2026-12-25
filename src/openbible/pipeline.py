@@ -58,17 +58,15 @@ def fetch_blind_chapter_packet(
     """
     Build a blind root-manuscript prompt packet for (book, chapter[, verse_start..verse_end])
     with book names and chapter citations stripped.
-    Uses [V#] markers plus word-by-word lemma, Strong's ID, morphology, and syntax role.
+    Uses [V#] markers plus word-by-word lemma, Strong's ID, morphology, and syntax role
+    strictly from the selected manuscript edition (never cross-attaching critical SRGNT
+    token parses onto Byzantine BYZ_RP variant text).
     """
-    token_edition = "SRGNT" if edition_code == "BYZ_RP" else edition_code
-
     range_sql = ""
     params: List[Any] = [edition_code, book.number, chapter]
-    tok_params: List[Any] = [token_edition, book.number, chapter]
     if verse_start is not None and verse_end is not None:
         range_sql = " AND verse BETWEEN %s AND %s"
         params.extend([verse_start, verse_end])
-        tok_params.extend([verse_start, verse_end])
 
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -92,7 +90,7 @@ def fetch_blind_chapter_packet(
                 WHERE edition_code = %s AND book_number = %s AND chapter = %s{range_sql}
                 ORDER BY verse, token_index
                 """,
-                tok_params,
+                params,
             )
             tokens_by_verse: Dict[int, List[Dict[str, Any]]] = {}
             for tok in cur.fetchall():
@@ -102,7 +100,7 @@ def fetch_blind_chapter_packet(
     lang_label = "Koine Greek" if book.testament == "NT" else "Biblical Hebrew / Aramaic"
     lines.append(f"SOURCE MANUSCRIPT STREAM: {lang_label} (Anonymized Passage — translate strictly from root tokens)")
     if edition_code == "BYZ_RP":
-        lines.append("NOTE: Authoritative verse text follows Byzantine Majority Greek stream; token parses show lexical roots.")
+        lines.append("NOTE: Authoritative verse text follows Byzantine Majority Greek stream; translate every clause and variant directly from the Greek ROOT line.")
     lines.append("")
 
     for v_row in verses:
@@ -344,7 +342,7 @@ def translate_chapter(
     cached_toks = (getattr(usage, "total_cached_tokens", 0) if usage else 0) or 0
     thought_toks = (getattr(usage, "total_thought_tokens", 0) if usage else 0) or 0
     out_toks = (getattr(usage, "total_output_tokens", 0) if usage else 0) or 0
-    tot_toks = (getattr(usage, "total_tokens", 0) if usage else 0) or (in_toks + out_toks)
+    tot_toks = (getattr(usage, "total_tokens", 0) if usage else 0) or (in_toks + out_toks + thought_toks)
 
     std_cost, batch_cost = compute_run_costs(
         model_id, in_toks, cached_toks, thought_toks, out_toks, tot_toks
@@ -465,20 +463,32 @@ def translate_book(
             cur.execute("SELECT chapter_count FROM books WHERE book_number = %s", (book.number,))
             ch_count = cur.fetchone()["chapter_count"]
 
+            cur.execute("SELECT slug, source_edition_nt, source_edition_ot FROM flavors ORDER BY sort_order")
+            all_flavor_rows = cur.fetchall()
+            flavor_editions = {
+                r["slug"]: (r["source_edition_nt"] if book.testament == "NT" else r["source_edition_ot"])
+                for r in all_flavor_rows
+            }
             if flavors:
                 target_flavors = flavors
             else:
-                cur.execute("SELECT slug FROM flavors ORDER BY sort_order")
-                target_flavors = [r["slug"] for r in cur.fetchall()]
+                target_flavors = [r["slug"] for r in all_flavor_rows]
 
             done_chapters: set[Tuple[int, str]] = set()
             if not force:
+                needed_editions = list({flavor_editions.get(fl, "SRGNT" if book.testament == "NT" else "WLC") for fl in target_flavors})
+                cur.execute(
+                    """
+                    SELECT edition_code, chapter, COUNT(*) AS cnt
+                    FROM source_verses
+                    WHERE book_number = %s AND edition_code = ANY(%s)
+                    GROUP BY edition_code, chapter
+                    """,
+                    (book.number, needed_editions),
+                )
+                expected_by_ed_ch = {(r["edition_code"], r["chapter"]): r["cnt"] for r in cur.fetchall()}
+
                 for ch in range(1, ch_count + 1):
-                    cur.execute(
-                        "SELECT COUNT(*) AS cnt FROM source_verses WHERE edition_code = %s AND book_number = %s AND chapter = %s",
-                        ("SRGNT" if book.testament == "NT" else "WLC", book.number, ch),
-                    )
-                    expected_v = cur.fetchone()["cnt"]
                     cur.execute(
                         """
                         SELECT flavor_slug, COUNT(DISTINCT verse) AS covered
@@ -490,7 +500,9 @@ def translate_book(
                         (book.number, ch, model_id, target_language_code),
                     )
                     for r in cur.fetchall():
-                        if r["covered"] >= expected_v:
+                        fl_ed = flavor_editions.get(r["flavor_slug"], "SRGNT" if book.testament == "NT" else "WLC")
+                        expected_v = expected_by_ed_ch.get((fl_ed, ch), 0)
+                        if expected_v > 0 and r["covered"] >= expected_v:
                             done_chapters.add((ch, r["flavor_slug"]))
 
     jobs = [

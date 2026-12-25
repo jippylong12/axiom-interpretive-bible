@@ -74,7 +74,7 @@ FLAVOR_CREEDS: List[Dict[str, Any]] = [
             "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
             "Unpack opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action').",
             "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
-            "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports."
+            "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
         ],
         "glossary_rules": {
             "יְהוָה (YHWH)": "the LORD",
@@ -82,7 +82,8 @@ FLAVOR_CREEDS: List[Dict[str, Any]] = [
             "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
             "κοινωνία (koinōnia)": "shared life / partnership",
             "παρακαλέω (parakaleō)": "encourage / urge",
-            "μακροθυμία (makrothymia)": "patient endurance",
+            "μακροθυμία (makrothymia)": "patience",
+            "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
             "חֶסֶד (chesed)": "unfailing love"
         },
         "forbidden_patterns": [

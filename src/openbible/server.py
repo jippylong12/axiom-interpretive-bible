@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -19,6 +19,19 @@ from .export import export_flavor_data, format_as_json, format_as_txt, format_as
 from .pipeline import ALL_ARENA_MODELS, ARENA_MODELS, SUPPORTED_THINKING_LEVELS, run_arena_passage_matrix, translate_chapter
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+
+
+def _load_dotenv_nonempty(env_path: Path | None = None) -> None:
+    """Load non-empty keys from .env without wiping existing non-empty environment variables."""
+    target = env_path if env_path is not None else (PROJECT_ROOT / ".env")
+    if not target.exists():
+        return
+    for key, val in dotenv_values(target).items():
+        if val and not os.environ.get(key):
+            os.environ[key] = val
+
+
+_load_dotenv_nonempty()
 
 app = FastAPI(title="AIB · Axiom Interpretive Bible Reader & Cost Bench", version="0.1.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -40,7 +53,18 @@ class ApiKeysUpdateRequest(BaseModel):
     esv_api_key: Optional[str] = None
 
 
+def _validate_api_key_value(field_name: str, raw_value: str) -> str:
+    if any(ch in raw_value for ch in ("\r", "\n", "\x00")):
+        raise HTTPException(status_code=400, detail=f"{field_name} must not contain newline or null characters.")
+    cleaned = raw_value.strip()
+    if any(ch.isspace() for ch in cleaned):
+        raise HTTPException(status_code=400, detail=f"{field_name} must not contain internal whitespace.")
+    return cleaned
+
+
 def _upsert_dotenv_key(env_path: Path, key: str, value: str) -> None:
+    if any(ch in key or ch in value for ch in ("\r", "\n", "\x00")):
+        raise ValueError("Environment key/value must not contain newline or null characters.")
     lines = env_path.read_text(encoding="utf-8").splitlines() if env_path.exists() else []
     updated = False
     out_lines = []
@@ -53,6 +77,7 @@ def _upsert_dotenv_key(env_path: Path, key: str, value: str) -> None:
     if not updated:
         out_lines.append(f"{key}={value}")
     env_path.write_text("\n".join(out_lines) + "\n", encoding="utf-8")
+    os.chmod(env_path, 0o600)
 
 
 @app.post("/api/keys")
@@ -64,12 +89,12 @@ def update_local_api_keys(req: ApiKeysUpdateRequest, request: Request) -> Dict[s
 
     env_path = PROJECT_ROOT / ".env"
     if req.gemini_api_key is not None:
-        clean_g = req.gemini_api_key.strip()
+        clean_g = _validate_api_key_value("gemini_api_key", req.gemini_api_key)
         if clean_g:
             os.environ["GEMINI_API_KEY"] = clean_g
             _upsert_dotenv_key(env_path, "GEMINI_API_KEY", clean_g)
     if req.esv_api_key is not None:
-        clean_e = req.esv_api_key.strip()
+        clean_e = _validate_api_key_value("esv_api_key", req.esv_api_key)
         if clean_e:
             os.environ["ESV_API_KEY"] = clean_e
             _upsert_dotenv_key(env_path, "ESV_API_KEY", clean_e)
@@ -94,7 +119,7 @@ def arena_page() -> FileResponse:
 @app.get("/api/meta")
 def get_meta() -> Dict[str, Any]:
     """Return all canonical books, 6 flavor creeds, reference versions, models, and chapters with translations."""
-    load_dotenv(PROJECT_ROOT / ".env", override=True)
+    _load_dotenv_nonempty()
     api_key_configured = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
 
     with get_conn() as conn:
@@ -160,7 +185,7 @@ def get_chapter_comparison(
     include_esv: bool = Query(False),
 ) -> Dict[str, Any]:
     """Fetch aligned root manuscripts, all translated flavors, and all reference Bibles for one chapter."""
-    load_dotenv(PROJECT_ROOT / ".env", override=True)
+    _load_dotenv_nonempty()
     try:
         b_meta = resolve_book(book)
     except KeyError as exc:
@@ -357,9 +382,14 @@ def get_cost_telemetry() -> Dict[str, Any]:
                 """
                 SELECT tr.id, b.code AS book_code, b.name AS book_name, tr.chapter,
                        tr.flavor_slug, fl.short_code, tr.target_language_code,
-                       tr.model_id, tr.thinking_level, tr.source_edition_code,
+                       tr.model_id, tr.thinking_level, tr.service_tier, tr.source_edition_code,
                        tr.verse_count, tr.input_tokens, tr.thought_tokens, tr.output_tokens,
                        tr.standard_cost_usd, tr.batch_cost_usd, tr.decision_cost_usd,
+                       ROUND(
+                           (CASE WHEN tr.service_tier IN ('flex', 'batch') THEN tr.batch_cost_usd ELSE tr.standard_cost_usd END)
+                           + tr.decision_cost_usd,
+                           6
+                       ) AS billed_cost_usd,
                        tr.avg_creed_score, tr.latency_ms, tr.created_at
                 FROM translation_runs tr
                 JOIN books b ON b.book_number = tr.book_number
@@ -373,10 +403,17 @@ def get_cost_telemetry() -> Dict[str, Any]:
             cur.execute(
                 """
                 SELECT
-                    COUNT(*) FILTER (WHERE model_id != 'antigravity-carbon-seed') AS paid_api_runs,
+                    COUNT(*) FILTER (WHERE COALESCE(interaction_id, '') != 'antigravity-local-seed') AS paid_api_runs,
                     COUNT(*) AS total_runs,
                     COALESCE(SUM(verse_count), 0) AS total_verses_generated,
                     COALESCE(SUM(total_tokens), 0) AS total_tokens,
+                    COALESCE(
+                        SUM(
+                            (CASE WHEN service_tier IN ('flex', 'batch') THEN batch_cost_usd ELSE standard_cost_usd END)
+                            + decision_cost_usd
+                        ) FILTER (WHERE COALESCE(interaction_id, '') != 'antigravity-local-seed'),
+                        0
+                    ) AS total_billed_usd,
                     COALESCE(SUM(standard_cost_usd + decision_cost_usd), 0) AS total_standard_usd,
                     COALESCE(SUM(batch_cost_usd + decision_cost_usd), 0) AS total_batch_equiv_usd
                 FROM translation_runs
@@ -395,7 +432,7 @@ def get_cost_telemetry() -> Dict[str, Any]:
 @app.post("/api/translate")
 def api_run_translation(req: TranslateRequest) -> Dict[str, Any]:
     """Trigger live Gemini API translation across requested flavors and models."""
-    load_dotenv(PROJECT_ROOT / ".env", override=True)
+    _load_dotenv_nonempty()
     if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
         raise HTTPException(
             status_code=400,
@@ -423,12 +460,22 @@ def api_run_translation(req: TranslateRequest) -> Dict[str, Any]:
 def api_export_flavor(
     flavor_slug: str,
     fmt: str = Query("txt", pattern="^(txt|usfm|json)$"),
-    lang: str = Query("en"),
+    lang: str = Query("en", pattern=r"^[A-Za-z0-9_-]{2,12}$"),
     book: Optional[str] = Query(None),
+    model: Optional[str] = Query(None),
 ) -> Response:
-    book_num = resolve_book(book).number if book else None
-    payload = export_flavor_data(flavor_slug, target_language_code=lang, book_number=book_num)
-    suffix = f"_{book.upper()}" if book else ""
+    try:
+        b_meta = resolve_book(book) if book else None
+        payload = export_flavor_data(
+            flavor_slug,
+            target_language_code=lang,
+            model_id=model,
+            book_number=b_meta.number if b_meta else None,
+        )
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    suffix = f"_{b_meta.code}" if b_meta else ""
     filename = f"{payload['flavor']['short_code']}_{lang}{suffix}.{fmt}"
 
     if fmt == "usfm":
@@ -474,7 +521,7 @@ class ArenaVoteRequest(BaseModel):
 @app.get("/api/arena/meta")
 def get_arena_meta() -> Dict[str, Any]:
     """Return famous benchmark passages, 4 shootout models + empirical scorecard, 6 flavors, and votes."""
-    load_dotenv(PROJECT_ROOT / ".env", override=True)
+    _load_dotenv_nonempty()
     costs_summary = get_cost_telemetry()
     proj_by_model = {p["model_id"]: p for p in costs_summary["projections"]}
 
@@ -589,7 +636,7 @@ def get_arena_passage_detail(
     include_esv: bool = Query(True),
 ) -> Dict[str, Any]:
     """Fetch full 6-flavor × 4-model translation matrix + Root + live ESV for one benchmark passage."""
-    load_dotenv(PROJECT_ROOT / ".env", override=True)
+    _load_dotenv_nonempty()
 
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -725,7 +772,7 @@ def get_arena_passage_detail(
 
 @app.post("/api/arena/run")
 def api_run_arena_passage(req: ArenaRunRequest) -> Dict[str, Any]:
-    load_dotenv(PROJECT_ROOT / ".env", override=True)
+    _load_dotenv_nonempty()
     if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
         raise HTTPException(status_code=400, detail="GEMINI_API_KEY is not configured in .env.")
 
@@ -742,7 +789,10 @@ def api_run_arena_passage(req: ArenaRunRequest) -> Dict[str, Any]:
 
 @app.post("/api/arena/passages")
 def api_add_custom_passage(req: CustomPassageRequest) -> Dict[str, Any]:
-    b_meta = resolve_book(req.book)
+    try:
+        b_meta = resolve_book(req.book)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     if req.verse_end < req.verse_start:
         raise HTTPException(status_code=400, detail="verse_end must be >= verse_start")
     slug = f"{b_meta.code.lower()}-{req.chapter}-{req.verse_start}-{req.verse_end}"
@@ -751,8 +801,36 @@ def api_add_custom_passage(req: CustomPassageRequest) -> Dict[str, Any]:
         if req.verse_start == req.verse_end
         else f"{b_meta.name} {req.chapter}:{req.verse_start}–{req.verse_end}"
     )
+    primary_root = "SRGNT" if b_meta.testament == "NT" else "WLC"
     with get_conn() as conn:
         with conn.cursor() as cur:
+            cur.execute("SELECT chapter_count FROM books WHERE book_number = %s", (b_meta.number,))
+            bk_row = cur.fetchone()
+            if not bk_row or req.chapter > bk_row["chapter_count"]:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"{b_meta.name} has {bk_row['chapter_count'] if bk_row else 0} chapter(s), not chapter {req.chapter}.",
+                )
+            cur.execute(
+                """
+                SELECT MIN(verse) AS min_v, MAX(verse) AS max_v, COUNT(*) AS cnt
+                FROM source_verses
+                WHERE edition_code = %s AND book_number = %s AND chapter = %s
+                """,
+                (primary_root, b_meta.number, req.chapter),
+            )
+            sv_bounds = cur.fetchone()
+            if (
+                not sv_bounds
+                or sv_bounds["cnt"] == 0
+                or req.verse_start < sv_bounds["min_v"]
+                or req.verse_end > sv_bounds["max_v"]
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Verse range {req.verse_start}-{req.verse_end} is out of bounds for {b_meta.name} {req.chapter}.",
+                )
+
             cur.execute("SELECT COALESCE(MAX(sort_order), 0) + 1 AS nxt FROM benchmark_passages")
             nxt = cur.fetchone()["nxt"]
             cur.execute(
@@ -771,6 +849,16 @@ def api_add_custom_passage(req: CustomPassageRequest) -> Dict[str, Any]:
 def api_cast_arena_vote(req: ArenaVoteRequest) -> Dict[str, Any]:
     with get_conn() as conn:
         with conn.cursor() as cur:
+            cur.execute("SELECT 1 FROM benchmark_passages WHERE slug = %s", (req.passage_slug,))
+            if not cur.fetchone():
+                raise HTTPException(status_code=404, detail=f"Unknown benchmark passage: {req.passage_slug}")
+            cur.execute("SELECT 1 FROM flavors WHERE slug = %s", (req.flavor_slug,))
+            if not cur.fetchone():
+                raise HTTPException(status_code=404, detail=f"Unknown flavor: {req.flavor_slug}")
+            cur.execute("SELECT 1 FROM cost_rates WHERE model_id = %s", (req.winner_model_id,))
+            if not cur.fetchone():
+                raise HTTPException(status_code=404, detail=f"Unknown model: {req.winner_model_id}")
+
             cur.execute(
                 """
                 INSERT INTO arena_votes (passage_slug, flavor_slug, winner_model_id, created_at)

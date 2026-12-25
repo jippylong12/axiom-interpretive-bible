@@ -14,7 +14,7 @@ from .creeds import FLAVOR_CREEDS, generate_flavor_creed_via_api, seed_flavors_t
 from .db import get_conn
 from .export import export_flavor_data, format_as_json, format_as_txt, format_as_usfm
 from .ingest import import_private_reference, run_full_ingestion
-from .pipeline import ARENA_MODELS, run_arena_passage_matrix, translate_book, translate_chapter
+from .pipeline import ALL_ARENA_MODELS, ARENA_MODELS, run_arena_passage_matrix, translate_book, translate_chapter
 from .seed_samples import seed_philemon_samples
 from .versification import apply_and_catalog_versification
 
@@ -105,7 +105,12 @@ def cmd_import_ref(args: argparse.Namespace) -> None:
 
 def cmd_export(args: argparse.Namespace) -> None:
     book_num = resolve_book(args.book).number if args.book else None
-    payload = export_flavor_data(args.flavor, target_language_code=args.lang, book_number=book_num)
+    payload = export_flavor_data(
+        args.flavor,
+        target_language_code=args.lang,
+        model_id=args.model,
+        book_number=book_num,
+    )
     if args.format == "usfm":
         out = format_as_usfm(payload)
     elif args.format == "json":
@@ -139,7 +144,12 @@ def cmd_serve(args: argparse.Namespace) -> None:
 
 
 def cmd_arena(args: argparse.Namespace) -> None:
-    models = None if args.models == "all" else [m.strip() for m in args.models.split(",")]
+    if args.models == "all":
+        models = ALL_ARENA_MODELS
+    elif args.models in ("winner", "active"):
+        models = ARENA_MODELS
+    else:
+        models = [m.strip() for m in args.models.split(",")]
     flavors = None if args.flavors == "all" else [f.strip() for f in args.flavors.split(",")]
     passages = [p.strip() for p in args.passages.split(",")]
 
@@ -242,6 +252,7 @@ def main() -> None:
     p_ex.add_argument("--format", choices=["txt", "usfm", "json"], default="txt")
     p_ex.add_argument("--lang", default="en")
     p_ex.add_argument("--book", default=None)
+    p_ex.add_argument("--model", default=None, help="Optional model_id filter, e.g. gemini-4-carbon")
     p_ex.add_argument("--out", default=None)
     p_ex.set_defaults(func=cmd_export)
 

@@ -874,10 +874,11 @@
       <form id="translate-form" method="dialog">
         <div class="form-row">
           <label>Passage &amp; Target Language</label>
-          <div style="display:grid; grid-template-columns: 1fr 90px 1fr; gap:8px;">
+          <div style="display:grid; grid-template-columns: 1fr 78px 1fr 84px; gap:8px;">
             <input type="text" id="run-book-input" readonly>
             <input type="number" id="run-ch-input" min="1" readonly>
             <input type="text" id="run-lang-name" value="Modern English" aria-label="Target Language Name" placeholder="e.g. Modern Spanish">
+            <input type="text" id="run-lang-code" value="en" pattern="[A-Za-z0-9_-]{2,12}" aria-label="Target Language Code" title="ISO / BCP-47 language code (e.g. en, es, sw, fr)" placeholder="es">
           </div>
         </div>
 
@@ -928,6 +929,12 @@
       <div class="form-row">
         <label for="export-flavor-select">Flavor</label>
         <select id="export-flavor-select"></select>
+      </div>
+      <div class="form-row">
+        <label for="export-model-select">Model Filter</label>
+        <select id="export-model-select">
+          <option value="latest">Latest Model Run</option>
+        </select>
       </div>
       <div class="form-row">
         <label for="export-format-select">Format</label>
@@ -1076,6 +1083,15 @@
         `<option value="${esc(f.slug)}">${esc(f.short_code)} — ${esc(f.display_name)}</option>`
       ).join("");
 
+      const exModels = (state.meta.models || [])
+        .filter(m => !["gemini-decision-2", "antigravity-carbon-seed"].includes(m.model_id))
+        .map(m => `<option value="${esc(m.model_id)}">${esc(m.display_name)} (${esc(m.model_id)})</option>`);
+      document.getElementById("export-model-select").innerHTML =
+        `<option value="latest">Latest Model Run</option>` + exModels.join("");
+      if (state.meta.models?.some(m => m.model_id === "gemini-4-carbon")) {
+        document.getElementById("export-model-select").value = "gemini-4-carbon";
+      }
+
       document.getElementById("run-flavors-checks").innerHTML = state.meta.flavors.map(f =>
         `<label class="check-item"><input type="checkbox" name="run_flavor" value="${esc(f.slug)}" checked> ${esc(f.short_code)}</label>`
       ).join("");
@@ -1166,8 +1182,14 @@
         mOpts.push(`<option value="${esc(m)}">${esc(m)}</option>`);
       }
       mSel.innerHTML = mOpts.join("");
-      if ([...mSel.options].some(o => o.value === state.model)) mSel.value = state.model;
-      else mSel.value = "latest";
+      if ([...mSel.options].some(o => o.value === state.model)) {
+        mSel.value = state.model;
+      } else {
+        state.model = "latest";
+        mSel.value = "latest";
+        syncUrl(false);
+        return await loadChapter();
+      }
 
       renderColumnChips();
       renderReader();
@@ -1240,12 +1262,13 @@
         } else {
           const fl = state.meta.flavors.find(f => f.slug === colId);
           if (fl) {
+            const flEdition = d.book.testament === "NT" ? fl.source_edition_nt : fl.source_edition_ot;
             defs.push({
               id: fl.slug,
               kind: "flavor",
               flavor: fl,
               title: `${fl.short_code} · ${fl.display_name}`,
-              subtitle: `${fl.tradition_family} (${fl.source_edition_nt})`,
+              subtitle: `${fl.tradition_family} (${flEdition})`,
               getText: (v) => d.flavors?.[fl.slug]?.[v]?.text || "",
               getMeta: (v) => d.flavors?.[fl.slug]?.[v] || null,
             });
@@ -1445,20 +1468,26 @@
         </tr>
       `).join("");
 
-      const runRows = (state.costsData.recent_runs || []).map(r => `
+      const runRows = (state.costsData.recent_runs || []).map(r => {
+        const billed = Number(r.billed_cost_usd ?? (Number(r.standard_cost_usd) + Number(r.decision_cost_usd)));
+        const tierTag = r.service_tier === "flex" ? ` <span style="font-size:10.5px; color:var(--accent);">[flex]</span>` : "";
+        return `
         <tr>
           <td>${esc(r.book_code)} ${r.chapter}</td>
           <td>${esc(r.short_code)} (${esc(r.target_language_code)})</td>
-          <td>${esc(r.model_id)} (${esc(r.thinking_level)})</td>
+          <td>${esc(r.model_id)} (${esc(r.thinking_level)})${tierTag}</td>
           <td>${esc(r.source_edition_code)}</td>
           <td class="num">${r.verse_count}</td>
           <td class="num">${r.input_tokens.toLocaleString()}</td>
           <td class="num">${r.thought_tokens.toLocaleString()}</td>
           <td class="num">${r.output_tokens.toLocaleString()}</td>
-          <td class="num">$${(Number(r.standard_cost_usd) + Number(r.decision_cost_usd)).toFixed(5)}</td>
+          <td class="num">$${billed.toFixed(5)}</td>
           <td class="num">${r.avg_creed_score != null ? Number(r.avg_creed_score).toFixed(2) + "/3" : "—"}</td>
         </tr>
-      `).join("");
+      `;
+      }).join("");
+
+      const actualBilledTotal = Number(t.total_billed_usd ?? t.total_standard_usd ?? 0);
 
       document.getElementById("costs-mount").innerHTML = `
         <div class="kpi-strip">
@@ -1476,7 +1505,7 @@
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Actual API Spend</div>
-            <div class="kpi-val">$${Number(t.total_standard_usd || 0).toFixed(4)}</div>
+            <div class="kpi-val">$${actualBilledTotal.toFixed(4)}</div>
           </div>
         </div>
 
@@ -1776,12 +1805,41 @@
         }
       });
 
+      const LANG_CODE_MAP = {
+        english: "en", spanish: "es", swahili: "sw", french: "fr", portuguese: "pt",
+        german: "de", italian: "it", tagalog: "tl", filipino: "tl", korean: "ko",
+        japanese: "ja", chinese: "zh", mandarin: "zh", arabic: "ar", hindi: "hi",
+        russian: "ru", indonesian: "id", vietnamese: "vi", yoruba: "yo", amharic: "am",
+        dutch: "nl", polish: "pl", turkish: "tr", thai: "th", greek: "el", hebrew: "he",
+      };
+      function deriveLanguageCode(langName) {
+        const words = (langName || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+        for (const w of words) {
+          if (LANG_CODE_MAP[w]) return LANG_CODE_MAP[w];
+        }
+        const meaningful = words.filter(w => !["modern", "contemporary", "plain", "standard", "classical", "simple", "clear"].includes(w));
+        const pick = (meaningful.length ? meaningful.join("-") : words.join("-")).slice(0, 12);
+        return pick || "en";
+      }
+
+      const langNameInput = document.getElementById("run-lang-name");
+      const langCodeInput = document.getElementById("run-lang-code");
+      let langCodeManuallyEdited = false;
+      langCodeInput.addEventListener("input", () => { langCodeManuallyEdited = true; });
+      langNameInput.addEventListener("input", () => {
+        if (!langCodeManuallyEdited) {
+          langCodeInput.value = deriveLanguageCode(langNameInput.value);
+        }
+      });
+
       // Modals
       const trDialog = document.getElementById("translate-dialog");
       document.getElementById("run-open-btn").addEventListener("click", () => {
         document.getElementById("run-book-input").value = state.book;
         document.getElementById("run-ch-input").value = String(state.chapter);
         document.getElementById("run-status-msg").textContent = "";
+        langCodeManuallyEdited = false;
+        langCodeInput.value = deriveLanguageCode(langNameInput.value);
         trDialog.showModal();
       });
       document.getElementById("translate-cancel-btn").addEventListener("click", () => trDialog.close());
@@ -1798,8 +1856,9 @@
           return;
         }
 
-        const langName = document.getElementById("run-lang-name").value.trim() || "Modern English";
-        const langCode = langName.toLowerCase().includes("english") ? "en" : langName.slice(0, 8).toLowerCase().replace(/[^a-z]/g, "");
+        const langName = langNameInput.value.trim() || "Modern English";
+        const rawCode = langCodeInput.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 12);
+        const langCode = rawCode.length >= 2 ? rawCode : deriveLanguageCode(langName);
 
         submitBtn.disabled = true;
         statusEl.textContent = `Translating ${state.book} ${state.chapter} (${flavors.length} flavor(s) × ${models.length} model(s))...`;
@@ -1842,7 +1901,9 @@
       document.getElementById("export-download-btn").addEventListener("click", () => {
         const fl = document.getElementById("export-flavor-select").value;
         const fmt = document.getElementById("export-format-select").value;
-        window.location.href = `/api/export/${encodeURIComponent(fl)}?fmt=${encodeURIComponent(fmt)}&lang=${encodeURIComponent(state.lang)}`;
+        const mdl = document.getElementById("export-model-select").value;
+        const mdlParam = (mdl && mdl !== "latest") ? `&model=${encodeURIComponent(mdl)}` : "";
+        window.location.href = `/api/export/${encodeURIComponent(fl)}?fmt=${encodeURIComponent(fmt)}&lang=${encodeURIComponent(state.lang)}${mdlParam}`;
         exDialog.close();
       });
 

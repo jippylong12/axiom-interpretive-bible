@@ -150,7 +150,12 @@ def audit_translated_book(
                             %s, %s::jsonb, %s, %s, NOW()
                         )
                         ON CONFLICT (book_number, flavor_slug, model_id, target_language_code) DO UPDATE SET
-                            audit_status = COALESCE(%s, EXCLUDED.audit_status),
+                            audit_status = CASE
+                                WHEN %s::varchar IS NOT NULL THEN %s::varchar
+                                WHEN EXCLUDED.audit_status = 'needs_fix' THEN 'needs_fix'
+                                WHEN book_audits.audit_status IN ('agent_reviewed', 'human_approved') THEN book_audits.audit_status
+                                ELSE EXCLUDED.audit_status
+                            END,
                             verses_expected = EXCLUDED.verses_expected,
                             verses_translated = EXCLUDED.verses_translated,
                             automated_issues = EXCLUDED.automated_issues,
@@ -164,7 +169,7 @@ def audit_translated_book(
                             status, len(src_rows), len(tr_rows),
                             len(fl_findings), json.dumps(fl_findings, ensure_ascii=False),
                             agent_notes, axioms_adjusted,
-                            mark_status, agent_notes, axioms_adjusted,
+                            mark_status, mark_status, agent_notes, axioms_adjusted,
                         ),
                     )
                 per_flavor_stats.append({

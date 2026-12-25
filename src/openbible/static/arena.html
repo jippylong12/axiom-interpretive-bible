@@ -483,8 +483,8 @@
         <button type="button" class="btn" id="toggle-elim-btn" aria-pressed="false" title="Show/Hide Eliminated Models (Helium, Neon &amp; 3.5 Flash-Lite)">Eliminated (3)</button>
         <button type="button" class="btn" id="toggle-diff-btn" aria-pressed="false" title="Highlight Unique Word Choices Across Models">★ Diff</button>
         <button type="button" class="btn" id="add-passage-btn" title="Add Any Custom Verse or Pericope">+ Passage</button>
-        <button type="button" class="btn primary" id="run-matrix-btn" title="Translate Current Passage Across All 6 Flavors × Carbon &amp; Helium">
-          ▶ Run Carbon + Helium (6×2)
+        <button type="button" class="btn primary" id="run-matrix-btn" title="Translate Current Passage Across All 6 Flavors on Active Model">
+          ▶ Run Carbon (6)
         </button>
         <button type="button" class="btn" id="theme-btn" title="Toggle Light / Dark Mode">☾</button>
       </div>
@@ -504,8 +504,8 @@
       <div class="pill-row" id="slice-pills"></div>
       <div class="pill-row">
         <span class="strip-label">Columns:</span>
-        <button type="button" class="pill" id="pivot-models-btn" aria-pressed="true">Carbon vs Helium</button>
-        <button type="button" class="pill" id="pivot-flavors-btn" aria-pressed="false">All 6 Flavors on 1 Model</button>
+        <button type="button" class="pill" id="pivot-models-btn" aria-pressed="false">Carbon + ESV</button>
+        <button type="button" class="pill" id="pivot-flavors-btn" aria-pressed="true">All 6 Flavors on 1 Model</button>
       </div>
     </div>
 
@@ -662,7 +662,12 @@
     }
 
     function renderSlicePills() {
-      document.getElementById("pivot-models-btn").setAttribute("aria-pressed", String(state.pivot === "models"));
+      const shownModels = getDisplayedModels();
+      const pivotModelsBtn = document.getElementById("pivot-models-btn");
+      pivotModelsBtn.textContent = shownModels.length > 1
+        ? `Compare ${shownModels.length} Models`
+        : `${MODEL_SHORT[shownModels[0]] || "Carbon"} + ESV`;
+      pivotModelsBtn.setAttribute("aria-pressed", String(state.pivot === "models"));
       document.getElementById("pivot-flavors-btn").setAttribute("aria-pressed", String(state.pivot === "flavors"));
       document.getElementById("toggle-root-btn").setAttribute("aria-pressed", String(state.showRoot));
       document.getElementById("toggle-esv-btn").setAttribute("aria-pressed", String(state.showEsv));
@@ -916,7 +921,7 @@
         const force = btn.dataset.force === "1";
         const statusEl = document.getElementById("live-run-status");
         btn.disabled = true;
-        statusEl.textContent = "Running blind root-text matrix across Carbon, Neon, Helium & Flash-Lite...";
+        statusEl.textContent = "Running blind root-text matrix across all 6 flavors on Gemini 4 Carbon...";
         try {
           const resp = await fetch("/api/arena/run", {
             method: "POST",

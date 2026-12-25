@@ -69,10 +69,10 @@ PHILEMON_1_SEEDS: Dict[str, Dict[int, str]] = {
         2: "and to the beloved Apphia, and to Archippus our fellow soldier, and to the church within your household:",
         3: "Grace to you and peace from God our Father and the Lord Jesus Christ.",
         4: "I give thanks to my God always, making remembrance of you in my prayers,",
-        5: "hearing of the love and faith which you hold toward the Lord Jesus and unto all the saints,",
-        6: "that the communion of your faith may work effectively within you through the full knowledge of every good gift that is in us unto Christ Jesus.",
+        5: "hearing of the love and faith which you hold toward the Lord Jesus and toward all the saints,",
+        6: "that the communion of your faith may work effectively within you through the full knowledge of every good gift that is in us for Christ Jesus.",
         7: "For we have great thankfulness and consolation in your love, because the compassionate hearts of the saints have found rest through you, brother.",
-        8: "Wherefore, though having great boldness in Christ to enjoin upon you that which is fitting,",
+        8: "Therefore, though having great boldness in Christ to enjoin upon you that which is fitting,",
         9: "for love's sake I rather entreat you—being such a one as Paul the elder, and now also a prisoner of Jesus Christ—",
         10: "I entreat you concerning my child, whom I begot in my bonds, Onesimus,",
         11: "who once was unprofitable to you, yet now is profitable both to you and to me, whom I have sent back;",
@@ -82,7 +82,7 @@ PHILEMON_1_SEEDS: Dict[str, Dict[int, str]] = {
         15: "For perhaps to this end he was parted from you for a brief season, that you might receive him back forever,",
         16: "no longer as a bondservant, but above a bondservant, a brother beloved—especially to me, yet how much more to you, both in the flesh and in the Lord.",
         17: "If then you hold me as a sharer in communion, welcome him even as myself.",
-        18: "And if he has wronged you in aught or owes anything, reckon that to my account.",
+        18: "And if he has wronged you in anything or owes anything, reckon that to my account.",
         19: "I, Paul, have written this with my own hand, and I will repay it—not to speak of how you owe to me even your own soul besides.",
         20: "Truly, brother, let me rejoice in you in the Lord; give rest to my compassionate heart in the Lord.",
         21: "Trusting in your obedience I have written to you, knowing that you will do even beyond that which I say.",
@@ -191,7 +191,18 @@ def seed_philemon_samples() -> int:
                     """,
                     (slug, book.number),
                 )
-                if cur.fetchone():
+                existing = cur.fetchone()
+                if existing:
+                    existing_run_id = existing["id"]
+                    for v_num, text in sorted(verses_map.items()):
+                        cur.execute(
+                            """
+                            UPDATE translated_verses
+                            SET translated_text = %s
+                            WHERE run_id = %s AND verse = %s
+                            """,
+                            (text, existing_run_id, v_num),
+                        )
                     continue
 
                 cur.execute("SELECT source_edition_nt FROM flavors WHERE slug = %s", (slug,))

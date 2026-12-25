@@ -274,8 +274,40 @@ def _parse_web_zip(zip_path: Path) -> List[Tuple[str, int, int, int, str]]:
     ]
 
 
+SQL_DIR = PROJECT_ROOT / "sql"
+
+DEFAULT_BENCHMARK_PASSAGES = [
+    ("jhn-1-1-5", "John 1:1–5", "Prologue · Logos, Creation & Light (Greek NT)", 43, 1, 1, 5, 1),
+    ("jhn-3-16-21", "John 3:16–21", "Nicodemus · Ultimate Memorization-Resistance Test (Greek NT)", 43, 3, 16, 21, 2),
+    ("php-2-5-11", "Philippians 2:5–11", "The Christ Hymn · Kenosis & Exaltation (Greek NT)", 50, 2, 5, 11, 3),
+    ("rom-8-28-32", "Romans 8:28–32", "Golden Chain · Pauline Logic & Forensic Terms (Greek NT)", 45, 8, 28, 32, 4),
+    ("psa-23-1-6", "Psalm 23:1–6", "The Shepherd Psalm · Hebrew Poetry & Chesed (Hebrew OT)", 19, 23, 1, 6, 5),
+]
+
+
+def apply_schema_migrations(conn=None) -> List[str]:
+    """Apply idempotent SQL schema migrations in sorted order."""
+    sql_files = sorted(SQL_DIR.glob("*.sql"))
+    applied: List[str] = []
+    if conn is not None:
+        with conn.cursor() as cur:
+            for path in sql_files:
+                cur.execute(path.read_text(encoding="utf-8"))
+                applied.append(path.name)
+        conn.commit()
+    else:
+        with get_conn() as own_conn:
+            with own_conn.cursor() as cur:
+                for path in sql_files:
+                    cur.execute(path.read_text(encoding="utf-8"))
+                    applied.append(path.name)
+            own_conn.commit()
+    return applied
+
+
 def run_full_ingestion() -> Dict[str, int]:
     """Populate books, source_editions, source_verses, source_tokens, and reference Bibles."""
+    apply_schema_migrations()
     ensure_raw_downloads()
 
     console.print("[bold]1/4 Parsing reference English Bibles (KJV, BSB, WEB, YLT)...[/bold]")
@@ -320,6 +352,23 @@ def run_full_ingestion() -> Dict[str, int]:
                         b.number, b.code, b.osis, b.name, b.testament,
                         len(book_chapters[b.number]), book_verses[b.number],
                     ),
+                )
+
+            for bp in DEFAULT_BENCHMARK_PASSAGES:
+                cur.execute(
+                    """
+                    INSERT INTO benchmark_passages (slug, label, subtitle, book_number, chapter, verse_start, verse_end, sort_order)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (slug) DO UPDATE SET
+                        label = EXCLUDED.label,
+                        subtitle = EXCLUDED.subtitle,
+                        book_number = EXCLUDED.book_number,
+                        chapter = EXCLUDED.chapter,
+                        verse_start = EXCLUDED.verse_start,
+                        verse_end = EXCLUDED.verse_end,
+                        sort_order = EXCLUDED.sort_order
+                    """,
+                    bp,
                 )
 
             editions = [
@@ -376,6 +425,9 @@ def run_full_ingestion() -> Dict[str, int]:
                 )
 
             # Clear & bulk COPY source_verses and source_tokens for public editions
+            cur.execute(
+                "UPDATE versification_alignments SET applied_to_source = FALSE WHERE edition_code = 'SRGNT' AND applied_to_source = TRUE"
+            )
             cur.execute("DELETE FROM source_tokens WHERE edition_code IN ('SRGNT', 'MACULA_GREEK', 'WLC')")
             cur.execute("DELETE FROM source_verses WHERE edition_code IN ('SRGNT', 'MACULA_GREEK', 'BYZ_RP', 'WLC')")
 
@@ -428,11 +480,15 @@ def run_full_ingestion() -> Dict[str, int]:
 
         conn.commit()
 
+    from .versification import apply_and_catalog_versification
+
+    vers_summary = apply_and_catalog_versification()
     summary = {
         "books": len(BOOKS),
         "source_verses": len(all_source_verses),
         "source_tokens": len(all_source_tokens),
         "reference_verses": len(all_ref_verses),
+        **vers_summary,
     }
     console.print(f"[green bold]Ingestion complete:[/green bold] {summary}")
     return summary
@@ -468,6 +524,8 @@ def import_private_reference(
                 continue
             parts = line.split("\t")
             if len(parts) >= 4:
+                if parts[0].strip().lower() in ("book", "verse") and not parts[1].strip().isdigit():
+                    continue
                 b_meta = resolve_book(parts[0])
                 rows_map[(b_meta.number, int(parts[1]), int(parts[2]))] = parts[3].strip()
 
