@@ -69,8 +69,10 @@ function esc(str) {
 function readUrl() {
   const p = new URLSearchParams(window.location.search);
   const pathClean = window.location.pathname.replace(/\/+$/, "");
-  const pg = p.get("page") || (pathClean === "/privacy" ? "privacy" : null);
-  if (["home", "read", "editions", "methodology", "privacy"].includes(pg)) state.page = pg;
+  const pg =
+    p.get("page") ||
+    (pathClean === "/privacy" ? "privacy" : pathClean === "/terms" ? "terms" : null);
+  if (["home", "read", "editions", "methodology", "privacy", "terms"].includes(pg)) state.page = pg;
   if (p.get("book")) state.book = p.get("book").toUpperCase();
   const ch = parseInt(p.get("ch") ?? "", 10);
   if (ch >= 1) state.chapter = ch;
@@ -99,8 +101,9 @@ function readUrl() {
 
 function syncUrl(push = false) {
   const p = new URLSearchParams();
-  const basePath = state.page === "privacy" ? "/privacy" : "/";
-  if (state.page !== "home" && state.page !== "privacy") p.set("page", state.page);
+  const basePath =
+    state.page === "privacy" ? "/privacy" : state.page === "terms" ? "/terms" : "/";
+  if (!["home", "privacy", "terms"].includes(state.page)) p.set("page", state.page);
   if (state.versionSlug !== "clear-modern") {
     p.set("edition", SLUG_TO_CODE[state.versionSlug] || "AIBM");
   }
@@ -936,7 +939,7 @@ async function renderReader() {
    Page Router & Event Wiring
    ========================================================================== */
 async function showPage(pageName, push = true) {
-  if (!["home", "read", "editions", "methodology", "privacy"].includes(pageName)) pageName = "home";
+  if (!["home", "read", "editions", "methodology", "privacy", "terms"].includes(pageName)) pageName = "home";
   state.page = pageName;
   document.getElementById("page-home").hidden = pageName !== "home";
   document.getElementById("page-read").hidden = pageName !== "read";
@@ -944,6 +947,8 @@ async function showPage(pageName, push = true) {
   document.getElementById("page-methodology").hidden = pageName !== "methodology";
   const privEl = document.getElementById("page-privacy");
   if (privEl) privEl.hidden = pageName !== "privacy";
+  const termsEl = document.getElementById("page-terms");
+  if (termsEl) termsEl.hidden = pageName !== "terms";
 
   for (const link of document.querySelectorAll(".editorial-nav [data-nav-page]")) {
     if (link.dataset.navPage === pageName) link.setAttribute("aria-current", "page");
