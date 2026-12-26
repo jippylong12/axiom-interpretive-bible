@@ -874,6 +874,147 @@ select:focus-visible,
   color: var(--terracotta);
 }
 
+/* Native Mobile Store Badges (App Store & Google Play) */
+.hero-store-row {
+  margin-block-start: 16px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.hero-store-kicker {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.store-badges-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.store-badge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-block-size: 50px;
+  padding: 8px 17px 8px 13px;
+  border-radius: 10px;
+  background: #141311;
+  color: #fdfbf7;
+  border: 1px solid color-mix(in srgb, var(--terracotta) 38%, #3c404c);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.store-badge-btn.compact {
+  min-block-size: 44px;
+  padding: 6px 14px 6px 11px;
+  gap: 9px;
+  border-radius: 9px;
+}
+
+.store-badge-btn:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--terracotta);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.22);
+}
+
+.store-badge-btn:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.store-glyph {
+  inline-size: 23px;
+  block-size: 23px;
+  flex: none;
+}
+
+.store-badge-btn.compact .store-glyph {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.store-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+  text-align: start;
+}
+
+.store-eyebrow {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgb(253 251 247 / 0.78);
+}
+
+.store-name {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fdfbf7;
+}
+
+.store-badge-btn.compact .store-name {
+  font-size: 14px;
+}
+
+.mobile-apps-banner {
+  margin-block-end: 28px;
+  padding: 22px 24px;
+  border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--terracotta) 48%, var(--rule-strong));
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+  flex-wrap: wrap;
+}
+
+.mobile-apps-copy {
+  flex: 1 1 380px;
+  min-inline-size: 0;
+}
+
+.mobile-apps-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mobile-apps-subpill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+@media (width < 520px) {
+  .mobile-apps-banner {
+    padding: 18px 16px;
+  }
+  .store-badges-group {
+    inline-size: 100%;
+  }
+  .store-badge-btn {
+    flex: 1 1 148px;
+    justify-content: center;
+  }
+}
+
 /* Six Facets Ledger in Act II (Grouped Clearly into Main vs 5 WIP Previews) */
 .six-facets-ledger {
   margin-block-start: 18px;

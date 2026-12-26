@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:14:12.560834+00:00",
+  "generated_at": "2026-12-26T04:58:45.092670+00:00",
   "project": {
     "name": "Axiom Interpretive Bible",
     "short_name": "AIB",
@@ -16,22 +16,22 @@
     "canonical_books": 66,
     "root_manuscript_tokens": 580657,
     "root_manuscript_verses": 46950,
-    "aibm_verses_published": 9342,
-    "aibm_books_with_text": 31,
-    "aibm_complete_books": 30,
-    "paid_api_runs": 409,
-    "total_verses_generated_all_tests": 10689,
-    "carbon_mean_creed_score": 2.38,
-    "actual_billed_spend_usd": 20.2186
+    "aibm_verses_published": 15194,
+    "aibm_books_with_text": 36,
+    "aibm_complete_books": 35,
+    "paid_api_runs": 600,
+    "total_verses_generated_all_tests": 16552,
+    "carbon_mean_creed_score": 2.37,
+    "actual_billed_spend_usd": 31.6432
   },
   "economics": {
-    "per_verse_flex_usd": 0.001693,
-    "per_verse_standard_usd": 0.003386,
-    "gospels_1x_flex_usd": 6.39,
-    "nt_1x_flex_usd": 13.47,
-    "ot_1x_flex_usd": 39.19,
-    "full_bible_1x_flex_usd": 52.66,
-    "full_bible_6x_flex_usd": 315.96,
+    "per_verse_flex_usd": 0.001767,
+    "per_verse_standard_usd": 0.003534,
+    "gospels_1x_flex_usd": 6.67,
+    "nt_1x_flex_usd": 14.06,
+    "ot_1x_flex_usd": 40.89,
+    "full_bible_1x_flex_usd": 54.95,
+    "full_bible_6x_flex_usd": 329.7,
     "models": [
       {
         "model_id": "gemini-4-carbon",
@@ -39,13 +39,13 @@
         "tier": "Frontier Reasoning",
         "input_per_1m_usd": 4.0,
         "output_per_1m_usd": 20.0,
-        "chapters_run": 385,
-        "verses_translated": 10413,
-        "actual_spend_usd": 19.7518,
-        "projected_1_nt_standard_usd": 26.68,
-        "projected_1_nt_batch_usd": 13.47,
-        "projected_1_full_bible_batch_usd": 52.66,
-        "projected_6_flavors_full_bible_batch_usd": 315.96
+        "chapters_run": 576,
+        "verses_translated": 16276,
+        "actual_spend_usd": 31.1764,
+        "projected_1_nt_standard_usd": 27.84,
+        "projected_1_nt_batch_usd": 14.06,
+        "projected_1_full_bible_batch_usd": 54.95,
+        "projected_6_flavors_full_bible_batch_usd": 329.7
       },
       {
         "model_id": "gemini-4-neon",
@@ -359,6 +359,106 @@
     }
   ],
   "books": [
+    {
+      "book_number": 1,
+      "code": "GEN",
+      "name": "Genesis",
+      "testament": "OT",
+      "chapter_count": 50,
+      "canonical_verses": 1533,
+      "translated_chapters": 50,
+      "translated_verses": 1533,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.37,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_GEN.txt",
+        "usfm": "./downloads/books/AIBM_en_GEN.usfm",
+        "json": "./downloads/books/AIBM_en_GEN.json"
+      }
+    },
+    {
+      "book_number": 2,
+      "code": "EXO",
+      "name": "Exodus",
+      "testament": "OT",
+      "chapter_count": 40,
+      "canonical_verses": 1213,
+      "translated_chapters": 40,
+      "translated_verses": 1213,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_EXO.txt",
+        "usfm": "./downloads/books/AIBM_en_EXO.usfm",
+        "json": "./downloads/books/AIBM_en_EXO.json"
+      }
+    },
+    {
+      "book_number": 3,
+      "code": "LEV",
+      "name": "Leviticus",
+      "testament": "OT",
+      "chapter_count": 27,
+      "canonical_verses": 859,
+      "translated_chapters": 27,
+      "translated_verses": 859,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_LEV.txt",
+        "usfm": "./downloads/books/AIBM_en_LEV.usfm",
+        "json": "./downloads/books/AIBM_en_LEV.json"
+      }
+    },
+    {
+      "book_number": 4,
+      "code": "NUM",
+      "name": "Numbers",
+      "testament": "OT",
+      "chapter_count": 36,
+      "canonical_verses": 1288,
+      "translated_chapters": 36,
+      "translated_verses": 1288,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.37,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_NUM.txt",
+        "usfm": "./downloads/books/AIBM_en_NUM.usfm",
+        "json": "./downloads/books/AIBM_en_NUM.json"
+      }
+    },
+    {
+      "book_number": 5,
+      "code": "DEU",
+      "name": "Deuteronomy",
+      "testament": "OT",
+      "chapter_count": 34,
+      "canonical_verses": 959,
+      "translated_chapters": 34,
+      "translated_verses": 959,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.37,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_DEU.txt",
+        "usfm": "./downloads/books/AIBM_en_DEU.usfm",
+        "json": "./downloads/books/AIBM_en_DEU.json"
+      }
+    },
     {
       "book_number": 11,
       "code": "1KI",
@@ -792,7 +892,7 @@
       "multi_flavor_sample": true,
       "flavors_count": 6,
       "mean_creed_score": 2.92,
-      "audit_status": "agent_reviewed",
+      "audit_status": "human_approved",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_PHM.txt",
         "usfm": "./downloads/books/AIBM_en_PHM.usfm",

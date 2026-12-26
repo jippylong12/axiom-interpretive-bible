@@ -1,5 +1,11 @@
 import { createHexagonPrismScene } from "./hexagon-prism.js";
 
+// Centralized App Store & Google Play URLs (swap placeholder iOS App ID once App Store Connect assigns it)
+export const MOBILE_STORE_URLS = {
+  ios: "https://apps.apple.com/us/app/axiom-interpretive-bible/id0000000000",
+  android: "https://play.google.com/store/apps/details?id=org.aibproject.android",
+};
+
 const FACET_ORDER = [
   "clear-modern",
   "anchor-literal",
@@ -628,6 +634,11 @@ function renderDownloadsAndMethodology() {
       usd: 5.68,
     },
     {
+      title: "Complete 5-Book Torah (187 chapters · 5,852 verses)",
+      sub: "Measured completed run — Genesis through Deuteronomy on Carbon Flex + Decision 2",
+      usd: 11.13,
+    },
+    {
       title: "Complete New Testament (260 chapters · 7,957 verses)",
       sub: "Measured completed run — All 27 NT books on Gemini 4 Carbon Flex + Decision 2",
       usd: 12.73,
@@ -947,6 +958,11 @@ async function showPage(pageName, push = true) {
 
 async function init() {
   readUrl();
+
+  for (const el of document.querySelectorAll("[data-store-link]")) {
+    const key = el.dataset.storeLink;
+    if (MOBILE_STORE_URLS[key]) el.href = MOBILE_STORE_URLS[key];
+  }
 
   const prism = createHexagonPrismScene(document.getElementById("three-hexagon-mount"), {
     async onFacetSelect(_facet, idx) {
