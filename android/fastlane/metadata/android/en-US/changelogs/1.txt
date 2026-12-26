@@ -1,0 +1,6 @@
+Initial release of Axiom Interpretive Bible for Android:
+• 6 CC0 AIB editions stored 100% offline in SQLite with zero network permissions
+• Instant on-device FTS4 search across all books
+• 4-color verse highlights and bookmark notes (up to 4,000 characters)
+• 4 built-in daily reading plans
+• Warm Archival Linen and Obsidian Codex Vellum reading themes

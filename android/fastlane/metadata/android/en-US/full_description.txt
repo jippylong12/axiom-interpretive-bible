@@ -1,0 +1,9 @@
+Axiom Interpretive Bible (AIB) is a 100% offline, public-domain (CC0) Bible translated directly from ancient Hebrew, Aramaic, and Greek manuscripts. Everything runs locally in an embedded SQLite database with zero network permissions, zero accounts, and zero tracking.
+
+• Six AIB CC0 Editions: Read and switch effortlessly across all six Axiom Interpretive Bible editions, crafted for faithful clarity and literary depth.
+• Instant Full-Text Search: Powered by on-device FTS4 indexing for immediate keyword and phrase lookup across the entire canon.
+• Study Tools Built In: Highlight verses in four archival colors and attach personal bookmark notes of up to 4,000 characters.
+• Four Built-In Reading Plans: Stay grounded with structured daily reading schedules tracked completely on your device.
+• Two Archival Themes: Read comfortably day or night in Warm Archival Linen and Obsidian Codex Vellum.
+
+Learn more about the translation project at https://aibproject.org.
