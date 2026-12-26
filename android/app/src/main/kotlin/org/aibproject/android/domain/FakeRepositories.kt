@@ -23,6 +23,7 @@ import org.aibproject.android.model.MAIN_EDITION_SLUG
 import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
 import org.aibproject.android.model.MAX_READER_FONT_SCALE
 import org.aibproject.android.model.MIN_READER_FONT_SCALE
+import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
 
@@ -306,6 +307,71 @@ class FakeAnnotationRepository : AnnotationRepository {
             list.filterNot { it.bookCode == bookCode && it.chapter == chapter && it.verse == verse }
         }
     }
+
+    override suspend fun setHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+        color: HighlightColor,
+        bookName: String,
+        verseTextSnapshots: Map<Int, String>,
+    ) {
+        val uniqueVerses = verses.distinct()
+        if (uniqueVerses.isEmpty()) return
+        val now = System.currentTimeMillis()
+        _highlights.update { current ->
+            val verseSet = uniqueVerses.toSet()
+            val existingByVerse = current
+                .filter { it.bookCode == bookCode && it.chapter == chapter && it.verse in verseSet }
+                .associateBy { it.verse }
+            val updated = uniqueVerses.map { verse ->
+                val existing = existingByVerse[verse]
+                val resolvedBookName = when {
+                    bookName != bookCode -> bookName
+                    existing != null -> existing.bookName
+                    else -> bookCode
+                }
+                val resolvedSnapshot = verseTextSnapshots[verse]
+                    ?.takeIf { it.isNotEmpty() }
+                    ?: existing?.verseTextSnapshot
+                    ?: ""
+                AibHighlight(
+                    id = existing?.id ?: nextId++,
+                    bookCode = bookCode,
+                    bookName = resolvedBookName,
+                    chapter = chapter,
+                    verse = verse,
+                    editionSlug = editionSlug,
+                    verseTextSnapshot = resolvedSnapshot,
+                    color = color,
+                    createdAtEpochMs = existing?.createdAtEpochMs ?: now,
+                    updatedAtEpochMs = now,
+                )
+            }
+            updated + current.filterNot {
+                it.bookCode == bookCode && it.chapter == chapter && it.verse in verseSet
+            }
+        }
+    }
+
+    override suspend fun removeHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+    ) {
+        val verseSet = verses.toSet()
+        if (verseSet.isEmpty()) return
+        _highlights.update { list ->
+            list.filterNot {
+                it.editionSlug == editionSlug &&
+                    it.bookCode == bookCode &&
+                    it.chapter == chapter &&
+                    it.verse in verseSet
+            }
+        }
+    }
 }
 
 class FakeReaderPrefsRepository(
@@ -334,6 +400,22 @@ class FakeReaderPrefsRepository(
 
     override suspend fun setThemeMode(themeMode: ThemeMode) {
         _preferences.update { it.copy(themeMode = themeMode) }
+    }
+
+    override suspend fun setLineSpacing(spacing: ReaderLineSpacing) {
+        _preferences.update { it.copy(lineSpacing = spacing) }
+    }
+
+    override suspend fun setShowVerseNumbers(show: Boolean) {
+        _preferences.update { it.copy(showVerseNumbers = show) }
+    }
+
+    override suspend fun setShowChapterHeadings(show: Boolean) {
+        _preferences.update { it.copy(showChapterHeadings = show) }
+    }
+
+    override suspend fun setHasCompletedOnboarding(completed: Boolean) {
+        _preferences.update { it.copy(hasCompletedOnboarding = completed) }
     }
 }
 

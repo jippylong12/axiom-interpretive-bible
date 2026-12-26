@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -192,7 +193,7 @@ class SearchViewModelTest {
         }
 
     @Test
-    fun givenVerseActionStateHolderOnRom828_whenSettingGoldHighlightSavingNoteAndFormattingCc0_thenUpdatesRepoAndFormatsCitation() =
+    fun givenVerseActionStateHolderOnRom828_whenSettingGoldHighlightSavingNoteAndFormattingCleanCitation_thenUpdatesRepoAndFormatsCitation() =
         runTest(testDispatcher) {
             val context = ApplicationProvider.getApplicationContext<Context>()
             val userDbFile = tempFolder.newFile("user_verse_actions_test.db")
@@ -253,8 +254,8 @@ class SearchViewModelTest {
                     advanceUntilIdle()
                     assertEquals(HighlightColor.GOLD, annotationRepository.observeChapterHighlights("ROM", 8).first().single().color)
 
-                    // 280-char note clamping and save
-                    val overLimitNote = "X".repeat(350)
+                    // 4,000-char note clamping and save
+                    val overLimitNote = "X".repeat(MAX_BOOKMARK_NOTE_LENGTH + 150)
                     stateHolder.onNoteDraftChange(overLimitNote)
                     assertEquals(MAX_BOOKMARK_NOTE_LENGTH, stateHolder.uiState.value.noteDraft.length)
                     assertEquals(MAX_BOOKMARK_NOTE_LENGTH, stateHolder.uiState.value.noteCharCount)
@@ -268,13 +269,13 @@ class SearchViewModelTest {
                     assertEquals(MAX_BOOKMARK_NOTE_LENGTH, bookmarks.single().note?.length)
                     assertEquals("Romans", bookmarks.single().bookName)
 
-                    // CC0 copy formatting + feedback
+                    // Clean copy formatting + feedback (no CC0 clutter)
                     var copiedPayload = ""
                     val formatted = stateHolder.onCopyToClipboard { copiedPayload = it }
                     assertTrue(stateHolder.uiState.value.copiedFeedback)
                     assertEquals(formatted, copiedPayload)
-                    assertTrue(formatted.startsWith("\"${rom828.text}\""))
-                    assertTrue(formatted.endsWith("— Romans 8:28 (AIBM, CC0)"))
+                    assertEquals("${rom828.text.trim()}\n\u2014 Romans 8:28 (AIBM)", formatted)
+                    assertFalse(formatted.contains("CC0", ignoreCase = true))
 
                     // Remove bookmark
                     stateHolder.removeBookmark()
@@ -356,7 +357,7 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun verseActionSheetUi_supportsHighlights280CharNoteAndCc0CopyInDarkTheme() {
+    fun verseActionSheetUi_supportsHighlights4000CharNoteAndCleanCopyInDarkTheme() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val annotationRepository = FakeAnnotationRepository()
         val scriptureRepository = FakeScriptureRepository()
@@ -407,14 +408,14 @@ class SearchViewModelTest {
         composeTestRule.onNodeWithContentDescription("Gold highlight, selected")
             .assertIsSelected()
 
-        // Note clamping at 280 chars + counter + Save
-        val longInput = "N".repeat(310)
+        // Note clamping at 4,000 chars + counter + Save
+        val longInput = "N".repeat(MAX_BOOKMARK_NOTE_LENGTH + 100)
         composeTestRule.onNodeWithContentDescription("Personal bookmark note")
             .performScrollTo()
-            .performTextInput(longInput)
+            .performTextReplacement(longInput)
         testDispatcher.scheduler.advanceUntilIdle()
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithText("280/280")
+        composeTestRule.onNodeWithText("${MAX_BOOKMARK_NOTE_LENGTH}/${MAX_BOOKMARK_NOTE_LENGTH}")
             .performScrollTo()
             .assertIsDisplayed()
 
@@ -429,8 +430,11 @@ class SearchViewModelTest {
             .assertIsDisplayed()
             .assertHeightIsAtLeast(48.dp)
 
-        // Copy CC0 citation + immediate "Copied" feedback
-        composeTestRule.onNodeWithContentDescription("Copy verse with CC0 citation")
+        // Clean copy citation + immediate "Copied" feedback (no CC0 clutter)
+        composeTestRule.onNodeWithText("Copy Verse")
+            .performScrollTo()
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Copy verse")
             .performScrollTo()
             .assertHeightIsAtLeast(48.dp)
             .performClick()
@@ -442,7 +446,8 @@ class SearchViewModelTest {
             .assertIsDisplayed()
         val clipboard = context.getSystemService(ClipboardManager::class.java)
         val clipText = clipboard?.primaryClip?.getItemAt(0)?.text?.toString().orEmpty()
-        assertTrue(clipText.contains("— Romans 8:28 (AIBM, CC0)"))
+        assertEquals("${rom828.text.trim()}\n\u2014 Romans 8:28 (AIBM)", clipText)
+        assertFalse(clipText.contains("CC0", ignoreCase = true))
     }
 
     @Test

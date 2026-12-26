@@ -89,7 +89,7 @@ fun VerseActionSheet(
             onNoteDraftChange = stateHolder::onNoteDraftChange,
             onSaveBookmark = stateHolder::saveBookmark,
             onRemoveBookmark = stateHolder::removeBookmark,
-            onCopyCc0 = {
+            onCopyVerse = {
                 stateHolder.onCopyToClipboard { formatted ->
                     val clipboard = context.getSystemService(ClipboardManager::class.java)
                     clipboard?.setPrimaryClip(ClipData.newPlainText("Verse citation", formatted))
@@ -109,7 +109,7 @@ internal fun VerseActionSheetContent(
     onNoteDraftChange: (String) -> Unit,
     onSaveBookmark: () -> Unit,
     onRemoveBookmark: () -> Unit,
-    onCopyCc0: () -> Unit,
+    onCopyVerse: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -208,9 +208,9 @@ internal fun VerseActionSheetContent(
                     .fillMaxWidth()
                     .semantics { contentDescription = "Personal bookmark note" },
                 label = { Text("Personal note (optional)") },
-                placeholder = { Text("Add a short note…") },
-                minLines = 2,
-                maxLines = 4,
+                placeholder = { Text("Add a personal note…") },
+                minLines = 4,
+                maxLines = 8,
                 supportingText = {
                     Text(
                         text = "${uiState.noteCharCount}/${uiState.maxNoteLength}",
@@ -257,7 +257,7 @@ internal fun VerseActionSheetContent(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
         FilledTonalButton(
-            onClick = onCopyCc0,
+            onClick = onCopyVerse,
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
@@ -265,7 +265,7 @@ internal fun VerseActionSheetContent(
                     contentDescription = if (uiState.copiedFeedback) {
                         "Copied to clipboard"
                     } else {
-                        "Copy verse with CC0 citation"
+                        "Copy verse"
                     }
                 },
         ) {
@@ -275,7 +275,7 @@ internal fun VerseActionSheetContent(
                 modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text(if (uiState.copiedFeedback) "Copied" else "Copy Verse (CC0)")
+            Text(if (uiState.copiedFeedback) "Copied" else "Copy Verse")
         }
 
         Spacer(modifier = Modifier.heightIn(min = 12.dp))

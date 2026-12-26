@@ -1,5 +1,7 @@
 package org.aibproject.android.app
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,7 +20,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -35,6 +40,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.aibproject.android.model.AibPlanReadingRef
+import org.aibproject.android.ui.onboarding.OnboardingScreen
 import org.aibproject.android.ui.plans.PlansScreen
 import org.aibproject.android.ui.plans.PlansViewModel
 import org.aibproject.android.ui.reader.ActivePlanContext
@@ -138,6 +144,10 @@ fun AibRootApp(
     )
 
     val readerUiState by readerViewModel.uiState.collectAsStateWithLifecycle()
+    val loadedPreferences by container.readerPrefsRepository.preferences
+        .collectAsStateWithLifecycle(initialValue = null)
+    var replayOnboarding by rememberSaveable { mutableStateOf(false) }
+
     val verseActionStateHolder = rememberVerseActionStateHolder(
         annotationRepository = container.annotationRepository,
         scriptureRepository = container.scriptureRepository,
@@ -160,180 +170,214 @@ fun AibRootApp(
         }
     }
 
-    AibTheme(themeMode = readerUiState.preferences.themeMode) {
-        Scaffold(
-            modifier = modifier
-                .fillMaxSize()
-                .testTag("aib_root_scaffold"),
-            containerColor = MaterialTheme.colorScheme.background,
-            bottomBar = {
-                NavigationBar(
-                    modifier = Modifier.testTag("aib_bottom_nav_bar"),
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                ) {
-                    AibTopLevelDestination.entries.forEach { destination ->
-                        val selected = currentRoute == destination.route
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { navigateToTab(destination.route) },
-                            icon = {
-                                Icon(
-                                    imageVector = destination.icon,
-                                    contentDescription = destination.label,
-                                )
-                            },
-                            label = {
-                                Text(
-                                    text = destination.label,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            alwaysShowLabel = true,
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            ),
-                            modifier = Modifier.testTag(destination.testTag),
-                        )
-                    }
-                }
-            },
-        ) { innerPadding ->
+    val effectiveThemeMode = loadedPreferences?.themeMode ?: readerUiState.preferences.themeMode
+    AibTheme(themeMode = effectiveThemeMode) {
+        val prefs = loadedPreferences
+        if (prefs == null) {
+            // Wait for DataStore's initial emission before deciding whether to show Onboarding
             Box(
+                modifier = modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background),
+            )
+            return@AibTheme
+        }
+
+        val showOnboarding = !prefs.hasCompletedOnboarding || replayOnboarding
+        BackHandler(enabled = replayOnboarding) {
+            replayOnboarding = false
+        }
+
+        Box(modifier = modifier.fillMaxSize()) {
+            Scaffold(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding)
-                    .consumeWindowInsets(innerPadding),
-            ) {
-                NavDisplay(
-                    backStack = backStack,
-                    onBack = {
-                        if (backStack.size > 1) {
-                            backStack.removeLastOrNull()
-                        }
-                    },
-                    entryProvider = entryProvider {
-                        entry<AibRoute.Read> {
-                            ReaderScreen(
-                                viewModel = readerViewModel,
-                                onVerseClick = { verse ->
-                                    val payload = readerViewModel.uiState.value.currentPayload
-                                    verseActionStateHolder.open(
-                                        verse = verse,
-                                        bookName = payload?.book?.name,
-                                        editionShortCode = payload?.edition?.shortCode,
+                    .testTag("aib_root_scaffold"),
+                containerColor = MaterialTheme.colorScheme.background,
+                bottomBar = {
+                    NavigationBar(
+                        modifier = Modifier.testTag("aib_bottom_nav_bar"),
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                    ) {
+                        AibTopLevelDestination.entries.forEach { destination ->
+                            val selected = currentRoute == destination.route
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = { navigateToTab(destination.route) },
+                                icon = {
+                                    Icon(
+                                        imageVector = destination.icon,
+                                        contentDescription = destination.label,
                                     )
                                 },
-                            )
-                        }
-
-                        entry<AibRoute.Search> {
-                            SearchScreen(
-                                viewModel = searchViewModel,
-                                onHitClick = { hit ->
-                                    scope.launch {
-                                        readerViewModel.openLocation(
-                                            editionSlug = hit.editionSlug,
-                                            bookCode = hit.bookCode,
-                                            chapter = hit.chapter,
-                                            scrollToVerse = hit.verse,
-                                            planContext = null,
-                                        )
-                                        readerViewModel.uiState.first { state ->
-                                            state.currentPayload?.edition?.slug == hit.editionSlug &&
-                                                state.currentPayload.book.code == hit.bookCode &&
-                                                state.currentPayload.chapter == hit.chapter &&
-                                                state.scrollToVerse == hit.verse
-                                        }
-                                        navigateToTab(AibRoute.Read)
-                                    }
+                                label = {
+                                    Text(
+                                        text = destination.label,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 },
+                                alwaysShowLabel = true,
+                                colors = NavigationBarItemDefaults.colors(
+                                    selectedIconColor = MaterialTheme.colorScheme.primary,
+                                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
+                                modifier = Modifier.testTag(destination.testTag),
                             )
                         }
-
-                        entry<AibRoute.Saved> {
-                            SavedScreen(
-                                viewModel = savedViewModel,
-                                onOpenVerse = { editionSlug, bookCode, chapter, verse ->
-                                    scope.launch {
-                                        readerViewModel.openLocation(
-                                            editionSlug = editionSlug,
-                                            bookCode = bookCode,
-                                            chapter = chapter,
-                                            scrollToVerse = verse,
-                                            planContext = null,
+                    }
+                },
+            ) { innerPadding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .consumeWindowInsets(innerPadding),
+                ) {
+                    NavDisplay(
+                        backStack = backStack,
+                        onBack = {
+                            if (backStack.size > 1) {
+                                backStack.removeLastOrNull()
+                            }
+                        },
+                        entryProvider = entryProvider {
+                            entry<AibRoute.Read> {
+                                ReaderScreen(
+                                    viewModel = readerViewModel,
+                                    onVerseClick = { verse ->
+                                        val payload = readerViewModel.uiState.value.currentPayload
+                                        verseActionStateHolder.open(
+                                            verse = verse,
+                                            bookName = payload?.book?.name,
+                                            editionShortCode = payload?.edition?.shortCode,
                                         )
-                                        readerViewModel.uiState.first { state ->
-                                            state.currentPayload?.edition?.slug == editionSlug &&
-                                                state.currentPayload.book.code == bookCode &&
-                                                state.currentPayload.chapter == chapter &&
-                                                state.scrollToVerse == verse
-                                        }
+                                    },
+                                    onReplayOnboarding = {
                                         navigateToTab(AibRoute.Read)
-                                    }
-                                },
-                            )
-                        }
+                                        replayOnboarding = true
+                                    },
+                                )
+                            }
 
-                        entry<AibRoute.Plans> {
-                            PlansScreen(
-                                viewModel = plansViewModel,
-                                onOpenPlanReading = { planId, dayNumber, bookCode, chapter ->
-                                    scope.launch {
-                                        val planTitle = plansViewModel.uiState.value.summaries
-                                            .firstOrNull { it.plan.id == planId }
-                                            ?.plan
-                                            ?.title
-                                            ?: planId
-                                        val days = container.readingPlanRepository
-                                            .observePlanDays(planId)
-                                            .first()
-                                        val day = days.firstOrNull { it.dayNumber == dayNumber }
-                                        val readingIndex = day?.readings
-                                            ?.indexOfFirst {
-                                                it.bookCode == bookCode &&
-                                                    chapter in it.startChapter..it.endChapter
-                                            }
-                                            ?.takeIf { it >= 0 }
-                                            ?: 0
-                                        val readingRef = day?.readings?.getOrNull(readingIndex)
-                                            ?: AibPlanReadingRef(
-                                                bookCode = bookCode,
-                                                startChapter = chapter,
-                                                endChapter = chapter,
+                            entry<AibRoute.Search> {
+                                SearchScreen(
+                                    viewModel = searchViewModel,
+                                    onHitClick = { hit ->
+                                        scope.launch {
+                                            readerViewModel.openLocation(
+                                                editionSlug = hit.editionSlug,
+                                                bookCode = hit.bookCode,
+                                                chapter = hit.chapter,
+                                                scrollToVerse = hit.verse,
+                                                planContext = null,
                                             )
+                                            readerViewModel.uiState.first { state ->
+                                                state.currentPayload?.edition?.slug == hit.editionSlug &&
+                                                    state.currentPayload.book.code == hit.bookCode &&
+                                                    state.currentPayload.chapter == hit.chapter &&
+                                                    state.scrollToVerse == hit.verse
+                                            }
+                                            navigateToTab(AibRoute.Read)
+                                        }
+                                    },
+                                )
+                            }
 
-                                        readerViewModel.openLocation(
-                                            bookCode = bookCode,
-                                            chapter = chapter,
-                                            scrollToVerse = null,
-                                            planContext = ActivePlanContext(
-                                                planId = planId,
-                                                planTitle = planTitle,
-                                                dayNumber = dayNumber,
-                                                dayLabel = day?.label ?: "$bookCode $chapter",
-                                                readingIndex = readingIndex,
-                                                readingRef = readingRef,
-                                                isCompleted = readingIndex in day?.completedReadingIndices.orEmpty(),
-                                            ),
-                                        )
-                                        navigateToTab(AibRoute.Read)
-                                    }
-                                },
-                            )
+                            entry<AibRoute.Saved> {
+                                SavedScreen(
+                                    viewModel = savedViewModel,
+                                    onOpenVerse = { editionSlug, bookCode, chapter, verse ->
+                                        scope.launch {
+                                            readerViewModel.openLocation(
+                                                editionSlug = editionSlug,
+                                                bookCode = bookCode,
+                                                chapter = chapter,
+                                                scrollToVerse = verse,
+                                                planContext = null,
+                                            )
+                                            readerViewModel.uiState.first { state ->
+                                                state.currentPayload?.edition?.slug == editionSlug &&
+                                                    state.currentPayload.book.code == bookCode &&
+                                                    state.currentPayload.chapter == chapter &&
+                                                    state.scrollToVerse == verse
+                                            }
+                                            navigateToTab(AibRoute.Read)
+                                        }
+                                    },
+                                )
+                            }
+
+                            entry<AibRoute.Plans> {
+                                PlansScreen(
+                                    viewModel = plansViewModel,
+                                    onOpenPlanReading = { planId, dayNumber, bookCode, chapter ->
+                                        scope.launch {
+                                            val planTitle = plansViewModel.uiState.value.summaries
+                                                .firstOrNull { it.plan.id == planId }
+                                                ?.plan
+                                                ?.title
+                                                ?: planId
+                                            val days = container.readingPlanRepository
+                                                .observePlanDays(planId)
+                                                .first()
+                                            val day = days.firstOrNull { it.dayNumber == dayNumber }
+                                            val readingIndex = day?.readings
+                                                ?.indexOfFirst {
+                                                    it.bookCode == bookCode &&
+                                                        chapter in it.startChapter..it.endChapter
+                                                }
+                                                ?.takeIf { it >= 0 }
+                                                ?: 0
+                                            val readingRef = day?.readings?.getOrNull(readingIndex)
+                                                ?: AibPlanReadingRef(
+                                                    bookCode = bookCode,
+                                                    startChapter = chapter,
+                                                    endChapter = chapter,
+                                                )
+
+                                            readerViewModel.openLocation(
+                                                bookCode = bookCode,
+                                                chapter = chapter,
+                                                scrollToVerse = null,
+                                                planContext = ActivePlanContext(
+                                                    planId = planId,
+                                                    planTitle = planTitle,
+                                                    dayNumber = dayNumber,
+                                                    dayLabel = day?.label ?: "$bookCode $chapter",
+                                                    readingIndex = readingIndex,
+                                                    readingRef = readingRef,
+                                                    isCompleted = readingIndex in day?.completedReadingIndices.orEmpty(),
+                                                ),
+                                            )
+                                            navigateToTab(AibRoute.Read)
+                                        }
+                                    },
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
+
+            VerseActionSheet(stateHolder = verseActionStateHolder)
+
+            if (showOnboarding) {
+                OnboardingScreen(
+                    onFinish = {
+                        replayOnboarding = false
+                        scope.launch {
+                            container.readerPrefsRepository.setHasCompletedOnboarding(true)
                         }
                     },
-                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }
-
-        VerseActionSheet(stateHolder = verseActionStateHolder)
     }
 }
 

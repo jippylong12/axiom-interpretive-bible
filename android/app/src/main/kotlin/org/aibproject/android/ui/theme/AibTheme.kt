@@ -20,6 +20,7 @@ import androidx.core.view.WindowCompat
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAX_READER_FONT_SCALE
 import org.aibproject.android.model.MIN_READER_FONT_SCALE
+import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ThemeMode
 
 val WarmArchivalBackground = Color(0xFFF7F3EB)
@@ -142,13 +143,17 @@ val AibTypography = Typography(
     ),
 )
 
-fun scriptureBodyStyle(fontScale: Float = 1.0f): TextStyle {
+fun scriptureBodyStyle(
+    fontScale: Float = 1.0f,
+    lineSpacing: ReaderLineSpacing = ReaderLineSpacing.STANDARD,
+): TextStyle {
     val clamped = fontScale.coerceIn(MIN_READER_FONT_SCALE, MAX_READER_FONT_SCALE)
+    val fontSizeSp = 18f * clamped
     return TextStyle(
         fontFamily = FontFamily.Serif,
         fontWeight = FontWeight.Normal,
-        fontSize = (18f * clamped).sp,
-        lineHeight = (29f * clamped).sp,
+        fontSize = fontSizeSp.sp,
+        lineHeight = (fontSizeSp * lineSpacing.multiplier).sp,
     )
 }
 

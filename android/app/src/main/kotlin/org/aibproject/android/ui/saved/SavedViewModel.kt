@@ -14,6 +14,7 @@ import org.aibproject.android.domain.ScriptureRepository
 import org.aibproject.android.model.AibBookmark
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.HighlightColor
+import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
 import org.aibproject.android.model.matchesAnnotationQuery
 
 enum class SavedTab(val label: String) {
@@ -44,6 +45,9 @@ data class SavedUiState(
     val totalHighlightsCount: Int = 0,
     val editionCodesBySlug: Map<String, String> = DEFAULT_EDITION_CODES,
     val pendingUndo: PendingSavedUndo? = null,
+    val editingBookmark: AibBookmark? = null,
+    val editingNoteDraft: String = "",
+    val maxNoteLength: Int = MAX_BOOKMARK_NOTE_LENGTH,
 )
 
 private data class SavedFilterState(
@@ -57,6 +61,11 @@ private data class SavedDataState(
     val highlights: List<AibHighlight>,
     val editionCodesBySlug: Map<String, String>,
     val pendingUndo: PendingSavedUndo?,
+)
+
+private data class SavedEditorState(
+    val editingBookmark: AibBookmark? = null,
+    val editingNoteDraft: String = "",
 )
 
 private val DEFAULT_EDITION_CODES: Map<String, String> = mapOf(
@@ -82,6 +91,8 @@ class SavedViewModel(
     private val selectedColorFilter = MutableStateFlow<HighlightColor?>(null)
     private val editionCodesBySlug = MutableStateFlow(DEFAULT_EDITION_CODES)
     private val pendingUndo = MutableStateFlow<PendingSavedUndo?>(null)
+    private val editingBookmark = MutableStateFlow<AibBookmark?>(null)
+    private val editingNoteDraft = MutableStateFlow("")
     private var undoSequence = 0L
 
     init {
@@ -112,7 +123,13 @@ class SavedViewModel(
         ::SavedDataState,
     )
 
-    val uiState: StateFlow<SavedUiState> = combine(filterFlow, dataFlow) { filter, data ->
+    private val editorFlow = combine(
+        editingBookmark,
+        editingNoteDraft,
+        ::SavedEditorState,
+    )
+
+    val uiState: StateFlow<SavedUiState> = combine(filterFlow, dataFlow, editorFlow) { filter, data, editor ->
         val trimmed = filter.searchQuery.trim()
         val filteredBookmarks = if (trimmed.isEmpty()) {
             data.bookmarks
@@ -153,6 +170,9 @@ class SavedViewModel(
             totalHighlightsCount = data.highlights.size,
             editionCodesBySlug = data.editionCodesBySlug,
             pendingUndo = data.pendingUndo,
+            editingBookmark = editor.editingBookmark,
+            editingNoteDraft = editor.editingNoteDraft,
+            maxNoteLength = MAX_BOOKMARK_NOTE_LENGTH,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -235,5 +255,37 @@ class SavedViewModel(
 
     fun dismissUndo() {
         pendingUndo.value = null
+    }
+
+    fun startEditingBookmarkNote(bookmark: AibBookmark) {
+        editingBookmark.value = bookmark
+        editingNoteDraft.value = bookmark.note.orEmpty().take(MAX_BOOKMARK_NOTE_LENGTH)
+    }
+
+    fun onEditingNoteChange(rawNote: String) {
+        editingNoteDraft.value = rawNote.take(MAX_BOOKMARK_NOTE_LENGTH)
+    }
+
+    fun dismissEditBookmarkNote() {
+        editingBookmark.value = null
+        editingNoteDraft.value = ""
+    }
+
+    fun saveEditedBookmarkNote() {
+        val target = editingBookmark.value ?: return
+        val noteToSave = editingNoteDraft.value.take(MAX_BOOKMARK_NOTE_LENGTH)
+        editingBookmark.value = null
+        editingNoteDraft.value = ""
+        viewModelScope.launch {
+            annotationRepository.saveBookmark(
+                bookCode = target.bookCode,
+                bookName = target.bookName,
+                chapter = target.chapter,
+                verse = target.verse,
+                editionSlug = target.editionSlug,
+                verseTextSnapshot = target.verseTextSnapshot,
+                note = noteToSave,
+            )
+        }
     }
 }

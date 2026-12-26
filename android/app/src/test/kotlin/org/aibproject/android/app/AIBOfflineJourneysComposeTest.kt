@@ -31,6 +31,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -81,15 +82,58 @@ class AIBOfflineJourneysComposeTest {
         Dispatchers.resetMain()
     }
 
-    private fun mountRootApp() {
+    private fun mountRootApp(completeOnboardingFirst: Boolean = true) {
+        if (completeOnboardingFirst) {
+            runBlocking {
+                container.readerPrefsRepository.setHasCompletedOnboarding(true)
+            }
+        }
         composeRule.setContent {
             AibRootApp(container = container)
         }
+        val expectedTag = if (completeOnboardingFirst) "reader_verse_1" else "onboarding_screen"
         composeRule.waitUntil(timeoutMillis = 5_000L) {
             runCatching {
-                composeRule.onNodeWithTag("reader_verse_1").assertExists()
+                composeRule.onNodeWithTag(expectedTag).assertExists()
             }.isSuccess
         }
+    }
+
+    @Test
+    fun firstRunOnboarding_displaysThreeSwipeableStagesAndExitsViaTopRightClose() = runTest {
+        mountRootApp(completeOnboardingFirst = false)
+
+        // Stage 1: Root-Manuscript CC0 Bible
+        composeRule.onNodeWithTag("onboarding_screen").assertIsDisplayed()
+        composeRule.onNodeWithText("Root-Manuscript CC0 Bible").assertIsDisplayed()
+
+        // Advance to Stage 2: Six Offline Editions & Study Tools
+        composeRule.onNodeWithTag("onboarding_primary_button").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            runCatching {
+                composeRule.onNodeWithText("Six Offline Editions & Study Tools").assertIsDisplayed()
+            }.isSuccess
+        }
+
+        // Advance to Stage 3: Quiet, Distraction-Free Reading + aibproject.org link + Start Reading
+        composeRule.onNodeWithTag("onboarding_primary_button").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            runCatching {
+                composeRule.onNodeWithText("Quiet, Distraction-Free Reading").assertIsDisplayed()
+            }.isSuccess
+        }
+        composeRule.onNodeWithTag("onboarding_website_link").assertIsDisplayed()
+        composeRule.onNodeWithText("Start Reading").assertIsDisplayed()
+
+        // Exit via top-right X button and verify hasCompletedOnboarding persists
+        composeRule.onNodeWithTag("onboarding_skip_button").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            runCatching {
+                composeRule.onNodeWithTag("reader_verse_1").assertIsDisplayed()
+            }.isSuccess
+        }
+        composeRule.onNodeWithTag("onboarding_screen").assertDoesNotExist()
+        assertTrue(container.readerPrefsRepository.preferences.first().hasCompletedOnboarding)
     }
 
     @Test
@@ -242,6 +286,9 @@ class AIBOfflineJourneysComposeTest {
                 composeRule.onNodeWithText("Save Note").assertExists()
             }.isSuccess
         }
+        composeRule.onNodeWithText("Copy Verse")
+            .performScrollTo()
+            .assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Close verse actions").performClick()
         composeRule.waitForIdle()
 

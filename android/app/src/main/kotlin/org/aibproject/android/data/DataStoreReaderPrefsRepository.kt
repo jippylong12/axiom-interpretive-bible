@@ -18,6 +18,7 @@ import org.aibproject.android.model.DEFAULT_READER_FONT_SCALE
 import org.aibproject.android.model.MAIN_EDITION_SLUG
 import org.aibproject.android.model.MAX_READER_FONT_SCALE
 import org.aibproject.android.model.MIN_READER_FONT_SCALE
+import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
 import java.io.IOException
@@ -52,6 +53,10 @@ class DataStoreReaderPrefsRepository(
                     .coerceIn(MIN_READER_FONT_SCALE, MAX_READER_FONT_SCALE),
                 flowingMode = prefs[KEY_FLOWING_MODE] ?: false,
                 themeMode = ThemeMode.fromKey(prefs[KEY_THEME_MODE]),
+                lineSpacing = ReaderLineSpacing.fromStorageKey(prefs[KEY_LINE_SPACING]),
+                showVerseNumbers = prefs[KEY_SHOW_VERSE_NUMBERS] ?: true,
+                showChapterHeadings = prefs[KEY_SHOW_CHAPTER_HEADINGS] ?: true,
+                hasCompletedOnboarding = prefs[KEY_HAS_COMPLETED_ONBOARDING] ?: false,
             )
         }
 
@@ -90,6 +95,30 @@ class DataStoreReaderPrefsRepository(
         }
     }
 
+    override suspend fun setLineSpacing(spacing: ReaderLineSpacing) {
+        dataStore.edit { prefs ->
+            prefs[KEY_LINE_SPACING] = spacing.storageKey
+        }
+    }
+
+    override suspend fun setShowVerseNumbers(show: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[KEY_SHOW_VERSE_NUMBERS] = show
+        }
+    }
+
+    override suspend fun setShowChapterHeadings(show: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[KEY_SHOW_CHAPTER_HEADINGS] = show
+        }
+    }
+
+    override suspend fun setHasCompletedOnboarding(completed: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[KEY_HAS_COMPLETED_ONBOARDING] = completed
+        }
+    }
+
     private companion object {
         const val DEFAULT_BOOK_CODE = "JHN"
         const val DEFAULT_CHAPTER = 1
@@ -100,5 +129,9 @@ class DataStoreReaderPrefsRepository(
         val KEY_FONT_SCALE = floatPreferencesKey("font_scale")
         val KEY_FLOWING_MODE = booleanPreferencesKey("flowing_mode")
         val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
+        val KEY_LINE_SPACING = stringPreferencesKey("line_spacing")
+        val KEY_SHOW_VERSE_NUMBERS = booleanPreferencesKey("show_verse_numbers")
+        val KEY_SHOW_CHAPTER_HEADINGS = booleanPreferencesKey("show_chapter_headings")
+        val KEY_HAS_COMPLETED_ONBOARDING = booleanPreferencesKey("has_completed_onboarding")
     }
 }

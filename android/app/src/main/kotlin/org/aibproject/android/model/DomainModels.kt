@@ -5,9 +5,9 @@ import kotlinx.serialization.Serializable
 
 const val MAIN_EDITION_SLUG = "clear-modern"
 const val MAIN_EDITION_CODE = "AIBM"
-const val MAX_BOOKMARK_NOTE_LENGTH = 280
-const val MIN_READER_FONT_SCALE = 0.85f
-const val MAX_READER_FONT_SCALE = 1.45f
+const val MAX_BOOKMARK_NOTE_LENGTH: Int = 4_000
+const val MIN_READER_FONT_SCALE = 0.75f
+const val MAX_READER_FONT_SCALE = 1.80f
 const val DEFAULT_READER_FONT_SCALE = 1.0f
 
 @Immutable
@@ -172,6 +172,28 @@ enum class ThemeMode(val key: String) {
     }
 }
 
+enum class ReaderLineSpacing(
+    val label: String,
+    val multiplier: Float,
+) {
+    COMPACT("Compact", 1.32f),
+    STANDARD("Standard", 1.52f),
+    RELAXED("Relaxed", 1.72f),
+    GENEROUS("Generous", 1.95f),
+    ;
+
+    val storageKey: String
+        get() = name.lowercase()
+
+    companion object {
+        fun fromStorageKey(key: String?): ReaderLineSpacing =
+            entries.firstOrNull {
+                it.storageKey.equals(key, ignoreCase = true) ||
+                    it.name.equals(key, ignoreCase = true)
+            } ?: STANDARD
+    }
+}
+
 @Immutable
 data class ReaderPreferences(
     val editionSlug: String = MAIN_EDITION_SLUG,
@@ -180,6 +202,10 @@ data class ReaderPreferences(
     val fontScale: Float = DEFAULT_READER_FONT_SCALE,
     val flowingMode: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val lineSpacing: ReaderLineSpacing = ReaderLineSpacing.STANDARD,
+    val showVerseNumbers: Boolean = true,
+    val showChapterHeadings: Boolean = true,
+    val hasCompletedOnboarding: Boolean = false,
 )
 
 /**
@@ -202,6 +228,63 @@ fun matchesAnnotationQuery(
         referenceByCode.contains(query, ignoreCase = true) ||
         verseText.contains(query, ignoreCase = true) ||
         (note?.contains(query, ignoreCase = true) == true)
+}
+
+/**
+ * Formats a single verse citation for clipboard sharing without license tag clutter.
+ */
+fun formatCleanVerseCitation(
+    bookName: String,
+    chapter: Int,
+    verse: Int,
+    text: String,
+    editionShortCode: String,
+): String = "${text.trim()}\n\u2014 $bookName $chapter:$verse ($editionShortCode)"
+
+/**
+ * Formats one or more verses from a chapter into a clean citation with compressed verse ranges.
+ */
+fun formatCleanMultiVerseCitation(
+    bookName: String,
+    chapter: Int,
+    verses: List<AibVerse>,
+    editionShortCode: String,
+): String {
+    if (verses.isEmpty()) return ""
+    val sorted = verses.distinctBy { it.verse }.sortedBy { it.verse }
+    if (sorted.size == 1) {
+        val single = sorted.first()
+        return formatCleanVerseCitation(
+            bookName = bookName,
+            chapter = chapter,
+            verse = single.verse,
+            text = single.text,
+            editionShortCode = editionShortCode,
+        )
+    }
+    val joinedText = sorted.joinToString(" ") { it.text.trim() }
+    val verseRange = formatVerseNumberRanges(sorted.map { it.verse })
+    return "$joinedText\n\u2014 $bookName $chapter:$verseRange ($editionShortCode)"
+}
+
+private fun formatVerseNumberRanges(verseNumbers: List<Int>): String {
+    if (verseNumbers.isEmpty()) return ""
+    val sorted = verseNumbers.distinct().sorted()
+    val parts = mutableListOf<String>()
+    var runStart = sorted.first()
+    var runEnd = runStart
+    for (index in 1 until sorted.size) {
+        val current = sorted[index]
+        if (current == runEnd + 1) {
+            runEnd = current
+        } else {
+            parts += if (runStart == runEnd) "$runStart" else "$runStart\u2013$runEnd"
+            runStart = current
+            runEnd = current
+        }
+    }
+    parts += if (runStart == runEnd) "$runStart" else "$runStart\u2013$runEnd"
+    return parts.joinToString(", ")
 }
 
 /**

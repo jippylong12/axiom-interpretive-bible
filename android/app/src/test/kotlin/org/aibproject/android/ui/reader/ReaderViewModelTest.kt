@@ -1,5 +1,6 @@
 package org.aibproject.android.ui.reader
 
+import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -13,12 +14,15 @@ import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ApplicationProvider
@@ -46,6 +50,9 @@ import org.aibproject.android.model.AibVerse
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_CODE
 import org.aibproject.android.model.MAIN_EDITION_SLUG
+import org.aibproject.android.model.MAX_READER_FONT_SCALE
+import org.aibproject.android.model.MIN_READER_FONT_SCALE
+import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ThemeMode
 import org.aibproject.android.ui.theme.AibTheme
 import org.junit.After
@@ -572,6 +579,197 @@ class ReaderViewModelTest {
             assertEquals(ThemeMode.DARK, updated.preferences.themeMode)
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("reader_flowing_para_1").assertIsDisplayed()
+        }
+
+    @Test
+    fun givenMultiVerseSelection_whenAppliedOrCleared_thenHighlightsPersistAtomicallyAndClearOnNavigation() =
+        runTest {
+            val viewModel = ReaderViewModel(
+                scriptureRepository = scriptureRepository,
+                annotationRepository = annotationRepository,
+                readerPrefsRepository = readerPrefsRepository,
+                readingPlanRepository = readingPlanRepository,
+            )
+            viewModel.awaitState { !it.isLoading && it.currentPayload != null }
+
+            viewModel.enterSelectionMode(1)
+            viewModel.toggleVerseSelection(2)
+            val selectedState = viewModel.awaitState {
+                it.isSelectionMode && it.selectedVerses == setOf(1, 2)
+            }
+            val citation = selectedState.formatSelectedVersesCitation().orEmpty()
+            assertTrue(citation.contains("John 1:1\u20132 (AIBM)"))
+            assertFalse(citation.contains("CC0", ignoreCase = true))
+
+            viewModel.applyHighlightToSelection(HighlightColor.SAGE)
+            val highlightedState = viewModel.awaitState {
+                !it.isSelectionMode &&
+                    it.selectedVerses.isEmpty() &&
+                    it.highlightsByVerse[1]?.color == HighlightColor.SAGE &&
+                    it.highlightsByVerse[2]?.color == HighlightColor.SAGE
+            }
+            assertEquals(HighlightColor.SAGE, highlightedState.highlightsByVerse[1]?.color)
+            assertEquals(HighlightColor.SAGE, highlightedState.highlightsByVerse[2]?.color)
+            val savedHighlights = annotationRepository.observeChapterHighlights("JHN", 1).first()
+            assertEquals(listOf(1, 2), savedHighlights.map { it.verse })
+            assertTrue(savedHighlights.all { it.bookName == "John" && it.verseTextSnapshot.isNotBlank() })
+
+            // Re-select and clear highlights atomically
+            viewModel.toggleVerseSelection(1)
+            viewModel.toggleVerseSelection(2)
+            viewModel.awaitState { it.selectedVerses == setOf(1, 2) }
+            viewModel.clearHighlightsFromSelection()
+            viewModel.awaitState {
+                !it.isSelectionMode &&
+                    it.selectedVerses.isEmpty() &&
+                    it.highlightsByVerse.isEmpty()
+            }
+            assertTrue(annotationRepository.observeChapterHighlights("JHN", 1).first().isEmpty())
+
+            // Selection automatically clears on chapter navigation
+            viewModel.toggleVerseSelection(3)
+            viewModel.awaitState { it.isSelectionMode && it.selectedVerses == setOf(3) }
+            viewModel.goNextChapter()
+            val nextChapterState = viewModel.awaitState {
+                it.currentPayload?.chapter == 2 && !it.isSelectionMode && it.selectedVerses.isEmpty()
+            }
+            assertFalse(nextChapterState.isSelectionMode)
+            assertTrue(nextChapterState.selectedVerses.isEmpty())
+        }
+
+    @Test
+    fun givenExtendedTypographyAndCleanReadingToggles_whenUpdated_thenPersistsClampedScaleAndFlags() =
+        runTest {
+            val viewModel = ReaderViewModel(
+                scriptureRepository = scriptureRepository,
+                annotationRepository = annotationRepository,
+                readerPrefsRepository = readerPrefsRepository,
+                readingPlanRepository = readingPlanRepository,
+            )
+            viewModel.awaitState { !it.isLoading && it.currentPayload != null }
+
+            viewModel.setFontScale(0.50f)
+            viewModel.awaitState { it.preferences.fontScale == MIN_READER_FONT_SCALE }
+            assertEquals(0.75f, readerPrefsRepository.preferences.first().fontScale, 0.001f)
+
+            viewModel.setFontScale(2.10f)
+            viewModel.awaitState { it.preferences.fontScale == MAX_READER_FONT_SCALE }
+            assertEquals(1.80f, readerPrefsRepository.preferences.first().fontScale, 0.001f)
+
+            viewModel.setLineSpacing(ReaderLineSpacing.GENEROUS)
+            viewModel.setShowVerseNumbers(false)
+            viewModel.setShowChapterHeadings(false)
+
+            val updated = viewModel.awaitState {
+                it.preferences.lineSpacing == ReaderLineSpacing.GENEROUS &&
+                    !it.preferences.showVerseNumbers &&
+                    !it.preferences.showChapterHeadings
+            }
+            val persisted = readerPrefsRepository.preferences.first()
+            assertEquals(ReaderLineSpacing.GENEROUS, persisted.lineSpacing)
+            assertFalse(persisted.showVerseNumbers)
+            assertFalse(persisted.showChapterHeadings)
+            assertEquals(persisted, updated.preferences)
+        }
+
+    @Test
+    fun givenReaderScreen_whenSelectingVersesCopyingAndAdjustingCleanReading_thenUpdatesUiAndClipboard() =
+        runTest {
+            val viewModel = ReaderViewModel(
+                scriptureRepository = scriptureRepository,
+                annotationRepository = annotationRepository,
+                readerPrefsRepository = readerPrefsRepository,
+                readingPlanRepository = readingPlanRepository,
+            )
+            viewModel.awaitState { !it.isLoading && it.currentPayload != null }
+
+            var replayRequested = false
+            composeRule.setContent {
+                val state by viewModel.uiState.collectAsState()
+                AibTheme(themeMode = state.preferences.themeMode) {
+                    ReaderScreen(
+                        viewModel = viewModel,
+                        onVerseClick = {},
+                        onReplayOnboarding = { replayRequested = true },
+                    )
+                }
+            }
+            composeRule.waitForIdle()
+
+            // Enter selection mode via top-bar Select button
+            composeRule.onNodeWithTag("reader_select_button").performClick()
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("reader_selection_hint_banner").assertIsDisplayed()
+
+            composeRule.onNodeWithTag("reader_verse_1").performClick()
+            composeRule.onNodeWithTag("reader_verse_2").performClick()
+            composeRule.waitForIdle()
+
+            composeRule.onNodeWithTag("reader_selection_bar").assertIsDisplayed()
+            composeRule.onNodeWithTag("reader_selection_count", useUnmergedTree = true)
+                .assertTextContains("2 verses")
+            composeRule.onNodeWithTag("reader_selection_copy_button").performClick()
+            composeRule.waitForIdle()
+
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val clipboard = context.getSystemService(ClipboardManager::class.java)
+            val clipText = clipboard?.primaryClip?.getItemAt(0)?.text?.toString().orEmpty()
+            assertTrue(clipText.contains("John 1:1\u20132 (AIBM)"))
+            assertFalse(clipText.contains("CC0", ignoreCase = true))
+
+            // Highlight selected verses with Terracotta and auto-exit selection mode
+            composeRule.onNodeWithTag("reader_selection_highlight_terracotta").performClick()
+            viewModel.awaitState {
+                !it.isSelectionMode &&
+                    it.highlightsByVerse[1]?.color == HighlightColor.TERRACOTTA &&
+                    it.highlightsByVerse[2]?.color == HighlightColor.TERRACOTTA
+            }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("reader_selection_bar").assertDoesNotExist()
+
+            // Long-press verse 3 to enter selection mode, then exit via Done
+            composeRule.onNodeWithTag("reader_verse_3").performTouchInput { longClick() }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("reader_selection_bar").assertIsDisplayed()
+            composeRule.onNodeWithTag("reader_selection_count", useUnmergedTree = true)
+                .assertTextContains("1 verse")
+            composeRule.onNodeWithTag("reader_selection_done_button").performClick()
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("reader_selection_bar").assertDoesNotExist()
+
+            // Open Reading Settings and adjust line spacing, clean-reading switches, and About & Licensing
+            composeRule.onNodeWithTag("reader_chapter_heading").assertIsDisplayed()
+            composeRule.onNodeWithTag("reader_typography_button").performClick()
+            composeRule.waitForIdle()
+
+            composeRule.onNodeWithTag("typography_spacing_relaxed")
+                .performScrollTo()
+                .performClick()
+            composeRule.onNodeWithTag("typography_show_verse_numbers_switch")
+                .performScrollTo()
+                .performClick()
+            composeRule.onNodeWithTag("typography_show_chapter_headings_switch")
+                .performScrollTo()
+                .performClick()
+            viewModel.awaitState {
+                it.preferences.lineSpacing == ReaderLineSpacing.RELAXED &&
+                    !it.preferences.showVerseNumbers &&
+                    !it.preferences.showChapterHeadings
+            }
+
+            composeRule.onNodeWithText("CC0 1.0 Public Domain")
+                .performScrollTo()
+                .assertIsDisplayed()
+            composeRule.onNodeWithTag("typography_about_website_link")
+                .performScrollTo()
+                .assertIsDisplayed()
+            composeRule.onNodeWithTag("typography_replay_onboarding_button")
+                .performScrollTo()
+                .performClick()
+            composeRule.waitForIdle()
+
+            assertTrue(replayRequested)
+            composeRule.onNodeWithTag("reader_chapter_heading").assertDoesNotExist()
         }
 }
 

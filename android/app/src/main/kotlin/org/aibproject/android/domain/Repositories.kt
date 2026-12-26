@@ -11,6 +11,7 @@ import org.aibproject.android.model.AibReadingPlanDay
 import org.aibproject.android.model.AibSearchHit
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_SLUG
+import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
 
@@ -67,6 +68,23 @@ interface AnnotationRepository {
     ): AibHighlight
 
     suspend fun removeHighlight(bookCode: String, chapter: Int, verse: Int)
+
+    suspend fun setHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+        color: HighlightColor,
+        bookName: String = bookCode,
+        verseTextSnapshots: Map<Int, String> = emptyMap(),
+    )
+
+    suspend fun removeHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+    )
 }
 
 interface ReaderPrefsRepository {
@@ -77,6 +95,10 @@ interface ReaderPrefsRepository {
     suspend fun setFontScale(fontScale: Float)
     suspend fun setFlowingMode(flowing: Boolean)
     suspend fun setThemeMode(themeMode: ThemeMode)
+    suspend fun setLineSpacing(spacing: ReaderLineSpacing)
+    suspend fun setShowVerseNumbers(show: Boolean)
+    suspend fun setShowChapterHeadings(show: Boolean)
+    suspend fun setHasCompletedOnboarding(completed: Boolean)
 }
 
 interface ReadingPlanRepository {

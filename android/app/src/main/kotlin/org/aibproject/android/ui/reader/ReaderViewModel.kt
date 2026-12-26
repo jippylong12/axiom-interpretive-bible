@@ -11,11 +11,13 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.aibproject.android.domain.AnnotationRepository
 import org.aibproject.android.domain.ReaderPrefsRepository
@@ -27,9 +29,12 @@ import org.aibproject.android.model.AibChapterPayload
 import org.aibproject.android.model.AibEdition
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.AibPlanReadingRef
+import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_SLUG
+import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
+import org.aibproject.android.model.formatCleanMultiVerseCitation
 
 @Immutable
 data class ActivePlanContext(
@@ -53,6 +58,8 @@ data class ReaderUiState(
     val highlightsByVerse: Map<Int, AibHighlight> = emptyMap(),
     val activePlanContext: ActivePlanContext? = null,
     val scrollToVerse: Int? = null,
+    val isSelectionMode: Boolean = false,
+    val selectedVerses: Set<Int> = emptySet(),
     val isLoading: Boolean = true,
 ) {
     val isUnavailableInPreviewEdition: Boolean
@@ -73,6 +80,22 @@ data class ReaderUiState(
             val lastBook = books.lastOrNull() ?: return false
             return !(payload.book.code == lastBook.code && payload.chapter >= lastBook.chapterCount)
         }
+
+    /**
+     * Formats currently selected verses into a clean multi-verse citation without license tag clutter.
+     */
+    fun formatSelectedVersesCitation(): String? {
+        val payload = currentPayload ?: return null
+        if (selectedVerses.isEmpty()) return null
+        val verses = payload.verses.filter { it.verse in selectedVerses }
+        if (verses.isEmpty()) return null
+        return formatCleanMultiVerseCitation(
+            bookName = payload.book.name,
+            chapter = payload.chapter,
+            verses = verses,
+            editionShortCode = payload.edition.shortCode,
+        )
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -85,6 +108,20 @@ class ReaderViewModel(
 
     private val _activePlanContext = MutableStateFlow<ActivePlanContext?>(null)
     private val _scrollToVerse = MutableStateFlow<Int?>(null)
+    private val _isSelectionMode = MutableStateFlow(false)
+    private val _selectedVerses = MutableStateFlow<Set<Int>>(emptySet())
+
+    init {
+        viewModelScope.launch {
+            readerPrefsRepository.preferences
+                .map { Triple(it.editionSlug, it.bookCode, it.chapter) }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect {
+                    clearSelection()
+                }
+        }
+    }
 
     private val editionsFlow: Flow<Pair<List<AibEdition>, Map<String, Int>>> = flow {
         val sortedEditions = scriptureRepository.getEditions()
@@ -146,8 +183,8 @@ class ReaderViewModel(
         chapterContentFlow,
         chapterAnnotationsFlow,
         resolvedPlanContextFlow,
-        _scrollToVerse,
-    ) { (editions, counts), (prefs, books, payload), (bookmarksByVerse, highlightsByVerse), planCtx, scrollVerse ->
+        combine(_scrollToVerse, _isSelectionMode, _selectedVerses, ::Triple),
+    ) { (editions, counts), (prefs, books, payload), (bookmarksByVerse, highlightsByVerse), planCtx, (scrollVerse, isSelectionMode, selectedVerses) ->
         ReaderUiState(
             preferences = prefs,
             editions = editions,
@@ -158,6 +195,8 @@ class ReaderViewModel(
             highlightsByVerse = highlightsByVerse,
             activePlanContext = planCtx,
             scrollToVerse = scrollVerse,
+            isSelectionMode = isSelectionMode,
+            selectedVerses = selectedVerses,
             isLoading = false,
         )
     }.stateIn(
@@ -167,6 +206,7 @@ class ReaderViewModel(
     )
 
     fun selectEdition(slug: String) {
+        clearSelection()
         viewModelScope.launch {
             readerPrefsRepository.setEdition(slug)
         }
@@ -183,6 +223,7 @@ class ReaderViewModel(
         scrollToVerse: Int? = null,
         planContext: ActivePlanContext? = null,
     ) {
+        clearSelection()
         viewModelScope.launch {
             if (!editionSlug.isNullOrBlank()) {
                 readerPrefsRepository.setEdition(editionSlug)
@@ -234,6 +275,7 @@ class ReaderViewModel(
     }
 
     private fun navigateChapterRelative(bookCode: String, chapter: Int) {
+        clearSelection()
         viewModelScope.launch {
             readerPrefsRepository.setLocation(bookCode, chapter)
             _scrollToVerse.value = null
@@ -244,6 +286,71 @@ class ReaderViewModel(
             ) {
                 _activePlanContext.value = null
             }
+        }
+    }
+
+    fun enterSelectionMode(initialVerse: Int? = null) {
+        _isSelectionMode.value = true
+        if (initialVerse != null) {
+            _selectedVerses.update { it + initialVerse }
+        }
+    }
+
+    fun toggleSelectionMode() {
+        if (_isSelectionMode.value) {
+            clearSelection()
+        } else {
+            _isSelectionMode.value = true
+        }
+    }
+
+    fun toggleVerseSelection(verseNumber: Int) {
+        _isSelectionMode.value = true
+        _selectedVerses.update { current ->
+            if (verseNumber in current) current - verseNumber else current + verseNumber
+        }
+    }
+
+    fun clearSelection() {
+        _isSelectionMode.value = false
+        _selectedVerses.value = emptySet()
+    }
+
+    fun applyHighlightToSelection(color: HighlightColor) {
+        val state = uiState.value
+        val payload = state.currentPayload ?: return
+        val selected = state.selectedVerses.sorted()
+        if (selected.isEmpty()) return
+        val snapshots = payload.verses
+            .filter { it.verse in state.selectedVerses }
+            .associate { it.verse to it.text }
+        clearSelection()
+        viewModelScope.launch {
+            annotationRepository.setHighlights(
+                editionSlug = payload.edition.slug,
+                bookCode = payload.book.code,
+                chapter = payload.chapter,
+                verses = selected,
+                color = color,
+                bookName = payload.book.name,
+                verseTextSnapshots = snapshots,
+            )
+        }
+    }
+
+    fun clearHighlightsFromSelection() {
+        val state = uiState.value
+        val payload = state.currentPayload ?: return
+        val selected = state.selectedVerses.sorted()
+        if (selected.isEmpty()) return
+        clearSelection()
+        viewModelScope.launch {
+            annotationRepository.removeHighlights(
+                editionSlug = payload.edition.slug,
+                bookCode = payload.book.code,
+                chapter = payload.chapter,
+                verses = selected,
+            )
         }
     }
 
@@ -262,6 +369,24 @@ class ReaderViewModel(
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
             readerPrefsRepository.setThemeMode(mode)
+        }
+    }
+
+    fun setLineSpacing(spacing: ReaderLineSpacing) {
+        viewModelScope.launch {
+            readerPrefsRepository.setLineSpacing(spacing)
+        }
+    }
+
+    fun setShowVerseNumbers(show: Boolean) {
+        viewModelScope.launch {
+            readerPrefsRepository.setShowVerseNumbers(show)
+        }
+    }
+
+    fun setShowChapterHeadings(show: Boolean) {
+        viewModelScope.launch {
+            readerPrefsRepository.setShowChapterHeadings(show)
         }
     }
 

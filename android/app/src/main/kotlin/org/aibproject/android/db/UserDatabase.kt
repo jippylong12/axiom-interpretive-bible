@@ -12,6 +12,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 import java.io.File
 
@@ -126,11 +127,46 @@ interface HighlightDao {
     @Query("SELECT * FROM highlights WHERE book_code = :bookCode AND chapter = :chapter AND verse = :verse LIMIT 1")
     suspend fun getByVerse(bookCode: String, chapter: Int, verse: Int): HighlightEntity?
 
+    @Query("SELECT * FROM highlights WHERE book_code = :bookCode AND chapter = :chapter AND verse IN (:verses)")
+    suspend fun getByVerses(bookCode: String, chapter: Int, verses: List<Int>): List<HighlightEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: HighlightEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(entities: List<HighlightEntity>)
+
+    @Transaction
+    suspend fun upsertAll(entities: List<HighlightEntity>) {
+        if (entities.isEmpty()) return
+        insertAll(entities)
+    }
+
     @Query("DELETE FROM highlights WHERE book_code = :bookCode AND chapter = :chapter AND verse = :verse")
     suspend fun deleteByVerse(bookCode: String, chapter: Int, verse: Int)
+
+    @Query(
+        "DELETE FROM highlights WHERE edition_slug = :editionSlug AND book_code = :bookCode AND chapter = :chapter AND verse IN (:verses)",
+    )
+    suspend fun deleteForVersesQuery(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+    )
+
+    @Transaction
+    suspend fun deleteForVerses(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+    ) {
+        if (verses.isEmpty()) return
+        verses.distinct().chunked(500).forEach { chunk ->
+            deleteForVersesQuery(editionSlug, bookCode, chapter, chunk)
+        }
+    }
 }
 
 @Dao

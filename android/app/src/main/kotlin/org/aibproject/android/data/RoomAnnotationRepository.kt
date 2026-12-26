@@ -1,5 +1,6 @@
 package org.aibproject.android.data
 
+import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.aibproject.android.db.BookmarkEntity
@@ -16,7 +17,7 @@ import org.aibproject.android.model.matchesAnnotationQuery
  * Room-backed [AnnotationRepository] storing user bookmarks and highlights in [UserDatabase].
  */
 class RoomAnnotationRepository(
-    userDatabase: UserDatabase,
+    private val userDatabase: UserDatabase,
     private val nowMs: () -> Long = System::currentTimeMillis,
 ) : AnnotationRepository {
 
@@ -201,6 +202,67 @@ class RoomAnnotationRepository(
 
     override suspend fun removeHighlight(bookCode: String, chapter: Int, verse: Int) {
         highlightDao.deleteByVerse(bookCode, chapter, verse)
+    }
+
+    override suspend fun setHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+        color: HighlightColor,
+        bookName: String,
+        verseTextSnapshots: Map<Int, String>,
+    ) {
+        val uniqueVerses = verses.distinct()
+        if (uniqueVerses.isEmpty()) return
+        val now = nowMs()
+        userDatabase.withTransaction {
+            val existingByVerse = uniqueVerses
+                .chunked(500)
+                .flatMap { chunk -> highlightDao.getByVerses(bookCode, chapter, chunk) }
+                .associateBy { it.verse }
+            val entities = uniqueVerses.map { verse ->
+                val existing = existingByVerse[verse]
+                val resolvedBookName = when {
+                    bookName != bookCode -> bookName
+                    existing != null -> existing.bookName
+                    else -> bookCode
+                }
+                val resolvedSnapshot = verseTextSnapshots[verse]
+                    ?.takeIf { it.isNotEmpty() }
+                    ?: existing?.verseTextSnapshot
+                    ?: ""
+                HighlightEntity(
+                    id = existing?.id ?: 0L,
+                    bookCode = bookCode,
+                    bookName = resolvedBookName,
+                    chapter = chapter,
+                    verse = verse,
+                    editionSlug = editionSlug,
+                    verseTextSnapshot = resolvedSnapshot,
+                    colorKey = color.key,
+                    createdAtEpochMs = existing?.createdAtEpochMs ?: now,
+                    updatedAtEpochMs = now,
+                )
+            }
+            highlightDao.upsertAll(entities)
+        }
+    }
+
+    override suspend fun removeHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: List<Int>,
+    ) {
+        val uniqueVerses = verses.distinct()
+        if (uniqueVerses.isEmpty()) return
+        highlightDao.deleteForVerses(
+            editionSlug = editionSlug,
+            bookCode = bookCode,
+            chapter = chapter,
+            verses = uniqueVerses,
+        )
     }
 
     private fun normalizeNote(note: String?): String? =

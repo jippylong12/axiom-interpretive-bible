@@ -13,6 +13,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -37,6 +39,7 @@ import org.aibproject.android.db.SeedDatabaseAccess
 import org.aibproject.android.db.UserDatabase
 import org.aibproject.android.domain.FakeScriptureRepository
 import org.aibproject.android.model.HighlightColor
+import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
 import org.aibproject.android.model.ThemeMode
 import org.aibproject.android.ui.plans.PlansScreen
 import org.aibproject.android.ui.plans.PlansViewModel
@@ -461,5 +464,128 @@ class SavedAndPlansViewModelTest {
         composeRule.waitUntil(5_000L) {
             composeRule.onAllNodesWithText("Read Day 2").fetchSemanticsNodes().isEmpty()
         }
+    }
+
+    @Test
+    fun savedViewModelEditsBookmarkNoteWith4000CharLimitAndPersistsMultiParagraphNote() = runTest {
+        val annotationRepo = RoomAnnotationRepository(userDb, nowMs = { nowMillis })
+        val scriptureRepo = FakeScriptureRepository()
+
+        val savedBookmark = annotationRepo.saveBookmark(
+            bookCode = "ROM",
+            bookName = "Romans",
+            chapter = 8,
+            verse = 28,
+            editionSlug = "clear-modern",
+            verseTextSnapshot = "And we know that in all things God works for the good of those who love him.",
+            note = "Initial note",
+        )
+
+        val viewModel = registerViewModel("saved-edit-vm") {
+            SavedViewModel(
+                annotationRepository = annotationRepo,
+                scriptureRepository = scriptureRepo,
+            )
+        }
+
+        viewModel.uiState.awaitMatching { it.bookmarks.size == 1 }
+
+        viewModel.startEditingBookmarkNote(savedBookmark)
+        val editingState = viewModel.uiState.awaitMatching { it.editingBookmark != null }
+        assertEquals("Initial note", editingState.editingNoteDraft)
+        assertEquals(MAX_BOOKMARK_NOTE_LENGTH, editingState.maxNoteLength)
+
+        // Clamps above 4,000 chars and dismisses cleanly without mutating saved bookmark
+        viewModel.onEditingNoteChange("Z".repeat(MAX_BOOKMARK_NOTE_LENGTH + 200))
+        val clampedState = viewModel.uiState.awaitMatching {
+            it.editingNoteDraft.length == MAX_BOOKMARK_NOTE_LENGTH
+        }
+        assertEquals(MAX_BOOKMARK_NOTE_LENGTH, clampedState.editingNoteDraft.length)
+
+        viewModel.dismissEditBookmarkNote()
+        val dismissedState = viewModel.uiState.awaitMatching { it.editingBookmark == null }
+        assertEquals("", dismissedState.editingNoteDraft)
+        assertEquals("Initial note", dismissedState.bookmarks.single().note)
+
+        // Save a multi-paragraph note well past the legacy 280-char limit
+        val longMultiParagraphNote = "First paragraph: ${"a".repeat(350)}\n\nSecond paragraph: ${"b".repeat(400)}"
+        viewModel.startEditingBookmarkNote(savedBookmark)
+        viewModel.onEditingNoteChange(longMultiParagraphNote)
+        viewModel.saveEditedBookmarkNote()
+
+        val savedState = viewModel.uiState.awaitMatching {
+            it.editingBookmark == null && it.bookmarks.singleOrNull()?.note == longMultiParagraphNote
+        }
+        assertEquals(longMultiParagraphNote, savedState.bookmarks.single().note)
+    }
+
+    @Test
+    fun savedScreenUiEditsBookmarkNoteUpTo4000CharsAndDisplaysMultiLineNote() = runTest {
+        val annotationRepo = RoomAnnotationRepository(userDb, nowMs = { nowMillis })
+        val scriptureRepo = FakeScriptureRepository()
+        val initialNote = "Line 1: Context\nLine 2: Cross reference\nLine 3: Application"
+
+        annotationRepo.saveBookmark(
+            bookCode = "ROM",
+            bookName = "Romans",
+            chapter = 8,
+            verse = 28,
+            editionSlug = "clear-modern",
+            verseTextSnapshot = "And we know that in all things God works for the good of those who love him.",
+            note = initialNote,
+        )
+
+        val viewModel = registerViewModel("saved-edit-ui-vm") {
+            SavedViewModel(annotationRepo, scriptureRepo)
+        }
+
+        composeRule.setContent {
+            AibTheme(themeMode = ThemeMode.LIGHT) {
+                SavedScreen(
+                    viewModel = viewModel,
+                    onOpenVerse = { _, _, _, _ -> },
+                )
+            }
+        }
+
+        composeRule.waitUntil(5_000L) {
+            composeRule.onAllNodesWithText(initialNote).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText(initialNote).assertIsDisplayed()
+
+        // Open bookmark note editor via 48dp Edit note icon
+        composeRule.onNodeWithContentDescription("Edit note")
+            .assertIsDisplayed()
+            .assertWidthIsAtLeast(48.dp)
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+
+        composeRule.waitUntil(5_000L) {
+            composeRule.onAllNodesWithContentDescription("Bookmark note editor").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("${initialNote.length}/$MAX_BOOKMARK_NOTE_LENGTH").assertIsDisplayed()
+
+        // Verify 4,000-char clamping in editor counter
+        val overLimitText = "N".repeat(MAX_BOOKMARK_NOTE_LENGTH + 100)
+        composeRule.onNodeWithContentDescription("Bookmark note editor")
+            .performTextReplacement(overLimitText)
+        composeRule.waitUntil(5_000L) {
+            composeRule.onAllNodesWithText("$MAX_BOOKMARK_NOTE_LENGTH/$MAX_BOOKMARK_NOTE_LENGTH")
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // Save a >280-char multi-line note and verify it renders on the card
+        val updatedNote = "Updated reflection line 1\nLine 2 past 280 chars: ${"k".repeat(300)}"
+        composeRule.onNodeWithContentDescription("Bookmark note editor")
+            .performTextReplacement(updatedNote)
+        composeRule.onNodeWithContentDescription("Save bookmark note")
+            .performScrollTo()
+            .assertHeightIsAtLeast(48.dp)
+            .performClick()
+
+        composeRule.waitUntil(5_000L) {
+            composeRule.onAllNodesWithText(updatedNote).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText(updatedNote).assertIsDisplayed()
     }
 }

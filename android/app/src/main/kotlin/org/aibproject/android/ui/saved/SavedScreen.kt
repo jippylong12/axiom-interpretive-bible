@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -20,18 +22,24 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -45,6 +53,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,6 +62,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -62,6 +73,7 @@ import org.aibproject.android.model.AibBookmark
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.ui.theme.AibHighlightColors
+import org.aibproject.android.ui.theme.scriptureBodyStyle
 import org.aibproject.android.ui.theme.tabularFiguresStyle
 
 @Composable
@@ -98,6 +110,10 @@ fun SavedScreen(
         onClearFilters = viewModel::clearFilters,
         onDeleteBookmark = viewModel::deleteBookmark,
         onDeleteHighlight = viewModel::deleteHighlight,
+        onEditBookmarkNote = viewModel::startEditingBookmarkNote,
+        onEditingNoteChange = viewModel::onEditingNoteChange,
+        onDismissEditBookmarkNote = viewModel::dismissEditBookmarkNote,
+        onSaveEditedBookmarkNote = viewModel::saveEditedBookmarkNote,
         onOpenVerse = onOpenVerse,
         modifier = modifier,
     )
@@ -113,6 +129,10 @@ internal fun SavedScreenContent(
     onClearFilters: () -> Unit,
     onDeleteBookmark: (AibBookmark) -> Unit,
     onDeleteHighlight: (AibHighlight) -> Unit,
+    onEditBookmarkNote: (AibBookmark) -> Unit,
+    onEditingNoteChange: (String) -> Unit,
+    onDismissEditBookmarkNote: () -> Unit,
+    onSaveEditedBookmarkNote: () -> Unit,
     onOpenVerse: (editionSlug: String, bookCode: String, chapter: Int, verse: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -185,6 +205,7 @@ internal fun SavedScreenContent(
                                                     bookmark.verse,
                                                 )
                                             },
+                                            onEditNote = { onEditBookmarkNote(bookmark) },
                                             onDelete = { onDeleteBookmark(bookmark) },
                                         )
                                         HorizontalDivider(
@@ -248,6 +269,19 @@ internal fun SavedScreenContent(
                 }
             }
         }
+    }
+
+    val editingBookmark = uiState.editingBookmark
+    if (editingBookmark != null) {
+        EditBookmarkNoteSheet(
+            bookmark = editingBookmark,
+            editionCode = uiState.editionCodesBySlug[editingBookmark.editionSlug] ?: "AIBM",
+            noteDraft = uiState.editingNoteDraft,
+            maxNoteLength = uiState.maxNoteLength,
+            onNoteDraftChange = onEditingNoteChange,
+            onDismiss = onDismissEditBookmarkNote,
+            onSave = onSaveEditedBookmarkNote,
+        )
     }
 }
 
@@ -402,6 +436,7 @@ private fun BookmarkRow(
     bookmark: AibBookmark,
     editionCode: String,
     onClick: () -> Unit,
+    onEditNote: () -> Unit,
     onDelete: () -> Unit,
 ) {
     Column(
@@ -423,6 +458,16 @@ private fun BookmarkRow(
             Spacer(modifier = Modifier.width(8.dp))
             EditionBadge(code = editionCode)
             Spacer(modifier = Modifier.weight(1f))
+            IconButton(
+                onClick = onEditNote,
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Edit,
+                    contentDescription = if (bookmark.note.isNullOrBlank()) "Add note" else "Edit note",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             IconButton(
                 onClick = onDelete,
                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
@@ -451,15 +496,129 @@ private fun BookmarkRow(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(end = 12.dp),
+                    .padding(end = 12.dp)
+                    .clickable(onClick = onEditNote),
             ) {
                 Text(
                     text = bookmark.note,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 6,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
                 )
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun EditBookmarkNoteSheet(
+    bookmark: AibBookmark,
+    editionCode: String,
+    noteDraft: String,
+    maxNoteLength: Int,
+    onNoteDraftChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+    onSave: () -> Unit,
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = "${bookmark.bookName} ${bookmark.chapter}:${bookmark.verse}",
+                        style = tabularFiguresStyle(MaterialTheme.typography.titleLarge),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    EditionBadge(code = editionCode)
+                }
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = "Close note editor",
+                    )
+                }
+            }
+
+            Text(
+                text = bookmark.verseTextSnapshot,
+                style = scriptureBodyStyle(fontScale = 0.9f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+
+            OutlinedTextField(
+                value = noteDraft,
+                onValueChange = onNoteDraftChange,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { contentDescription = "Bookmark note editor" },
+                label = { Text("Bookmark note") },
+                placeholder = { Text("Write a personal note…") },
+                minLines = 5,
+                maxLines = 10,
+                supportingText = {
+                    Text(
+                        text = "${noteDraft.length}/$maxNoteLength",
+                        style = tabularFiguresStyle(MaterialTheme.typography.labelMedium),
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                },
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics { contentDescription = "Cancel note edit" },
+                ) {
+                    Text("Cancel")
+                }
+                Button(
+                    onClick = onSave,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .semantics { contentDescription = "Save bookmark note" },
+                ) {
+                    Text("Save Note")
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
         }
     }
 }

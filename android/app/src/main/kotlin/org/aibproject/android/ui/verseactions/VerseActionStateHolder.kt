@@ -19,6 +19,7 @@ import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_CODE
 import org.aibproject.android.model.MAIN_EDITION_SLUG
 import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
+import org.aibproject.android.model.formatCleanVerseCitation
 
 @Immutable
 data class VerseActionUiState(
@@ -55,18 +56,7 @@ data class VerseActionUiState(
 }
 
 /**
- * Formats an offline CC0 verse citation for clipboard copy.
- */
-fun formatCc0VerseCitation(
-    verseText: String,
-    bookName: String,
-    chapter: Int,
-    verse: Int,
-    editionShortCode: String,
-): String = "\"$verseText\" — $bookName $chapter:$verse ($editionShortCode, CC0)"
-
-/**
- * State holder for the contextual Verse Action bottom sheet (highlight, bookmark/note, CC0 copy).
+ * State holder for the contextual Verse Action bottom sheet (highlight, bookmark/note, clean copy).
  */
 class VerseActionStateHolder(
     private val annotationRepository: AnnotationRepository,
@@ -251,22 +241,22 @@ class VerseActionStateHolder(
         }
     }
 
-    fun formatCc0CopyText(): String {
+    fun formatCopyText(): String {
         val state = _uiState.value
         val verse = state.activeVerse ?: return ""
         val bookName = state.bookName.ifBlank { verse.bookCode }
         val editionCode = state.editionShortCode.ifBlank { defaultEditionCode(verse.editionSlug) }
-        return formatCc0VerseCitation(
-            verseText = verse.text,
+        return formatCleanVerseCitation(
             bookName = bookName,
             chapter = verse.chapter,
             verse = verse.verse,
+            text = verse.text,
             editionShortCode = editionCode,
         )
     }
 
     fun onCopyToClipboard(copyAction: (String) -> Unit): String {
-        val formatted = formatCc0CopyText()
+        val formatted = formatCopyText()
         if (formatted.isNotEmpty()) {
             copyAction(formatted)
             _uiState.update { it.copy(copiedFeedback = true) }
