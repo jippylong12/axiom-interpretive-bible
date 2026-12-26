@@ -1,0 +1,183 @@
+package org.aibproject.android.model
+
+import androidx.compose.runtime.Immutable
+import kotlinx.serialization.Serializable
+
+const val MAIN_EDITION_SLUG = "clear-modern"
+const val MAIN_EDITION_CODE = "AIBM"
+const val MAX_BOOKMARK_NOTE_LENGTH = 280
+const val MIN_READER_FONT_SCALE = 0.85f
+const val MAX_READER_FONT_SCALE = 1.45f
+const val DEFAULT_READER_FONT_SCALE = 1.0f
+
+@Immutable
+data class AibEdition(
+    val slug: String,
+    val shortCode: String,
+    val displayName: String,
+    val traditionFamily: String,
+    val tagline: String,
+    val creedSummary: String,
+    val isMain: Boolean,
+    val sortOrder: Int,
+)
+
+@Immutable
+data class AibBook(
+    val bookNumber: Int,
+    val code: String,
+    val name: String,
+    val testament: String,
+    val chapterCount: Int,
+    val translatedChapters: Int,
+    val translatedVerses: Int,
+    val isComplete: Boolean,
+)
+
+@Immutable
+data class AibVerse(
+    val id: Long,
+    val editionSlug: String,
+    val bookNumber: Int,
+    val bookCode: String,
+    val chapter: Int,
+    val verse: Int,
+    val text: String,
+)
+
+@Immutable
+data class AibBracketFootnote(
+    val bookCode: String,
+    val chapter: Int,
+    val verseStart: Int,
+    val verseEnd: Int,
+    val footnoteText: String,
+)
+
+@Immutable
+data class AibChapterPayload(
+    val edition: AibEdition,
+    val book: AibBook,
+    val chapter: Int,
+    val verses: List<AibVerse>,
+    val bracketedPericopes: List<AibBracketFootnote>,
+    val isAvailableInEdition: Boolean,
+)
+
+@Immutable
+data class AibSearchHit(
+    val verseId: Long,
+    val editionSlug: String,
+    val bookNumber: Int,
+    val bookCode: String,
+    val bookName: String,
+    val testament: String,
+    val chapter: Int,
+    val verse: Int,
+    val text: String,
+    val snippet: String,
+)
+
+enum class HighlightColor(val key: String, val label: String) {
+    GOLD("gold", "Gold"),
+    TERRACOTTA("terracotta", "Terracotta"),
+    SAGE("sage", "Sage"),
+    INDIGO("indigo", "Indigo"),
+    ;
+
+    companion object {
+        fun fromKey(key: String?): HighlightColor =
+            entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: GOLD
+    }
+}
+
+@Immutable
+data class AibBookmark(
+    val id: Long = 0L,
+    val bookCode: String,
+    val bookName: String,
+    val chapter: Int,
+    val verse: Int,
+    val editionSlug: String,
+    val verseTextSnapshot: String,
+    val note: String? = null,
+    val createdAtEpochMs: Long,
+    val updatedAtEpochMs: Long,
+)
+
+@Immutable
+data class AibHighlight(
+    val id: Long = 0L,
+    val bookCode: String,
+    val bookName: String,
+    val chapter: Int,
+    val verse: Int,
+    val editionSlug: String,
+    val verseTextSnapshot: String,
+    val color: HighlightColor,
+    val createdAtEpochMs: Long,
+    val updatedAtEpochMs: Long,
+)
+
+@Immutable
+data class AibReadingPlan(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val totalDays: Int,
+    val sortOrder: Int,
+)
+
+@Immutable
+@Serializable
+data class AibPlanReadingRef(
+    val bookCode: String,
+    val startChapter: Int,
+    val endChapter: Int,
+)
+
+@Immutable
+data class AibReadingPlanDay(
+    val planId: String,
+    val dayNumber: Int,
+    val label: String,
+    val readings: List<AibPlanReadingRef>,
+    val completedReadingIndices: Set<Int> = emptySet(),
+) {
+    val isDayCompleted: Boolean
+        get() = readings.isNotEmpty() && completedReadingIndices.size >= readings.size
+}
+
+@Immutable
+data class AibPlanProgressSummary(
+    val plan: AibReadingPlan,
+    val isEnrolled: Boolean,
+    val currentDay: Int,
+    val completedDaysCount: Int,
+    val completedReadingsCount: Int,
+    val totalReadingsCount: Int,
+    val progressPercent: Int,
+    val enrolledAtEpochMs: Long? = null,
+)
+
+enum class ThemeMode(val key: String) {
+    SYSTEM("system"),
+    LIGHT("light"),
+    DARK("dark"),
+    ;
+
+    companion object {
+        fun fromKey(key: String?): ThemeMode =
+            entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: SYSTEM
+    }
+}
+
+@Immutable
+data class ReaderPreferences(
+    val editionSlug: String = MAIN_EDITION_SLUG,
+    val bookCode: String = "JHN",
+    val chapter: Int = 1,
+    val fontScale: Float = DEFAULT_READER_FONT_SCALE,
+    val flowingMode: Boolean = false,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+)
