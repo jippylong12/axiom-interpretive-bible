@@ -156,7 +156,7 @@ class ReaderViewModelTest {
         assertEquals(1, state.currentPayload?.chapter)
         assertTrue(state.currentPayload?.verses?.isNotEmpty() == true)
         assertFalse(state.isUnavailableInPreviewEdition)
-        assertEquals(31, state.editionBookCounts[MAIN_EDITION_SLUG])
+        assertEquals(36, state.editionBookCounts[MAIN_EDITION_SLUG])
         assertEquals(6, state.editionBookCounts["patristic-byzantine"])
     }
 
@@ -188,11 +188,11 @@ class ReaderViewModelTest {
             assertEquals(24, luk24.currentPayload?.chapter)
 
             // Boundary at first book chapter 1 and last book final chapter
-            viewModel.openLocation(bookCode = "1KI", chapter = 1)
-            val firstKi1 = viewModel.awaitState { it.currentPayload?.book?.code == "1KI" && it.currentPayload.chapter == 1 }
-            assertFalse(firstKi1.canGoPreviousChapter)
+            viewModel.openLocation(bookCode = "GEN", chapter = 1)
+            val gen1 = viewModel.awaitState { it.currentPayload?.book?.code == "GEN" && it.currentPayload.chapter == 1 }
+            assertFalse(gen1.canGoPreviousChapter)
             viewModel.goPreviousChapter()
-            assertEquals("1KI", viewModel.uiState.value.currentPayload?.book?.code)
+            assertEquals("GEN", viewModel.uiState.value.currentPayload?.book?.code)
             assertEquals(1, viewModel.uiState.value.currentPayload?.chapter)
 
             viewModel.openLocation(bookCode = "REV", chapter = 22)

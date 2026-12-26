@@ -1,8 +1,8 @@
 import { createHexagonPrismScene } from "./hexagon-prism.js";
 
-// Centralized App Store & Google Play URLs (swap placeholder iOS App ID once App Store Connect assigns it)
+// Centralized App Store & Google Play URLs
 export const MOBILE_STORE_URLS = {
-  ios: "https://apps.apple.com/us/app/axiom-interpretive-bible/id0000000000",
+  ios: "https://apps.apple.com/us/app/axiom-interpretive-bible/id6852313995",
   android: "https://play.google.com/store/apps/details?id=org.aibproject.android",
 };
 

@@ -1,13 +1,13 @@
 # Brand & UI Design System — Axiom Interpretive Bible (AIB)
 
-> **Status:** `Draft — Pending Marcus Logo Selection` · **Updated:** `2026-12-25`
+> **Status:** `Approved (2026-12-25) — Logo 2D Fine-Press Inline` · **Updated:** `2026-12-25`
 > **Interactive Visual Workbench (Human View):** Open [`./DESIGN.html`](./DESIGN.html) to inspect Light, Dark, and Split side-by-side previews, live sample screens, component states, typography, and brand assets.
 
 ## 1. Product Identity & Visual Philosophy
 - **Product:** Unified visual identity, app icon system, and color/typography tokens across native iOS (SwiftUI), native Android (Compose M3), and aibproject.org (CC0 Public Domain).
 - **Target Platforms:** iOS 27 (SwiftUI), Android 16/17 (Compose M3), Web (aibproject.org)
-- **Active Brand Direction:** `v1` — **Option 1 — Sculpted Bronze & Vellum Keystone (Recommended)** (Multi-layered cast bronze keystone arch framing deckled linen Scripture pages, a sculpted 3D serif A pinnacle, carnelian gem seal, and micro-etched brass compass ring.)
-- **Other Explored Variations in `DESIGN.html`:** `v2` (Option 2 — Copperplate Engraved & Gold-Leaf Codex), `v3` (Option 3 — Carved Basalt & Terracotta Bas-Relief)
+- **Active Brand Direction:** `v1` — **Option 1. Copperplate Keystone-A** (2D copperplate line-art & ivory-gold stepped keystone A with 6-ray star & open Bible)
+- **Other Explored Variations in `DESIGN.html`:** `v2` (Option 2. Fine-Press Woodcut A), `v3` (Option 3. Pure Vector Shield-A)
 
 ---
 
@@ -20,7 +20,7 @@
 
 ---
 
-## 3. Semantic Color Tokens — Option 1 — Sculpted Bronze & Vellum Keystone (Recommended)
+## 3. Semantic Color Tokens — Option 1. Copperplate Keystone-A
 
 | Semantic Token | Role | Light (`hex`) | Dark (`hex`) |
 | :--- | :--- | :--- | :--- |

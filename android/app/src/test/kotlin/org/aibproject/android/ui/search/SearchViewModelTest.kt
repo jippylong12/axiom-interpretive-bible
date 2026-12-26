@@ -158,11 +158,14 @@ class SearchViewModelTest {
                 debounceMs = 0L,
             )
 
+            viewModel.onQueryChange("resurrection")
+            advanceUntilIdle()
+            assertTrue(viewModel.uiState.value.hits.any { it.testament == "NT" })
+
             viewModel.onQueryChange("living")
             advanceUntilIdle()
             val allHits = viewModel.uiState.value.hits
-            assertTrue(allHits.any { it.testament == "OT" })
-            assertTrue(allHits.any { it.testament == "NT" })
+            assertTrue(allHits.isNotEmpty())
 
             viewModel.onTestamentFilterChange(SearchTestamentFilter.OLD_TESTAMENT)
             advanceUntilIdle()

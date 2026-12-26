@@ -1,7 +1,182 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#171A21"/>
-  <path d="M12 18C12 15.7909 13.7909 14 16 14H28C30.2091 14 32 15.7909 32 18V48C32 46.3431 30.6569 45 29 45H16C13.7909 45 12 43.2091 12 41V18Z" stroke="#E5A952" stroke-width="2.8"/>
-  <path d="M52 18C52 15.7909 50.2091 14 48 14H36C33.7909 14 32 15.7909 32 18V48C32 46.3431 33.3431 45 35 45H48C50.2091 45 52 43.2091 52 41V18Z" stroke="#C9643B" stroke-width="2.8"/>
-  <path d="M18 23H26M18 30H26M18 37H24" stroke="#E5A952" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M38 23L46 27L38 31M38 37H46" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Deep obsidian canvas with subtle progressive luminance & 7% warm radial focal halo -->
+    <linearGradient id="bgBase" x1="0" y1="0" x2="0" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171B26"/>
+      <stop offset="55%" stop-color="#11141D"/>
+      <stop offset="100%" stop-color="#0B0D13"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="512" cy="492" r="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8B966" stop-opacity="0.08"/>
+      <stop offset="65%" stop-color="#E8B966" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#E8B966" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Silky burnished gold gradient for the 'A' -->
+    <linearGradient id="goldMain" x1="370" y1="176" x2="654" y2="524" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D287"/>
+      <stop offset="46%" stop-color="#E1B15B"/>
+      <stop offset="100%" stop-color="#BE8831"/>
+    </linearGradient>
+
+    <!-- Sculpted gold leather binding cradle -->
+    <linearGradient id="bindingGold" x1="198" y1="590" x2="826" y2="812" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7A44D"/>
+      <stop offset="50%" stop-color="#B8832E"/>
+      <stop offset="100%" stop-color="#986A20"/>
+    </linearGradient>
+
+    <!-- Softly rolled vellum pages (natural paper curvature into center gutter) -->
+    <linearGradient id="pageLeft" x1="238" y1="650" x2="505" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="75%" stop-color="#F5EFE3"/>
+      <stop offset="93%" stop-color="#E6DCC8"/>
+      <stop offset="100%" stop-color="#D2C4AC"/>
+    </linearGradient>
+    <linearGradient id="pageRight" x1="786" y1="650" x2="519" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="75%" stop-color="#F5EFE3"/>
+      <stop offset="93%" stop-color="#E6DCC8"/>
+      <stop offset="100%" stop-color="#D2C4AC"/>
+    </linearGradient>
+
+    <!-- Fanned sub-page stack gradients (3 left + 3 right = 6 Axiom folios) -->
+    <linearGradient id="fanMid" x1="0" y1="560" x2="0" y2="790" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5DAC6"/>
+      <stop offset="100%" stop-color="#CEC0A6"/>
+    </linearGradient>
+    <linearGradient id="fanDeep" x1="0" y1="575" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8B99D"/>
+      <stop offset="100%" stop-color="#B09E80"/>
+    </linearGradient>
+
+    <!-- Silk terracotta-crimson bookmark gradient -->
+    <linearGradient id="silkRibbon" x1="512" y1="784" x2="522" y2="878" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8E2E1C"/>
+      <stop offset="20%" stop-color="#CA4C33"/>
+      <stop offset="70%" stop-color="#DA593F"/>
+      <stop offset="100%" stop-color="#B43B24"/>
+    </linearGradient>
+    <linearGradient id="silkOver" x1="512" y1="766" x2="518" y2="876" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9E3420"/>
+      <stop offset="22%" stop-color="#D9583E"/>
+      <stop offset="55%" stop-color="#C84A31"/>
+      <stop offset="100%" stop-color="#AA3620"/>
+    </linearGradient>
+</defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bgBase)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#ambientGlow)"/>
+
+  <!-- Gently arched crossbar -->
+  <path d="
+    M 420 418
+    Q 512 400 604 418
+    L 614 450
+    Q 512 432 410 450
+    Z" fill="url(#goldMain)"/>
+
+  <!-- Calligraphic Thick/Thin Fine-Press 'A' -->
+  <path d="
+    M 492 176
+    Q 512 172 534 176
+    C 574 288, 616 398, 668 508
+    C 642 508, 618 511, 596 516
+    C 564 426, 535 338, 508 258
+    C 482 338, 452 426, 418 515
+    C 401 511, 381 508, 364 508
+    C 412 398, 454 288, 492 176
+    Z" fill="url(#goldMain)"/>
+
+  <!-- Carved inline typographic channel down the primary right stem -->
+  <path d="
+    M 519 210
+    C 554 306, 592 400, 634 496" fill="none" stroke="#12151E" stroke-width="8" stroke-linecap="round"/>
+
+  
+  
+  <!-- Tailored double-layer gold-backed crimson silk medallion ribbon -->
+  <path d="M 485 790 L 539 790 L 543 877 L 512 851 L 481 877 Z" fill="#DDA952"/>
+  <path d="M 490 790 L 534 790 L 537 869 L 512 846 L 487 869 Z" fill="url(#silkRibbon)"/>
+  <line x1="512" y1="800" x2="512" y2="838" stroke="#F6D48B" stroke-width="2.2" stroke-opacity="0.48" stroke-linecap="round"/>
+  <path d="M 485 790 Q 512 802 539 790 L 539 802 Q 512 813 485 802 Z" fill="#0B0D13" fill-opacity="0.45"/>
+
+
+  <!-- Sculpted Hardcover Gold Binding Cradle -->
+  <path d="
+    M 512 618
+    C 444 576, 332 564, 212 582
+    A 16 16 0 0 0 198 598
+    L 198 748
+    A 18 18 0 0 0 219 766
+    C 332 749, 434 764, 488 803
+    Q 512 816 536 803
+    C 590 764, 692 749, 805 766
+    A 18 18 0 0 0 826 748
+    L 826 598
+    A 16 16 0 0 0 812 582
+    C 692 564, 580 576, 512 618
+    Z" fill="url(#bindingGold)"/>
+  <path d="
+    M 214 763
+    C 330 747, 434 762, 488 801
+    Q 512 814 536 801
+    C 590 762, 694 747, 810 763" fill="none" stroke="#FFE6B0" stroke-width="2.2" stroke-opacity="0.42" stroke-linecap="round"/>
+
+  <!-- Hidden Meaning: 3 Left + 3 Right = 6 Fanned Folios (the 6 Axiom Charters) -->
+  <!-- Folio Layer 3 -->
+  <path d="
+    M 504 606
+    C 440 562, 334 549, 224 566
+    A 12 12 0 0 0 214 578
+    L 214 730
+    A 12 12 0 0 0 228 742
+    C 334 726, 436 741, 504 786
+    Z" fill="url(#fanDeep)"/>
+  <path d="
+    M 520 606
+    C 584 562, 690 549, 800 566
+    A 12 12 0 0 1 810 578
+    L 810 730
+    A 12 12 0 0 1 796 742
+    C 690 726, 588 741, 520 786
+    Z" fill="url(#fanDeep)"/>
+
+  <!-- Folio Layer 2 -->
+  <path d="
+    M 504 600
+    C 440 555, 338 541, 236 556
+    A 12 12 0 0 0 226 568
+    L 226 719
+    A 12 12 0 0 0 240 731
+    C 340 716, 438 731, 504 778
+    Z" fill="url(#fanMid)"/>
+  <path d="
+    M 520 600
+    C 584 555, 686 541, 788 556
+    A 12 12 0 0 1 798 568
+    L 798 719
+    A 12 12 0 0 1 784 731
+    C 684 716, 586 731, 520 778
+    Z" fill="url(#fanMid)"/>
+
+  <!-- Folio Layer 1 (Top Open Vellum Pages) -->
+  <path d="
+    M 505 593
+    C 442 545, 344 530, 248 544
+    A 12 12 0 0 0 238 556
+    L 238 706
+    A 12 12 0 0 0 252 718
+    C 346 704, 440 720, 505 769
+    Z" fill="url(#pageLeft)"/>
+  <path d="
+    M 519 593
+    C 582 545, 680 530, 776 544
+    A 12 12 0 0 1 786 556
+    L 786 706
+    A 12 12 0 0 1 772 718
+    C 678 704, 584 720, 519 769
+    Z" fill="url(#pageRight)"/>
+
+  
+
 </svg>
