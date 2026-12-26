@@ -11,7 +11,11 @@ web/dist/
 .revo/
 tmp/
 android/.gradle/
+android/.kotlin/
 android/local.properties
+android/key.properties
+android/*.jks
+android/*.keystore
 android/build/
 android/app/build/
 ios/Packages/AIBCore/.build/
