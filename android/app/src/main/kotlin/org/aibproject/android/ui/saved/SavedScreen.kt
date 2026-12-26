@@ -279,7 +279,7 @@ private fun SavedBoundedHeader(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                    text = "${uiState.totalBookmarksCount} bookmarks · ${uiState.totalHighlightsCount} highlights",
+                    text = "${countLabel(uiState.totalBookmarksCount, "bookmark")} · ${countLabel(uiState.totalHighlightsCount, "highlight")}",
                     style = tabularFiguresStyle(MaterialTheme.typography.labelMedium),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -596,3 +596,6 @@ private fun SavedEmptyState(
         }
     }
 }
+
+private fun countLabel(count: Int, singular: String): String =
+    if (count == 1) "$count $singular" else "$count ${singular}s"

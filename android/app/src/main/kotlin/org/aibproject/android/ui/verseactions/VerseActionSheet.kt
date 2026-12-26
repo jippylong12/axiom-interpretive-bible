@@ -25,8 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
@@ -88,7 +86,6 @@ fun VerseActionSheet(
             onDismiss = onDismiss,
             onToggleHighlight = stateHolder::toggleHighlight,
             onClearHighlight = stateHolder::clearHighlight,
-            onToggleBookmark = stateHolder::toggleBookmark,
             onNoteDraftChange = stateHolder::onNoteDraftChange,
             onSaveBookmark = stateHolder::saveBookmark,
             onRemoveBookmark = stateHolder::removeBookmark,
@@ -109,7 +106,6 @@ internal fun VerseActionSheetContent(
     onDismiss: () -> Unit,
     onToggleHighlight: (HighlightColor) -> Unit,
     onClearHighlight: () -> Unit,
-    onToggleBookmark: () -> Unit,
     onNoteDraftChange: (String) -> Unit,
     onSaveBookmark: () -> Unit,
     onRemoveBookmark: () -> Unit,
@@ -199,41 +195,11 @@ internal fun VerseActionSheetContent(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = "Bookmark & Note",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                FilledTonalButton(
-                    onClick = onToggleBookmark,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .semantics {
-                            contentDescription = if (uiState.isBookmarked) {
-                                "Bookmarked, tap to remove"
-                            } else {
-                                "Bookmark verse"
-                            }
-                        },
-                ) {
-                    Icon(
-                        imageVector = if (uiState.isBookmarked) {
-                            Icons.Default.Bookmark
-                        } else {
-                            Icons.Default.BookmarkBorder
-                        },
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (uiState.isBookmarked) "Bookmarked" else "Bookmark")
-                }
-            }
+            Text(
+                text = "Bookmark & Note",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
 
             OutlinedTextField(
                 value = uiState.noteDraft,

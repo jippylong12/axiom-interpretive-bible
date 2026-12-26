@@ -99,19 +99,22 @@ class PlansViewModel(
     private val activeDetailFlow: Flow<ActivePlanDetail?> = activePlanIdFlow.flatMapLatest { planId ->
         if (planId == null) {
             flowOf(null)
+        } else if (readingPlanRepository is RoomReadingPlanRepository) {
+            readingPlanRepository.observePlanDaysWithStreak(planId).map { snapshot ->
+                ActivePlanDetail(
+                    planId = planId,
+                    days = snapshot.days,
+                    nextIncompleteDayNumber = snapshot.days.nextIncompleteDayNumber(),
+                    streakDays = snapshot.streakDays,
+                )
+            }
         } else {
             readingPlanRepository.observePlanDays(planId).map { days ->
-                val nextDay = days.nextIncompleteDayNumber()
-                val streak = if (readingPlanRepository is RoomReadingPlanRepository) {
-                    readingPlanRepository.currentStreakDays(planId)
-                } else {
-                    0
-                }
                 ActivePlanDetail(
                     planId = planId,
                     days = days,
-                    nextIncompleteDayNumber = nextDay,
-                    streakDays = streak,
+                    nextIncompleteDayNumber = days.nextIncompleteDayNumber(),
+                    streakDays = 0,
                 )
             }
         }
@@ -133,8 +136,35 @@ class PlansViewModel(
         inspectedStateFlow,
         bookNamesByCode,
     ) { summaries, activeDetail, inspected, bookNames ->
-        val activeSummary = activeDetail?.let { detail ->
+        val rawActiveSummary = activeDetail?.let { detail ->
             summaries.firstOrNull { it.plan.id == detail.planId }
+        }
+        val activeSummary = if (activeDetail != null && rawActiveSummary != null) {
+            val totalReadingsCount = activeDetail.days.sumOf { it.readings.size }
+            val completedReadingsCount = activeDetail.days.sumOf { day ->
+                day.readings.indices.count { it in day.completedReadingIndices }
+            }
+            val completedDaysCount = activeDetail.days.count { it.isDayCompleted }
+            val progressPercent = if (totalReadingsCount <= 0) {
+                0
+            } else {
+                ((completedReadingsCount * 100.0) / totalReadingsCount).toInt().coerceIn(0, 100)
+            }
+            rawActiveSummary.copy(
+                completedDaysCount = completedDaysCount,
+                completedReadingsCount = completedReadingsCount,
+                totalReadingsCount = totalReadingsCount,
+                progressPercent = progressPercent,
+            )
+        } else {
+            rawActiveSummary
+        }
+        val synchronizedSummaries = if (activeSummary != null) {
+            summaries.map { summary ->
+                if (summary.plan.id == activeSummary.plan.id) activeSummary else summary
+            }
+        } else {
+            summaries
         }
         val activeBanner = if (activeDetail != null && activeSummary != null) {
             val targetDay = activeDetail.days.firstOrNull {
@@ -158,13 +188,13 @@ class PlansViewModel(
         }
 
         val inspectedSummary = inspected.planId?.let { id ->
-            summaries.firstOrNull { it.plan.id == id }
+            synchronizedSummaries.firstOrNull { it.plan.id == id }
         }
 
         PlansUiState(
             activePlanId = activeDetail?.planId,
             activeBanner = activeBanner,
-            summaries = summaries,
+            summaries = synchronizedSummaries,
             inspectedPlanId = inspected.planId,
             inspectedPlanSummary = inspectedSummary,
             inspectedPlanDays = inspected.days,

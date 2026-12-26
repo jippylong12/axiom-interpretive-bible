@@ -61,6 +61,22 @@ class RoomReadingPlanRepository(
     suspend fun nextIncompleteDayNumber(planId: String): Int =
         observeNextIncompleteDayNumber(planId).first()
 
+    data class PlanDaysSnapshot(
+        val days: List<AibReadingPlanDay>,
+        val streakDays: Int,
+    )
+
+    fun observePlanDaysWithStreak(planId: String): Flow<PlanDaysSnapshot> =
+        readingPlanDao.observeCompletedReadings(planId).map { completedReadings ->
+            val rawDays = seedDatabaseAccess.getReadingPlanDays(planId)
+            val days = mapPlanDays(rawDays, completedReadings)
+            val streakDays = computeStreakDays(
+                days = rawDays,
+                completedReadings = completedReadings,
+            )
+            PlanDaysSnapshot(days = days, streakDays = streakDays)
+        }.flowOn(ioDispatcher)
+
     fun observeCurrentStreakDays(planId: String): Flow<Int> =
         readingPlanDao.observeCompletedReadings(planId).map { completedReadings ->
             computeStreakDays(
@@ -116,16 +132,26 @@ class RoomReadingPlanRepository(
 
     override fun observePlanDays(planId: String): Flow<List<AibReadingPlanDay>> =
         readingPlanDao.observeCompletedReadings(planId).map { completedReadings ->
-            val completedByDay = completedReadings
-                .groupBy({ it.dayNumber }, { it.readingIndex })
-                .mapValues { it.value.toSet() }
-            seedDatabaseAccess.getReadingPlanDays(planId).map { day ->
-                val doneIndices = completedByDay[day.dayNumber].orEmpty()
-                    .filter { it in day.readings.indices }
-                    .toSet()
-                day.copy(completedReadingIndices = doneIndices)
-            }
+            mapPlanDays(
+                rawDays = seedDatabaseAccess.getReadingPlanDays(planId),
+                completedReadings = completedReadings,
+            )
         }.flowOn(ioDispatcher)
+
+    private fun mapPlanDays(
+        rawDays: List<AibReadingPlanDay>,
+        completedReadings: List<PlanCompletedReadingEntity>,
+    ): List<AibReadingPlanDay> {
+        val completedByDay = completedReadings
+            .groupBy({ it.dayNumber }, { it.readingIndex })
+            .mapValues { it.value.toSet() }
+        return rawDays.map { day ->
+            val doneIndices = completedByDay[day.dayNumber].orEmpty()
+                .filter { it in day.readings.indices }
+                .toSet()
+            day.copy(completedReadingIndices = doneIndices)
+        }
+    }
 
     override suspend fun enroll(planId: String) {
         if (withContext(ioDispatcher) { seedDatabaseAccess.getReadingPlan(planId) } == null) return

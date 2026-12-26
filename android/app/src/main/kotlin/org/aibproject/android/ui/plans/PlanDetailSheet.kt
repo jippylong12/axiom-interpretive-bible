@@ -29,7 +29,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -173,7 +172,7 @@ internal fun PlanDetailSheetContent(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.RestartAlt,
-                            contentDescription = "Reset Plan",
+                            contentDescription = "Reset plan",
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     }
@@ -187,26 +186,12 @@ internal fun PlanDetailSheetContent(
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
             )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (!isActivePlan) {
-                    Button(
-                        onClick = { onEnrollPlan(summary.plan.id) },
-                        modifier = Modifier.sizeIn(minHeight = 48.dp),
-                    ) {
-                        Text(text = if (hasAnyActivePlan) "Switch" else "Start")
-                    }
-                }
-                if (summary.isEnrolled || summary.completedReadingsCount > 0) {
-                    OutlinedButton(
-                        onClick = onRequestReset,
-                        modifier = Modifier.sizeIn(minHeight = 48.dp),
-                    ) {
-                        Text(text = "Reset Plan")
-                    }
+            if (!isActivePlan) {
+                Button(
+                    onClick = { onEnrollPlan(summary.plan.id) },
+                    modifier = Modifier.sizeIn(minHeight = 48.dp),
+                ) {
+                    Text(text = if (hasAnyActivePlan) "Switch" else "Start")
                 }
             }
         }
@@ -250,6 +235,62 @@ private fun PlanDayRow(
     onSetReadingCompleted: (readingIndex: Int, completed: Boolean) -> Unit,
     onOpenReading: (bookCode: String, chapter: Int) -> Unit,
 ) {
+    if (day.readings.size == 1) {
+        val singleRef = day.readings.first()
+        val readingLabel = formatReadingRef(singleRef, bookNamesByCode)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .sizeIn(minHeight = 48.dp)
+                    .clickable { onOpenReading(singleRef.bookCode, singleRef.startChapter) },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                DayBadge(
+                    dayNumber = day.dayNumber,
+                    isCompleted = day.isDayCompleted,
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                Text(
+                    text = day.label.ifBlank { readingLabel },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            Box(
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Checkbox(
+                    checked = day.isDayCompleted,
+                    onCheckedChange = onToggleDayCompleted,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Mark Day ${day.dayNumber} complete"
+                    },
+                )
+            }
+            IconButton(
+                onClick = { onOpenReading(singleRef.bookCode, singleRef.startChapter) },
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                    contentDescription = "Open $readingLabel",
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+        return
+    }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -260,26 +301,10 @@ private fun PlanDayRow(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(
-                color = if (day.isDayCompleted) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceVariant
-                },
-                shape = RoundedCornerShape(6.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Text(
-                    text = "Day ${day.dayNumber}",
-                    style = tabularFiguresStyle(MaterialTheme.typography.labelMedium),
-                    color = if (day.isDayCompleted) {
-                        MaterialTheme.colorScheme.onPrimaryContainer
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    },
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                )
-            }
+            DayBadge(
+                dayNumber = day.dayNumber,
+                isCompleted = day.isDayCompleted,
+            )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = day.label,
@@ -340,5 +365,32 @@ private fun PlanDayRow(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun DayBadge(
+    dayNumber: Int,
+    isCompleted: Boolean,
+) {
+    Surface(
+        color = if (isCompleted) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant
+        },
+        shape = RoundedCornerShape(6.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Text(
+            text = "Day $dayNumber",
+            style = tabularFiguresStyle(MaterialTheme.typography.labelMedium),
+            color = if (isCompleted) {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+        )
     }
 }

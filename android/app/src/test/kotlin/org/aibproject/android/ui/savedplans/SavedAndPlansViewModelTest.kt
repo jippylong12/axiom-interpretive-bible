@@ -452,12 +452,12 @@ class SavedAndPlansViewModelTest {
             composeRule.onAllNodesWithText("Read Day 2").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Reset Plan opens confirmation AlertDialog before clearing progress
-        composeRule.onAllNodesWithText("Reset Plan").onFirst().performClick()
+        // Reset plan icon opens confirmation AlertDialog before clearing progress
+        composeRule.onNodeWithContentDescription("Reset plan").performClick()
         composeRule.waitUntil(5_000L) {
             composeRule.onAllNodesWithText("Reset Gospels in 30 Days?").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onAllNodesWithText("Reset Plan")[1].performClick()
+        composeRule.onNodeWithText("Reset Plan").performClick()
         composeRule.waitUntil(5_000L) {
             composeRule.onAllNodesWithText("Read Day 2").fetchSemanticsNodes().isEmpty()
         }
