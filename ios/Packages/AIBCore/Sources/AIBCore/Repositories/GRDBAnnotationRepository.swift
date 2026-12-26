@@ -42,6 +42,9 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
         let chapter: Int
         let verse: Int
         let color: HighlightColor
+        let startChar: Int?
+        let endChar: Int?
+        let snippet: String
         let updatedAt: Date
 
         var coordinate: VerseCoordinate {
@@ -84,9 +87,10 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
             let highlightRows = try Row.fetchAll(
                 db,
                 sql: """
-                SELECT id, edition_slug, book_code, chapter, verse, color_key, updated_at
+                SELECT id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at
                 FROM highlights
                 WHERE edition_slug = ? AND book_code = ? AND chapter = ?
+                ORDER BY verse ASC, start_char ASC, rowid ASC
                 """,
                 arguments: [editionSlug, bookCode, chapter]
             )
@@ -107,10 +111,41 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
 
         var highlightsByVerse: [Int: AIBHighlight] = [:]
         for raw in rawHighlights {
-            highlightsByVerse[raw.verse] = enrich(raw, with: enrichment)
+            let enriched = enrich(raw, with: enrichment)
+            if highlightsByVerse[raw.verse] == nil || enriched.isWholeVerse {
+                highlightsByVerse[raw.verse] = enriched
+            }
         }
 
         return (bookmarksByVerse, highlightsByVerse)
+    }
+
+    public func chapterHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int
+    ) throws -> [Int: [AIBHighlight]] {
+        let rawHighlights = try userWriter.read { db -> [RawHighlight] in
+            let rows = try Row.fetchAll(
+                db,
+                sql: """
+                SELECT id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at
+                FROM highlights
+                WHERE edition_slug = ? AND book_code = ? AND chapter = ?
+                ORDER BY verse ASC, start_char ASC, rowid ASC
+                """,
+                arguments: [editionSlug, bookCode, chapter]
+            )
+            return rows.compactMap(Self.decodeHighlight)
+        }
+
+        guard !rawHighlights.isEmpty else { return [:] }
+        let enrichment = try fetchEnrichment(for: rawHighlights.map(\.coordinate))
+        var grouped: [Int: [AIBHighlight]] = [:]
+        for raw in rawHighlights {
+            grouped[raw.verse, default: []].append(enrich(raw, with: enrichment))
+        }
+        return grouped
     }
 
     @discardableResult
@@ -252,6 +287,113 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
         }
     }
 
+    public func setHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verseSpans: [AIBVerseHighlightSpanRequest],
+        color: HighlightColor?
+    ) async throws {
+        guard !verseSpans.isEmpty else { return }
+        let nowSeconds = Int64(Date().timeIntervalSince1970)
+
+        try await userWriter.write { db in
+            for req in verseSpans {
+                let textLen = (req.fullVerseText as NSString).length
+                guard textLen > 0 else { continue }
+                let rows = try Row.fetchAll(
+                    db,
+                    sql: """
+                    SELECT id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at
+                    FROM highlights
+                    WHERE edition_slug = ? AND book_code = ? AND chapter = ? AND verse = ?
+                    ORDER BY start_char ASC, rowid ASC
+                    """,
+                    arguments: [editionSlug, bookCode, chapter, req.verse]
+                )
+                let existingSpans: [AIBHighlightSpan] = rows.compactMap(Self.decodeHighlight).map { raw in
+                    let s = min(max(raw.startChar ?? 0, 0), textLen)
+                    let e = min(max(raw.endChar ?? textLen, s), textLen)
+                    return AIBHighlightSpan(start: s, end: e, color: raw.color)
+                }
+                let merged = mergeVerseHighlightSpans(
+                    existing: existingSpans,
+                    rangeStart: req.startChar,
+                    rangeEnd: req.endChar,
+                    color: color,
+                    textLength: textLen
+                )
+                try db.execute(
+                    sql: """
+                    DELETE FROM highlights
+                    WHERE edition_slug = ? AND book_code = ? AND chapter = ? AND verse = ?
+                    """,
+                    arguments: [editionSlug, bookCode, chapter, req.verse]
+                )
+                let nsText = req.fullVerseText as NSString
+                for span in merged {
+                    let isWhole = span.start <= 0 && span.end >= textLen
+                    let snippet: String
+                    if isWhole {
+                        snippet = ""
+                    } else {
+                        let sub = nsText.substring(with: NSRange(location: span.start, length: span.end - span.start))
+                            .trimmingCharacters(in: .whitespacesAndNewlines)
+                        snippet = sub
+                    }
+                    try db.execute(
+                        sql: """
+                        INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        arguments: [
+                            UUID().uuidString,
+                            editionSlug,
+                            bookCode,
+                            chapter,
+                            req.verse,
+                            span.color.rawValue,
+                            isWhole ? nil : span.start,
+                            isWhole ? nil : span.end,
+                            snippet,
+                            nowSeconds
+                        ]
+                    )
+                }
+            }
+        }
+    }
+
+    public func removeHighlight(id: String) throws {
+        try userWriter.write { db in
+            try db.execute(sql: "DELETE FROM highlights WHERE id = ?", arguments: [id])
+        }
+    }
+
+    public func restoreHighlight(_ highlight: AIBHighlight) throws {
+        let nowSeconds = Int64(highlight.updatedAt.timeIntervalSince1970)
+        try userWriter.write { db in
+            try db.execute(
+                sql: """
+                INSERT OR REPLACE INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                arguments: [
+                    highlight.id,
+                    highlight.editionSlug,
+                    highlight.bookCode,
+                    highlight.chapter,
+                    highlight.verse,
+                    highlight.color.rawValue,
+                    highlight.startChar,
+                    highlight.endChar,
+                    highlight.isWholeVerse ? "" : highlight.previewText,
+                    nowSeconds
+                ]
+            )
+        }
+    }
+
     private static func applyHighlight(
         _ db: Database,
         editionSlug: String,
@@ -261,24 +403,20 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
         color: HighlightColor?,
         timestampSeconds: Int64
     ) throws {
-        guard let color else {
-            try db.execute(
-                sql: """
-                DELETE FROM highlights
-                WHERE edition_slug = ? AND book_code = ? AND chapter = ? AND verse = ?
-                """,
-                arguments: [editionSlug, bookCode, chapter, verse]
-            )
-            return
-        }
+        try db.execute(
+            sql: """
+            DELETE FROM highlights
+            WHERE edition_slug = ? AND book_code = ? AND chapter = ? AND verse = ?
+            """,
+            arguments: [editionSlug, bookCode, chapter, verse]
+        )
+        guard let color else { return }
 
         let newID = UUID().uuidString
         try db.execute(
             sql: """
-            INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(edition_slug, book_code, chapter, verse)
-            DO UPDATE SET color_key = excluded.color_key, updated_at = excluded.updated_at
+            INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, '', ?)
             """,
             arguments: [newID, editionSlug, bookCode, chapter, verse, color.rawValue, timestampSeconds]
         )
@@ -322,7 +460,7 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
                 rows = try Row.fetchAll(
                     db,
                     sql: """
-                    SELECT id, edition_slug, book_code, chapter, verse, color_key, updated_at
+                    SELECT id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at
                     FROM highlights
                     WHERE color_key = ?
                     ORDER BY updated_at DESC, rowid DESC
@@ -333,7 +471,7 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
                 rows = try Row.fetchAll(
                     db,
                     sql: """
-                    SELECT id, edition_slug, book_code, chapter, verse, color_key, updated_at
+                    SELECT id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at
                     FROM highlights
                     ORDER BY updated_at DESC, rowid DESC
                     """
@@ -424,7 +562,21 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
     }
 
     private func enrich(_ raw: RawHighlight, with enrichment: SeedEnrichment) -> AIBHighlight {
-        AIBHighlight(
+        let fullText = enrichment.verseTexts[raw.coordinate] ?? ""
+        let resolvedPreview: String
+        if !raw.snippet.isEmpty {
+            resolvedPreview = raw.snippet
+        } else if let s = raw.startChar, let e = raw.endChar, s < e {
+            let ns = fullText as NSString
+            let clampedS = min(max(s, 0), ns.length)
+            let clampedE = min(max(e, clampedS), ns.length)
+            resolvedPreview = clampedS < clampedE
+                ? ns.substring(with: NSRange(location: clampedS, length: clampedE - clampedS))
+                : fullText
+        } else {
+            resolvedPreview = fullText
+        }
+        return AIBHighlight(
             id: raw.id,
             editionSlug: raw.editionSlug,
             bookCode: raw.bookCode,
@@ -433,7 +585,9 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
             color: raw.color,
             updatedAt: raw.updatedAt,
             bookName: enrichment.bookNames[raw.bookCode] ?? raw.bookCode,
-            previewText: enrichment.verseTexts[raw.coordinate] ?? ""
+            previewText: resolvedPreview,
+            startChar: raw.startChar,
+            endChar: raw.endChar
         )
     }
 
@@ -458,6 +612,9 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
         let colorKey: String = row["color_key"]
         guard let color = HighlightColor(rawValue: colorKey) else { return nil }
         let timestamp: TimeInterval = row["updated_at"]
+        let startChar: Int? = row["start_char"]
+        let endChar: Int? = row["end_char"]
+        let snippet: String = row["snippet"] ?? ""
         return RawHighlight(
             id: row["id"],
             editionSlug: row["edition_slug"],
@@ -465,6 +622,9 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
             chapter: row["chapter"],
             verse: row["verse"],
             color: color,
+            startChar: startChar,
+            endChar: endChar,
+            snippet: snippet,
             updatedAt: Date(timeIntervalSince1970: timestamp)
         )
     }

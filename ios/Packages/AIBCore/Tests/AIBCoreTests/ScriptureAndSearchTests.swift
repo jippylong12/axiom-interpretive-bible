@@ -199,8 +199,11 @@ struct ScriptureAndSearchTests {
             testamentFilter: "NT",
             limit: 200
         )
-        #expect(!otSonOfMan.isEmpty)
-        #expect(ntSonOfMan.count > otSonOfMan.count)
+        #expect(otSonOfMan.count >= 90)
+        #expect(ntSonOfMan.count >= 80)
+        #expect(otSonOfMan.contains { $0.bookCode == "EZK" })
+        #expect(ntSonOfMan.contains { $0.bookCode == "MAT" })
+        #expect(Set(otSonOfMan.map(\.bookCode)).isDisjoint(with: Set(ntSonOfMan.map(\.bookCode))))
     }
 
     @Test("Given malformed or empty FTS5 inputs, then search returns safely under 50ms and never throws")

@@ -253,7 +253,7 @@ public final class InMemorySearchRepository: SearchRepositoryProtocol, @unchecke
 public final class InMemoryAnnotationRepository: AnnotationRepositoryProtocol, @unchecked Sendable {
     private let lock = NSLock()
     private var bookmarks: [String: AIBBookmark] = [:]
-    private var highlights: [String: AIBHighlight] = [:]
+    private var highlights: [String: [AIBHighlight]] = [:]
     private let bookNames: [String: String]
     private let versePreviews: [String: String]
 
@@ -273,7 +273,8 @@ public final class InMemoryAnnotationRepository: AnnotationRepositoryProtocol, @
             self.bookmarks[Self.verseKey(bm.editionSlug, bm.bookCode, bm.chapter, bm.verse)] = bm
         }
         for hl in initialHighlights {
-            self.highlights[Self.verseKey(hl.editionSlug, hl.bookCode, hl.chapter, hl.verse)] = hl
+            let key = Self.verseKey(hl.editionSlug, hl.bookCode, hl.chapter, hl.verse)
+            self.highlights[key, default: []].append(hl)
         }
     }
 
@@ -292,10 +293,30 @@ public final class InMemoryAnnotationRepository: AnnotationRepositoryProtocol, @
                 chBookmarks[bm.verse] = bm
             }
             var chHighlights: [Int: AIBHighlight] = [:]
-            for hl in highlights.values where hl.editionSlug == editionSlug && hl.bookCode == bookCode && hl.chapter == chapter {
-                chHighlights[hl.verse] = hl
+            for list in highlights.values {
+                for hl in list where hl.editionSlug == editionSlug && hl.bookCode == bookCode && hl.chapter == chapter {
+                    if chHighlights[hl.verse] == nil || hl.isWholeVerse {
+                        chHighlights[hl.verse] = hl
+                    }
+                }
             }
             return (chBookmarks, chHighlights)
+        }
+    }
+
+    public func chapterHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int
+    ) throws -> [Int: [AIBHighlight]] {
+        lock.withLock {
+            var grouped: [Int: [AIBHighlight]] = [:]
+            for list in highlights.values {
+                for hl in list where hl.editionSlug == editionSlug && hl.bookCode == bookCode && hl.chapter == chapter {
+                    grouped[hl.verse, default: []].append(hl)
+                }
+            }
+            return grouped
         }
     }
 
@@ -409,6 +430,84 @@ public final class InMemoryAnnotationRepository: AnnotationRepositoryProtocol, @
         }
     }
 
+    public func setHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verseSpans: [AIBVerseHighlightSpanRequest],
+        color: HighlightColor?
+    ) async throws {
+        guard !verseSpans.isEmpty else { return }
+        let now = Date()
+        lock.withLock {
+            for req in verseSpans {
+                let textLen = (req.fullVerseText as NSString).length
+                guard textLen > 0 else { continue }
+                let key = Self.verseKey(editionSlug, bookCode, chapter, req.verse)
+                let existingSpans = (highlights[key] ?? []).map { hl in
+                    let s = min(max(hl.startChar ?? 0, 0), textLen)
+                    let e = min(max(hl.endChar ?? textLen, s), textLen)
+                    return AIBHighlightSpan(start: s, end: e, color: hl.color)
+                }
+                let merged = mergeVerseHighlightSpans(
+                    existing: existingSpans,
+                    rangeStart: req.startChar,
+                    rangeEnd: req.endChar,
+                    color: color,
+                    textLength: textLen
+                )
+                if merged.isEmpty {
+                    highlights.removeValue(forKey: key)
+                    continue
+                }
+                let nsText = req.fullVerseText as NSString
+                highlights[key] = merged.map { span in
+                    let isWhole = span.start <= 0 && span.end >= textLen
+                    let preview = isWhole
+                        ? req.fullVerseText
+                        : nsText.substring(with: NSRange(location: span.start, length: span.end - span.start))
+                            .trimmingCharacters(in: .whitespacesAndNewlines)
+                    return AIBHighlight(
+                        id: UUID().uuidString,
+                        editionSlug: editionSlug,
+                        bookCode: bookCode,
+                        chapter: chapter,
+                        verse: req.verse,
+                        color: span.color,
+                        updatedAt: now,
+                        bookName: bookNames[bookCode] ?? bookCode,
+                        previewText: preview,
+                        startChar: isWhole ? nil : span.start,
+                        endChar: isWhole ? nil : span.end
+                    )
+                }
+            }
+        }
+    }
+
+    public func removeHighlight(id: String) throws {
+        lock.withLock {
+            for (key, list) in highlights {
+                let filtered = list.filter { $0.id != id }
+                if filtered.isEmpty {
+                    highlights.removeValue(forKey: key)
+                } else {
+                    highlights[key] = filtered
+                }
+            }
+        }
+    }
+
+    public func restoreHighlight(_ highlight: AIBHighlight) throws {
+        lock.withLock {
+            let key = Self.verseKey(highlight.editionSlug, highlight.bookCode, highlight.chapter, highlight.verse)
+            var list = highlights[key] ?? []
+            list.removeAll { $0.id == highlight.id }
+            list.append(highlight)
+            highlights[key] = list
+        }
+    }
+
     private func applyHighlightLocked(
         editionSlug: String,
         bookCode: String,
@@ -422,18 +521,20 @@ public final class InMemoryAnnotationRepository: AnnotationRepositoryProtocol, @
             highlights.removeValue(forKey: key)
             return
         }
-        let existing = highlights[key]
-        highlights[key] = AIBHighlight(
-            id: existing?.id ?? UUID().uuidString,
-            editionSlug: editionSlug,
-            bookCode: bookCode,
-            chapter: chapter,
-            verse: verse,
-            color: color,
-            updatedAt: updatedAt,
-            bookName: bookNames[bookCode] ?? bookCode,
-            previewText: versePreviews[key] ?? ""
-        )
+        let existing = highlights[key]?.first(where: \.isWholeVerse) ?? highlights[key]?.first
+        highlights[key] = [
+            AIBHighlight(
+                id: existing?.id ?? UUID().uuidString,
+                editionSlug: editionSlug,
+                bookCode: bookCode,
+                chapter: chapter,
+                verse: verse,
+                color: color,
+                updatedAt: updatedAt,
+                bookName: bookNames[bookCode] ?? bookCode,
+                previewText: versePreviews[key] ?? ""
+            )
+        ]
     }
 
     public func listBookmarks(searchQuery: String?) throws -> [AIBBookmark] {
@@ -457,6 +558,7 @@ public final class InMemoryAnnotationRepository: AnnotationRepositoryProtocol, @
         let needle = searchQuery?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ?? ""
         return lock.withLock {
             highlights.values
+                .flatMap { $0 }
                 .filter { hl in
                     if let colorFilter, hl.color != colorFilter { return false }
                     guard !needle.isEmpty else { return true }

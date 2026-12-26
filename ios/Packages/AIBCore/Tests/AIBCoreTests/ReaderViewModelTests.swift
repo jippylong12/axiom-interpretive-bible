@@ -477,4 +477,70 @@ struct ReaderViewModelTests {
         #expect(relaunched.readerViewModel.fontScale == 1.25)
         #expect(relaunched.readerViewModel.showVerseNumbers == false)
     }
+
+    @Test("Word-level and multi-verse drag text selection persists highlight spans and formats clean citations")
+    func wordAndMultiVerseTextSelectionAndSpanHighlights() async throws {
+        let (suiteName, defaults) = makeIsolatedDefaults()
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let tempUserPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let dbManager = try AIBDatabaseManager(userPath: tempUserPath)
+        let scriptureRepo = GRDBScriptureRepository(databaseManager: dbManager)
+        let annotationRepo = GRDBAnnotationRepository(databaseManager: dbManager)
+        let prefsStore = UserDefaultsReaderPrefsStore(userDefaults: defaults)
+        let planRepo = GRDBReadingPlanRepository(databaseManager: dbManager)
+
+        let viewModel = ReaderViewModel(
+            scriptureRepository: scriptureRepo,
+            annotationRepository: annotationRepo,
+            prefsStore: prefsStore,
+            readingPlanRepository: planRepo
+        )
+        let verses = try #require(viewModel.currentPayload?.verses)
+        let v1 = try #require(verses.first { $0.verse == 1 })
+        let v2 = try #require(verses.first { $0.verse == 2 })
+
+        // Single-phrase selection inside verse 1
+        let nsV1 = v1.text as NSString
+        let wordRange = nsV1.range(of: "Word")
+        #expect(wordRange.location != NSNotFound)
+
+        viewModel.setTextSelection(
+            AIBTextRangeSelection(
+                anchor: AIBVerseCharPoint(verse: 1, charOffset: wordRange.location),
+                focus: AIBVerseCharPoint(verse: 1, charOffset: NSMaxRange(wordRange))
+            )
+        )
+        #expect(viewModel.selectedTextRangeLabel() == "John 1:1")
+        let singleCitation = viewModel.formattedSelectedTextCopyText()
+        #expect(singleCitation.hasPrefix("Word"))
+        #expect(singleCitation.contains("John 1:1 (AIBM)"))
+
+        await viewModel.applyHighlightToTextSelection(.gold)
+        #expect(viewModel.textSelection == nil)
+        let v1Spans = viewModel.chapterHighlightSpans[1] ?? []
+        #expect(v1Spans.count == 1)
+        #expect(v1Spans[0].color == .gold)
+        #expect(v1Spans[0].startChar == wordRange.location)
+        #expect(v1Spans[0].endChar == NSMaxRange(wordRange))
+
+        // Multi-verse drag selection spanning end of verse 1 into start of verse 2
+        let v1TailStart = max(0, nsV1.length - 8)
+        let v2HeadEnd = min(10, (v2.text as NSString).length)
+        viewModel.setTextSelection(
+            AIBTextRangeSelection(
+                anchor: AIBVerseCharPoint(verse: 1, charOffset: v1TailStart),
+                focus: AIBVerseCharPoint(verse: 2, charOffset: v2HeadEnd)
+            )
+        )
+        #expect(viewModel.selectedTextRangeLabel() == "John 1:1\u{2013}2")
+        await viewModel.applyHighlightToTextSelection(.indigo)
+        let v2Spans = viewModel.chapterHighlightSpans[2] ?? []
+        #expect(v2Spans.count == 1)
+        #expect(v2Spans[0].color == .indigo)
+        #expect(v2Spans[0].startChar == 0)
+        #expect(v2Spans[0].endChar == v2HeadEnd)
+    }
 }

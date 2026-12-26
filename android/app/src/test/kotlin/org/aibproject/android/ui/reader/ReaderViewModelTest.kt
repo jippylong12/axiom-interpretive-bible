@@ -156,7 +156,7 @@ class ReaderViewModelTest {
         assertEquals(1, state.currentPayload?.chapter)
         assertTrue(state.currentPayload?.verses?.isNotEmpty() == true)
         assertFalse(state.isUnavailableInPreviewEdition)
-        assertEquals(36, state.editionBookCounts[MAIN_EDITION_SLUG])
+        assertEquals(66, state.editionBookCounts[MAIN_EDITION_SLUG])
         assertEquals(6, state.editionBookCounts["patristic-byzantine"])
     }
 
@@ -354,12 +354,13 @@ class ReaderViewModelTest {
                 color = HighlightColor.GOLD,
             )
             val annotatedState = viewModel.awaitState {
-                it.bookmarksByVerse.containsKey(5) && it.highlightsByVerse[5]?.color == HighlightColor.GOLD
+                it.bookmarksByVerse.containsKey(5) &&
+                    it.highlightsByVerse[5]?.firstOrNull()?.color == HighlightColor.GOLD
             }
 
             assertEquals(5, annotatedState.scrollToVerse)
             assertTrue(annotatedState.bookmarksByVerse.containsKey(5))
-            assertEquals(HighlightColor.GOLD, annotatedState.highlightsByVerse[5]?.color)
+            assertEquals(HighlightColor.GOLD, annotatedState.highlightsByVerse[5]?.firstOrNull()?.color)
             assertFalse(annotatedState.activePlanContext?.isCompleted ?: true)
 
             viewModel.markPlanChapterComplete()
@@ -491,15 +492,15 @@ class ReaderViewModelTest {
             composeRule.waitForIdle()
 
             // Scroll to verse 9 and verify [[...]] bracketed pericope + footnote
-            composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(9)
+            composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(8)
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("reader_verse_9").assertTextContains("[[", substring = true)
 
-            composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(20)
+            composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(19)
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("reader_verse_20").assertTextContains("]]", substring = true)
 
-            composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(22)
+            composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(21)
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("reader_footnote_9_20")
                 .assertIsDisplayed()
@@ -611,11 +612,11 @@ class ReaderViewModelTest {
             val highlightedState = viewModel.awaitState {
                 !it.isSelectionMode &&
                     it.selectedVerses.isEmpty() &&
-                    it.highlightsByVerse[1]?.color == HighlightColor.SAGE &&
-                    it.highlightsByVerse[2]?.color == HighlightColor.SAGE
+                    it.highlightsByVerse[1]?.firstOrNull()?.color == HighlightColor.SAGE &&
+                    it.highlightsByVerse[2]?.firstOrNull()?.color == HighlightColor.SAGE
             }
-            assertEquals(HighlightColor.SAGE, highlightedState.highlightsByVerse[1]?.color)
-            assertEquals(HighlightColor.SAGE, highlightedState.highlightsByVerse[2]?.color)
+            assertEquals(HighlightColor.SAGE, highlightedState.highlightsByVerse[1]?.firstOrNull()?.color)
+            assertEquals(HighlightColor.SAGE, highlightedState.highlightsByVerse[2]?.firstOrNull()?.color)
             val savedHighlights = annotationRepository.observeChapterHighlights("JHN", 1).first()
             assertEquals(listOf(1, 2), savedHighlights.map { it.verse })
             assertTrue(savedHighlights.all { it.bookName == "John" && it.verseTextSnapshot.isNotBlank() })
@@ -727,24 +728,26 @@ class ReaderViewModelTest {
             composeRule.onNodeWithTag("reader_selection_highlight_terracotta").performClick()
             viewModel.awaitState {
                 !it.isSelectionMode &&
-                    it.highlightsByVerse[1]?.color == HighlightColor.TERRACOTTA &&
-                    it.highlightsByVerse[2]?.color == HighlightColor.TERRACOTTA
+                    it.highlightsByVerse[1]?.firstOrNull()?.color == HighlightColor.TERRACOTTA &&
+                    it.highlightsByVerse[2]?.firstOrNull()?.color == HighlightColor.TERRACOTTA
             }
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("reader_selection_bar").assertDoesNotExist()
 
-            // Long-press verse 3 to enter selection mode, then exit via Done
+            // Long-press verse 3 to enter word/phrase text selection mode, then exit via Done
             composeRule.onNodeWithTag("reader_verse_3").performTouchInput { longClick() }
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("reader_selection_bar").assertIsDisplayed()
             composeRule.onNodeWithTag("reader_selection_count", useUnmergedTree = true)
-                .assertTextContains("1 verse")
+                .assertTextContains("John 1:3")
             composeRule.onNodeWithTag("reader_selection_done_button").performClick()
             composeRule.waitForIdle()
             composeRule.onNodeWithTag("reader_selection_bar").assertDoesNotExist()
 
+            // In-body chapter heading is removed; top bar selector is authoritative
+            composeRule.onNodeWithTag("reader_chapter_heading").assertDoesNotExist()
+
             // Open Reading Settings and adjust line spacing, clean-reading switches, and About & Licensing
-            composeRule.onNodeWithTag("reader_chapter_heading").assertIsDisplayed()
             composeRule.onNodeWithTag("reader_typography_button").performClick()
             composeRule.waitForIdle()
 
@@ -754,13 +757,9 @@ class ReaderViewModelTest {
             composeRule.onNodeWithTag("typography_show_verse_numbers_switch")
                 .performScrollTo()
                 .performClick()
-            composeRule.onNodeWithTag("typography_show_chapter_headings_switch")
-                .performScrollTo()
-                .performClick()
             viewModel.awaitState {
                 it.preferences.lineSpacing == ReaderLineSpacing.RELAXED &&
-                    !it.preferences.showVerseNumbers &&
-                    !it.preferences.showChapterHeadings
+                    !it.preferences.showVerseNumbers
             }
 
             composeRule.onNodeWithText("CC0 1.0 Public Domain")
@@ -775,7 +774,56 @@ class ReaderViewModelTest {
             composeRule.waitForIdle()
 
             assertTrue(replayRequested)
-            composeRule.onNodeWithTag("reader_chapter_heading").assertDoesNotExist()
+        }
+
+    @Test
+    fun givenWordAndMultiVerseTextSelection_whenHighlightingAndCopying_thenPersistsSpansAndFormatsCitation() =
+        runTest {
+            val viewModel = ReaderViewModel(
+                scriptureRepository = scriptureRepository,
+                annotationRepository = annotationRepository,
+                readerPrefsRepository = readerPrefsRepository,
+                readingPlanRepository = readingPlanRepository,
+            )
+            val initial = viewModel.awaitState { !it.isLoading && it.currentPayload != null }
+            val verse1 = initial.currentPayload!!.verses.first { it.verse == 1 }
+            val verse2 = initial.currentPayload!!.verses.first { it.verse == 2 }
+
+            // Select a single phrase inside verse 1 ("the Word")
+            val wordStart = verse1.text.indexOf("the Word").coerceAtLeast(0)
+            val wordEnd = (wordStart + "the Word".length).coerceAtMost(verse1.text.length)
+            viewModel.startTextSelection(
+                anchor = VerseCharPoint(1, wordStart),
+                focus = VerseCharPoint(1, wordEnd),
+            )
+            val singleSelected = viewModel.awaitState { it.textSelection != null }
+            val singleCitation = singleSelected.formatSelectedTextCitation().orEmpty()
+            assertTrue(singleCitation.contains("John 1:1 (AIBM)"))
+            assertTrue(singleCitation.startsWith(verse1.text.substring(wordStart, wordEnd)))
+
+            // Highlight just that phrase in Gold
+            viewModel.applyHighlightToTextSelection(HighlightColor.GOLD)
+            val afterSpan = viewModel.awaitState {
+                it.textSelection == null && it.highlightsByVerse[1]?.isNotEmpty() == true
+            }
+            val spanHighlight = afterSpan.highlightsByVerse[1]!!.single()
+            assertEquals(HighlightColor.GOLD, spanHighlight.color)
+            assertEquals(wordStart, spanHighlight.startChar)
+            assertEquals(wordEnd, spanHighlight.endChar)
+
+            // Drag across verse 1 tail into verse 2 prefix and highlight in Indigo
+            viewModel.startTextSelection(
+                anchor = VerseCharPoint(1, (verse1.text.length - 8).coerceAtLeast(0)),
+                focus = VerseCharPoint(2, 10.coerceAtMost(verse2.text.length)),
+            )
+            val multiSelected = viewModel.awaitState { it.textSelection != null }
+            assertEquals("John 1:1\u20132", multiSelected.selectedTextRangeLabel())
+            viewModel.applyHighlightToTextSelection(HighlightColor.INDIGO)
+            val afterMulti = viewModel.awaitState {
+                it.textSelection == null && it.highlightsByVerse[2]?.isNotEmpty() == true
+            }
+            assertEquals(HighlightColor.INDIGO, afterMulti.highlightsByVerse[2]!!.single().color)
+            assertEquals(0, afterMulti.highlightsByVerse[2]!!.single().startChar)
         }
 
     @Test

@@ -1,0 +1,264 @@
+{
+  "license": "CC0-1.0",
+  "flavor": {
+    "slug": "clear-modern",
+    "short_code": "AIBM",
+    "display_name": "Clear Modern",
+    "tradition_family": "Dynamic Equivalence · Contemporary Everyday",
+    "creed_summary": "Communicate the exact intended meaning and emotional force of the ancient author in natural, fluent contemporary language—the way a gifted communicator would write today—without losing any underlying semantic proposition.",
+    "axioms": [
+      "Translate clause-for-clause and thought-for-thought rather than mirroring foreign Greek or Hebrew word order.",
+      "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
+      "Unpack genuinely opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action'), while keeping vivid concrete biblical imagery that is already clear in modern English ('under the soles of his feet', 'footstool', 'shepherd', 'rock', 'chasing after the wind') rather than flattening it into awkward abstractions.",
+      "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
+      "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text.",
+      "When a Hebrew psalm opens with a canonical manuscript superscription merged at the start of [V1] (attribution, historical setting, tune, or liturgical direction), translate every word of the superscription faithfully at the head of [V1] as a distinct introductory title ending with a period ('.') before the opening poetic sentence—translating transparent phrases ('For the music director', 'with stringed instruments', 'to the tune of...') while following critical Hebrew scholarship by transliterating philologically uncertain ancient musical/genre terms ('a miktam', 'a maskil', 'a shiggaion', 'according to the Gittith', 'according to the Sheminith') and rendering סֶלָה consistently as 'Selah.' at sentence boundaries (or '—Selah—' when a sentence continues mid-clause across a verse break) rather than omitting or speculatively paraphrasing them."
+    ],
+    "glossary_rules": {
+      "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+      "סֶלָה (selah)": "Selah",
+      "חֶסֶד (chesed)": "unfailing love",
+      "יְהוָה (YHWH)": "the LORD",
+      "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
+      "κοινωνία (koinōnia)": "shared life / partnership",
+      "σπλάγχνα (splanchna)": "deep affection / tender heart",
+      "παρακαλέω (parakaleō)": "encourage / urge",
+      "μακροθυμία (makrothymia)": "patience",
+      "לַמְנַצֵּחַ (lamnatseach)": "For the music director"
+    }
+  },
+  "language": "en",
+  "verses": [
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 1,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "The vision of Obadiah. This is what the Sovereign LORD says concerning Edom—we have heard a report from the LORD, and a messenger has been sent among the nations to say, \"Rise up! Let us march against her for battle!\"",
+      "creed_score": "2.225",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 2,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "\"Look, I will make you small among the nations; you will be utterly despised.",
+      "creed_score": "2.076",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 3,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "The pride of your heart has deceived you—you who live in the clefts of the rock and make your home on the heights, saying to yourself, 'Who can bring me down to the ground?'",
+      "creed_score": "2.377",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 4,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Even if you soar as high as an eagle and set your nest among the stars, from there I will bring you down,\" declares the LORD.",
+      "creed_score": "2.477",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 5,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "\"If thieves came to you, or robbers in the night—oh, what disaster awaits you!—would they not steal only enough for themselves? If grape pickers came to you, would they not leave a few grapes behind?",
+      "creed_score": "1.999",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 6,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Yet how thoroughly Esau will be pillaged! How completely his hidden treasures will be ransacked!",
+      "creed_score": "2.165",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 7,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "All your allies will force you to the border; your trusted friends will deceive you and overpower you. Those who eat your bread will set a trap under you, and you will lack the understanding to detect it.",
+      "creed_score": "2.143",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 8,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "On that day,\" declares the LORD, \"will I not destroy the wise men from Edom, and wipe out understanding from Mount Esau?",
+      "creed_score": "1.806",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 9,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Your warriors, Teman, will be terrified, and everyone on Mount Esau will be cut down in the slaughter.",
+      "creed_score": "1.718",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 10,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Because of the violence you did to your brother Jacob, shame will cover you, and you will be destroyed forever.",
+      "creed_score": "2.427",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 11,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "On the day you stood aloof while strangers carried off his wealth, and foreigners entered his gates and cast lots for Jerusalem, you were just like one of them.",
+      "creed_score": "2.370",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 12,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Do not gloat over your brother on the day of his misfortune! Do not rejoice over the people of Judah on the day of their ruin, and do not boast so proudly on the day of distress!",
+      "creed_score": "2.376",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 13,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Do not enter the gate of my people on the day of their disaster! Do not gloat—you of all people—over their suffering on the day of their disaster, and do not loot their wealth on the day of their disaster!",
+      "creed_score": "2.358",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 14,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Do not stand at the crossroads to cut down their fugitives, and do not hand over their survivors on the day of distress!",
+      "creed_score": "2.512",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 15,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "For the day of the LORD is near for all the nations. Just as you have done, it will be done to you; your deeds will return upon your own head.",
+      "creed_score": "2.430",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 16,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Just as you drank on my holy mountain, so all the nations will drink continually. They will drink and gulp it down, and they will be as though they had never existed.",
+      "creed_score": "2.217",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 17,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "But on Mount Zion there will be deliverance, and it will be holy, and the house of Jacob will reclaim its rightful inheritance.",
+      "creed_score": "2.284",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 18,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "The house of Jacob will be a fire and the house of Joseph a flame, while the house of Esau will be stubble. They will set them ablaze and consume them, and no survivor will remain from the house of Esau—for the LORD has spoken.",
+      "creed_score": "2.389",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 19,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "People from the Negev will possess Mount Esau, and those from the western foothills will possess the land of the Philistines. They will possess the territory of Ephraim and the territory of Samaria, and Benjamin will possess Gilead.",
+      "creed_score": "2.234",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 20,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "This company of Israelite exiles who are among the Canaanites as far as Zarephath, and the exiles from Jerusalem who are in Sepharad, will possess the towns of the Negev.",
+      "creed_score": "2.016",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    },
+    {
+      "book_number": 31,
+      "chapter": 1,
+      "verse": 21,
+      "model_id": "gemini-4-carbon",
+      "source_edition_code": "WLC",
+      "translated_text": "Deliverers will go up on Mount Zion to rule over Mount Esau, and the kingdom will belong to the LORD.\"",
+      "creed_score": "2.338",
+      "book": "OBA",
+      "book_name": "Obadiah"
+    }
+  ]
+}

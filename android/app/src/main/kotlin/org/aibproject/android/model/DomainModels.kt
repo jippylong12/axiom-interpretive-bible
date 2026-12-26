@@ -115,9 +115,81 @@ data class AibHighlight(
     val editionSlug: String,
     val verseTextSnapshot: String,
     val color: HighlightColor,
+    val startChar: Int? = null,
+    val endChar: Int? = null,
     val createdAtEpochMs: Long,
     val updatedAtEpochMs: Long,
+) {
+    val isWholeVerse: Boolean
+        get() = startChar == null || endChar == null
+}
+
+@Immutable
+data class HighlightSpan(
+    val start: Int,
+    val end: Int,
+    val color: HighlightColor,
 )
+
+@Immutable
+data class VerseHighlightSpanRequest(
+    val verse: Int,
+    val fullVerseText: String,
+    val startChar: Int,
+    val endChar: Int,
+)
+
+/**
+ * Applies [color] (or clears when `null`) to `[rangeStart, rangeEnd)` within a verse of length
+ * [textLength], splitting/trimming overlapping spans and coalescing adjacent spans of equal color.
+ */
+fun mergeVerseHighlightSpans(
+    existing: List<HighlightSpan>,
+    rangeStart: Int,
+    rangeEnd: Int,
+    color: HighlightColor?,
+    textLength: Int,
+): List<HighlightSpan> {
+    if (textLength <= 0) return emptyList()
+    val clampedStart = rangeStart.coerceIn(0, textLength)
+    val clampedEnd = rangeEnd.coerceIn(0, textLength)
+    if (clampedStart >= clampedEnd) return existing
+
+    val remaining = mutableListOf<HighlightSpan>()
+    for (span in existing) {
+        val s = span.start.coerceIn(0, textLength)
+        val e = span.end.coerceIn(0, textLength)
+        if (s >= e) continue
+        if (e <= clampedStart || s >= clampedEnd) {
+            remaining += HighlightSpan(s, e, span.color)
+        } else {
+            if (s < clampedStart) {
+                remaining += HighlightSpan(s, clampedStart, span.color)
+            }
+            if (e > clampedEnd) {
+                remaining += HighlightSpan(clampedEnd, e, span.color)
+            }
+        }
+    }
+
+    if (color != null) {
+        remaining += HighlightSpan(clampedStart, clampedEnd, color)
+    }
+
+    if (remaining.isEmpty()) return emptyList()
+    remaining.sortBy { it.start }
+
+    val merged = mutableListOf<HighlightSpan>()
+    for (span in remaining) {
+        val last = merged.lastOrNull()
+        if (last != null && last.color == span.color && last.end >= span.start) {
+            merged[merged.lastIndex] = last.copy(end = maxOf(last.end, span.end))
+        } else {
+            merged += span
+        }
+    }
+    return merged
+}
 
 @Immutable
 data class AibReadingPlan(
@@ -265,6 +337,23 @@ fun formatCleanMultiVerseCitation(
     val joinedText = sorted.joinToString(" ") { it.text.trim() }
     val verseRange = formatVerseNumberRanges(sorted.map { it.verse })
     return "$joinedText\n\u2014 $bookName $chapter:$verseRange ($editionShortCode)"
+}
+
+/**
+ * Formats an arbitrary selected Scripture text span (single-verse or multi-verse) with a clean citation.
+ */
+fun formatCleanSelectedTextCitation(
+    bookName: String,
+    chapter: Int,
+    startVerse: Int,
+    endVerse: Int,
+    selectedText: String,
+    editionShortCode: String,
+): String {
+    val trimmed = selectedText.trim()
+    if (trimmed.isEmpty()) return ""
+    val range = if (startVerse == endVerse) "$startVerse" else "$startVerse\u2013$endVerse"
+    return "$trimmed\n\u2014 $bookName $chapter:$range ($editionShortCode)"
 }
 
 private fun formatVerseNumberRanges(verseNumbers: List<Int>): String {

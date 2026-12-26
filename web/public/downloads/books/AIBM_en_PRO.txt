@@ -1,0 +1,982 @@
+# Clear Modern (AIBM) — Axiom Interpretive Bible (AIB)
+# License: CC0 1.0 Universal (Public Domain Dedication — Free to copy, print, modify, and use commercially)
+# Tradition / Charter: Dynamic Equivalence · Contemporary Everyday
+# Root Manuscripts: NT=SRGNT, OT=WLC | Language: en
+
+
+== Proverbs 1 ==
+PRO 1:1	These are the proverbs of Solomon son of David, king of Israel.
+PRO 1:2	They are for gaining wisdom and discipline, and for understanding insightful words.
+PRO 1:3	They help you receive training in wise living—in doing what is right, just, and fair.
+PRO 1:4	They give shrewdness to the naive, and knowledge and good judgment to the young.
+PRO 1:5	Let the wise listen and add to their learning, and let the discerning gain sound guidance,
+PRO 1:6	so they can understand proverbs and parables, the sayings and riddles of the wise.
+PRO 1:7	The fear of the LORD is the beginning of knowledge, but fools despise wisdom and discipline.
+PRO 1:8	Listen, my son, to your father’s instruction, and do not abandon your mother’s teaching.
+PRO 1:9	For they will be a graceful wreath on your head and pendants around your neck.
+PRO 1:10	My son, if sinners try to entice you, do not give in.
+PRO 1:11	Suppose they say, “Come along with us! Let’s lie in wait for blood; let’s ambush the innocent for no reason!
+PRO 1:12	Let’s swallow them alive like the grave—whole, like those going down to the pit!
+PRO 1:13	We will find all kinds of priceless goods and fill our houses with plunder.
+PRO 1:14	Throw in your lot with us, and we will all share one purse!”
+PRO 1:15	My son, do not go along their road with them; keep your feet away from their path.
+PRO 1:16	For their feet rush into evil, and they hurry to shed blood.
+PRO 1:17	It is useless to spread a net right where any bird can see it,
+PRO 1:18	yet these men lie in wait for their own blood; they set an ambush only for themselves!
+PRO 1:19	That is where the path leads for everyone greedy for dishonest gain—it takes away the life of those who get it.
+PRO 1:20	Wisdom calls aloud in the street; she raises her voice in the public squares.
+PRO 1:21	At the head of the noisy streets she cries out; at the entrances of the city gates she speaks her message:
+PRO 1:22	“How long will you naive people love your simple ways? How long will mockers delight in mockery and fools hate knowledge?
+PRO 1:23	Turn back at my correction! Look, I will pour out my spirit to you and make my words known to you.
+PRO 1:24	Because I called out and you refused to listen, because I reached out my hand and no one paid attention,
+PRO 1:25	and because you ignored all my advice and rejected my correction,
+PRO 1:26	I in turn will laugh when disaster strikes you. I will mock when terror overtakes you—
+PRO 1:27	when terror hits you like a storm, when your disaster sweeps in like a whirlwind, when distress and anguish overwhelm you.
+PRO 1:28	Then they will call to me, but I will not answer; they will search eagerly for me, but they will not find me.
+PRO 1:29	For they hated knowledge and did not choose to fear the LORD.
+PRO 1:30	They would not accept my advice and despised all my correction.
+PRO 1:31	So they will eat the fruit of their own ways and have their fill of their own schemes.
+PRO 1:32	For the waywardness of the naive will kill them, and the complacency of fools will destroy them.
+PRO 1:33	But whoever listens to me will live in safety and be at ease, without fear of harm.”
+
+== Proverbs 2 ==
+PRO 2:1	My son, if you accept my words and treasure my commands within you,
+PRO 2:2	turning your ear toward wisdom and applying your heart to understanding—
+PRO 2:3	indeed, if you call out for insight and cry aloud for understanding,
+PRO 2:4	and if you look for it like silver and search for it like hidden treasure,
+PRO 2:5	then you will understand the fear of the LORD and discover the knowledge of God.
+PRO 2:6	For the LORD gives wisdom; from his mouth come knowledge and understanding.
+PRO 2:7	He stores up sound wisdom for the upright; he is a shield to those who walk with integrity.
+PRO 2:8	He guards the paths of justice and protects the way of his faithful ones.
+PRO 2:9	Then you will understand what is right, just, and fair—every good path.
+PRO 2:10	For wisdom will enter your heart, and knowledge will delight your soul.
+PRO 2:11	Good judgment will watch over you, and understanding will guard you.
+PRO 2:12	They will rescue you from the way of evil, and from people who speak twisted things—
+PRO 2:13	those who abandon upright paths to walk in dark ways,
+PRO 2:14	who take pleasure in doing wrong and celebrate the twistedness of evil,
+PRO 2:15	whose paths are crooked and whose ways are devious.
+PRO 2:16	Wisdom will also rescue you from the forbidden woman, from the wayward woman with her smooth, flattering words,
+PRO 2:17	who abandons the partner of her youth and forgets the covenant of her God.
+PRO 2:18	For her house sinks down to death, and her paths lead to the spirits of the dead.
+PRO 2:19	None who go to her ever return or reach the paths of life.
+PRO 2:20	So you will walk in the way of good people and keep to the paths of the righteous.
+PRO 2:21	For the upright will live in the land, and people of integrity will remain in it.
+PRO 2:22	But the wicked will be cut off from the land, and the unfaithful will be uprooted from it.
+
+== Proverbs 3 ==
+PRO 3:1	My son, do not forget my teaching, and keep my commands in your heart,
+PRO 3:2	for they will add many days, years of life, and peace to you.
+PRO 3:3	Never let unfailing love and faithfulness leave you. Tie them around your neck, and write them on the tablet of your heart.
+PRO 3:4	Then you will win favor and a good reputation in the sight of both God and people.
+PRO 3:5	Trust in the LORD with all your heart, and do not rely on your own understanding.
+PRO 3:6	In everything you do, acknowledge him, and he will make your paths straight.
+PRO 3:7	Do not be wise in your own eyes; fear the LORD and turn away from evil.
+PRO 3:8	This will bring healing to your body and refreshment to your bones.
+PRO 3:9	Honor the LORD with your wealth and with the very first of all your crops;
+PRO 3:10	then your barns will be filled to overflowing, and your vats will brim over with new wine.
+PRO 3:11	My son, do not reject the LORD's discipline, and do not resent his correction,
+PRO 3:12	because the LORD corrects those he loves, just as a father corrects the son in whom he delights.
+PRO 3:13	Joyful is the person who finds wisdom, the one who gains understanding,
+PRO 3:14	for the profit she brings is better than silver, and her yield is better than finest gold.
+PRO 3:15	She is more precious than jewels; nothing you could desire can compare with her.
+PRO 3:16	Long life is in her right hand; in her left hand are riches and honor.
+PRO 3:17	Her ways are pleasant ways, and all her paths are peaceful.
+PRO 3:18	She is a tree of life to those who take hold of her, and everyone who holds her fast is blessed.
+PRO 3:19	By wisdom the LORD laid the earth's foundations; by understanding he set the heavens in place.
+PRO 3:20	By his knowledge the deep waters broke open, and the clouds drop down the dew.
+PRO 3:21	My son, never let these out of your sight; hold on to sound wisdom and good judgment.
+PRO 3:22	They will bring life to your soul and grace to adorn your neck.
+PRO 3:23	Then you will walk safely on your way, and your foot will not stumble.
+PRO 3:24	When you lie down, you will not be afraid; you will lie down and your sleep will be sweet.
+PRO 3:25	Do not be afraid of sudden terror or of the ruin that overtakes the wicked when it comes,
+PRO 3:26	for the LORD will be your confidence and will keep your foot from being caught in a trap.
+PRO 3:27	Do not withhold good from those to whom it is due, when it is within your power to act.
+PRO 3:28	Do not say to your neighbor, "Go away and come back later; I will give it to you tomorrow," when you have it with you right now.
+PRO 3:29	Do not plot harm against your neighbor, who lives trustingly beside you.
+PRO 3:30	Do not quarrel with anyone for no reason, when they have done you no harm.
+PRO 3:31	Do not envy a violent person, and do not choose any of his ways,
+PRO 3:32	for the LORD detests a crooked person, but takes the upright into his confidence.
+PRO 3:33	The LORD's curse is on the house of the wicked, but he blesses the home of the righteous.
+PRO 3:34	He mocks proud mockers, but gives grace to the humble.
+PRO 3:35	The wise will inherit honor, while fools carry away only disgrace.
+
+== Proverbs 4 ==
+PRO 4:1	Listen, my sons, to a father's instruction; pay close attention so that you may gain understanding.
+PRO 4:2	For I am giving you good guidance, so do not abandon my teaching.
+PRO 4:3	I too was once a son to my father, tender and cherished as my mother's only child.
+PRO 4:4	My father taught me and said to me, "Let your heart hold tightly to my words; keep my commands and you will live.
+PRO 4:5	Get wisdom, get understanding! Do not forget my words or turn away from what I say.
+PRO 4:6	Do not abandon wisdom, and she will protect you; love her, and she will watch over you.
+PRO 4:7	The first step of wisdom is this: Get wisdom! Though it costs everything you have, gain understanding.
+PRO 4:8	Cherish her, and she will lift you up; she will bring you honor when you embrace her.
+PRO 4:9	She will place a graceful wreath on your head and present you with a glorious crown."
+PRO 4:10	Listen, my son, and accept my words, and the years of your life will be many.
+PRO 4:11	I have taught you the way of wisdom and led you along straight paths.
+PRO 4:12	When you walk, your steps will not be hindered, and when you run, you will not stumble.
+PRO 4:13	Hold tightly to instruction and never let go; guard it carefully, for it is your life.
+PRO 4:14	Do not set foot on the path of the wicked, and do not walk in the way of evil people.
+PRO 4:15	Avoid that path and do not travel on it; turn away from it and keep moving.
+PRO 4:16	For evil people cannot sleep unless they have done wrong; they are robbed of rest unless they have made someone fall.
+PRO 4:17	Wickedness is the bread they eat, and violence is the wine they drink.
+PRO 4:18	But the path of the righteous is like the first light of dawn, shining brighter and brighter until the full light of day.
+PRO 4:19	The way of the wicked is like deep darkness; they do not even know what makes them stumble.
+PRO 4:20	My son, pay attention to what I say; listen closely to my words.
+PRO 4:21	Never let them out of your sight; keep them deep within your heart.
+PRO 4:22	For they bring life to those who find them and healing to their whole body.
+PRO 4:23	Above all else, guard your heart, for it is the wellspring of life.
+PRO 4:24	Put away crooked speech from your mouth, and keep dishonest talk far from your lips.
+PRO 4:25	Keep your eyes looking straight ahead, and fix your gaze directly before you.
+PRO 4:26	Give careful thought to the path for your feet, and all your ways will be secure.
+PRO 4:27	Do not swerve to the right or to the left; keep your foot away from evil.
+
+== Proverbs 5 ==
+PRO 5:1	My son, pay close attention to my wisdom, and listen carefully to my insight,
+PRO 5:2	so that you may hold on to good judgment and your lips may guard knowledge.
+PRO 5:3	For the lips of an adulterous woman drip honey, and her speech is smoother than olive oil;
+PRO 5:4	but in the end she is as bitter as wormwood and as sharp as a double-edged sword.
+PRO 5:5	Her feet go down to death; her steps lead straight to the grave.
+PRO 5:6	She gives no thought to the path of life; her ways wander aimlessly, and you cannot tell where they lead.
+PRO 5:7	Now then, my sons, listen to me, and do not turn away from what I say.
+PRO 5:8	Keep your path far away from her, and do not go near the door of her house,
+PRO 5:9	or you will hand over your dignity to others and your years to someone cruel;
+PRO 5:10	strangers will feast on your wealth, and everything you worked so hard for will end up in a foreigner's house.
+PRO 5:11	At the end of your life you will groan, when your flesh and body are wasted away.
+PRO 5:12	You will say, "How I hated discipline! How my heart despised correction!
+PRO 5:13	I would not obey my teachers or listen closely to those who instructed me.
+PRO 5:14	I have come to the brink of total ruin in full view of the whole community."
+PRO 5:15	Drink water from your own cistern, fresh running water from your own well.
+PRO 5:16	Should your springs overflow into the streets, and your streams of water into the public squares?
+PRO 5:17	Let them belong to you alone, never to be shared with strangers.
+PRO 5:18	May your fountain be blessed, and may you find joy in the wife of your youth—
+PRO 5:19	a loving doe, a graceful deer. May her breasts satisfy you at all times, and may you always be captivated by her love.
+PRO 5:20	Why, my son, be captivated by an adulterous woman, or embrace another man's wife?
+PRO 5:21	For a man's ways are in full view of the LORD, and he examines every path he takes.
+PRO 5:22	A wicked man's own iniquities will trap him; he will be held fast by the cords of his sin.
+PRO 5:23	He will die for lack of self-discipline, led astray by his own great foolishness.
+
+== Proverbs 6 ==
+PRO 6:1	My son, if you have guaranteed a loan for your neighbor or shaken hands to pledge yourself for someone else's debt,
+PRO 6:2	then you have been trapped by your own words—caught by what your own mouth has promised.
+PRO 6:3	So do this right now, my son, to free yourself, since you have placed yourself in your neighbor's power: Go, swallow your pride, and urgently plead with your neighbor.
+PRO 6:4	Don't let your eyes sleep or your eyelids even droop.
+PRO 6:5	Free yourself like a gazelle from a hunter's grasp, like a bird from the hand of a trapper.
+PRO 6:6	Go watch the ant, you lazy person! Observe its ways and become wise.
+PRO 6:7	It has no commander, no overseer, and no ruler,
+PRO 6:8	yet it prepares its food in the summer and gathers its supplies during the harvest.
+PRO 6:9	How long will you lie there, you lazy person? When will you get up from your sleep?
+PRO 6:10	A little sleep, a little slumber, a little folding of the hands to rest—
+PRO 6:11	and poverty will come upon you like a prowler, and scarcity like an armed robber.
+PRO 6:12	A worthless person, a wicked man, goes around speaking dishonestly—
+PRO 6:13	winking his eyes, signaling with his feet, and gesturing with his fingers.
+PRO 6:14	With deceit in his heart, he is constantly plotting evil and stirring up conflict.
+PRO 6:15	Therefore disaster will overtake him suddenly; in an instant he will be shattered beyond recovery.
+PRO 6:16	There are six things the LORD hates—no, seven things he detests:
+PRO 6:17	arrogant eyes, a lying tongue, hands that shed innocent blood,
+PRO 6:18	a heart that plots wicked schemes, feet that rush eagerly into evil,
+PRO 6:19	a false witness who pours out lies, and anyone who stirs up conflict among brothers.
+PRO 6:20	My son, keep your father's command, and don't abandon your mother's teaching.
+PRO 6:21	Bind them always on your heart; fasten them around your neck.
+PRO 6:22	When you walk about, they will guide you; when you lie down, they will watch over you; and when you wake up, they will speak to you.
+PRO 6:23	For a command is a lamp, this teaching is a light, and corrective discipline is the pathway to life,
+PRO 6:24	keeping you safe from an immoral woman—from the smooth, flattering words of a wayward wife.
+PRO 6:25	Don't lust after her beauty in your heart, or let her captivate you with her alluring glances.
+PRO 6:26	For a prostitute costs only a loaf of bread, while another man's wife hunts for your precious life.
+PRO 6:27	Can a man scoop fire into his lap without burning his clothes?
+PRO 6:28	Can a man walk on hot coals without scorching his feet?
+PRO 6:29	So it is with anyone who sleeps with another man's wife; no one who touches her will go unpunished.
+PRO 6:30	People don't despise a thief if he steals to satisfy his hunger when he is starving.
+PRO 6:31	Yet if he is caught, he must pay back seven times what he stole, even if it costs him everything in his house.
+PRO 6:32	But a man who commits adultery lacks all good sense; whoever does so destroys himself.
+PRO 6:33	He will find only beatings and disgrace, and his shame will never be wiped away.
+PRO 6:34	For jealousy arouses a husband's fury, and he will show no mercy when he takes revenge.
+PRO 6:35	He will accept no compensation, and he won't be appeased no matter how large a bribe you offer.
+
+== Proverbs 7 ==
+PRO 7:1	My son, keep my words and treasure my commands within you.
+PRO 7:2	Keep my commands and you will live; guard my teaching as carefully as the pupil of your eye.
+PRO 7:3	Tie them around your fingers; write them on the tablet of your heart.
+PRO 7:4	Say to wisdom, "You are my sister," and call understanding your close relative.
+PRO 7:5	They will protect you from an adulterous woman, from a wayward wife with seductive words.
+PRO 7:6	At the window of my house, I looked out through my lattice.
+PRO 7:7	I watched the naive people below, and among the young men I noticed one who lacked good sense.
+PRO 7:8	He was walking down the street near her corner, heading straight along the road to her house.
+PRO 7:9	It was twilight, as evening faded into the deep darkness of night.
+PRO 7:10	Suddenly a woman came out to meet him, dressed like a prostitute and with a scheming heart.
+PRO 7:11	She is loud and defiant; her feet never stay at home.
+PRO 7:12	One moment she is out in the street, the next she is in the public squares, lurking at every corner.
+PRO 7:13	She grabbed hold of him and kissed him; with a brazen look on her face, she said to him:
+PRO 7:14	"I had fellowship sacrifices to offer, and today I fulfilled my vows.
+PRO 7:15	So I came out to meet you; I looked eagerly for you, and now I have found you!
+PRO 7:16	I have spread coverings on my bed—colorful linens from Egypt.
+PRO 7:17	I have perfumed my bed with myrrh, aloes, and cinnamon.
+PRO 7:18	Come, let's drink deeply of love until morning; let's delight ourselves in passion!
+PRO 7:19	For my husband is not at home; he has gone away on a long journey.
+PRO 7:20	He took a bag of silver with him and will not be back home until the full moon."
+PRO 7:21	With all her persuasive charm she won him over; with her smooth, flattering lips she lured him away.
+PRO 7:22	All at once he followed her, like an ox going to the slaughter, like a fool stepping into shackles to be punished—
+PRO 7:23	until an arrow pierces his liver. He is like a bird darting into a snare, not realizing it will cost him his life.
+PRO 7:24	Now then, my sons, listen to me; pay close attention to the words I speak.
+PRO 7:25	Do not let your heart turn aside to her ways; do not wander onto her paths.
+PRO 7:26	For she has brought down many mortally wounded victims; a vast number have been killed by her.
+PRO 7:27	Her house is a road to the grave, leading down to the chambers of death.
+
+== Proverbs 8 ==
+PRO 8:1	Doesn't Wisdom call out? Doesn't Understanding raise her voice?
+PRO 8:2	On the highest points along the road, right at the crossroads, she takes her stand.
+PRO 8:3	Beside the gates leading into the city, right at the entrances, she cries aloud:
+PRO 8:4	"I am calling out to you, people everywhere; I raise my voice to all humanity.
+PRO 8:5	You who are naive, learn to be shrewd; you who are foolish, develop an understanding heart.
+PRO 8:6	Listen, for I have noble things to say, and everything that comes from my lips is right.
+PRO 8:7	My mouth speaks the truth, for my lips detest wickedness.
+PRO 8:8	Every word from my mouth is just; nothing in them is twisted or crooked.
+PRO 8:9	They are all clear to anyone with insight, and right to those who find knowledge.
+PRO 8:10	Choose my instruction rather than silver, and knowledge rather than pure gold.
+PRO 8:11	For wisdom is worth far more than jewels, and nothing you could desire can compare with her.
+PRO 8:12	"I, Wisdom, live together with prudence; I possess knowledge and sound judgment.
+PRO 8:13	To fear the LORD is to hate evil. I hate pride and arrogance, evil behavior, and perverse speech.
+PRO 8:14	Good advice and sound wisdom belong to me; I have insight, and strength is mine.
+PRO 8:15	By me kings reign and rulers make just laws.
+PRO 8:16	By me princes govern, along with nobles and all who judge rightly.
+PRO 8:17	I love those who love me, and those who eagerly seek me will find me.
+PRO 8:18	Riches and honor are with me—lasting wealth and righteousness.
+PRO 8:19	My fruit is better than gold, even the purest gold, and what I yield surpasses choice silver.
+PRO 8:20	I walk in the way of righteousness, along the paths of justice,
+PRO 8:21	granting true wealth to those who love me and filling their treasuries.
+PRO 8:22	"The LORD brought me forth at the very beginning of his work, before his ancient deeds of long ago.
+PRO 8:23	From eternity I was set in place, from the first, before the earth began.
+PRO 8:24	When there were no ocean depths, I was given birth, when there were no springs overflowing with water.
+PRO 8:25	Before the mountains were set in their places, before the hills, I was given birth—
+PRO 8:26	before he had made the earth and its open fields, or even the first dust of the world.
+PRO 8:27	I was there when he set the heavens in place, when he drew the horizon across the face of the deep,
+PRO 8:28	when he secured the clouds above and established the mighty springs of the deep,
+PRO 8:29	when he set a boundary for the sea so its waters would not go beyond his command, and when he marked out the foundations of the earth.
+PRO 8:30	Then I was beside him as a master craftsman. Day after day I was his delight, rejoicing in his presence all the time—
+PRO 8:31	rejoicing in his inhabited world and delighting in humanity.
+PRO 8:32	"So now, my children, listen to me, for blessed are those who keep my ways.
+PRO 8:33	Listen to instruction and be wise; do not ignore it.
+PRO 8:34	Blessed is the one who listens to me, watching daily at my doors and waiting beside my doorway.
+PRO 8:35	For whoever finds me finds life and receives favor from the LORD.
+PRO 8:36	But whoever misses me harms themselves; all who hate me love death."
+
+== Proverbs 9 ==
+PRO 9:1	Wisdom has built her house; she has carved out her seven pillars.
+PRO 9:2	She has prepared her meat, mixed her wine, and also set her table.
+PRO 9:3	She has sent out her female servants, and she calls out from the highest points of the city:
+PRO 9:4	"Let anyone who is naive turn in here!" To the one who lacks good sense, she says,
+PRO 9:5	"Come, eat my food, and drink the wine I have mixed.
+PRO 9:6	Leave your naive ways behind and live; walk along the path of understanding."
+PRO 9:7	Whoever corrects a mocker invites insults, and whoever confronts a wicked person brings abuse on himself.
+PRO 9:8	Do not rebuke a mocker, or he will hate you; rebuke a wise person, and he will love you.
+PRO 9:9	Give instruction to a wise person, and he will become even wiser; teach a righteous person, and he will add to his learning.
+PRO 9:10	The fear of the LORD is the beginning of wisdom, and knowledge of the Holy One is understanding.
+PRO 9:11	For through me your days will be multiplied, and years will be added to your life.
+PRO 9:12	If you are wise, you are wise to your own benefit; if you are a mocker, you alone will bear the consequences.
+PRO 9:13	Folly is a loud, unruly woman; she is naive and knows nothing at all.
+PRO 9:14	She sits at the doorway of her house, on a seat at the highest points of the city,
+PRO 9:15	calling out to those who pass by, who are going straight on their way:
+PRO 9:16	"Let anyone who is naive turn in here!" And to the one who lacks good sense, she says,
+PRO 9:17	"Stolen water is sweet, and food eaten in secret tastes delightful!"
+PRO 9:18	But he does not realize that the spirits of the dead are there, that her guests are deep in the grave.
+
+== Proverbs 10 ==
+PRO 10:1	The proverbs of Solomon. A wise son brings joy to his father, but a foolish son brings grief to his mother.
+PRO 10:2	Ill-gotten treasures do no good, but righteousness rescues from death.
+PRO 10:3	The LORD does not let the righteous go hungry, but he thwarts the craving of the wicked.
+PRO 10:4	Lazy hands bring poverty, but hardworking hands bring wealth.
+PRO 10:5	A sensible son gathers crops in summer, but a son who sleeps through harvest brings disgrace.
+PRO 10:6	Blessings crown the head of the righteous, but the mouth of the wicked conceals violence.
+PRO 10:7	The memory of the righteous is a blessing, but the name of the wicked will rot.
+PRO 10:8	The wise at heart accept commands, but a babbling fool comes to ruin.
+PRO 10:9	Whoever walks in integrity walks securely, but whoever takes crooked paths will be found out.
+PRO 10:10	Whoever winks slyly causes heartache, and a babbling fool comes to ruin.
+PRO 10:11	The mouth of the righteous is a fountain of life, but the mouth of the wicked conceals violence.
+PRO 10:12	Hatred stirs up conflict, but love covers over all wrongs.
+PRO 10:13	Wisdom is found on the lips of the discerning, but a rod is for the back of one who lacks sense.
+PRO 10:14	Wise people store up knowledge, but the mouth of a fool brings ruin near.
+PRO 10:15	The wealth of the rich is their fortified city, while the ruin of the poor is their poverty.
+PRO 10:16	The wages of the righteous lead to life, but the earnings of the wicked lead to sin.
+PRO 10:17	Whoever heeds discipline is on the path to life, but whoever ignores correction leads others astray.
+PRO 10:18	Whoever hides hatred has lying lips, and whoever spreads slander is a fool.
+PRO 10:19	Where there are many words, sin is unavoidable, but whoever holds back their words is wise.
+PRO 10:20	The tongue of the righteous is choice silver, but the heart of the wicked is worth very little.
+PRO 10:21	The lips of the righteous nourish many, but fools die for lack of sense.
+PRO 10:22	The blessing of the LORD makes a person rich, and he adds no sorrow to it.
+PRO 10:23	Carrying out wicked schemes is like a game to a fool, while wisdom is a delight to a person of understanding.
+PRO 10:24	What the wicked dread will overtake them, while the desire of the righteous will be granted.
+PRO 10:25	When the storm sweeps by, the wicked are gone, but the righteous have an everlasting foundation.
+PRO 10:26	Like vinegar to the teeth and smoke to the eyes, so is a lazy person to those who send him.
+PRO 10:27	The fear of the LORD adds length to life, but the years of the wicked are cut short.
+PRO 10:28	The hope of the righteous ends in joy, but the expectations of the wicked come to nothing.
+PRO 10:29	The way of the LORD is a stronghold for the blameless, but ruin for those who do evil.
+PRO 10:30	The righteous will never be shaken, but the wicked will not remain in the land.
+PRO 10:31	The mouth of the righteous brings forth wisdom, but a perverse tongue will be cut out.
+PRO 10:32	The lips of the righteous know what is fitting, but the mouth of the wicked speaks only what is perverse.
+
+== Proverbs 11 ==
+PRO 11:1	The LORD detests dishonest scales, but accurate weights delight him.
+PRO 11:2	When arrogance arrives, disgrace follows right behind, but wisdom belongs to the humble.
+PRO 11:3	Honest people are guided by their integrity, while treacherous people are destroyed by their own crookedness.
+PRO 11:4	Wealth is useless on the day of judgment, but righteousness rescues from death.
+PRO 11:5	The righteousness of blameless people keeps their path straight, while the wicked fall by their own evil.
+PRO 11:6	Righteousness rescues upright people, while the treacherous are trapped by their own greedy cravings.
+PRO 11:7	When wicked people die, their hope dies with them, and everything they counted on through evil comes to nothing.
+PRO 11:8	The righteous person is rescued from trouble, and the wicked person steps into it instead.
+PRO 11:9	With their words, godless people destroy their neighbors, but through knowledge the righteous escape.
+PRO 11:10	When the righteous prosper, the whole city celebrates; when the wicked perish, there are shouts of joy.
+PRO 11:11	A city is lifted up by the blessing of the upright, but it is torn down by the words of the wicked.
+PRO 11:12	Anyone who belittles a neighbor lacks good sense, while a person of understanding stays quiet.
+PRO 11:13	A gossip goes around betraying secrets, while a trustworthy person keeps a confidence.
+PRO 11:14	Without wise leadership a nation falls, while having many advisors brings victory.
+PRO 11:15	Whoever guarantees a stranger's debt will pay dearly for it, while anyone who refuses to make such pledges stays safe.
+PRO 11:16	A gracious woman gains respect, while ruthless men gain only wealth.
+PRO 11:17	Kind people do themselves good, while cruel people bring trouble on their own bodies.
+PRO 11:18	Wicked people earn empty wages, while those who sow righteousness receive a lasting reward.
+PRO 11:19	True righteousness leads to life, while anyone who chases evil heads straight toward death.
+PRO 11:20	The LORD detests people with twisted hearts, while he delights in those whose ways are blameless.
+PRO 11:21	You can be sure of this: evil people will not go unpunished, while the children of the righteous will escape.
+PRO 11:22	Like a gold ring in a pig's snout is a beautiful woman who lacks good judgment.
+PRO 11:23	What the righteous desire leads only to good, while what the wicked hope for ends in wrath.
+PRO 11:24	One person gives freely and grows all the richer; another holds back what should be given and ends up only in need.
+PRO 11:25	A generous person will prosper, and whoever refreshes others will be refreshed in return.
+PRO 11:26	People curse anyone who hoards grain, while blessings crown the one who sells it.
+PRO 11:27	Whoever eagerly pursues good finds favor, while trouble comes to the one who goes looking for it.
+PRO 11:28	Those who trust in their riches will fall, while the righteous will flourish like green leaves.
+PRO 11:29	Anyone who brings trouble on their own family will inherit only the wind, and the fool will end up serving the wise.
+PRO 11:30	The fruit of a righteous life is a tree of life, and a wise person wins people over.
+PRO 11:31	If even the righteous receive what they deserve here on earth, how much more will the wicked and the sinner!
+
+== Proverbs 12 ==
+PRO 12:1	Whoever loves correction loves knowledge, but anyone who hates being corrected is stupid.
+PRO 12:2	A good person wins favor from the LORD, while he condemns anyone who schemes evil.
+PRO 12:3	No one finds lasting security through wickedness, but the roots of the righteous will never be shaken.
+PRO 12:4	A wife of noble character is her husband's crown, while a wife who brings him shame is like decay in his bones.
+PRO 12:5	The plans of the righteous are just, while the advice of the wicked is deceitful.
+PRO 12:6	The words of the wicked lie in wait for blood, while the speech of upright people rescues them.
+PRO 12:7	The wicked are overthrown and vanish, while the house of the righteous stands firm.
+PRO 12:8	A person is praised according to his good sense, while someone with a twisted mind is despised.
+PRO 12:9	It is better to be a nobody who can still afford a servant than to act important when you have no food.
+PRO 12:10	A righteous person cares for the needs of his animals, while even the mercy of the wicked is cruel.
+PRO 12:11	Whoever works his land will have plenty of food, while anyone who chases empty fantasies lacks good judgment.
+PRO 12:12	The wicked crave the loot of evil people, while the root of the righteous bears fruit.
+PRO 12:13	An evil person is trapped by his own sinful talk, while a righteous person escapes from trouble.
+PRO 12:14	From the fruit of his words a person is filled with good things, and the work of his hands comes back to reward him.
+PRO 12:15	Fools think their own way is right, while the wise listen to advice.
+PRO 12:16	A fool shows his annoyance right away, while a sensible person overlooks an insult.
+PRO 12:17	An honest witness speaks the truth, while a false witness tells lies.
+PRO 12:18	Reckless words pierce like a sword, while the tongue of the wise brings healing.
+PRO 12:19	Truthful lips endure forever, while a lying tongue lasts only a moment.
+PRO 12:20	Deceit fills the hearts of those who plot evil, while joy belongs to those who promote peace.
+PRO 12:21	No harm overtakes the righteous, while the wicked are overwhelmed with trouble.
+PRO 12:22	The LORD detests lying lips, while he delights in people who are trustworthy.
+PRO 12:23	A sensible person keeps his knowledge to himself, while the heart of fools blurts out foolishness.
+PRO 12:24	Hardworking hands will take charge, while laziness leads to forced labor.
+PRO 12:25	Anxiety in a person's heart weighs it down, while an encouraging word makes it glad.
+PRO 12:26	A righteous person chooses his friends carefully, while the path of the wicked leads them astray.
+PRO 12:27	A lazy hunter does not even roast his game, while diligence is a person's prized treasure.
+PRO 12:28	Life is found on the path of righteousness; along that road there is no death.
+
+== Proverbs 13 ==
+PRO 13:1	A wise child accepts a father's discipline, but a mocker refuses to listen to correction.
+PRO 13:2	From the fruit of their words, people enjoy good things, but the treacherous crave only violence.
+PRO 13:3	Those who guard their mouths protect their lives, but those who speak recklessly bring ruin on themselves.
+PRO 13:4	Lazy people crave much and get nothing, but the desires of the hardworking are richly satisfied.
+PRO 13:5	The righteous hate lies, but the wicked act disgustingly and bring disgrace.
+PRO 13:6	Righteousness guards those who live with integrity, but wickedness brings down the sinner.
+PRO 13:7	One person pretends to be rich yet has nothing; another pretends to be poor yet has great wealth.
+PRO 13:8	A person's wealth may ransom their life, while the poor never even hear a threat.
+PRO 13:9	The light of the righteous shines joyfully, but the lamp of the wicked goes out.
+PRO 13:10	Arrogance only breeds conflict, but wisdom belongs to those who take advice.
+PRO 13:11	Wealth gained from empty schemes dwindles away, but whoever gathers it little by little makes it grow.
+PRO 13:12	Hope delayed makes the heart sick, but a longing fulfilled is a tree of life.
+PRO 13:13	Whoever scorns instruction will pay the price, but anyone who respects a command will be rewarded.
+PRO 13:14	The teaching of the wise is a fountain of life, turning a person away from the snares of death.
+PRO 13:15	Good judgment wins favor, but the way of the treacherous is hard.
+PRO 13:16	Every sensible person acts with knowledge, but a fool puts foolishness on full display.
+PRO 13:17	A wicked messenger plunges into trouble, but a trustworthy envoy brings healing.
+PRO 13:18	Whoever ignores discipline ends up in poverty and disgrace, but anyone who accepts correction is honored.
+PRO 13:19	A longing fulfilled is sweet to the soul, yet fools detest turning away from evil.
+PRO 13:20	Walk with the wise and you will become wise, but a companion of fools will suffer harm.
+PRO 13:21	Disaster pursues sinners, while the righteous are rewarded with good.
+PRO 13:22	A good person leaves an inheritance for their grandchildren, while a sinner's wealth is stored up for the righteous.
+PRO 13:23	The plowed field of the poor yields plenty of food, yet injustice sweeps it away.
+PRO 13:24	Whoever withholds the rod hates their child, but the one who loves them is diligent to discipline them.
+PRO 13:25	The righteous eat until they are satisfied, while the stomachs of the wicked go hungry.
+
+== Proverbs 14 ==
+PRO 14:1	A wise woman builds up her home, but a foolish one tears it down with her own hands.
+PRO 14:2	Whoever lives with integrity fears the LORD, but anyone whose ways are crooked despises him.
+PRO 14:3	A fool’s proud talk brings a rod of punishment, but the lips of the wise protect them.
+PRO 14:4	Where there are no oxen, the feeding trough stays clean, but an abundant harvest comes through the strength of an ox.
+PRO 14:5	A trustworthy witness never lies, but a false witness breathes out lies.
+PRO 14:6	A mocker searches for wisdom and never finds it, yet knowledge comes easily to a discerning person.
+PRO 14:7	Stay away from a foolish person, for you will find nothing knowledgeable on their lips.
+PRO 14:8	The wisdom of the sensible is to give careful thought to their path, while the folly of fools is self-deception.
+PRO 14:9	Fools scoff at making amends for guilt, while goodwill flourishes among the upright.
+PRO 14:10	Each heart knows its own bitterness, and no outsider can fully share its joy.
+PRO 14:11	The house of the wicked will be destroyed, but the tent of the upright will flourish.
+PRO 14:12	There is a path that seems right to a person, but in the end it leads to death.
+PRO 14:13	Even in laughter the heart may ache, and joy can end in grief.
+PRO 14:14	Those with wayward hearts will be repaid in full for their ways, and good people will be rewarded for theirs.
+PRO 14:15	A gullible person believes anything, but a sensible person watches every step.
+PRO 14:16	The wise are cautious and turn away from evil, while fools are hotheaded and reckless.
+PRO 14:17	A quick-tempered person acts foolishly, and a schemer is hated.
+PRO 14:18	The naive inherit folly, while the sensible are crowned with knowledge.
+PRO 14:19	Evil people will bow down before those who are good, and the wicked will bow at the gates of the righteous.
+PRO 14:20	The poor are shunned even by their neighbors, while the rich have many friends.
+PRO 14:21	Whoever looks down on a neighbor sins, but blessed is the one who shows kindness to the needy.
+PRO 14:22	Do not those who plot evil go astray? Yet those who plan what is good find unfailing love and faithfulness.
+PRO 14:23	All hard work brings a profit, while mere talk leads only to poverty.
+PRO 14:24	The wealth of the wise is their crown, while the folly of fools yields only more folly.
+PRO 14:25	A truthful witness saves lives, while one who breathes out lies is deceitful.
+PRO 14:26	In the fear of the LORD there is strong confidence, and it will be a refuge for one's children.
+PRO 14:27	The fear of the LORD is a fountain of life, turning people away from the snares of death.
+PRO 14:28	A large population is a king's glory, while a lack of people is a ruler's ruin.
+PRO 14:29	A patient person shows great understanding, while a quick-tempered person puts folly on display.
+PRO 14:30	A peaceful heart gives life to the body, while envy rots the bones.
+PRO 14:31	Whoever oppresses the poor insults their Maker, while anyone who is kind to the needy honors him.
+PRO 14:32	The wicked are brought down by their own evil, while the righteous find refuge even in death.
+PRO 14:33	Wisdom rests quietly in a discerning heart, and even among fools she makes herself known.
+PRO 14:34	Righteousness lifts up a nation, while sin is a disgrace to any people.
+PRO 14:35	A king delights in a wise servant, while his anger falls on one who acts shamefully.
+
+== Proverbs 15 ==
+PRO 15:1	A gentle answer turns away rage, but harsh words stir up anger.
+PRO 15:2	The tongue of the wise makes knowledge appealing, while the mouth of fools pours out nonsense.
+PRO 15:3	The eyes of the LORD are everywhere, watching both the evil and the good.
+PRO 15:4	Healing words are a tree of life, but deceitful speech crushes the spirit.
+PRO 15:5	A fool despises a father's correction, but whoever accepts reproof shows good sense.
+PRO 15:6	The home of a righteous person holds great treasure, but the income of the wicked brings only trouble.
+PRO 15:7	The lips of the wise spread knowledge, but the hearts of fools do not.
+PRO 15:8	The LORD detests the sacrifice of the wicked, but the prayer of the upright delights him.
+PRO 15:9	The LORD detests the way of the wicked, but he loves those who eagerly pursue righteousness.
+PRO 15:10	Severe discipline awaits anyone who leaves the right path; whoever hates correction will die.
+PRO 15:11	Death and Destruction lie open before the LORD—how much more the hearts of human beings!
+PRO 15:12	Mockers resent anyone who corrects them; they refuse to consult the wise.
+PRO 15:13	A joyful heart brightens the face, but heartache crushes the spirit.
+PRO 15:14	A discerning mind seeks knowledge, while the mouth of fools feeds on folly.
+PRO 15:15	For the downtrodden, every day is hard, but a cheerful heart is a continual feast.
+PRO 15:16	Better to have a little with reverence for the LORD than great treasure filled with turmoil.
+PRO 15:17	Better a meal of vegetables where there is love than a fattened ox served with hatred.
+PRO 15:18	A hot-tempered person stirs up conflict, but someone slow to anger calms a dispute.
+PRO 15:19	The way of a lazy person is blocked like a hedge of thorns, but the path of the upright is a level highway.
+PRO 15:20	A wise son brings joy to his father, but a foolish person despises his mother.
+PRO 15:21	Folly delights someone who lacks judgment, but a person of understanding walks a straight path.
+PRO 15:22	Plans fail without good counsel, but with many advisers they succeed.
+PRO 15:23	Giving an apt reply brings joy, and how good is a timely word!
+PRO 15:24	For the wise, the path of life leads upward, turning them away from the grave below.
+PRO 15:25	The LORD tears down the house of the proud, but he protects the widow's property.
+PRO 15:26	The LORD detests evil schemes, but gracious words are pure to him.
+PRO 15:27	Whoever is greedy for dishonest gain brings ruin on their family, but whoever hates bribes will live.
+PRO 15:28	The heart of the righteous weighs its answers carefully, while the mouth of the wicked pours out evil.
+PRO 15:29	The LORD is far from the wicked, but he hears the prayer of the righteous.
+PRO 15:30	A cheerful look brings joy to the heart, and good news refreshes the bones.
+PRO 15:31	Whoever listens to life-giving correction will be at home among the wise.
+PRO 15:32	Those who ignore discipline despise themselves, but whoever heeds correction gains understanding.
+PRO 15:33	Reverence for the LORD teaches wisdom, and humility comes before honor.
+
+== Proverbs 16 ==
+PRO 16:1	People may make plans in their hearts, but the right answer on their tongue comes from the LORD.
+PRO 16:2	All a person's ways seem pure to them, but the LORD weighs every motive.
+PRO 16:3	Commit everything you do to the LORD, and your plans will succeed.
+PRO 16:4	The LORD has made everything for its own purpose—even the wicked for a day of disaster.
+PRO 16:5	The LORD detests everyone with an arrogant heart. Make no mistake: they will not go unpunished.
+PRO 16:6	Through unfailing love and faithfulness, guilt is atoned for, and through reverence for the LORD, people turn away from evil.
+PRO 16:7	When a person's ways please the LORD, he causes even their enemies to live at peace with them.
+PRO 16:8	Better to have a little with righteousness than huge profits gained through injustice.
+PRO 16:9	In their hearts humans plan their course, but the LORD directs their steps.
+PRO 16:10	A king speaks with divine authority; his mouth must never betray justice.
+PRO 16:11	Honest scales and balances belong to the LORD; all the weights in the bag are his design.
+PRO 16:12	Kings detest wrongdoing, for a throne is made secure through righteousness.
+PRO 16:13	Kings take pleasure in honest lips, and they value anyone who speaks the truth.
+PRO 16:14	A king's wrath is a messenger of death, but a wise person knows how to calm it.
+PRO 16:15	When a king's face brightens, it means life; his favor is like a cloud bringing spring rain.
+PRO 16:16	How much better it is to gain wisdom than gold, and to choose understanding rather than silver!
+PRO 16:17	The highway of the upright avoids evil; those who watch their steps protect their lives.
+PRO 16:18	Pride comes before destruction, and an arrogant spirit before a fall.
+PRO 16:19	Better to be humble in spirit among the lowly than to share plunder with the proud.
+PRO 16:20	Whoever pays careful attention to instruction will prosper, and blessed is the one who trusts in the LORD.
+PRO 16:21	The wise in heart are called discerning, and gracious words make teaching more persuasive.
+PRO 16:22	Good sense is a fountain of life to anyone who has it, but folly brings punishment to fools.
+PRO 16:23	A wise person's heart guides their mouth, and their lips make their words persuasive.
+PRO 16:24	Kind words are like a honeycomb—sweet to the soul and healing to the bones.
+PRO 16:25	There is a path that seems right to a person, but in the end it leads to death.
+PRO 16:26	A worker's appetite works in their favor, because hunger drives them on.
+PRO 16:27	A corrupt person digs up trouble, and their words are like a scorching fire.
+PRO 16:28	A crooked person stirs up conflict, and a gossip separates close friends.
+PRO 16:29	A violent person entices their neighbor and leads them down a path that is not good.
+PRO 16:30	Whoever winks with their eye is plotting crooked schemes; whoever purses their lips is bent on evil.
+PRO 16:31	Gray hair is a glorious crown; it is gained by living a righteous life.
+PRO 16:32	A patient person is better than a warrior, and one with self-control is greater than someone who captures a city.
+PRO 16:33	Lots may be cast into the lap, but every decision comes from the LORD.
+
+== Proverbs 17 ==
+PRO 17:1	Better a dry crust of bread eaten in peace than a house full of feasting and conflict.
+PRO 17:2	A wise servant will rule over a disgraceful son and will share the inheritance along with the brothers.
+PRO 17:3	A crucible tests silver and a furnace tests gold, but the LORD tests the heart.
+PRO 17:4	Wrongdoers pay close attention to wicked speech, and liars listen eagerly to destructive words.
+PRO 17:5	Whoever mocks the poor insults their Maker, and anyone who celebrates someone else's disaster will not go unpunished.
+PRO 17:6	Grandchildren are the crowning glory of the aged, and parents are the pride of their children.
+PRO 17:7	Eloquent speech does not suit a fool—much less do lies suit a noble leader.
+PRO 17:8	A bribe seems like a magic charm to the one who gives it; wherever he turns, he prospers.
+PRO 17:9	Whoever forgives an offense fosters love, but harping on a matter drives close friends apart.
+PRO 17:10	A single rebuke sinks deeper into a person of understanding than a hundred lashes into a fool.
+PRO 17:11	An evil person looks only for rebellion, so a ruthless messenger will be sent against him.
+PRO 17:12	Better to meet a mother bear robbed of her cubs than to confront a fool caught up in his folly.
+PRO 17:13	If anyone repays evil for good, trouble will never leave their house.
+PRO 17:14	Starting a quarrel is like breaching a dam, so drop the matter before a fight breaks out.
+PRO 17:15	Acquitting the guilty and condemning the innocent—the LORD detests them both.
+PRO 17:16	What good is money in the hands of a fool to buy wisdom, when he has no sense at all?
+PRO 17:17	A friend loves at all times, and a brother is born for times of trouble.
+PRO 17:18	Only someone lacking good sense pledges with a handshake to guarantee a neighbor's debt.
+PRO 17:19	Whoever loves wrongdoing loves a fight, and anyone who builds a lofty doorway invites ruin.
+PRO 17:20	A crooked heart will find nothing good, and a deceitful tongue leads straight into disaster.
+PRO 17:21	Having a foolish child brings grief, and the father of a senseless fool has no joy.
+PRO 17:22	A joyful heart is good medicine, but a crushed spirit dries up the bones.
+PRO 17:23	A wicked person secretly accepts a bribe to twist the course of justice.
+PRO 17:24	A discerning person keeps wisdom right in view, while a fool's eyes wander to the ends of the earth.
+PRO 17:25	A foolish son brings grief to his father and bitter heartache to the mother who bore him.
+PRO 17:26	It is wrong to punish an innocent person or to flog honorable leaders for doing what is right.
+PRO 17:27	A person of real knowledge speaks with restraint, and someone with a calm spirit has true understanding.
+PRO 17:28	Even fools are thought wise when they stay quiet; when they keep their lips sealed, they seem discerning.
+
+== Proverbs 18 ==
+PRO 18:1	People who isolate themselves pursue their own selfish desires and push back against all sound judgment.
+PRO 18:2	Fools find no pleasure in understanding; they only want to air their own opinions.
+PRO 18:3	When wickedness arrives, contempt comes too, and along with dishonor comes disgrace.
+PRO 18:4	The words of a person's mouth are deep waters, and the fountain of wisdom is a rushing stream.
+PRO 18:5	It is wrong to show favoritism to the guilty and deprive the innocent of justice.
+PRO 18:6	A fool's lips walk straight into an argument, and his mouth invites a beating.
+PRO 18:7	A fool's mouth is his ruin, and his lips are a trap for his own life.
+PRO 18:8	The words of a gossip are like tasty morsels; they sink right down into a person's innermost being.
+PRO 18:9	Whoever slacks off in their work is a brother to one who destroys.
+PRO 18:10	The name of the LORD is a strong tower; the righteous run into it and are safe.
+PRO 18:11	The rich view their wealth as a fortified city, like a towering wall in their own imagination.
+PRO 18:12	Before a downfall a person's heart is proud, but humility comes before honor.
+PRO 18:13	Answering before listening is both foolish and shameful.
+PRO 18:14	A person's spirit can sustain them through sickness, but who can bear a crushed spirit?
+PRO 18:15	A discerning mind acquires knowledge, and the ears of the wise actively seek it out.
+PRO 18:16	A gift opens doors for the giver and brings them into the presence of important people.
+PRO 18:17	The first person to present their case seems right, until the other side comes forward and questions them.
+PRO 18:18	Casting lots settles disputes and keeps powerful opponents apart.
+PRO 18:19	An offended brother is more unyielding than a fortified city, and disputes shut people out like the bars of a fortress.
+PRO 18:20	From the fruit of their mouth a person's stomach is filled; they are satisfied by the harvest their lips produce.
+PRO 18:21	The tongue holds the power of life and death, and those who love it will eat its fruit.
+PRO 18:22	He who finds a wife finds something good and receives favor from the LORD.
+PRO 18:23	The poor plead for mercy, while the rich answer harshly.
+PRO 18:24	Someone with many companions may still come to ruin, but there is a friend who sticks closer than a brother.
+
+== Proverbs 19 ==
+PRO 19:1	It is better to be poor and live with integrity than to be a fool who speaks dishonestly.
+PRO 19:2	Enthusiasm without knowledge is no good, and anyone who acts in haste will lose their way.
+PRO 19:3	People ruin their own lives through foolishness, and then their hearts rage against the LORD.
+PRO 19:4	Wealth brings many new friends, while a poor person is deserted by the friend they have.
+PRO 19:5	A false witness will not go unpunished, and anyone who pours out lies will not escape.
+PRO 19:6	Many people curry favor with a generous leader, and everyone wants to be friends with someone who gives gifts.
+PRO 19:7	All a poor man's relatives shun him—how much more do his friends keep their distance! Even when he calls after them with pleading words, they are nowhere to be found.
+PRO 19:8	Whoever gains wisdom loves their own life; whoever holds on to understanding will prosper.
+PRO 19:9	A false witness will not go unpunished, and anyone who pours out lies will perish.
+PRO 19:10	Luxury is not fitting for a fool—much less for a servant to rule over princes.
+PRO 19:11	Good sense makes a person slow to anger, and it is to their honor to overlook an offense.
+PRO 19:12	A king's rage is like the roar of a young lion, but his favor is like dew on the grass.
+PRO 19:13	A foolish son brings ruin to his father, and a quarrelsome wife is like a constant dripping of water.
+PRO 19:14	Houses and wealth are inherited from parents, but a prudent wife comes from the LORD.
+PRO 19:15	Laziness brings on deep sleep, and an idle person will go hungry.
+PRO 19:16	Whoever obeys commands protects their own life, while anyone who is careless about how they live will die.
+PRO 19:17	Whoever is kind to the poor lends to the LORD, and he will repay them for what they have done.
+PRO 19:18	Discipline your child while there is still hope, and do not willingly contribute to their death.
+PRO 19:19	A hot-tempered person must pay the penalty; if you bail them out once, you will only have to do it again.
+PRO 19:20	Listen to advice and accept correction, so that you will be wise for the rest of your days.
+PRO 19:21	Many plans fill a person's heart, but it is the LORD's purpose that will stand.
+PRO 19:22	What people desire in someone is unfailing love; it is better to be poor than to be a liar.
+PRO 19:23	Reverence for the LORD leads to life; whoever has it rests content, untouched by harm.
+PRO 19:24	A lazy person buries a hand in the serving bowl and will not even lift it back to their mouth.
+PRO 19:25	Punish a mocker, and the naive will learn caution; correct a discerning person, and they will gain even deeper knowledge.
+PRO 19:26	Anyone who mistreats their father and drives out their mother is a son who brings shame and disgrace.
+PRO 19:27	Stop listening to correction, my son, and you will stray from the words of knowledge.
+PRO 19:28	A corrupt witness mocks justice, and the mouth of the wicked gulps down evil.
+PRO 19:29	Penalties are prepared for mockers, and beatings for the backs of fools.
+
+== Proverbs 20 ==
+PRO 20:1	Wine turns people into mockers, and strong drink stirs up brawls; anyone led astray by them lacks wisdom.
+PRO 20:2	A king's terrifying anger is like the roar of a young lion; anyone who provokes him puts their own life in danger.
+PRO 20:3	It is an honor for a person to walk away from an argument, but every fool is quick to start a fight.
+PRO 20:4	Lazy people refuse to plow when autumn arrives, so at harvest time they go looking for crops and find nothing.
+PRO 20:5	The intentions of a person's heart are like deep waters, yet someone with insight knows how to draw them out.
+PRO 20:6	Many people claim to have unfailing loyalty, but who can find someone who is truly trustworthy?
+PRO 20:7	Righteous people live with integrity; how blessed are their children who follow after them!
+PRO 20:8	When a king sits on his throne to judge, he sifts out every kind of evil with a single look.
+PRO 20:9	Who can honestly say, "I have kept my heart pure; I am completely clean from my sin"?
+PRO 20:10	Unequal weights and unequal measures—the LORD detests them both.
+PRO 20:11	Even young people show their true character by their actions—whether their conduct is pure and right.
+PRO 20:12	Ears that hear and eyes that see—the LORD made them both.
+PRO 20:13	Do not love sleep, or you will end up poor; keep your eyes open, and you will have plenty of food.
+PRO 20:14	"It's no good, it's worthless!" says the buyer while bargaining, then walks away and brags about the deal.
+PRO 20:15	Gold is out there, and rare jewels in abundance, but lips that speak knowledge are a priceless treasure.
+PRO 20:16	Take the coat of anyone who guarantees a stranger's loan; hold it as collateral when they vouch for a wayward woman.
+PRO 20:17	Food gained by deceit tastes sweet at first, but afterward a person's mouth is filled with gravel.
+PRO 20:18	Plans succeed when you seek good advice, so wage war only with wise strategy.
+PRO 20:19	A gossip betrays secrets, so stay away from anyone who talks too much.
+PRO 20:20	If someone curses their father or mother, their lamp will be snuffed out in pitch darkness.
+PRO 20:21	An inheritance grabbed greedily ahead of time will not be blessed in the end.
+PRO 20:22	Do not say, "I will pay them back for this wrong!" Wait for the LORD, and he will rescue you.
+PRO 20:23	The LORD detests unequal weights, and dishonest scales are wrong.
+PRO 20:24	A person's steps are directed by the LORD; how then can anyone fully understand their own path?
+PRO 20:25	It is a trap to rashly promise something to God and only think through the vows afterward.
+PRO 20:26	A wise king winnows out the wicked and drives the threshing wheel over them.
+PRO 20:27	The human spirit is the LORD's lamp, searching every hidden corner of our innermost being.
+PRO 20:28	Unfailing love and faithfulness protect a king; through unfailing love he makes his throne secure.
+PRO 20:29	The glory of young men is their strength, and the splendor of the elderly is their gray hair.
+PRO 20:30	Painful blows and bruises scrub away evil, and hard discipline cleanses the deepest parts of a person.
+
+== Proverbs 21 ==
+PRO 21:1	A king's heart is like streams of water in the LORD's hand; he directs it wherever he pleases.
+PRO 21:2	All a person's ways seem right in their own eyes, but the LORD weighs the heart.
+PRO 21:3	Doing what is right and just is more acceptable to the LORD than sacrifice.
+PRO 21:4	Haughty eyes and a proud heart—the very lamp of the wicked—are sin.
+PRO 21:5	The plans of the diligent surely lead to abundance, while everyone who acts in haste surely heads toward poverty.
+PRO 21:6	Riches gained by a lying tongue are a fleeting vapor for those who court death.
+PRO 21:7	The violence of the wicked will sweep them away, because they refuse to do what is just.
+PRO 21:8	The path of the guilty is crooked, whereas the conduct of the pure is upright.
+PRO 21:9	It is better to live on a corner of the roof than to share a house with a quarrelsome wife.
+PRO 21:10	The wicked person craves evil and shows no mercy to a neighbor.
+PRO 21:11	When a mocker is punished, the naive gain wisdom; when the wise are instructed, they gain knowledge.
+PRO 21:12	The Righteous One watches the house of the wicked closely and brings the wicked down to ruin.
+PRO 21:13	Whoever shuts their ears to the cry of the poor will also cry out one day and not be answered.
+PRO 21:14	A secret gift calms anger, and a bribe tucked inside a cloak pacifies fierce rage.
+PRO 21:15	When justice is done, it brings joy to the righteous, yet terror to evildoers.
+PRO 21:16	Anyone who wanders from the path of understanding will soon rest in the company of the dead.
+PRO 21:17	Whoever loves pleasure will end up poor; whoever loves wine and luxury will never grow rich.
+PRO 21:18	The wicked become a ransom for the righteous, and the treacherous take the place of the upright.
+PRO 21:19	It is better to live out in a desert land than with a quarrelsome and irritable wife.
+PRO 21:20	Precious treasure and fine oil fill the home of the wise, while a foolish person devours everything they have.
+PRO 21:21	Whoever pursues righteousness and unfailing love will find life, righteousness, and honor.
+PRO 21:22	A wise person can scale a city of mighty warriors and tear down the stronghold in which they trusted.
+PRO 21:23	Those who guard their mouth and their tongue keep themselves out of trouble.
+PRO 21:24	The proud and arrogant person—"Mocker" is their name—acts with reckless insolence.
+PRO 21:25	The cravings of a lazy person will be the death of him, because his hands refuse to work.
+PRO 21:26	All day long he craves for more, whereas the righteous give generously without holding back.
+PRO 21:27	The sacrifice of the wicked is detestable—how much more when they bring it with evil intent!
+PRO 21:28	A lying witness will perish, whereas the words of a careful listener will stand forever.
+PRO 21:29	A wicked person puts on a brazen face, while an upright person gives careful thought to his path.
+PRO 21:30	No human wisdom, no insight, and no plan can succeed against the LORD.
+PRO 21:31	The horse is made ready for the day of battle, yet victory belongs to the LORD.
+
+== Proverbs 22 ==
+PRO 22:1	A good reputation is worth choosing over great riches; being well respected is better than silver and gold.
+PRO 22:2	The rich and the poor have this in common: the LORD made them all.
+PRO 22:3	A sensible person sees danger coming and takes cover, but the naive keep right on going and pay the price.
+PRO 22:4	The reward for humility and reverence for the LORD is wealth, honor, and life.
+PRO 22:5	Thorns and snares lie along the path of the crooked, but anyone who values their life stays far away from them.
+PRO 22:6	Train a child in the way they should go, and even when they grow old, they will not turn away from it.
+PRO 22:7	The rich rule over the poor, and the borrower is a slave to the lender.
+PRO 22:8	Whoever sows injustice will reap disaster, and the rod of their fury will come to nothing.
+PRO 22:9	A generous person will be blessed, because they share their food with the poor.
+PRO 22:10	Drive out a mocker, and conflict goes out too; arguments and insults come to an end.
+PRO 22:11	Whoever loves a pure heart and speaks with grace will have the king as a friend.
+PRO 22:12	The eyes of the LORD guard true knowledge, but he overturns the words of the treacherous.
+PRO 22:13	The lazy person claims, "There's a lion outside! I'll be killed out in the public square!"
+PRO 22:14	The mouth of wayward women is a deep pit; anyone under the LORD's anger will fall into it.
+PRO 22:15	Foolishness is bound up in a child's heart, but the rod of discipline will drive it far away.
+PRO 22:16	Whoever exploits the poor to get richer, or gives gifts to the wealthy, will only end up in poverty.
+PRO 22:17	Pay close attention and listen to the words of the wise; apply your heart to my teaching.
+PRO 22:18	For it will be pleasant if you keep them deep within you, ready all together on your lips.
+PRO 22:19	So that your trust may be in the LORD, I am teaching them to you today—yes, to you.
+PRO 22:20	Have I not written thirty sayings for you, full of wise advice and knowledge?
+PRO 22:21	They will teach you true and reliable words, so you can give an accurate answer to those who sent you.
+PRO 22:22	Do not rob the poor just because they are poor, and do not crush the needy in court.
+PRO 22:23	For the LORD will defend their case and take the life of those who rob them.
+PRO 22:24	Do not make friends with a hot-tempered person, and do not associate with someone given to rage.
+PRO 22:25	Otherwise, you might learn their ways and get yourself caught in a trap.
+PRO 22:26	Do not be one of those who shake hands to pledge a guarantee or put up security for debts.
+PRO 22:27	If you lack the means to pay it back, why let your very bed be snatched out from under you?
+PRO 22:28	Do not move an ancient boundary marker that your ancestors set in place.
+PRO 22:29	Do you see someone skilled at their work? They will serve before kings; they will not serve before obscure people.
+
+== Proverbs 23 ==
+PRO 23:1	When you sit down to dine with a ruler, pay close attention to what is set before you.
+PRO 23:2	Put a knife to your throat if you have a big appetite.
+PRO 23:3	Do not crave his rich delicacies, for that food is deceptive.
+PRO 23:4	Do not wear yourself out trying to get rich; have the wisdom to show restraint.
+PRO 23:5	In the blink of an eye, wealth is gone, for it will surely sprout wings and fly off into the sky like an eagle.
+PRO 23:6	Do not eat the food of a stingy host, and do not crave his delicacies,
+PRO 23:7	for he is the kind of person who is inwardly keeping track of the cost. "Eat and drink!" he says to you, yet his heart is not with you.
+PRO 23:8	You will vomit up the little you have eaten, and your gracious compliments will be wasted.
+PRO 23:9	Do not bother speaking to a fool, for he will despise the wisdom of your words.
+PRO 23:10	Do not move an ancient boundary marker or encroach on the fields of the fatherless,
+PRO 23:11	for their Redeemer is strong; he himself will plead their case against you.
+PRO 23:12	Apply your heart to instruction and your ears to words of knowledge.
+PRO 23:13	Do not withhold discipline from a child; if you correct him with the rod, he will not die.
+PRO 23:14	Correct him with the rod, and you will save his life from the grave.
+PRO 23:15	My son, if your heart becomes wise, my own heart will be glad too.
+PRO 23:16	Deep inside I will rejoice when your lips speak what is right.
+PRO 23:17	Do not let your heart envy sinners, but always live in the fear of the LORD.
+PRO 23:18	There is surely a future ahead for you, and your hope will not be cut off.
+PRO 23:19	Listen, my son, and be wise, and keep your heart on the right path.
+PRO 23:20	Do not join those who drink too much wine or gorge themselves on meat,
+PRO 23:21	for drunkards and gluttons end up in poverty, and drowsiness clothes them in rags.
+PRO 23:22	Listen to your father, who gave you life, and do not despise your mother when she is old.
+PRO 23:23	Buy truth, and never sell it—gain wisdom, discipline, and understanding.
+PRO 23:24	The father of a righteous child has great joy; anyone who fathers a wise son delights in him.
+PRO 23:25	May your father and mother be glad; may she who gave birth to you rejoice!
+PRO 23:26	My son, give me your heart, and keep your eyes fixed on my ways,
+PRO 23:27	for a prostitute is a deep pit, and a wayward woman is a narrow well.
+PRO 23:28	Like a bandit, she lies in ambush and multiplies the number of unfaithful men.
+PRO 23:29	Who has misery? Who has sorrow? Who has constant arguments? Who has complaints? Who has needless bruises? Who has bloodshot eyes?
+PRO 23:30	Those who linger long over wine, those who go looking to sample mixed drinks.
+PRO 23:31	Do not gaze at wine when it gleams red, when it sparkles in the cup and goes down so smoothly!
+PRO 23:32	In the end it bites like a snake and poisons like a viper.
+PRO 23:33	Your eyes will see strange sights, and your mind will utter confused things.
+PRO 23:34	You will feel like someone tossing out on the open sea, or lying at the top of a ship's rigging.
+PRO 23:35	"They hit me," you will say, "but I wasn't hurt! They beat me, and I didn't even feel it! When will I wake up so I can go look for another drink?"
+
+== Proverbs 24 ==
+PRO 24:1	Do not envy evil people, and do not desire to be around them,
+PRO 24:2	for their hearts plot violence, and their lips talk only of making trouble.
+PRO 24:3	By wisdom a house is built, and through understanding it is established;
+PRO 24:4	through knowledge its rooms are filled with all kinds of precious and pleasant treasures.
+PRO 24:5	A wise person is full of strength, and someone with knowledge grows even stronger.
+PRO 24:6	For you must wage war with wise strategy, and victory comes through having many advisers.
+PRO 24:7	Wisdom is out of reach for a fool; when decisions are made at the city gate, he has nothing to say.
+PRO 24:8	Anyone who plots to do evil will be known as a schemer.
+PRO 24:9	Foolish scheming is sin, and everyone despises a mocker.
+PRO 24:10	If you give up in a time of trouble, your strength is small indeed.
+PRO 24:11	Rescue those being led away to death; do not hold back from saving those stumbling toward slaughter.
+PRO 24:12	If you say, "Look, we didn't know anything about this," doesn't the One who weighs the heart perceive it? The One who guards your life knows, and he will repay each person according to what they have done.
+PRO 24:13	Eat honey, my son, for it is good, and honey from the comb is sweet to your taste.
+PRO 24:14	Know that wisdom is just as good for your soul. If you find it, there is a bright future ahead for you, and your hope will never be cut off.
+PRO 24:15	Do not lie in ambush like an outlaw against the home of the righteous; do not raid the place where they live.
+PRO 24:16	For though the righteous fall seven times, they get back up, while the wicked stumble and are ruined by disaster.
+PRO 24:17	Do not gloat when your enemy falls, and do not let your heart rejoice when he stumbles,
+PRO 24:18	or the LORD will see it and be displeased, and turn his anger away from him.
+PRO 24:19	Do not get upset because of evildoers, and do not envy the wicked,
+PRO 24:20	for an evil person has no future, and the lamp of the wicked will be snuffed out.
+PRO 24:21	Fear the LORD and the king, my son, and do not join in with rebels,
+PRO 24:22	for disaster from them will strike suddenly; who knows what ruin the two of them can bring?
+PRO 24:23	These also are sayings of the wise: Showing favoritism when judging a case is not good.
+PRO 24:24	Whoever tells the guilty, "You are innocent," will be cursed by peoples and denounced by nations.
+PRO 24:25	But things will go well for those who convict the guilty, and rich blessings will come upon them.
+PRO 24:26	Giving an honest answer is like a kiss of true friendship on the lips.
+PRO 24:27	Finish your outdoor work and get your fields ready first; after that, build your house.
+PRO 24:28	Do not testify against your neighbor without good reason, or use your words to deceive.
+PRO 24:29	Do not say, "I'll do to him just what he did to me; I'll pay that man back for what he's done!"
+PRO 24:30	I walked past the field of a lazy man, past the vineyard of someone lacking good sense.
+PRO 24:31	Thorns had grown up everywhere, weeds covered the ground, and its stone wall had collapsed.
+PRO 24:32	As I looked at it, I took it to heart; I watched and learned this lesson:
+PRO 24:33	A little sleep, a little slumber, a little folding of the hands to rest—
+PRO 24:34	and poverty will come upon you like a bandit, and scarcity like an armed raider.
+
+== Proverbs 25 ==
+PRO 25:1	These also are proverbs of Solomon, copied down by the officials of Hezekiah, king of Judah.
+PRO 25:2	It is God's glory to conceal a matter, and the glory of kings to search a matter out.
+PRO 25:3	Just as the heavens are high and the earth is deep, so the minds of kings are unsearchable.
+PRO 25:4	Remove the impurities from silver, and a silversmith can craft a fine vessel.
+PRO 25:5	Remove wicked advisors from the king's presence, and his throne will stand firm through justice.
+PRO 25:6	Do not promote yourself in the king's presence, or claim a place among important people.
+PRO 25:7	It is far better to be told, "Come up here," than to be humiliated in front of a nobleman you have seen with your own eyes.
+PRO 25:8	Do not rush into court to start a lawsuit. Otherwise, what will you do in the end when your neighbor puts you to shame?
+PRO 25:9	Settle your dispute privately with your neighbor, and do not betray someone else's secret.
+PRO 25:10	If you do, anyone who hears of it will shame you, and your bad reputation will never fade.
+PRO 25:11	A word spoken at just the right moment is like apples of gold in settings of silver.
+PRO 25:12	To a willing ear, wise correction is like a gold ring or an ornament of finest gold.
+PRO 25:13	Like the refreshing chill of snow on a harvest day is a trustworthy messenger to those who send him; he revives his master's spirit.
+PRO 25:14	Like clouds and wind that bring no rain is someone who boasts about gifts never given.
+PRO 25:15	Through patience a ruler can be persuaded, and a gentle tongue can break a bone.
+PRO 25:16	If you find honey, eat only what you need; otherwise you will get sick of it and vomit it up.
+PRO 25:17	Do not set foot in your neighbor's house too often, or he will grow tired of you and come to resent you.
+PRO 25:18	Someone who gives false testimony against a neighbor is as deadly as a club, a sword, or a sharp arrow.
+PRO 25:19	Relying on an unfaithful person in times of trouble is like chewing with a broken tooth or walking on a crippled foot.
+PRO 25:20	Singing cheerful songs to a heavy heart is like stripping off someone's coat on a cold day or pouring vinegar on soda.
+PRO 25:21	If your enemy is hungry, give him food to eat; if he is thirsty, give him water to drink.
+PRO 25:22	In doing this, you will heap burning coals on his head, and the LORD will reward you.
+PRO 25:23	Just as a north wind brings rain, a sly, gossiping tongue brings angry looks.
+PRO 25:24	It is better to live on a corner of the roof than to share a house with a quarrelsome wife.
+PRO 25:25	Good news from a distant land is like cold water to a weary soul.
+PRO 25:26	A righteous person who gives in to the wicked is like a muddied spring or a polluted well.
+PRO 25:27	Eating too much honey is not good, and seeking honor for yourself is not honorable.
+PRO 25:28	A person without self-control is like a city whose walls are broken down.
+
+== Proverbs 26 ==
+PRO 26:1	Like snow in summer or rain at harvest, honor is completely out of place for a fool.
+PRO 26:2	Like a fluttering sparrow or a darting swallow, an undeserved curse will never land.
+PRO 26:3	A whip is for a horse, a bridle is for a donkey, and a rod is for the backs of fools.
+PRO 26:4	Do not answer a fool on the level of his folly, or you will become just like him.
+PRO 26:5	Answer a fool as his folly deserves, or he will think himself wise.
+PRO 26:6	Sending a message through a fool is like cutting off your own feet and drinking down trouble.
+PRO 26:7	A proverb in the mouth of fools is as useless as legs that hang limp on someone who cannot walk.
+PRO 26:8	Giving honor to a fool is as senseless as tying a stone into a sling.
+PRO 26:9	A proverb in the mouth of fools is like a thornbranch brandished by a drunkard.
+PRO 26:10	Hiring a fool or a random passerby is like an archer who wounds everyone in sight.
+PRO 26:11	As a dog returns to its vomit, so a fool repeats his foolishness.
+PRO 26:12	Do you see a man who thinks he is wise? There is more hope for a fool than for him.
+PRO 26:13	A lazy person says, "There's a fierce lion on the road! A lion is roaming the streets!"
+PRO 26:14	As a door turns back and forth on its hinges, so a lazy person turns over on his bed.
+PRO 26:15	A lazy person buries his hand in the dish, too tired even to bring it back to his mouth.
+PRO 26:16	A lazy person thinks he is wiser than seven people who can give sensible answers.
+PRO 26:17	Meddling in a quarrel that is none of your business is like grabbing a stray dog by the ears.
+PRO 26:18	Like a madman shooting flaming arrows and deadly weapons,
+PRO 26:19	so is someone who deceives a neighbor and then says, "I was only joking!"
+PRO 26:20	Without wood, a fire goes out; without a gossip, a quarrel dies down.
+PRO 26:21	As charcoal fuels embers and wood feeds a fire, so a quarrelsome person stirs up conflict.
+PRO 26:22	The words of a gossip are like delicious morsels; they go right down into a person's innermost being.
+PRO 26:23	Warm, fervent words masking an evil heart are like cheap silver glaze coated over common clay.
+PRO 26:24	A hateful person disguises his intent with his words, while harboring deceit deep inside.
+PRO 26:25	When he speaks graciously, do not trust him, for seven detestable schemes fill his heart.
+PRO 26:26	Though his hatred may be hidden by deceit, his wickedness will be exposed before the whole community.
+PRO 26:27	Whoever digs a pit will fall into it, and whoever rolls a boulder will have it roll right back on him.
+PRO 26:28	A lying tongue hates the people it crushes, and a flattering mouth brings ruin.
+
+== Proverbs 27 ==
+PRO 27:1	Do not boast about tomorrow, because you do not know what a single day may bring.
+PRO 27:2	Let someone else praise you, not your own mouth—an outsider, and not your own lips.
+PRO 27:3	Stone is heavy and sand is a burden, yet provocation from a fool outweighs them both.
+PRO 27:4	Fury is cruel and anger is like a flood, but who can stand against jealousy?
+PRO 27:5	Open correction is better than hidden love.
+PRO 27:6	Wounds from a friend can be trusted, but an enemy showers you with kisses.
+PRO 27:7	Someone who is full refuses even honey from the comb, while to a hungry person even something bitter tastes sweet.
+PRO 27:8	Like a bird wandering far from its nest is anyone who wanders far from home.
+PRO 27:9	Perfume and incense bring joy to the heart, and the sweetness of friendship comes from heartfelt advice.
+PRO 27:10	Do not abandon your friend or your father's friend, and do not go to your brother's house on the day of your disaster; a neighbor nearby is better than a brother far away.
+PRO 27:11	Be wise, my son, and make my heart glad; then I will have an answer for anyone who insults me.
+PRO 27:12	A sensible person sees danger coming and takes cover, while the naive keep walking straight ahead and pay the price.
+PRO 27:13	Take the garment of anyone who puts up security for a stranger; hold it as a pledge if they do it for a wayward outsider.
+PRO 27:14	If someone loudly blesses a neighbor early in the morning, it will be taken as a curse.
+PRO 27:15	A quarrelsome wife is just like a constant dripping on a rainy day;
+PRO 27:16	restraining her is like restraining the wind or trying to grasp oil with your right hand.
+PRO 27:17	As iron sharpens iron, so one person sharpens another.
+PRO 27:18	Whoever tends a fig tree will eat its fruit, and whoever looks after their master will be honored.
+PRO 27:19	Just as water reflects a face, so a person's heart reflects who they truly are.
+PRO 27:20	Death and Destruction are never satisfied, and human eyes are never satisfied either.
+PRO 27:21	A crucible tests silver and a furnace tests gold, and people are tested by the praise they receive.
+PRO 27:22	Even if you pound a fool in a mortar with a pestle right along with crushed grain, their foolishness will still not leave them.
+PRO 27:23	Know the condition of your flocks well, and give careful attention to your herds,
+PRO 27:24	for wealth does not last forever, and even a crown does not endure through every generation.
+PRO 27:25	When the hay is harvested, new grass appears, and the plants on the hillsides are gathered in,
+PRO 27:26	your lambs will provide you with clothing, and your goats will cover the price of a field.
+PRO 27:27	There will be plenty of goat's milk to feed you, to feed your household, and to sustain your female servants.
+
+== Proverbs 28 ==
+PRO 28:1	The wicked run away even when no one is chasing them, but the righteous are as bold as a young lion.
+PRO 28:2	When a country is in rebellion, it has many rulers, but a leader with discernment and knowledge maintains lasting stability.
+PRO 28:3	A poor person who oppresses the helpless is like a driving rain that leaves no food.
+PRO 28:4	Those who abandon God's instruction praise the wicked, but those who keep his instruction resist them.
+PRO 28:5	Evil people do not understand justice, but those who seek the LORD understand it completely.
+PRO 28:6	Better to be poor and live with integrity than to be rich and follow crooked ways.
+PRO 28:7	A discerning child obeys wise instruction, but a companion of gluttons brings shame to his father.
+PRO 28:8	Whoever builds wealth by charging excessive interest only gathers it for someone who will be kind to the poor.
+PRO 28:9	If someone refuses to listen to God's instruction, even their prayer is detestable.
+PRO 28:10	Whoever leads upright people down an evil path will fall into his own pit, but the blameless will inherit what is good.
+PRO 28:11	A rich man may be wise in his own eyes, but a poor person with discernment sees right through him.
+PRO 28:12	When the righteous triumph, there is great celebration, but when the wicked rise to power, people go into hiding.
+PRO 28:13	Whoever conceals their sins will not prosper, but whoever confesses and turns away from them will find mercy.
+PRO 28:14	Blessed is the one who always remains reverent, but whoever hardens their heart will fall into disaster.
+PRO 28:15	Like a roaring lion or a charging bear is a wicked ruler over a helpless people.
+PRO 28:16	A ruler who lacks understanding is a ruthless oppressor, but one who hates dishonest gain will enjoy a long life.
+PRO 28:17	Anyone burdened with the guilt of murder will be a fugitive until the grave; let no one help him.
+PRO 28:18	Whoever walks with integrity will be kept safe, but whoever follows crooked paths will suddenly fall.
+PRO 28:19	Whoever works their land will have plenty of food, but whoever chases empty fantasies will have plenty of poverty.
+PRO 28:20	A faithful person will be richly blessed, but anyone eager to get rich quickly will not go unpunished.
+PRO 28:21	Showing favoritism is wrong, yet some will do wrong for a mere piece of bread.
+PRO 28:22	A stingy person scrambles after wealth and does not realize that poverty is about to overtake him.
+PRO 28:23	Whoever corrects someone honestly will gain more favor in the end than someone with a flattering tongue.
+PRO 28:24	Anyone who robs their father or mother and says, "There's nothing wrong with it," is an accomplice to a vandal.
+PRO 28:25	A greedy person stirs up conflict, but whoever trusts in the LORD will prosper.
+PRO 28:26	Whoever trusts in their own mind is a fool, but whoever walks in wisdom will be kept safe.
+PRO 28:27	Whoever gives to the poor will lack nothing, but whoever closes their eyes to them will receive many curses.
+PRO 28:28	When the wicked rise to power, people go into hiding, but when they perish, the righteous thrive.
+
+== Proverbs 29 ==
+PRO 29:1	Whoever remains stubborn after many warnings will suddenly be shattered beyond repair.
+PRO 29:2	When righteous people thrive, the nation rejoices, but when a wicked person rules, the people groan.
+PRO 29:3	A man who loves wisdom brings joy to his father, but someone who keeps company with prostitutes wastes his wealth.
+PRO 29:4	By justice a king gives a country stability, but one who demands bribes tears it down.
+PRO 29:5	Anyone who flatters his neighbor is spreading a net for his feet.
+PRO 29:6	An evil person is trapped by his own sin, while a righteous person sings and rejoices.
+PRO 29:7	The righteous person cares about justice for the poor, while the wicked person has no concern for it at all.
+PRO 29:8	Mockers stir a whole city into an uproar, whereas wise people calm anger down.
+PRO 29:9	If a wise person takes a fool to court, the fool only rages and laughs, and nothing is resolved.
+PRO 29:10	Bloodthirsty people hate someone with integrity, while upright people look out for his life.
+PRO 29:11	A fool vents all his anger, whereas a wise person quietly holds it back.
+PRO 29:12	If a ruler listens to lies, all his officials become corrupt.
+PRO 29:13	The poor person and the oppressor have this in common: the LORD gives light to the eyes of both.
+PRO 29:14	If a king judges the poor fairly, his throne will remain secure forever.
+PRO 29:15	Discipline and correction impart wisdom, whereas an undisciplined child brings shame to his mother.
+PRO 29:16	When wicked people multiply, so does crime, yet the righteous will witness their downfall.
+PRO 29:17	Discipline your son, and he will give you peace of mind and bring deep delight to your heart.
+PRO 29:18	Where there is no revelation from God, people cast off restraint, while blessed is the one who keeps his instruction.
+PRO 29:19	A servant cannot be corrected by words alone; even though he understands, he will not respond.
+PRO 29:20	Do you see someone who speaks too hastily? There is more hope for a fool than for him.
+PRO 29:21	Whoever pampers his servant from youth will end up with grief.
+PRO 29:22	An angry person stirs up conflict, and someone with a hot temper commits many sins.
+PRO 29:23	A person's pride will bring him low, while someone with a humble spirit will gain honor.
+PRO 29:24	An accomplice of a thief is his own worst enemy; he hears the oath to testify, yet says nothing.
+PRO 29:25	Fear of people proves to be a trap, whereas whoever trusts in the LORD is kept safe.
+PRO 29:26	Many seek a ruler's favor, yet true justice for everyone comes from the LORD.
+PRO 29:27	The righteous detest the dishonest, and the wicked detest those who live honestly.
+
+== Proverbs 30 ==
+PRO 30:1	These are the words of Agur son of Jakeh—an inspired message. This is the man's declaration to Ithiel, to Ithiel and Ucal:
+PRO 30:2	Surely I am more ignorant than anyone else; I lack normal human understanding.
+PRO 30:3	I have not learned wisdom, nor do I have knowledge of the Holy One.
+PRO 30:4	Who has gone up to heaven and come back down? Who has gathered the wind in the hollow of his hands? Who has wrapped up the waters in his cloak? Who has established all the ends of the earth? What is his name, and what is the name of his son? Tell me, if you know!
+PRO 30:5	Every word of God proves true; he is a shield to all who come to him for refuge.
+PRO 30:6	Do not add to his words, or he will rebuke you and expose you as a liar.
+PRO 30:7	Two things I ask of you, God; do not deny them to me before I die:
+PRO 30:8	Keep falsehood and lies far from me, and give me neither poverty nor riches—just feed me with the food I need.
+PRO 30:9	Otherwise, I might have too much and disown you, saying, "Who is the LORD?" Or I might become poor and steal, and so dishonor the name of my God.
+PRO 30:10	Never slander a servant to his master, or the servant will curse you and you will pay for your guilt.
+PRO 30:11	There are people who curse their fathers and refuse to bless their mothers.
+PRO 30:12	There are people who think they are pure, yet they have never been washed clean of their filth.
+PRO 30:13	There are people—how arrogant are their eyes, and how haughty is their glare!
+PRO 30:14	There are people whose teeth are swords and whose jaws are set with knives, ready to devour the poor from the earth and the needy from among humanity.
+PRO 30:15	The leech has two daughters crying, "Give! Give!" There are three things that are never satisfied—four that never say, "Enough!":
+PRO 30:16	the grave, the barren womb, land that never gets enough water, and fire that never says, "Enough!"
+PRO 30:17	The eye that mocks a father and scorns obedience to a mother will be pecked out by the ravens of the valley and eaten by young vultures.
+PRO 30:18	There are three things too wonderful for me to grasp—four that I cannot understand:
+PRO 30:19	the way an eagle glides across the sky, the way a snake moves over a rock, the way a ship sails across the open sea, and the way a man loves a young woman.
+PRO 30:20	This is the way of an adulterous woman: she eats, wipes her mouth, and says, "I haven't done anything wrong."
+PRO 30:21	Under three things the earth trembles—under four it cannot bear up:
+PRO 30:22	a servant who becomes a king, a fool who is stuffed with food,
+PRO 30:23	a bitter woman who finally gets married, and a servant girl who replaces her mistress.
+PRO 30:24	Four things on earth are small, yet they are remarkably wise:
+PRO 30:25	ants are creatures of little strength, yet they store up their food during the summer;
+PRO 30:26	rock badgers are creatures of little power, yet they make their homes in the cliffs;
+PRO 30:27	locusts have no king, yet they march forward together in formation;
+PRO 30:28	a lizard can be caught with your bare hands, yet it lives in kings' palaces.
+PRO 30:29	There are three things that are stately in their stride—four that move with majestic bearing:
+PRO 30:30	a lion, mightiest among beasts, which retreats before nothing;
+PRO 30:31	a strutting rooster; a male goat; and a king whom no one dares to oppose.
+PRO 30:32	If you have played the fool by exalting yourself, or if you have plotted evil, clap your hand over your mouth!
+PRO 30:33	For just as churning milk produces butter, and twisting a nose produces blood, so stirring up anger produces conflict.
+
+== Proverbs 31 ==
+PRO 31:1	The sayings of King Lemuel—a weighty message that his mother taught him:
+PRO 31:2	What can I say, my son? Listen, child of my womb! Listen, son of my vows!
+PRO 31:3	Do not waste your strength on women, or give your life over to those who ruin kings.
+PRO 31:4	It is not for kings, Lemuel—it is not for kings to drink wine, or for rulers to ask, "Where is the strong drink?"
+PRO 31:5	Otherwise they may drink and forget what the law decrees, and deny justice to all who are oppressed.
+PRO 31:6	Give strong drink to those who are perishing, and wine to those who are in bitter anguish.
+PRO 31:7	Let them drink and forget their poverty, and remember their trouble no more.
+PRO 31:8	Speak up for those who cannot speak for themselves; defend the rights of all who are helpless and destitute.
+PRO 31:9	Speak up and judge fairly; defend the cause of the poor and needy.
+PRO 31:10	Who can find a woman of noble character? She is worth far more than precious jewels.
+PRO 31:11	Her husband trusts her completely, and because of her he lacks nothing of value.
+PRO 31:12	She brings him good, not harm, all the days of her life.
+PRO 31:13	She selects wool and flax and works happily with her hands.
+PRO 31:14	She is like merchant ships, bringing her food from far away.
+PRO 31:15	She gets up while it is still night to provide food for her family and assign tasks to her female servants.
+PRO 31:16	She evaluates a field and buys it; out of her own earnings she plants a vineyard.
+PRO 31:17	She prepares for hard work with strength and makes her arms strong.
+PRO 31:18	She sees that her trading is profitable, and her lamp does not go out at night.
+PRO 31:19	She reaches for the spinning rod, and her fingers hold the spindle.
+PRO 31:20	She opens her hands generously to the poor and reaches out to help the needy.
+PRO 31:21	When it snows, she does not worry about her household, for all of them are clothed in scarlet wool.
+PRO 31:22	She makes coverings for her bed; her clothing is made of fine linen and purple cloth.
+PRO 31:23	Her husband is respected at the city gates, where he takes his seat among the elders of the land.
+PRO 31:24	She makes linen garments and sells them, and supplies the merchants with sashes.
+PRO 31:25	She is clothed with strength and dignity, and she laughs without fear of the future.
+PRO 31:26	When she speaks, her words are wise, and instruction shaped by unfailing love is on her tongue.
+PRO 31:27	She watches carefully over the affairs of her household and never eats the bread of laziness.
+PRO 31:28	Her children stand up and call her blessed; her husband also praises her:
+PRO 31:29	"Many women have done noble things, but you surpass them all!"
+PRO 31:30	Charm can be deceptive and beauty is fleeting, but a woman who fears the LORD is to be praised.
+PRO 31:31	Honor her for all that her hands have accomplished, and let her works bring her praise at the city gates.

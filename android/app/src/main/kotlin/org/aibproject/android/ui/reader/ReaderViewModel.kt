@@ -29,12 +29,15 @@ import org.aibproject.android.model.AibChapterPayload
 import org.aibproject.android.model.AibEdition
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.AibPlanReadingRef
+import org.aibproject.android.model.AibVerse
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_SLUG
 import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
+import org.aibproject.android.model.VerseHighlightSpanRequest
 import org.aibproject.android.model.formatCleanMultiVerseCitation
+import org.aibproject.android.model.formatCleanSelectedTextCitation
 
 @Immutable
 data class ActivePlanContext(
@@ -55,11 +58,12 @@ data class ReaderUiState(
     val books: List<AibBook> = emptyList(),
     val currentPayload: AibChapterPayload? = null,
     val bookmarksByVerse: Map<Int, AibBookmark> = emptyMap(),
-    val highlightsByVerse: Map<Int, AibHighlight> = emptyMap(),
+    val highlightsByVerse: Map<Int, List<AibHighlight>> = emptyMap(),
     val activePlanContext: ActivePlanContext? = null,
     val scrollToVerse: Int? = null,
     val isSelectionMode: Boolean = false,
     val selectedVerses: Set<Int> = emptySet(),
+    val textSelection: TextRangeSelection? = null,
     val isLoading: Boolean = true,
 ) {
     val isUnavailableInPreviewEdition: Boolean
@@ -96,6 +100,54 @@ data class ReaderUiState(
             editionShortCode = payload.edition.shortCode,
         )
     }
+
+    /**
+     * Extracts the exact selected text across one or more verses and formats a clean citation.
+     */
+    fun formatSelectedTextCitation(): String? {
+        val payload = currentPayload ?: return null
+        val sel = textSelection?.takeIf { !it.isEmpty } ?: return null
+        val start = sel.start
+        val end = sel.end
+        val versesInRange = payload.verses
+            .filter { it.verse in start.verse..end.verse }
+            .sortedBy { it.verse }
+        if (versesInRange.isEmpty()) return null
+
+        val parts = versesInRange.mapNotNull { v ->
+            val s = if (v.verse == start.verse) start.charOffset.coerceIn(0, v.text.length) else 0
+            val e = if (v.verse == end.verse) end.charOffset.coerceIn(0, v.text.length) else v.text.length
+            if (s < e) v.text.substring(s, e) else null
+        }
+        val combined = parts.joinToString(" ").trim()
+        if (combined.isEmpty()) return null
+        return formatCleanSelectedTextCitation(
+            bookName = payload.book.name,
+            chapter = payload.chapter,
+            startVerse = versesInRange.first().verse,
+            endVerse = versesInRange.last().verse,
+            selectedText = combined,
+            editionShortCode = payload.edition.shortCode,
+        )
+    }
+
+    fun selectedTextRangeLabel(): String? {
+        val payload = currentPayload ?: return null
+        val sel = textSelection?.takeIf { !it.isEmpty } ?: return null
+        val startV = sel.start.verse
+        val endV = sel.end.verse
+        return if (startV == endV) {
+            "${payload.book.name} ${payload.chapter}:$startV"
+        } else {
+            "${payload.book.name} ${payload.chapter}:$startV\u2013$endV"
+        }
+    }
+
+    fun selectedTextAnchorVerse(): AibVerse? {
+        val payload = currentPayload ?: return null
+        val sel = textSelection?.takeIf { !it.isEmpty } ?: return null
+        return payload.verses.firstOrNull { it.verse == sel.start.verse }
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -110,6 +162,7 @@ class ReaderViewModel(
     private val _scrollToVerse = MutableStateFlow<Int?>(null)
     private val _isSelectionMode = MutableStateFlow(false)
     private val _selectedVerses = MutableStateFlow<Set<Int>>(emptySet())
+    private val _textSelection = MutableStateFlow<TextRangeSelection?>(null)
 
     init {
         viewModelScope.launch {
@@ -165,7 +218,7 @@ class ReaderViewModel(
                 Triple(prefs, books, payload)
             }
 
-    private val chapterAnnotationsFlow: Flow<Pair<Map<Int, AibBookmark>, Map<Int, AibHighlight>>> =
+    private val chapterAnnotationsFlow: Flow<Pair<Map<Int, AibBookmark>, Map<Int, List<AibHighlight>>>> =
         readerPrefsRepository.preferences
             .map { it.bookCode to it.chapter }
             .distinctUntilChanged()
@@ -174,17 +227,24 @@ class ReaderViewModel(
                     annotationRepository.observeChapterBookmarks(bookCode, chapter),
                     annotationRepository.observeChapterHighlights(bookCode, chapter),
                 ) { bookmarks, highlights ->
-                    bookmarks.associateBy { it.verse } to highlights.associateBy { it.verse }
+                    bookmarks.associateBy { it.verse } to highlights.groupBy { it.verse }
                 }
             }
+
+    private data class SelectionSlice(
+        val scrollToVerse: Int?,
+        val isSelectionMode: Boolean,
+        val selectedVerses: Set<Int>,
+        val textSelection: TextRangeSelection?,
+    )
 
     val uiState: StateFlow<ReaderUiState> = combine(
         editionsFlow,
         chapterContentFlow,
         chapterAnnotationsFlow,
         resolvedPlanContextFlow,
-        combine(_scrollToVerse, _isSelectionMode, _selectedVerses, ::Triple),
-    ) { (editions, counts), (prefs, books, payload), (bookmarksByVerse, highlightsByVerse), planCtx, (scrollVerse, isSelectionMode, selectedVerses) ->
+        combine(_scrollToVerse, _isSelectionMode, _selectedVerses, _textSelection, ::SelectionSlice),
+    ) { (editions, counts), (prefs, books, payload), (bookmarksByVerse, highlightsByVerse), planCtx, sel ->
         ReaderUiState(
             preferences = prefs,
             editions = editions,
@@ -194,9 +254,10 @@ class ReaderViewModel(
             bookmarksByVerse = bookmarksByVerse,
             highlightsByVerse = highlightsByVerse,
             activePlanContext = planCtx,
-            scrollToVerse = scrollVerse,
-            isSelectionMode = isSelectionMode,
-            selectedVerses = selectedVerses,
+            scrollToVerse = sel.scrollToVerse,
+            isSelectionMode = sel.isSelectionMode,
+            selectedVerses = sel.selectedVerses,
+            textSelection = sel.textSelection,
             isLoading = false,
         )
     }.stateIn(
@@ -314,6 +375,62 @@ class ReaderViewModel(
     fun clearSelection() {
         _isSelectionMode.value = false
         _selectedVerses.value = emptySet()
+        _textSelection.value = null
+    }
+
+    fun startTextSelection(anchor: VerseCharPoint, focus: VerseCharPoint) {
+        _isSelectionMode.value = false
+        _selectedVerses.value = emptySet()
+        val sel = TextRangeSelection(anchor = anchor, focus = focus)
+        _textSelection.value = if (sel.isEmpty) null else sel
+    }
+
+    fun updateTextSelection(start: VerseCharPoint, end: VerseCharPoint) {
+        val sel = TextRangeSelection(anchor = start, focus = end)
+        if (!sel.isEmpty) {
+            _textSelection.value = sel
+        }
+    }
+
+    fun clearTextSelection() {
+        _textSelection.value = null
+    }
+
+    fun applyHighlightToTextSelection(color: HighlightColor?) {
+        val state = uiState.value
+        val payload = state.currentPayload ?: return
+        val sel = state.textSelection?.takeIf { !it.isEmpty } ?: return
+        val start = sel.start
+        val end = sel.end
+        val requests = payload.verses
+            .filter { it.verse in start.verse..end.verse }
+            .sortedBy { it.verse }
+            .mapNotNull { v ->
+                val s = if (v.verse == start.verse) start.charOffset.coerceIn(0, v.text.length) else 0
+                val e = if (v.verse == end.verse) end.charOffset.coerceIn(0, v.text.length) else v.text.length
+                if (s < e) {
+                    VerseHighlightSpanRequest(
+                        verse = v.verse,
+                        fullVerseText = v.text,
+                        startChar = s,
+                        endChar = e,
+                    )
+                } else {
+                    null
+                }
+            }
+        clearTextSelection()
+        if (requests.isEmpty()) return
+        viewModelScope.launch {
+            annotationRepository.setHighlightSpans(
+                editionSlug = payload.edition.slug,
+                bookCode = payload.book.code,
+                bookName = payload.book.name,
+                chapter = payload.chapter,
+                verseSpans = requests,
+                color = color,
+            )
+        }
     }
 
     fun applyHighlightToSelection(color: HighlightColor) {

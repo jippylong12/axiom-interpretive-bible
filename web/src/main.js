@@ -405,10 +405,13 @@ function renderEditionsPage() {
   const mainFl = flavors.find((f) => f.slug === "clear-modern");
   const spotlightEl = document.getElementById("editions-main-spotlight");
   if (spotlightEl && mainFl) {
-    const completeNames = books
-      .filter((b) => b.translated_chapters > 0)
-      .map((b) => (b.is_complete ? b.name : `${b.name} (${b.translated_chapters}/${b.chapter_count})`))
-      .join(", ");
+    const allComplete = books.length === 66 && books.every((b) => b.is_complete);
+    const completeNames = allComplete
+      ? "All 66 canonical books — Genesis through Revelation (1,189 chapters)"
+      : books
+          .filter((b) => b.translated_chapters > 0)
+          .map((b) => (b.is_complete ? b.name : `${b.name} (${b.translated_chapters}/${b.chapter_count})`))
+          .join(", ");
 
     const glossaryHtml = Object.entries(mainFl.glossary_rules || {})
       .slice(0, 6)
@@ -626,31 +629,31 @@ function renderDownloadsAndMethodology() {
   }
 
   const ec = state.bundle.economics;
-  const maxUsd = Math.max(48, ec.full_bible_1x_flex_usd);
+  const maxUsd = Math.max(64, ec.full_bible_1x_flex_usd);
   const bars = [
     {
-      title: "Gospel of Mark (16 chapters · 673 verses)",
+      title: "Gospel of Mark (16 chapters · 678 verses)",
       sub: "Measured completed run on Gemini 4 Carbon Flex + Decision 2",
       usd: 0.94,
     },
     {
-      title: "All Four Gospels (89 chapters · 3,768 verses)",
-      sub: "Measured completed run on Gemini 4 Carbon Flex + Decision 2 (47.4% of NT)",
-      usd: 5.68,
+      title: "Complete Book of Psalms (150 chapters · 2,461 verses)",
+      sub: "Measured completed run — All 150 Hebrew Psalms & superscriptions on Carbon Flex + Decision 2",
+      usd: 4.83,
     },
     {
       title: "Complete 5-Book Torah (187 chapters · 5,852 verses)",
       sub: "Measured completed run — Genesis through Deuteronomy on Carbon Flex + Decision 2",
-      usd: 11.13,
+      usd: 11.14,
     },
     {
-      title: "Complete New Testament (260 chapters · 7,957 verses)",
-      sub: "Measured completed run — All 27 NT books on Gemini 4 Carbon Flex + Decision 2",
-      usd: 12.73,
+      title: "Complete New Testament (260 chapters · 7,941 verses)",
+      sub: "Measured completed run — All 27 Greek NT books on Gemini 4 Carbon Flex + Decision 2",
+      usd: ec.nt_1x_flex_usd,
     },
     {
-      title: "Entire 66-Book Bible (1,189 chapters · 31,102 verses)",
-      sub: "Hebrew OT + Greek NT in Main Edition (~$0.0015 / verse)",
+      title: "Complete 66-Book Bible (1,189 chapters · 31,085 verses)",
+      sub: "Measured completed run — All 39 Hebrew/Aramaic OT + 27 Greek NT books in AIBM (~$0.0020 / verse)",
       usd: ec.full_bible_1x_flex_usd,
     },
   ];

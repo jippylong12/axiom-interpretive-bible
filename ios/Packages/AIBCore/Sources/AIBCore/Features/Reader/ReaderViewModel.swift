@@ -1,6 +1,35 @@
 import Foundation
 import Observation
 
+public struct AIBVerseCharPoint: Sendable, Equatable, Comparable, Hashable {
+    public let verse: Int
+    public let charOffset: Int
+
+    public init(verse: Int, charOffset: Int) {
+        self.verse = verse
+        self.charOffset = charOffset
+    }
+
+    public static func < (lhs: AIBVerseCharPoint, rhs: AIBVerseCharPoint) -> Bool {
+        if lhs.verse != rhs.verse { return lhs.verse < rhs.verse }
+        return lhs.charOffset < rhs.charOffset
+    }
+}
+
+public struct AIBTextRangeSelection: Sendable, Equatable, Hashable {
+    public let anchor: AIBVerseCharPoint
+    public let focus: AIBVerseCharPoint
+
+    public var start: AIBVerseCharPoint { min(anchor, focus) }
+    public var end: AIBVerseCharPoint { max(anchor, focus) }
+    public var isEmpty: Bool { start == end }
+
+    public init(anchor: AIBVerseCharPoint, focus: AIBVerseCharPoint) {
+        self.anchor = anchor
+        self.focus = focus
+    }
+}
+
 @MainActor
 @Observable
 public final class ReaderViewModel {
@@ -16,7 +45,9 @@ public final class ReaderViewModel {
     public private(set) var currentPayload: AIBChapterPayload?
     public private(set) var chapterBookmarks: [Int: AIBBookmark] = [:]
     public private(set) var chapterHighlights: [Int: AIBHighlight] = [:]
+    public private(set) var chapterHighlightSpans: [Int: [AIBHighlight]] = [:]
     public var selectedVerseNumber: Int?
+    public var textSelection: AIBTextRangeSelection?
     public private(set) var activePlanContext: (planId: String, dayNumber: Int)?
     public private(set) var activePlanTitle: String?
     public private(set) var isActivePlanChapterCompleted: Bool = false
@@ -101,6 +132,7 @@ public final class ReaderViewModel {
         preferences.editionSlug = slug
         currentEdition = editions.first { $0.slug == slug }
         selectedVerseNumbers.removeAll()
+        textSelection = nil
 
         do {
             books = try scriptureRepository.listBooks(editionSlug: slug)
@@ -140,6 +172,7 @@ public final class ReaderViewModel {
         preferences.verse = highlightVerse ?? 1
         selectedVerseNumber = highlightVerse
         selectedVerseNumbers.removeAll()
+        textSelection = nil
         activePlanContext = planContext
         if highlightVerse != nil {
             scrollToVerseTrigger += 1
@@ -268,6 +301,111 @@ public final class ReaderViewModel {
 
     public func clearVerseSelection() {
         selectedVerseNumbers.removeAll()
+        textSelection = nil
+    }
+
+    // MARK: - Word & Multi-Verse Drag Text Selection
+
+    public func setTextSelection(_ selection: AIBTextRangeSelection?) {
+        if let selection, !selection.isEmpty {
+            selectedVerseNumbers.removeAll()
+            textSelection = selection
+        } else {
+            textSelection = nil
+        }
+    }
+
+    public func clearTextSelection() {
+        textSelection = nil
+    }
+
+    public func applyHighlightToTextSelection(_ color: HighlightColor?) async {
+        guard let payload = currentPayload,
+              let sel = textSelection,
+              !sel.isEmpty else { return }
+
+        let start = sel.start
+        let end = sel.end
+        let requests: [AIBVerseHighlightSpanRequest] = payload.verses
+            .filter { $0.verse >= start.verse && $0.verse <= end.verse }
+            .sorted { $0.verse < $1.verse }
+            .compactMap { v in
+                let textLen = (v.text as NSString).length
+                let s = v.verse == start.verse ? min(max(start.charOffset, 0), textLen) : 0
+                let e = v.verse == end.verse ? min(max(end.charOffset, 0), textLen) : textLen
+                guard s < e else { return nil }
+                return AIBVerseHighlightSpanRequest(
+                    verse: v.verse,
+                    fullVerseText: v.text,
+                    startChar: s,
+                    endChar: e
+                )
+            }
+
+        textSelection = nil
+        guard !requests.isEmpty else { return }
+        do {
+            try await annotationRepository.setHighlightSpans(
+                editionSlug: payload.editionSlug,
+                bookCode: payload.book.code,
+                chapter: payload.chapter,
+                verseSpans: requests,
+                color: color
+            )
+            refreshAnnotations()
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    public func formattedSelectedTextCopyText() -> String {
+        guard let payload = currentPayload,
+              let sel = textSelection,
+              !sel.isEmpty else { return "" }
+        let start = sel.start
+        let end = sel.end
+        let versesInRange = payload.verses
+            .filter { $0.verse >= start.verse && $0.verse <= end.verse }
+            .sorted { $0.verse < $1.verse }
+        guard let firstVerse = versesInRange.first, let lastVerse = versesInRange.last else { return "" }
+
+        let pieces: [String] = versesInRange.compactMap { v in
+            let ns = v.text as NSString
+            let s = v.verse == start.verse ? min(max(start.charOffset, 0), ns.length) : 0
+            let e = v.verse == end.verse ? min(max(end.charOffset, 0), ns.length) : ns.length
+            guard s < e else { return nil }
+            return ns.substring(with: NSRange(location: s, length: e - s))
+        }
+        let combined = pieces.joined(separator: " ")
+        let shortCode = currentEdition?.shortCode ?? AIBEdition.fallbackShortCode(for: payload.editionSlug)
+        return formatCleanSelectedTextCitation(
+            bookName: payload.book.name,
+            chapter: payload.chapter,
+            startVerse: firstVerse.verse,
+            endVerse: lastVerse.verse,
+            selectedText: combined,
+            editionShortCode: shortCode
+        )
+    }
+
+    public func selectedTextRangeLabel() -> String? {
+        guard let payload = currentPayload,
+              let sel = textSelection,
+              !sel.isEmpty else { return nil }
+        let startV = sel.start.verse
+        let endV = sel.end.verse
+        if startV == endV {
+            return "\(payload.book.name) \(payload.chapter):\(startV)"
+        }
+        return "\(payload.book.name) \(payload.chapter):\(startV)\u{2013}\(endV)"
+    }
+
+    public func selectedTextAnchorVerse() -> AIBVerse? {
+        guard let payload = currentPayload,
+              let sel = textSelection,
+              !sel.isEmpty else { return nil }
+        return payload.verses.first { $0.verse == sel.start.verse }
     }
 
     public func applyHighlightToSelectedVerses(_ color: HighlightColor?) async {
@@ -336,8 +474,14 @@ public final class ReaderViewModel {
                 bookCode: preferences.bookCode,
                 chapter: preferences.chapter
             )
+            let spans = try annotationRepository.chapterHighlightSpans(
+                editionSlug: preferences.editionSlug,
+                bookCode: preferences.bookCode,
+                chapter: preferences.chapter
+            )
             chapterBookmarks = result.bookmarks
             chapterHighlights = result.highlights
+            chapterHighlightSpans = spans
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription

@@ -173,13 +173,7 @@ public final class SavedViewModel {
 
     public func deleteHighlight(_ highlight: AIBHighlight) {
         do {
-            try annotationRepository.setHighlight(
-                editionSlug: highlight.editionSlug,
-                bookCode: highlight.bookCode,
-                chapter: highlight.chapter,
-                verse: highlight.verse,
-                color: nil
-            )
+            try annotationRepository.removeHighlight(id: highlight.id)
             lastDeleted = .highlight(highlight)
             refreshResults()
         } catch {
@@ -202,13 +196,7 @@ public final class SavedViewModel {
                 )
                 segment = .bookmarks
             case .highlight(let highlight):
-                try annotationRepository.setHighlight(
-                    editionSlug: highlight.editionSlug,
-                    bookCode: highlight.bookCode,
-                    chapter: highlight.chapter,
-                    verse: highlight.verse,
-                    color: highlight.color
-                )
+                try annotationRepository.restoreHighlight(highlight)
                 if let selectedColor, selectedColor != highlight.color {
                     self.selectedColor = nil
                 }

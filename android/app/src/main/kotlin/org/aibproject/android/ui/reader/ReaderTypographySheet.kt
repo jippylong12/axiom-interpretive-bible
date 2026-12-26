@@ -312,24 +312,6 @@ fun ReaderTypographySheet(
                         modifier = Modifier.testTag("typography_show_verse_numbers_switch"),
                     )
                 }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Text(
-                        text = "Show Chapter Headings",
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Switch(
-                        checked = preferences.showChapterHeadings,
-                        onCheckedChange = onSetShowChapterHeadings,
-                        modifier = Modifier.testTag("typography_show_chapter_headings_switch"),
-                    )
-                }
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

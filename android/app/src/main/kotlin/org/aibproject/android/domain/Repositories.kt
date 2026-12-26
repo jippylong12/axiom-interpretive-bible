@@ -14,6 +14,7 @@ import org.aibproject.android.model.MAIN_EDITION_SLUG
 import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
+import org.aibproject.android.model.VerseHighlightSpanRequest
 
 interface ScriptureRepository {
     suspend fun getEditions(): List<AibEdition>
@@ -68,6 +69,17 @@ interface AnnotationRepository {
     ): AibHighlight
 
     suspend fun removeHighlight(bookCode: String, chapter: Int, verse: Int)
+    suspend fun removeHighlightById(id: Long)
+    suspend fun restoreHighlight(highlight: AibHighlight): AibHighlight
+
+    suspend fun setHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        bookName: String,
+        chapter: Int,
+        verseSpans: List<VerseHighlightSpanRequest>,
+        color: HighlightColor?,
+    )
 
     suspend fun setHighlights(
         editionSlug: String,

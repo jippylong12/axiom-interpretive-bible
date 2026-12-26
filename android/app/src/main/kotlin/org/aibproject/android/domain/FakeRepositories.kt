@@ -19,6 +19,7 @@ import org.aibproject.android.model.AibReadingPlanDay
 import org.aibproject.android.model.AibSearchHit
 import org.aibproject.android.model.AibVerse
 import org.aibproject.android.model.HighlightColor
+import org.aibproject.android.model.HighlightSpan
 import org.aibproject.android.model.MAIN_EDITION_SLUG
 import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
 import org.aibproject.android.model.MAX_READER_FONT_SCALE
@@ -26,6 +27,8 @@ import org.aibproject.android.model.MIN_READER_FONT_SCALE
 import org.aibproject.android.model.ReaderLineSpacing
 import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
+import org.aibproject.android.model.VerseHighlightSpanRequest
+import org.aibproject.android.model.mergeVerseHighlightSpans
 
 private val sampleEditions = listOf(
     AibEdition(
@@ -305,6 +308,78 @@ class FakeAnnotationRepository : AnnotationRepository {
     override suspend fun removeHighlight(bookCode: String, chapter: Int, verse: Int) {
         _highlights.update { list ->
             list.filterNot { it.bookCode == bookCode && it.chapter == chapter && it.verse == verse }
+        }
+    }
+
+    override suspend fun removeHighlightById(id: Long) {
+        _highlights.update { list -> list.filterNot { it.id == id } }
+    }
+
+    override suspend fun restoreHighlight(highlight: AibHighlight): AibHighlight {
+        val restored = if (highlight.id > 0L) highlight else highlight.copy(id = nextId++)
+        _highlights.update { list ->
+            listOf(restored) + list.filterNot { it.id == restored.id }
+        }
+        return restored
+    }
+
+    override suspend fun setHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        bookName: String,
+        chapter: Int,
+        verseSpans: List<VerseHighlightSpanRequest>,
+        color: HighlightColor?,
+    ) {
+        if (verseSpans.isEmpty()) return
+        val now = System.currentTimeMillis()
+        _highlights.update { current ->
+            val mutable = current.toMutableList()
+            for (req in verseSpans) {
+                val textLen = req.fullVerseText.length
+                if (textLen <= 0) continue
+                val existingForVerse = mutable.filter {
+                    it.bookCode == bookCode && it.chapter == chapter && it.verse == req.verse
+                }
+                val existingSpans = existingForVerse.map { h ->
+                    val s = (h.startChar ?: 0).coerceIn(0, textLen)
+                    val e = (h.endChar ?: textLen).coerceIn(s, textLen)
+                    HighlightSpan(s, e, h.color)
+                }
+                val merged = mergeVerseHighlightSpans(
+                    existing = existingSpans,
+                    rangeStart = req.startChar,
+                    rangeEnd = req.endChar,
+                    color = color,
+                    textLength = textLen,
+                )
+                mutable.removeAll { it.bookCode == bookCode && it.chapter == chapter && it.verse == req.verse }
+                val earliestCreated = existingForVerse.minOfOrNull { it.createdAtEpochMs } ?: now
+                val created = merged.map { span ->
+                    val isWhole = span.start <= 0 && span.end >= textLen
+                    val snapshot = if (isWhole) {
+                        req.fullVerseText
+                    } else {
+                        req.fullVerseText.substring(span.start, span.end).trim().ifEmpty { req.fullVerseText }
+                    }
+                    AibHighlight(
+                        id = nextId++,
+                        bookCode = bookCode,
+                        bookName = bookName,
+                        chapter = chapter,
+                        verse = req.verse,
+                        editionSlug = editionSlug,
+                        verseTextSnapshot = snapshot,
+                        color = span.color,
+                        startChar = if (isWhole) null else span.start,
+                        endChar = if (isWhole) null else span.end,
+                        createdAtEpochMs = earliestCreated,
+                        updatedAtEpochMs = now,
+                    )
+                }
+                mutable.addAll(0, created)
+            }
+            mutable
         }
     }
 

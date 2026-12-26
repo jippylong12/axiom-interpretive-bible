@@ -44,6 +44,18 @@ def get_srgnt_overlay_ranges(book_code: str, chapter: int) -> List[Tuple[int, in
     ]
 
 
+def _capitalize_leading_alpha(text: str) -> str:
+    """Ensure chapter-opening verse [V1] starts with an uppercase letter after any leading quote/bracket."""
+    for idx, ch in enumerate(text):
+        if ch.isalpha():
+            if ch.islower():
+                return text[:idx] + ch.upper() + text[idx + 1 :]
+            return text
+        if ch not in "\"'“‘([ ":
+            return text
+    return text
+
+
 def apply_tradition_brackets(
     book_code: str,
     chapter: int,
@@ -286,10 +298,10 @@ def build_flavor_system_prompt(
         f"ENFORCEABLE AXIOMS:\n{axioms_bullets}\n\n"
         f"KEY LEXICAL / GLOSSARY AXIOMS (adapt naturally if target language is not English):\n{glossary_items}\n\n"
         f"FORBIDDEN PATTERNS:\n{forbidden_bullets}\n\n"
-        "SAFEGUARD AGAINST MEMORIZATION ECHO:\n"
-        "  - Translate freshly and directly from the supplied root Greek/Hebrew text and morphological/lexical parse.\n"
-        "  - Never recite memorized commercial Bible translations. Let your distinct Flavor Creed shape every clause naturally, without forcing unnatural word substitutions when plain English connectors ('but', 'yet', 'not', 'only') are the natural rendering of the root particles.\n"
-        "  - Complete all translation deliberation before emitting JSON—never write mid-sentence self-corrections ('edit:', 'no, wait:') or corrupted words.\n"
+        "SOURCE-GROUNDED TRANSLATION DISCIPLINE:\n"
+        "  - Translate freshly and directly from the supplied root Greek/Hebrew text and morphological/lexical parse according to your Flavor Creed and Axioms.\n"
+        "  - When plain, natural English connectors and words ('but', 'yet', 'and', 'so', 'not', 'only', 'for', 'especially') are the clearest rendering of the root syntax, write them directly and unhesitatingly—never swerve into awkward substitutes, foreign words, or mid-sentence self-corrections.\n"
+        "  - Complete all translation deliberation inside thinking steps before emitting JSON—never emit draft fragments or corrupted tokens.\n"
         "  - Output ONLY pure scripture text per verse [V#] in JSON—never include verse numbers inside the text string, "
         "and never add commentary, footnotes, or explanations."
     )
@@ -330,16 +342,19 @@ def evaluate_with_decisions_api(
     source_verses: List[Dict[str, Any]],
     translated_map: Dict[int, str],
     target_language_name: str,
+    max_verses_per_call: int = 60,
 ) -> Tuple[Dict[int, Dict[str, float]], int, Decimal]:
     """
     Use `gemini-decision-2` (v1beta Decisions API, 0 output tokens, $0.10/1M input tokens)
-    to score every verse in the chapter in ONE calibrated pass for Creed adherence and on-topic fidelity.
+    to score every verse in the chapter for Creed adherence and on-topic fidelity.
+    Chunks chapters exceeding `max_verses_per_call` (e.g. Psalm 78 or 176-verse Psalm 119)
+    into bounded windows of at most 120 questions per request.
     """
     from google import genai
 
     client = genai.Client(http_options={"api_version": "v1beta"})
 
-    shared_lines = [
+    header_lines = [
         f"FLAVOR: {flavor['display_name']} ({flavor['tradition_family']})",
         f"TARGET LANGUAGE: {target_language_name}",
         f"CREED: {flavor['creed_summary']}",
@@ -348,54 +363,63 @@ def evaluate_with_decisions_api(
         "",
         "VERSES TO EVALUATE (ROOT vs CANDIDATE TRANSLATION):",
     ]
-    questions: Dict[str, Any] = {}
-    for sv in source_verses:
-        v = sv["verse"]
-        cand = translated_map.get(v, "")
-        shared_lines.append(f"[V{v}] ROOT: {sv['raw_text']}\n[V{v}] CANDIDATE: {cand}")
-        questions[f"v{v}_creed"] = {
-            "type": "score",
-            "instructions": (
-                f"Rate how faithfully [V{v}] CANDIDATE obeys the FLAVOR CREED, AXIOMS, and GLOSSARY "
-                f"while accurately translating [V{v}] ROOT."
-            ),
-            "criteria": [
-                "Mistranslates root meaning or directly violates flavor creed",
-                "Accurate root meaning but generic style ignoring flavor axioms",
-                "Follows both root manuscript and flavor axioms well",
-                "Exemplary root fidelity and unmistakable adherence to this flavor's creed",
-            ],
-        }
-        questions[f"v{v}_topic"] = {
-            "type": "noul",
-            "instructions": (
-                f"Does [V{v}] CANDIDATE translate all and only the scripture content of [V{v}] ROOT "
-                "without hallucinated commentary or missing clauses?"
-            ),
-        }
 
-    res = client.decisions.create(
-        model="gemini-decision-2",
-        input="\n".join(shared_lines),
-        questions=questions,
-    )
-
-    in_toks = getattr(res.usage, "total_input_tokens", 0) or 0
-    dec_cost = ((Decimal(in_toks) / Decimal(1_000_000)) * Decimal("0.10")).quantize(Decimal("0.000001"))
-
+    total_in_toks = 0
+    total_dec_cost = Decimal("0")
     per_verse: Dict[int, Dict[str, float]] = {}
-    answers = res.answers or {}
-    for sv in source_verses:
-        v = sv["verse"]
-        c_ans = answers.get(f"v{v}_creed")
-        t_ans = answers.get(f"v{v}_topic")
-        per_verse[v] = {
-            "creed_score": float(getattr(c_ans, "score", 0.0) or 0.0),
-            "creed_confidence": float(getattr(c_ans, "confidence", 0.0) or 0.0),
-            "on_topic_prob": float(getattr(t_ans, "noul", 0.0) or 0.0),
-        }
 
-    return per_verse, in_toks, dec_cost
+    step = max(1, max_verses_per_call)
+    for start_idx in range(0, len(source_verses), step):
+        chunk = source_verses[start_idx : start_idx + step]
+        shared_lines = list(header_lines)
+        questions: Dict[str, Any] = {}
+        for sv in chunk:
+            v = sv["verse"]
+            cand = translated_map.get(v, "")
+            shared_lines.append(f"[V{v}] ROOT: {sv['raw_text']}\n[V{v}] CANDIDATE: {cand}")
+            questions[f"v{v}_creed"] = {
+                "type": "score",
+                "instructions": (
+                    f"Rate how faithfully [V{v}] CANDIDATE obeys the FLAVOR CREED, AXIOMS, and GLOSSARY "
+                    f"while accurately translating [V{v}] ROOT."
+                ),
+                "criteria": [
+                    "Mistranslates root meaning or directly violates flavor creed",
+                    "Accurate root meaning but generic style ignoring flavor axioms",
+                    "Follows both root manuscript and flavor axioms well",
+                    "Exemplary root fidelity and unmistakable adherence to this flavor's creed",
+                ],
+            }
+            questions[f"v{v}_topic"] = {
+                "type": "noul",
+                "instructions": (
+                    f"Does [V{v}] CANDIDATE translate all and only the scripture content of [V{v}] ROOT "
+                    "without hallucinated commentary or missing clauses?"
+                ),
+            }
+
+        res = client.decisions.create(
+            model="gemini-decision-2",
+            input="\n".join(shared_lines),
+            questions=questions,
+        )
+
+        in_toks = getattr(res.usage, "total_input_tokens", 0) or 0
+        total_in_toks += in_toks
+        total_dec_cost += ((Decimal(in_toks) / Decimal(1_000_000)) * Decimal("0.10")).quantize(Decimal("0.000001"))
+
+        answers = res.answers or {}
+        for sv in chunk:
+            v = sv["verse"]
+            c_ans = answers.get(f"v{v}_creed")
+            t_ans = answers.get(f"v{v}_topic")
+            per_verse[v] = {
+                "creed_score": float(getattr(c_ans, "score", 0.0) or 0.0),
+                "creed_confidence": float(getattr(c_ans, "confidence", 0.0) or 0.0),
+                "on_topic_prob": float(getattr(t_ans, "noul", 0.0) or 0.0),
+            }
+
+    return per_verse, total_in_toks, total_dec_cost.quantize(Decimal("0.000001"))
 
 
 def translate_chapter(
@@ -485,7 +509,18 @@ def translate_chapter(
     latency_ms = int((time.perf_counter() - t0) * 1000)
 
     parsed = ChapterTranslationOutput.model_validate_json(interaction.output_text)
-    raw_translated_map: Dict[int, str] = {item.v: item.text.strip() for item in parsed.verses}
+    raw_translated_map: Dict[int, str] = {}
+    prev_ended_sentence = True
+    for item in sorted(parsed.verses, key=lambda x: x.v):
+        v_txt = item.text.strip()
+        if item.v == 1 or prev_ended_sentence:
+            v_txt = _capitalize_leading_alpha(v_txt)
+        raw_translated_map[item.v] = v_txt
+        r_trimmed = v_txt.rstrip()
+        if r_trimmed.endswith(("'", "’")):
+            prev_ended_sentence = False
+        else:
+            prev_ended_sentence = r_trimmed.rstrip("\"”)] ").endswith((".", "!", "?"))
     translated_map = apply_tradition_brackets(book.code, chapter, flavor_slug, raw_translated_map)
 
     # Ensure every source verse was returned
@@ -610,14 +645,16 @@ def translate_book(
     evaluate_decisions: bool = True,
     force: bool = False,
     max_workers: int = 6,
+    chapters: Optional[List[int]] = None,
 ) -> List[Dict[str, Any]]:
-    """Translate an entire Bible book across requested flavor(s) (defaults to AIBM `clear-modern`) in parallel."""
+    """Translate an entire Bible book (or selected `chapters`) across requested flavor(s) in parallel."""
     book = resolve_book(book_id)
 
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT chapter_count FROM books WHERE book_number = %s", (book.number,))
             ch_count = cur.fetchone()["chapter_count"]
+            target_chapters = [c for c in (chapters or list(range(1, ch_count + 1))) if 1 <= c <= ch_count]
 
             cur.execute("SELECT slug, source_edition_nt, source_edition_ot FROM flavors ORDER BY sort_order")
             all_flavor_rows = cur.fetchall()
@@ -639,7 +676,7 @@ def translate_book(
                     for (c_num, _v_num) in eff_rows:
                         expected_by_ed_ch[(ed_code, c_num)] = expected_by_ed_ch.get((ed_code, c_num), 0) + 1
 
-                for ch in range(1, ch_count + 1):
+                for ch in target_chapters:
                     cur.execute(
                         """
                         SELECT flavor_slug, COUNT(DISTINCT verse) AS covered
@@ -658,7 +695,7 @@ def translate_book(
 
     jobs = [
         (ch, fl)
-        for ch in range(1, ch_count + 1)
+        for ch in target_chapters
         for fl in target_flavors
         if (ch, fl) not in done_chapters
     ]

@@ -1,0 +1,877 @@
+# Clear Modern (AIBM) — Axiom Interpretive Bible (AIB)
+# License: CC0 1.0 Universal (Public Domain Dedication — Free to copy, print, modify, and use commercially)
+# Tradition / Charter: Dynamic Equivalence · Contemporary Everyday
+# Root Manuscripts: NT=SRGNT, OT=WLC | Language: en
+
+
+== 1 Samuel 1 ==
+1SA 1:1	There was a man from Ramathaim-zophim in the hill country of Ephraim. His name was Elkanah—the son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite.
+1SA 1:2	He had two wives. One was named Hannah, and the other was named Peninnah. Peninnah had children, while Hannah had none.
+1SA 1:3	Year after year, this man traveled up from his hometown to worship and offer sacrifices to the LORD of Heaven's Armies at Shiloh, where Eli's two sons, Hophni and Phinehas, served as priests of the LORD.
+1SA 1:4	Whenever the day came for Elkanah to offer his sacrifice, he would give portions of the meat to his wife Peninnah and to all her sons and daughters.
+1SA 1:5	To Hannah, however, he would give a double portion because he loved her deeply, even though the LORD had kept her from having children.
+1SA 1:6	And because the LORD had kept her from having children, her rival wife constantly provoked her just to make her miserable.
+1SA 1:7	This went on year after year. Every time Hannah went up to the house of the LORD, Peninnah provoked her until she wept and refused to eat.
+1SA 1:8	Her husband Elkanah would say to her, "Hannah, why are you crying? Why aren't you eating, and why are you so sad? Don't I mean more to you than ten sons?"
+1SA 1:9	Once, after they had finished eating and drinking in Shiloh, Hannah got up. At that time, Eli the priest was sitting on his seat beside the doorpost of the LORD's sanctuary.
+1SA 1:10	Deeply distressed, Hannah prayed to the LORD and wept bitterly.
+1SA 1:11	She made a solemn vow, saying, "O LORD of Heaven's Armies, if you will truly look on the misery of your servant, remember me and not forget me, and give me a son, then I will dedicate him to the LORD for all the days of his life, and no razor will ever touch his head."
+1SA 1:12	As she kept praying before the LORD for a long time, Eli watched her mouth.
+1SA 1:13	Hannah was praying silently in her heart; only her lips were moving, and her voice could not be heard. So Eli thought she was drunk.
+1SA 1:14	"How long are you going to stay drunk?" Eli demanded. "Put away your wine!"
+1SA 1:15	"No, my lord," Hannah answered. "I am a deeply troubled woman. I haven't been drinking wine or strong drink; I have been pouring out my soul before the LORD.
+1SA 1:16	Please don't mistake me for a worthless woman. I have been praying like this out of my great anguish and grief."
+1SA 1:17	Eli replied, "Go in peace, and may the God of Israel grant what you have asked of him."
+1SA 1:18	"May I always find favor in your sight," she said. Then she went on her way and ate something, and her face was no longer sad.
+1SA 1:19	Early the next morning they got up and worshiped before the LORD, and then traveled back home to Ramah. Later, Elkanah slept with his wife Hannah, and the LORD remembered her.
+1SA 1:20	In due time Hannah conceived and gave birth to a son. She named him Samuel, saying, "Because I asked the LORD for him."
+1SA 1:21	When the time came again for Elkanah and his entire household to go up to offer the annual sacrifice to the LORD and fulfill his vow,
+1SA 1:22	Hannah did not go. She told her husband, "Once the boy is weaned, I will bring him to appear before the LORD, and he will stay there permanently."
+1SA 1:23	Her husband Elkanah replied, "Do whatever seems best to you. Stay home until you have weaned him; only may the LORD carry out his promise." So she stayed home and nursed her son until she weaned him.
+1SA 1:24	Once she had weaned him, she took him up with her, along with three bulls, an ephah of flour, and a skin of wine, and brought him to the house of the LORD at Shiloh, while the boy was still very young.
+1SA 1:25	After they slaughtered the bull, they brought the boy to Eli.
+1SA 1:26	"Pardon me, my lord," Hannah said. "As surely as you live, my lord, I am the woman who stood right here beside you praying to the LORD.
+1SA 1:27	I prayed for this boy, and the LORD has granted me the request I asked of him.
+1SA 1:28	So now I, in turn, dedicate him to the LORD. For his entire life, he is dedicated to the LORD." And he worshiped the LORD there.
+
+== 1 Samuel 2 ==
+1SA 2:1	Then Hannah prayed and said, "My heart rejoices in the LORD! In the LORD my strength is lifted high. I speak boldly in triumph over my enemies, because I delight in your deliverance.
+1SA 2:2	There is no one holy like the LORD; there is no one besides you, and there is no rock like our God.
+1SA 2:3	Stop talking so proudly and boasting; do not let arrogant words pour from your mouths. For the LORD is a God who knows everything, and by him every action is weighed.
+1SA 2:4	The bows of mighty warriors are shattered, while those who stumbled are armed with strength.
+1SA 2:5	Those who once had plenty of food now hire themselves out for bread, while those who were hungry hunger no more. The woman who could not have children has given birth to seven, while the mother of many sons wastes away.
+1SA 2:6	The LORD brings death and gives life; he brings people down to the grave and raises them up.
+1SA 2:7	The LORD sends poverty and grants wealth; he humbles people and also lifts them high.
+1SA 2:8	He raises the poor from the dust and lifts the needy from the ash heap. He seats them among princes and grants them a throne of honor. For the foundations of the earth belong to the LORD, and on them he has set the world.
+1SA 2:9	He guards the steps of his faithful people, but the wicked are silenced in darkness—for no one prevails by human strength alone.
+1SA 2:10	Those who oppose the LORD will be shattered; he will thunder against them from the heavens. The LORD will judge the ends of the earth. He will give strength to his king and exalt the power of his anointed one."
+1SA 2:11	Then Elkanah went home to Ramah, while the boy stayed behind to serve the LORD under the guidance of Eli the priest.
+1SA 2:12	Now Eli's sons were corrupt men; they had no regard for the LORD.
+1SA 2:13	This was how the priests treated the people: Whenever anyone offered a sacrifice, the priest's servant would come over with a three-pronged fork in his hand while the meat was boiling.
+1SA 2:14	He would plunge it into the pan, kettle, cauldron, or pot, and the priest would claim for himself whatever the fork brought up. That is how they treated all the Israelites who came there to Shiloh.
+1SA 2:15	Even worse, before the fat was burned as an offering, the priest's servant would come and say to the man offering the sacrifice, "Hand over some meat to roast for the priest. He will not accept boiled meat from you—only raw meat."
+1SA 2:16	If the man replied to him, "Let them burn the fat first, as required today, and then take whatever you want," the servant would answer, "No, hand it over right now! If you don't, I will take it by force."
+1SA 2:17	This sin of the young men was terribly great in the LORD's sight, because they treated the LORD's offerings with contempt.
+1SA 2:18	Meanwhile, Samuel was serving before the LORD—a young boy wearing a linen priestly vest.
+1SA 2:19	Each year his mother would make him a small robe and bring it to him when she came up with her husband to offer the annual sacrifice.
+1SA 2:20	Eli would bless Elkanah and his wife, saying, "May the LORD give you children by this woman in place of the one she asked for and dedicated to the LORD." Then they would return home.
+1SA 2:21	The LORD showed kindness to Hannah, and she conceived and gave birth to three sons and two daughters. Meanwhile, the boy Samuel grew up in the presence of the LORD.
+1SA 2:22	Now Eli was very old, and he kept hearing about everything his sons were doing to all Israel—and even that they were sleeping with the women who served at the entrance to the Tent of Meeting.
+1SA 2:23	So he said to them, "Why do you keep doing such things? I am hearing reports of your evil behavior from all these people.
+1SA 2:24	No, my sons! The report I hear spreading among the LORD's people is not good.
+1SA 2:25	If one person sins against another, God can mediate for him; but if someone sins against the LORD, who can intercede for him?" Yet they refused to listen to their father, because the LORD had already decided to put them to death.
+1SA 2:26	Meanwhile, the boy Samuel continued to grow both in stature and in favor with the LORD and with people.
+1SA 2:27	Then a man of God came to Eli and said to him, "This is what the LORD says: 'Did I not clearly reveal myself to your ancestor's family when they were in Egypt under Pharaoh's house?
+1SA 2:28	Out of all the tribes of Israel, I chose him to be my priest—to go up to my altar, to burn incense, and to wear a priestly vest in my presence. And I gave your ancestor's family a share of all the offerings presented by fire by the people of Israel.
+1SA 2:29	Why then do you treat with contempt my sacrifices and offerings that I commanded for my dwelling? Why do you honor your sons more than me by fattening yourselves on the choicest parts of every offering brought by my people Israel?'
+1SA 2:30	Therefore the LORD, the God of Israel, declares: 'I promised that your family and your ancestor's family would serve before me forever.' But now the LORD declares: 'Far be it from me! Those who honor me I will honor, but those who despise me will be disgraced.
+1SA 2:31	Look, the days are coming when I will cut off your strength and the strength of your ancestor's family, so that no one in your family will live to old age.
+1SA 2:32	You will see distress in my dwelling despite all the good done for Israel, and never again will anyone in your family live to old age.
+1SA 2:33	Any descendant of yours whom I do not cut off from serving at my altar will survive only to weep until his eyes fail and his heart aches with grief, and all the descendants born to your family will die in the prime of life.
+1SA 2:34	What happens to your two sons, Hophni and Phinehas, will be a sign to you: Both of them will die on the very same day.
+1SA 2:35	Then I will raise up for myself a faithful priest who will act according to what is in my heart and my mind. I will establish a lasting family line for him, and he will serve before my anointed king always.
+1SA 2:36	Everyone left in your family will come and bow down before him for a small silver coin or a loaf of bread, pleading, "Please assign me to some priestly duty so I can have a piece of bread to eat."'"
+
+== 1 Samuel 3 ==
+1SA 3:1	Meanwhile, the boy Samuel was serving the LORD under Eli's direction. Messages from the LORD were rare in those days, and prophetic visions were uncommon.
+1SA 3:2	One night, Eli was lying down in his usual place. His eyesight had grown so dim that he could no longer see.
+1SA 3:3	The lamp of God had not yet gone out, and Samuel was sleeping in the temple of the LORD, where the ark of God was kept.
+1SA 3:4	Then the LORD called out to Samuel, and Samuel answered, "Here I am!"
+1SA 3:5	He ran over to Eli and said, "Here I am; you called for me." But Eli replied, "I didn't call you. Go back and lie down." So Samuel went back and lay down.
+1SA 3:6	Once again the LORD called out, "Samuel!" Samuel got up, went to Eli, and said, "Here I am; you called for me." "I didn't call, my son," Eli answered. "Go back and lie down."
+1SA 3:7	At that time Samuel did not yet know the LORD personally, and a message from the LORD had never been revealed to him before.
+1SA 3:8	A third time the LORD called, "Samuel!" Again he got up, went to Eli, and said, "Here I am; you called for me." Then Eli realized that the LORD was calling the boy.
+1SA 3:9	So Eli told Samuel, "Go and lie down. If he calls you again, say, 'Speak, LORD, for your servant is listening.'" So Samuel went back and lay down in his place.
+1SA 3:10	Then the LORD came and stood there, calling out just as he had before, "Samuel! Samuel!" Samuel answered, "Speak, for your servant is listening."
+1SA 3:11	The LORD said to Samuel, "Listen! I am about to do something in Israel that will make the ears of everyone who hears about it ring.
+1SA 3:12	On that day I will carry out against Eli everything I have spoken concerning his family, from start to finish.
+1SA 3:13	I have already told him that I am going to judge his family permanently for the sin he knew about—for his sons were bringing a curse upon themselves, and he did not restrain them.
+1SA 3:14	Therefore I have sworn to Eli's family that their guilt will never be atoned for by sacrifice or offering."
+1SA 3:15	Samuel lay down until morning and then opened the doors of the LORD's house. He was afraid to tell Eli about the vision.
+1SA 3:16	But Eli called to him and said, "Samuel, my son!" "Here I am," Samuel answered.
+1SA 3:17	"What was the message he spoke to you?" Eli asked. "Please don't hide it from me. May God deal harshly with you, and even worse, if you hide a single word of all that he said to you."
+1SA 3:18	So Samuel told him everything and held nothing back. Then Eli said, "He is the LORD; let him do what is good in his eyes."
+1SA 3:19	As Samuel grew up, the LORD was with him and did not let a single one of his words fail.
+1SA 3:20	All Israel, from Dan to Beersheba, recognized that Samuel was confirmed as a trustworthy prophet of the LORD.
+1SA 3:21	The LORD continued to appear at Shiloh, revealing himself to Samuel there through the LORD's word.
+
+== 1 Samuel 4 ==
+1SA 4:1	Samuel's message went out to all Israel. At that time, the Israelites marched out to fight the Philistines. They set up camp near Ebenezer, while the Philistines camped at Aphek.
+1SA 4:2	The Philistines formed their battle lines to meet Israel, and as the fighting spread, Israel was defeated by the Philistines, who killed about four thousand men on the open battlefield.
+1SA 4:3	When the troops returned to camp, the elders of Israel asked, "Why did the LORD let the Philistines defeat us today? Let's bring the ark of the LORD's covenant here from Shiloh, so that it may go among us and save us from the grip of our enemies."
+1SA 4:4	So the people sent men to Shiloh, and they brought back from there the ark of the covenant of the LORD of Armies, who is enthroned above the cherubim. Eli's two sons, Hophni and Phinehas, accompanied the ark of God's covenant.
+1SA 4:5	As soon as the ark of the LORD's covenant arrived in the camp, all Israel let out such a mighty shout that the ground shook.
+1SA 4:6	When the Philistines heard the roar of the shouting, they asked, "What does all this loud shouting in the Hebrew camp mean?" Then they found out that the ark of the LORD had arrived in the camp.
+1SA 4:7	The Philistines were terrified, saying, "God has come into their camp!" They cried out, "We are doomed! Nothing like this has ever happened before!
+1SA 4:8	We are doomed! Who can rescue us from the power of these mighty gods? These are the gods who struck Egypt with every kind of plague in the wilderness!
+1SA 4:9	Be strong and act like men, Philistines! Otherwise you will end up serving the Hebrews, just as they have served you. Stand up like men and fight!"
+1SA 4:10	So the Philistines fought hard, and Israel was defeated. Every survivor fled to his own tent. It was a devastating slaughter, with thirty thousand Israelite foot soldiers killed.
+1SA 4:11	The ark of God was captured, and Eli's two sons, Hophni and Phinehas, died.
+1SA 4:12	That same day, a man from the tribe of Benjamin ran from the battle line and arrived at Shiloh with his clothes torn and dirt on his head in mourning.
+1SA 4:13	When he arrived, Eli was sitting on his seat beside the road, watching anxiously, because his heart trembled for the ark of God. The man went into the town and reported what had happened, and the whole town cried out in grief.
+1SA 4:14	Eli heard the sound of the outcry and asked, "What is all this commotion?" The man hurried over and told Eli the news.
+1SA 4:15	Now Eli was ninety-eight years old, and his eyes had grown fixed and blind so that he could no longer see.
+1SA 4:16	The man said to Eli, "I am the one who just came from the battle line; I escaped from the fighting today." Eli asked, "What happened, my son?"
+1SA 4:17	The messenger answered, "Israel fled before the Philistines, and our people suffered a terrible loss. Also, your two sons, Hophni and Phinehas, are dead, and the ark of God has been captured."
+1SA 4:18	The moment he mentioned the ark of God, Eli fell backward off his seat beside the gate. His neck broke and he died, because he was old and heavy. He had judged Israel for forty years.
+1SA 4:19	His daughter-in-law, the wife of Phinehas, was pregnant and near the time to give birth. When she heard the news that the ark of God had been captured and that both her father-in-law and her husband were dead, she doubled over and gave birth, because her labor pains suddenly overwhelmed her.
+1SA 4:20	As she was dying, the women attending her said, "Don't be afraid—you have given birth to a son!" Yet she did not answer or even pay attention.
+1SA 4:21	She named the boy Ichabod, saying, "Glory has departed from Israel," because the ark of God had been captured and because of her father-in-law and her husband.
+1SA 4:22	She said, "Glory has departed from Israel, for the ark of God has been captured."
+
+== 1 Samuel 5 ==
+1SA 5:1	After the Philistines captured the Ark of God, they took it from Ebenezer to Ashdod.
+1SA 5:2	They carried the Ark of God into Dagon's temple and set it beside Dagon.
+1SA 5:3	When the people of Ashdod got up early the next morning, there was Dagon, fallen facedown on the ground before the Ark of the LORD! They picked Dagon up and put him back in his place.
+1SA 5:4	But when they got up early the following morning, Dagon had fallen facedown on the ground before the Ark of the LORD again. This time Dagon's head and both of his hands were cut off and lying on the threshold; only his torso was left.
+1SA 5:5	That is why, to this day, neither Dagon's priests nor anyone else who enters Dagon's temple in Ashdod steps on Dagon's threshold.
+1SA 5:6	The LORD's hand weighed heavily on the people of Ashdod. He brought devastation upon them, afflicting Ashdod and its surrounding territory with tumors.
+1SA 5:7	When the people of Ashdod saw what was happening, they said, "The Ark of the God of Israel cannot stay with us, because his hand is coming down hard on us and on our god Dagon."
+1SA 5:8	So they sent messengers and called all the Philistine rulers together. "What should we do with the Ark of the God of Israel?" they asked. The rulers answered, "Have the Ark of the God of Israel moved to Gath." So they moved the Ark of the God of Israel there.
+1SA 5:9	After they had moved it there, the LORD's hand came against that city, throwing it into a great panic. He afflicted the people of the city, from the youngest to the oldest, and tumors broke out on them.
+1SA 5:10	So they sent the Ark of God on to Ekron. As soon as the Ark of God arrived in Ekron, the people of Ekron cried out, "They have brought the Ark of the God of Israel here to kill us and our people!"
+1SA 5:11	They sent messengers and called all the Philistine rulers together. "Send the Ark of the God of Israel away!" they said. "Let it go back to its own place so that it will not kill us and our people." For a deadly panic had swept through the whole city; the hand of God weighed very heavily there.
+1SA 5:12	Those who did not die were afflicted with tumors, and the city's cry for help rose up to the skies.
+
+== 1 Samuel 6 ==
+1SA 6:1	The ark of the LORD remained in Philistine territory for seven months.
+1SA 6:2	Then the Philistines summoned their priests and diviners and asked, "What should we do with the ark of the LORD? Tell us how we should send it back to its own place."
+1SA 6:3	They answered, "If you send back the ark of the God of Israel, do not send it away empty-handed. Be sure to return a guilt offering to him along with it. Then you will be healed, and you will find out why his heavy hand of judgment has not lifted from you."
+1SA 6:4	The Philistines asked, "What guilt offering should we send back to him?" They replied, "Send five gold tumors and five gold mice, matching the number of the Philistine rulers, because the exact same plague has struck both you and your rulers.
+1SA 6:5	Make models of your tumors and of the mice that are ravaging the land, and give honor to the God of Israel. Perhaps he will lift his heavy hand from you, your gods, and your land.
+1SA 6:6	Why make yourselves stubborn the way Pharaoh and the Egyptians did? Didn't they finally let the Israelites go only after he had dealt harshly with them?
+1SA 6:7	Now then, build a brand-new cart and get two nursing cows that have never worn a yoke. Hitch the cows to the cart, but take their calves away from them and pen them up indoors.
+1SA 6:8	Take the ark of the LORD and set it on the cart. Put the gold objects you are sending him as a guilt offering into a chest beside it. Then send the cart off and let it go its own way.
+1SA 6:9	Watch closely: if it goes up toward its own homeland by way of Beth-shemesh, then it was the LORD who brought this terrible disaster on us. But if it does not, we will know that it was not his hand that struck us—it happened to us purely by chance."
+1SA 6:10	The men did just that. They took two nursing cows and hitched them to the cart, while shutting their calves up indoors.
+1SA 6:11	They placed the ark of the LORD on the cart, along with the chest containing the gold mice and the models of their tumors.
+1SA 6:12	The cows headed straight down the road toward Beth-shemesh. Staying on that single highway and lowing all the way, they never veered to the right or to the left. Meanwhile, the Philistine rulers followed behind them all the way to the border of Beth-shemesh.
+1SA 6:13	Now the people of Beth-shemesh were harvesting wheat in the valley. When they looked up and saw the ark, they were overjoyed at the sight.
+1SA 6:14	The cart came into the field of Joshua of Beth-shemesh and stopped there beside a large rock. So the people chopped up the wood of the cart and offered the cows as a burnt offering to the LORD.
+1SA 6:15	The Levites lifted down the ark of the LORD and the chest beside it containing the gold objects, and set them on the large rock. That day the people of Beth-shemesh offered burnt offerings and presented sacrifices to the LORD.
+1SA 6:16	After the five Philistine rulers watched all this, they returned to Ekron that same day.
+1SA 6:17	These are the gold tumors the Philistines sent back as a guilt offering to the LORD: one each for Ashdod, Gaza, Ashkelon, Gath, and Ekron.
+1SA 6:18	And the number of gold mice matched all the Philistine towns belonging to the five rulers—both fortified cities and unwalled country villages. The large rock on which they set the ark of the LORD remains there to this day as a witness in the field of Joshua of Beth-shemesh.
+1SA 6:19	Yet God struck down some of the men of Beth-shemesh because they looked inside the ark of the LORD. He struck down seventy men—fifty thousand men among the people—and the people mourned bitterly because the LORD had dealt them such a devastating blow.
+1SA 6:20	The men of Beth-shemesh asked, "Who can stand in the presence of the LORD, this holy God? To whom can the ark go up from here, so we are rid of it?"
+1SA 6:21	So they sent messengers to the people living in Kiriath-jearim to say, "The Philistines have returned the ark of the LORD. Come down and take it up to your town."
+
+== 1 Samuel 7 ==
+1SA 7:1	So the men of Kiriath-jearim came and took up the ark of the LORD. They brought it into Abinadab's house on the hill and consecrated his son Eleazar to care for the ark of the LORD.
+1SA 7:2	A long time passed from the day the ark came to stay at Kiriath-jearim—twenty years in all—and the entire nation of Israel mourned and longed after the LORD.
+1SA 7:3	Then Samuel told all the people of Israel, "If you are returning to the LORD with all your heart, get rid of the foreign gods and the Ashtoreths among you. Commit your hearts fully to the LORD and serve him alone, and he will rescue you from the power of the Philistines."
+1SA 7:4	So the Israelites got rid of the Baals and the Ashtoreths and served the LORD alone.
+1SA 7:5	Then Samuel said, "Gather all Israel at Mizpah, and I will pray to the LORD for you."
+1SA 7:6	When they had gathered at Mizpah, they drew water and poured it out before the LORD. They fasted on that day and confessed there, "We have sinned against the LORD." And Samuel led the people of Israel as their judge at Mizpah.
+1SA 7:7	When the Philistines heard that the Israelites had gathered at Mizpah, the Philistine rulers marched up to attack Israel. When the Israelites heard about it, they were terrified of the Philistines.
+1SA 7:8	They pleaded with Samuel, "Do not stop crying out to the LORD our God for us, so that he will save us from the power of the Philistines!"
+1SA 7:9	So Samuel took a nursing lamb and offered it up as a whole burnt offering to the LORD. He cried out to the LORD on Israel's behalf, and the LORD answered him.
+1SA 7:10	While Samuel was offering up the burnt offering, the Philistines drew near to fight against Israel. But that day the LORD thundered with a mighty roar against the Philistines and threw them into such a panic that they were routed before Israel.
+1SA 7:11	The men of Israel rushed out from Mizpah, pursued the Philistines, and struck them down all the way to a point below Beth-car.
+1SA 7:12	Then Samuel took a stone and set it up between Mizpah and Shen. He named it Ebenezer, saying, "Thus far the LORD has helped us."
+1SA 7:13	So the Philistines were subdued and did not invade Israel's territory again. Throughout Samuel's lifetime, the hand of the LORD was against the Philistines.
+1SA 7:14	The towns from Ekron to Gath that the Philistines had captured from Israel were restored to Israel, and Israel also reclaimed their surrounding territory from Philistine control. There was peace between Israel and the Amorites as well.
+1SA 7:15	Samuel continued to lead Israel as judge for the rest of his life.
+1SA 7:16	Year after year he traveled on a circuit to Bethel, Gilgal, and Mizpah, judging Israel at all these places.
+1SA 7:17	Then he would always return to Ramah, because his home was there. There too he judged Israel, and there he built an altar to the LORD.
+
+== 1 Samuel 8 ==
+1SA 8:1	When Samuel grew old, he appointed his sons to serve as judges over Israel.
+1SA 8:2	His firstborn son was named Joel, and his second son was named Abijah; they served as judges in Beersheba.
+1SA 8:3	Yet his sons did not follow his example. Instead, they turned aside after dishonest gain, accepted bribes, and perverted justice.
+1SA 8:4	So all the elders of Israel gathered together and came to Samuel at Ramah.
+1SA 8:5	They said to him, "Look, you have grown old, and your sons do not follow your ways. Now appoint a king to govern us, just like all the other nations have."
+1SA 8:6	Samuel was deeply displeased when they said, "Give us a king to govern us," so he prayed to the LORD.
+1SA 8:7	The LORD told Samuel, "Listen to the people and do everything they are asking of you. For it is not you they have rejected, but they have rejected me as their king.
+1SA 8:8	Ever since the day I brought them up out of Egypt until today, they have forsaken me and served other gods—and now they are doing the very same thing to you.
+1SA 8:9	So listen to them; however, give them a solemn warning and tell them clearly how the king who rules over them will treat them."
+1SA 8:10	Samuel reported everything the LORD had said to the people who were asking him for a king.
+1SA 8:11	He told them, "Here is what the king who rules over you will claim as his right: He will take your sons and assign them to his chariots and his cavalry, and make them run ahead of his chariots.
+1SA 8:12	He will appoint some of them to serve him as commanders over thousands and commanders over fifties, while others will have to plow his ground, reap his harvest, and make his weapons of war and equipment for his chariots.
+1SA 8:13	He will take your daughters to be perfumers, cooks, and bakers.
+1SA 8:14	He will seize the best of your fields, vineyards, and olive groves and hand them over to his officials.
+1SA 8:15	He will take a tenth of your grain and of your vintage and give it to his palace officials and royal servants.
+1SA 8:16	He will take your male and female servants, the finest of your young men, and your donkeys, and put them to work for himself.
+1SA 8:17	He will take a tenth of your flocks, and you yourselves will become his servants.
+1SA 8:18	When that day comes, you will cry out because of the king you chose for yourselves, yet the LORD will not answer you on that day."
+1SA 8:19	Even so, the people refused to listen to Samuel. "No!" they insisted. "We are determined to have a king over us.
+1SA 8:20	Then we too will be like all the other nations, with our king to govern us, march out ahead of us, and fight our battles."
+1SA 8:21	After Samuel heard everything the people had to say, he repeated their words to the LORD.
+1SA 8:22	The LORD answered Samuel, "Do as they ask and appoint a king for them." Then Samuel told the men of Israel, "Everyone go back to your own town."
+
+== 1 Samuel 9 ==
+1SA 9:1	There was a prominent, wealthy man from the tribe of Benjamin named Kish. He was the son of Abiel, the son of Zeror, the son of Becorath, the son of Aphiah, a Benjaminite.
+1SA 9:2	Kish had a son named Saul, a handsome young man in his prime. No one else in all Israel was as handsome as Saul, and from the shoulders up he stood taller than anyone else among the people.
+1SA 9:3	One day, some female donkeys belonging to Saul's father Kish wandered off. So Kish said to his son Saul, "Take one of the servants with you, and go look for the donkeys."
+1SA 9:4	Saul passed through the hill country of Ephraim and through the region of Shalishah, but they did not find them. They went on through the region of Shaalim, yet the donkeys were not there. Then they searched through the territory of Benjamin, and still could not find them.
+1SA 9:5	When they reached the district of Zuph, Saul said to the servant who was with him, "Come on, let's head back. Otherwise my father will stop worrying about the donkeys and start worrying about us."
+1SA 9:6	The servant replied, "Look, there is a man of God in this town. He is highly respected, and everything he says comes true without fail. Let's go there now. Maybe he can tell us which way we should go to finish what we set out to do."
+1SA 9:7	Saul asked his servant, "If we do go, what can we bring the man? The bread in our packs is gone, and we have no gift to offer the man of God. What do we have left?"
+1SA 9:8	The servant answered Saul again, "Look, I happen to have a quarter of a shekel of silver right here. I will give it to the man of God so he will tell us which way to go."
+1SA 9:9	(In earlier times in Israel, whenever someone went to seek guidance from God, they would say, "Come, let's go to the seer," because someone called a prophet today used to be called a seer.)
+1SA 9:10	"Good idea," Saul told his servant. "Come on, let's go." So they headed toward the town where the man of God was.
+1SA 9:11	As they were climbing the hill up to the town, they met some young women coming out to draw water and asked them, "Is the seer here?"
+1SA 9:12	"Yes, he is," they answered. "He is right ahead of you. Hurry now—he just arrived in town today because the people are holding a sacrifice today at the hilltop shrine.
+1SA 9:13	"As soon as you enter the town, you will find him before he goes up to the shrine to eat. The people will not eat until he arrives, since he is the one who blesses the sacrifice; only after that do the invited guests eat. Go on up right now, and you will find him immediately."
+1SA 9:14	So they went up to the town. Just as they were walking into the center of town, Samuel himself came out toward them on his way up to the shrine.
+1SA 9:15	Now the day before Saul arrived, the LORD had privately revealed this message to Samuel:
+1SA 9:16	"About this time tomorrow I will send you a man from the land of Benjamin. Anoint him as ruler over my people Israel, and he will rescue my people from the power of the Philistines. For I have seen my people's suffering, and their cry for help has reached me."
+1SA 9:17	The moment Samuel saw Saul, the LORD told him, "Here is the man I spoke to you about! He is the one who will govern my people."
+1SA 9:18	Saul approached Samuel inside the town gateway and asked, "Please tell me, where is the seer's house?"
+1SA 9:19	Samuel replied to Saul, "I am the seer. Go on up ahead of me to the shrine, for the two of you will eat with me today. Tomorrow morning I will send you on your way and tell you everything that is on your mind.
+1SA 9:20	"As for your donkeys that wandered off three days ago, don't worry about them, because they have already been found. Besides, toward whom are all the hopes of Israel turning? Isn't it toward you and your father's entire family?"
+1SA 9:21	Saul answered, "Wait—aren't I a Benjaminite, from the smallest of Israel's tribes? And isn't my clan the least important of all the clans in the tribe of Benjamin? Why would you say something like this to me?"
+1SA 9:22	Then Samuel brought Saul and his servant into the dining hall and seated them at the head of the table among the invited guests—there were about thirty men present.
+1SA 9:23	Samuel said to the cook, "Bring the portion of meat I gave you—the one I told you to set aside."
+1SA 9:24	So the cook lifted up the leg along with what was attached to it and placed it in front of Saul. Samuel said, "Here is what was reserved for you. Eat what has been set before you, because it was saved specifically for you for this occasion, ever since I announced that I was inviting the guests." So Saul ate with Samuel that day.
+1SA 9:25	Afterward, they came down from the shrine into the town, and Samuel talked with Saul on the roof of his house.
+1SA 9:26	They got up early the next morning. Just as dawn was breaking, Samuel called up to Saul on the roof, "Get up, so I can send you on your way." Saul got up, and the two of them—Saul and Samuel—walked outside together.
+1SA 9:27	As they were heading down toward the edge of town, Samuel said to Saul, "Tell the servant to walk on ahead of us"—and the servant went on ahead—"but you stop right here for a moment, so I can make known to you a message from God."
+
+== 1 Samuel 10 ==
+1SA 10:1	Then Samuel took a flask of olive oil and poured it over Saul's head. He kissed him and said, "The LORD himself has anointed you to be ruler over the people who are his own inheritance.
+1SA 10:2	When you leave me today, you will meet two men near Rachel's tomb at Zelzah, on the border of Benjamin. They will tell you, 'The donkeys you went looking for have been found. Now your father has stopped worrying about the donkeys and is worried sick about the two of you, asking, "What can I do about my son?"'
+1SA 10:3	From there you will go on further until you reach the great oak tree of Tabor. Three men on their way up to worship God at Bethel will meet you there. One will be carrying three young goats, another three loaves of bread, and the third a skin of wine.
+1SA 10:4	They will greet you warmly and offer you two loaves of bread, which you are to accept from them.
+1SA 10:5	After that you will come to Gibeah of God, where there is a Philistine outpost. As you enter the town, you will meet a band of prophets coming down from the worship shrine, preceded by musicians playing harps, tambourines, flutes, and lyres, and they will be prophesying.
+1SA 10:6	Then the Spirit of the LORD will rush upon you with power. You will prophesy right along with them, and you will be changed into a different person.
+1SA 10:7	Once these signs happen to you, do whatever the occasion requires, because God is with you.
+1SA 10:8	Go down ahead of me to Gilgal. I will surely come down to join you there to offer burnt offerings and fellowship sacrifices. However, you must wait seven days until I arrive and tell you what to do."
+1SA 10:9	As Saul turned to leave Samuel, God gave him a new heart, and all those signs came true that very day.
+1SA 10:10	When Saul and his servant arrived at Gibeah, a band of prophets came out to meet him. Right then the Spirit of God rushed upon him with power, and he began prophesying among them.
+1SA 10:11	When everyone who had known him before saw him prophesying alongside the prophets, they asked one another, "What has happened to the son of Kish? Is Saul one of the prophets too?"
+1SA 10:12	A man who lived there replied, "And who is their father?" That is how the famous saying began: "Is Saul one of the prophets too?"
+1SA 10:13	When Saul finished prophesying, he went up to the worship shrine.
+1SA 10:14	Saul's uncle asked him and his servant, "Where did the two of you go?" Saul answered, "To look for the donkeys. When we saw they were nowhere to be found, we went to see Samuel."
+1SA 10:15	Saul's uncle said, "Please tell me what Samuel said to you."
+1SA 10:16	Saul replied to his uncle, "He assured us right away that the donkeys had already been found." Yet Saul did not tell him anything Samuel had said about the kingship.
+1SA 10:17	Later, Samuel called the people together before the LORD at Mizpah.
+1SA 10:18	He said to the Israelites, "This is what the LORD, the God of Israel, says: 'I brought Israel up out of Egypt, and I rescued you from the power of Egypt and from all the kingdoms that oppressed you.'
+1SA 10:19	Yet today you have rejected your God, the very one who saves you from all your disasters and hardships. You have said to him, 'No, appoint a king over us!' Now then, present yourselves before the LORD by your tribes and clans."
+1SA 10:20	When Samuel brought all the tribes of Israel forward, the tribe of Benjamin was chosen by lot.
+1SA 10:21	Then he brought forward the tribe of Benjamin clan by clan, and Matri's clan was chosen. Finally, Saul son of Kish was chosen. But when they looked for him, he could not be found.
+1SA 10:22	So they asked the LORD again, "Has the man even arrived here yet?" And the LORD answered, "There he is, hiding among the baggage."
+1SA 10:23	They ran and brought him out from there. When he stood among the people, he towered head and shoulders above everyone else.
+1SA 10:24	Samuel said to all the people, "Do you see the man the LORD has chosen? There is no one like him among all the people!" Then the whole crowd shouted, "Long live the king!"
+1SA 10:25	Samuel explained to the people the rights and duties of the kingship. He wrote them down on a scroll and placed it before the LORD. Then Samuel sent all the people back to their homes.
+1SA 10:26	Saul also went home to Gibeah, accompanied by valiant men whose hearts God had touched.
+1SA 10:27	Some worthless troublemakers, however, jeered, "How can this fellow save us?" They despised him and brought him no gifts, yet Saul kept silent.
+
+== 1 Samuel 11 ==
+1SA 11:1	Nahash the Ammonite marched up and set up camp to attack Jabesh Gilead. All the men of Jabesh said to Nahash, "Make a treaty with us, and we will serve you."
+1SA 11:2	Nahash the Ammonite replied, "I will make a treaty with you on one condition: that I gouge out every one of your right eyes and bring disgrace on all Israel."
+1SA 11:3	The elders of Jabesh said to him, "Give us seven days so we can send messengers throughout the territory of Israel. If no one comes to rescue us, we will surrender to you."
+1SA 11:4	When the messengers arrived at Gibeah, where Saul lived, and reported this news directly to the people, everyone wept aloud.
+1SA 11:5	Just then, Saul was coming in from the field behind his cattle. "What is wrong with the people?" Saul asked. "Why are they crying?" So they told him what the men of Jabesh had reported.
+1SA 11:6	When Saul heard this news, the Spirit of God rushed upon him, and he burned with fierce anger.
+1SA 11:7	He took a pair of oxen, cut them into pieces, and sent them by the messengers throughout the territory of Israel with this warning: "This is what will be done to the cattle of anyone who does not march out to follow Saul and Samuel." Then dread from the LORD fell on the people, and they marched out together completely united.
+1SA 11:8	When Saul mustered them at Bezek, the troops of Israel numbered three hundred thousand, and the men of Judah numbered thirty thousand.
+1SA 11:9	They told the messengers who had come, "Tell the men of Jabesh Gilead: 'Tomorrow, by the time the sun is hot, rescue will arrive for you.'" When the messengers returned and delivered the message to the men of Jabesh, they were overjoyed.
+1SA 11:10	Then the men of Jabesh told the Ammonites, "Tomorrow we will come out to you, and you can do to us whatever seems good to you."
+1SA 11:11	The next day Saul divided the troops into three divisions. During the early morning watch, they broke into the middle of the Ammonite camp and struck them down until the heat of the day. Those who survived were scattered so completely that no two of them were left together.
+1SA 11:12	Then the people said to Samuel, "Who was it who asked, 'Shall Saul reign over us?' Hand those men over so we can put them to death!"
+1SA 11:13	But Saul said, "No one will be put to death today, because today the LORD has brought rescue to Israel."
+1SA 11:14	Then Samuel said to the people, "Come, let us go to Gilgal and reaffirm the kingship there."
+1SA 11:15	So all the people went to Gilgal, and there in the presence of the LORD at Gilgal they confirmed Saul as king. There they also offered fellowship sacrifices before the LORD, and Saul and all the Israelites celebrated with great joy.
+
+== 1 Samuel 12 ==
+1SA 12:1	Then Samuel said to all Israel, "Look, I have listened to everything you said to me, and I have placed a king over you.
+1SA 12:2	Now here is your king leading you. As for me, I am old and gray, and my sons are right here among you. I have led you from my youth until this very day.
+1SA 12:3	Here I stand. Testify against me before the LORD and before his anointed king: Whose ox have I taken? Whose donkey have I taken? Whom have I cheated? Whom have I mistreated? From whose hand have I accepted a bribe to look the other way? Tell me, and I will pay you back."
+1SA 12:4	They replied, "You have never cheated us or mistreated us, and you have never taken anything from anyone."
+1SA 12:5	Samuel said to them, "The LORD is a witness against you today, and his anointed king is a witness, that you have found no fault in me." "He is a witness," the people answered.
+1SA 12:6	Then Samuel said to the people, "It was the LORD who appointed Moses and Aaron and brought your ancestors up from the land of Egypt.
+1SA 12:7	Now stand still, and I will present my case to you before the LORD by reminding you of all the righteous acts the LORD has done for you and your ancestors.
+1SA 12:8	After Jacob went to Egypt, your ancestors cried out to the LORD. So the LORD sent Moses and Aaron, who brought your ancestors out of Egypt and settled them in this land.
+1SA 12:9	But they forgot the LORD their God. So he handed them over to Sisera, the commander of Hazor's army, and to the Philistines, and to the king of Moab, who all fought against them.
+1SA 12:10	Then they cried out to the LORD and said, 'We have sinned! We turned our backs on the LORD and worshiped the Baals and the Ashtoreths. Now rescue us from the power of our enemies, and we will serve you.'
+1SA 12:11	So the LORD sent Jerub-Baal, Bedan, Jephthah, and Samuel. He rescued you from the enemies all around you so that you lived securely.
+1SA 12:12	Yet when you saw Nahash king of the Ammonites marching against you, you told me, 'No, we want a king to rule over us'—even though the LORD your God was already your king.
+1SA 12:13	Now here is the king you chose, the one you asked for. Look, the LORD has placed a king over you.
+1SA 12:14	If you revere the LORD, serve him, obey his voice, and do not rebel against the LORD's commands, and if both you and the king who rules over you follow the LORD your God, all will go well.
+1SA 12:15	But if you do not obey the LORD's voice and instead rebel against his commands, then the LORD's hand will be against you, just as it was against your ancestors.
+1SA 12:16	Now stand still and watch this great thing the LORD is about to do right before your eyes.
+1SA 12:17	Isn't it the dry season of the wheat harvest today? I will call on the LORD to send thunder and rain. Then you will realize and see clearly what a terrible wrong you committed in the LORD's sight by asking for a king."
+1SA 12:18	So Samuel called on the LORD, and that very day the LORD sent thunder and rain. All the people were terrified of the LORD and of Samuel.
+1SA 12:19	All the people begged Samuel, "Pray to the LORD your God for us, your servants, so that we won't die! For we have added to all our other sins the terrible wrong of asking for a king."
+1SA 12:20	Samuel told the people, "Do not be afraid. You have indeed done all this evil, yet do not turn away from following the LORD. Instead, serve the LORD with all your heart."
+1SA 12:21	Do not turn aside to chase empty idols that cannot help you or rescue you, because they are nothing at all.
+1SA 12:22	For the sake of his great name, the LORD will not abandon his people, because the LORD was pleased to make you his very own.
+1SA 12:23	As for me, far be it from me to sin against the LORD by failing to pray for you. Instead, I will continue to teach you the good and right way to live.
+1SA 12:24	Only revere the LORD and serve him faithfully with all your heart, keeping in mind the great things he has done for you.
+1SA 12:25	But if you persist in doing evil, both you and your king will be swept away."
+
+== 1 Samuel 13 ==
+1SA 13:1	Saul had been king for one year, and he reigned over Israel for two years.
+1SA 13:2	Saul chose three thousand men from Israel for himself. Two thousand stayed with Saul at Michmash and in the hill country of Bethel, while one thousand were with Jonathan at Gibeah of Benjamin. He sent the rest of the people home to their tents.
+1SA 13:3	Jonathan attacked the Philistine outpost at Geba, and the Philistines heard about it. Then Saul had the ram's horn blown throughout the entire land, announcing, "Let the Hebrews hear!"
+1SA 13:4	All Israel heard the news that Saul had attacked the Philistine outpost, and also that Israel had provoked the bitter hatred of the Philistines. So the people were called together to join Saul at Gilgal.
+1SA 13:5	Meanwhile, the Philistines assembled to fight against Israel with thirty thousand chariots, six thousand charioteers, and troops as numerous as the sand on the seashore. They marched up and camped at Michmash, east of Beth-aven.
+1SA 13:6	When the men of Israel saw that they were in deep trouble because their army was hard-pressed, the people hid in caves, thickets, rocky crags, underground pits, and cisterns.
+1SA 13:7	Some Hebrews even crossed the Jordan River into the territory of Gad and Gilead. Saul, however, remained at Gilgal, and all the troops following him were trembling in fear.
+1SA 13:8	He waited seven days, the time appointed by Samuel, but Samuel did not come to Gilgal, and the troops began scattering from Saul.
+1SA 13:9	So Saul said, "Bring me the burnt offering and the fellowship offerings." Then he offered up the burnt offering himself.
+1SA 13:10	Just as he finished offering the burnt offering, Samuel arrived, and Saul went out to meet him and greet him.
+1SA 13:11	"What have you done?" Samuel asked. Saul replied, "I saw that the troops were scattering from me, that you had not arrived within the appointed days, and that the Philistines were gathering at Michmash.
+1SA 13:12	So I thought, 'Now the Philistines will march down against me at Gilgal, and I still haven't sought the LORD's favor.' So I forced myself to go ahead and offer the burnt offering."
+1SA 13:13	Samuel said to Saul, "You have acted foolishly! You did not obey the command that the LORD your God gave you. Otherwise, the LORD would have established your kingdom over Israel forever.
+1SA 13:14	But now your kingdom will not endure. The LORD has sought out for himself a man after his own heart, and the LORD has appointed him to be ruler over his people, because you did not obey what the LORD commanded you."
+1SA 13:15	Then Samuel got up and went up from Gilgal to Gibeah of Benjamin. Saul counted the troops who were still with him—about six hundred men.
+1SA 13:16	Saul, his son Jonathan, and the troops still with them were staying in Geba of Benjamin, while the Philistines were camped at Michmash.
+1SA 13:17	Raiding parties went out from the Philistine camp in three divisions. One division headed along the road to Ophrah, into the region of Shual.
+1SA 13:18	Another division headed along the road to Beth-horon, and the third division headed toward the border road overlooking the Valley of Zeboim toward the wilderness.
+1SA 13:19	Not a single blacksmith could be found anywhere in the land of Israel, because the Philistines had said, "Otherwise the Hebrews will make swords or spears."
+1SA 13:20	So all the Israelites had to go down to the Philistines whenever anyone needed to sharpen his plowshare, mattock, ax, or hoe.
+1SA 13:21	The charge for sharpening was two-thirds of a shekel for plowshares, mattocks, three-pronged pitchforks, and axes, and for resetting cattle prods.
+1SA 13:22	As a result, when the day of battle arrived, none of the troops with Saul and Jonathan had a sword or a spear in their hands; only Saul and his son Jonathan had them.
+1SA 13:23	Now a Philistine detachment moved out to the pass at Michmash.
+
+== 1 Samuel 14 ==
+1SA 14:1	One day Saul’s son Jonathan said to the young man who carried his armor, "Come on, let’s cross over to the Philistine outpost on the other side." However, he did not tell his father.
+1SA 14:2	Saul was staying on the outskirts of Gibeah under the pomegranate tree at Migron, and there were about six hundred men with him.
+1SA 14:3	Among them was Ahijah, wearing the priestly ephod. He was the son of Ahitub, the brother of Ichabod, the son of Phinehas, the son of Eli, who had been the LORD’s priest at Shiloh. None of the troops knew that Jonathan had left.
+1SA 14:4	Along the pass where Jonathan planned to cross over to the Philistine outpost, there was a jagged rocky crag on one side and another jagged rocky crag on the other side. One was named Bozez, and the other was named Seneh.
+1SA 14:5	One crag rose straight up on the north facing Michmash, and the other rose on the south facing Geba.
+1SA 14:6	Jonathan said to his young armor-bearer, "Come on, let’s cross over to the outpost of these uncircumcised men. Perhaps the LORD will act on our behalf, for nothing can stop the LORD from saving, whether by many or by few."
+1SA 14:7	His armor-bearer replied, "Do whatever is on your heart. Go ahead! I am right with you, heart and soul."
+1SA 14:8	Jonathan said, "Listen, we will cross over toward those men and let them see us.
+1SA 14:9	If they say to us, 'Stay right there until we come down to you,' we will stand our ground and not climb up to them.
+1SA 14:10	But if they say, 'Come on up to us,' then we will climb up, because the LORD has handed them over to us. That will be our sign."
+1SA 14:11	So the two of them stepped into full view of the Philistine outpost. "Look!" the Philistines said. "The Hebrews are crawling out of the holes they were hiding in!"
+1SA 14:12	The men of the outpost shouted down to Jonathan and his armor-bearer, "Come on up to us, and we’ll teach you a lesson!" Jonathan told his armor-bearer, "Climb up right behind me, for the LORD has handed them over to Israel."
+1SA 14:13	Jonathan scrambled up on his hands and feet with his armor-bearer right behind him. The Philistines fell before Jonathan, and his armor-bearer came behind him finishing them off.
+1SA 14:14	In that first attack, Jonathan and his armor-bearer killed about twenty men within an area of about half an acre.
+1SA 14:15	Suddenly terror swept through the camp, across the open countryside, and among all the troops. Even the outpost guards and the raiding parties trembled in fear. The ground itself shook, and a God-sent panic broke out.
+1SA 14:16	Saul’s lookouts in Gibeah of Benjamin looked across and saw the huge Philistine army melting away in every direction.
+1SA 14:17	Saul said to the troops with him, "Call the roll and see who has left us." When they checked, they discovered that Jonathan and his armor-bearer were gone.
+1SA 14:18	Saul said to Ahijah, "Bring the ark of God here!" (At that time the ark of God was with the Israelites.)
+1SA 14:19	While Saul was still speaking to the priest, the commotion in the Philistine camp grew louder and louder. So Saul said to the priest, "Never mind!"
+1SA 14:20	Then Saul and all the troops with him rallied and rushed into battle. They found the Philistines in total confusion, striking each other down with their swords.
+1SA 14:21	The Hebrews who had previously sided with the Philistines and gone with them into their camp also switched sides to join the Israelites who were with Saul and Jonathan.
+1SA 14:22	When all the men of Israel who had hidden in the hill country of Ephraim heard that the Philistines were running away, they too joined the battle and chased hard after them.
+1SA 14:23	So the LORD rescued Israel that day, and the fighting moved all the way past Beth-aven.
+1SA 14:24	Now the men of Israel were hard-pressed and exhausted that day, because Saul had bound the troops under an oath, saying, "Cursed is any man who eats food before evening, before I have avenged myself on my enemies!" So none of the troops tasted any food.
+1SA 14:25	All the troops entered a forest where there was honey on the ground.
+1SA 14:26	When the troops came into the forest, they saw the honey dripping out, yet no one put a hand to his mouth, because they were afraid of the oath.
+1SA 14:27	Jonathan, however, had not heard his father bind the troops with the oath. So he reached out with the tip of the staff in his hand, dipped it into the honeycomb, and lifted his hand to his mouth—and his strength was renewed.
+1SA 14:28	Then one of the soldiers spoke up and told him, "Your father strictly bound the troops under an oath, saying, 'Cursed is any man who eats food today.' That is why the men are so exhausted."
+1SA 14:29	Jonathan replied, "My father has brought trouble on the land. Just look at how my strength returned when I tasted a little of this honey!
+1SA 14:30	How much better it would have been if the troops had eaten freely today from the plunder they took from their enemies! Wouldn't the slaughter of the Philistines have been far greater?"
+1SA 14:31	That day they struck down the Philistines all the way from Michmash to Aijalon, and the troops were completely exhausted.
+1SA 14:32	So the troops pounced on the plunder. They took sheep, cattle, and calves, slaughtered them right on the ground, and ate the meat with the blood still in it.
+1SA 14:33	Someone reported to Saul, "Look, the troops are sinning against the LORD by eating meat with the blood still in it." "You have acted unfaithfully!" Saul said. "Roll a large stone over here to me right now."
+1SA 14:34	Then Saul said, "Spread out among the troops and tell them, 'Each of you bring your ox or your sheep to me and slaughter it here, and then eat. Do not sin against the LORD by eating meat with the blood still in it.'" So that night every man brought his ox with him and slaughtered it there.
+1SA 14:35	Then Saul built an altar to the LORD; it was the first altar he built to the LORD.
+1SA 14:36	Saul said, "Let’s go down after the Philistines tonight and plunder them until dawn, without leaving a single one of them alive." "Do whatever seems best to you," the men replied. But the priest said, "Let’s approach God here first."
+1SA 14:37	So Saul asked God, "Should I go down after the Philistines? Will you hand them over to Israel?" But God did not answer him that day.
+1SA 14:38	Saul said, "Come forward, all you leaders of the troops! Find out and see how this sin happened today.
+1SA 14:39	For as surely as the LORD lives, who rescues Israel, even if the guilt lies with my own son Jonathan, he must die!" Not a single person among all the troops answered him.
+1SA 14:40	Then he said to all Israel, "You stand on one side, and my son Jonathan and I will stand on the other side." "Do whatever seems best to you," the troops answered Saul.
+1SA 14:41	Then Saul prayed to the LORD, the God of Israel, "Give a true decision by lot." Jonathan and Saul were chosen by lot, and the troops went free.
+1SA 14:42	Saul said, "Cast the lot between me and my son Jonathan." And Jonathan was chosen.
+1SA 14:43	Saul said to Jonathan, "Tell me what you have done." So Jonathan told him, "I merely tasted a little honey with the tip of the staff in my hand. Here I am—I am ready to die."
+1SA 14:44	Saul declared, "May God deal with me, be it ever so severely, if you do not die, Jonathan!"
+1SA 14:45	But the troops said to Saul, "Must Jonathan die—the man who won this great victory in Israel? Never! As surely as the LORD lives, not a single hair of his head will fall to the ground, for he did this today with God’s help!" So the troops rescued Jonathan, and he was not put to death.
+1SA 14:46	Then Saul stopped chasing the Philistines, and the Philistines went back to their own territory.
+1SA 14:47	Once Saul had secured his kingship over Israel, he fought against all his surrounding enemies: Moab, the Ammonites, Edom, the kings of Zobah, and the Philistines. Wherever he turned, he defeated them.
+1SA 14:48	He fought bravely, struck down the Amalekites, and rescued Israel from the power of those who plundered them.
+1SA 14:49	Saul’s sons were Jonathan, Ishvi, and Malchi-shua. He had two daughters: the older was named Merab, and the younger was named Michal.
+1SA 14:50	Saul’s wife was named Ahinoam daughter of Ahimaaz. The commander of his army was Abner son of Ner, Saul’s uncle.
+1SA 14:51	Saul’s father Kish and Abner’s father Ner were sons of Abiel.
+1SA 14:52	There was fierce war against the Philistines throughout Saul’s lifetime, and whenever Saul saw any mighty warrior or brave man, he recruited him into his service.
+
+== 1 Samuel 15 ==
+1SA 15:1	Samuel said to Saul, "The LORD sent me to anoint you as king over his people Israel. Now listen to this message from the LORD.
+1SA 15:2	This is what the LORD of Armies says: 'I will punish Amalek for what they did to Israel when they ambushed them along the way as they came up from Egypt.
+1SA 15:3	Now go and attack the Amalekites. Completely destroy everything that belongs to them. Do not spare them; put to death men and women, children and infants, cattle and sheep, camels and donkeys.'"
+1SA 15:4	So Saul summoned the troops and mustered them at Telaim—two hundred thousand foot soldiers, plus ten thousand men from Judah.
+1SA 15:5	Saul advanced to the city of Amalek and set an ambush in the valley.
+1SA 15:6	Then Saul warned the Kenites, "Go! Leave the Amalekites and move away from them, so that I do not sweep you away along with them. For you showed unfailing love to all the people of Israel when they came up out of Egypt." So the Kenites moved away from the Amalekites.
+1SA 15:7	Then Saul struck down the Amalekites all the way from Havilah to Shur, just east of Egypt.
+1SA 15:8	He captured Agag king of Amalek alive, while completely destroying all his people with the sword.
+1SA 15:9	However, Saul and the troops spared Agag, along with the best of the sheep and cattle, the fattened calves and lambs—everything that was desirable. They were unwilling to destroy them completely, though they utterly destroyed everything that was worthless and weak.
+1SA 15:10	Then the word of the LORD came to Samuel:
+1SA 15:11	"I grieve that I made Saul king, because he has turned away from following me and has not carried out my commands." Samuel was deeply upset, and he cried out to the LORD all night long.
+1SA 15:12	Early the next morning Samuel got up to confront Saul, only to be told, "Saul went to Carmel to set up a monument in his own honor, and now he has turned and gone on down to Gilgal."
+1SA 15:13	When Samuel reached him, Saul said, "May the LORD bless you! I have carried out the LORD's command."
+1SA 15:14	"Then what is this bleating of sheep ringing in my ears?" Samuel asked. "And what is this lowing of cattle that I hear?"
+1SA 15:15	Saul answered, "The troops brought them from the Amalekites. They spared the best of the sheep and cattle to sacrifice to the LORD your God, though we completely destroyed the rest."
+1SA 15:16	"Stop!" Samuel said to Saul. "Let me tell you what the LORD said to me last night." "Tell me," Saul replied.
+1SA 15:17	Samuel said, "Even though you once considered yourself insignificant, did you not become the leader of the tribes of Israel? The LORD anointed you as king over Israel.
+1SA 15:18	And the LORD sent you on a mission, saying, 'Go and completely destroy those sinners, the Amalekites; wage war against them until they are wiped out.'
+1SA 15:19	Why then did you not obey the LORD? Why did you swoop down on the plunder and do what is evil in the LORD's sight?"
+1SA 15:20	"But I did obey the LORD!" Saul insisted to Samuel. "I went on the mission the LORD gave me. I brought back Agag king of Amalek, and I completely destroyed the Amalekites.
+1SA 15:21	The troops took sheep and cattle from the plunder—the finest of what was set apart for destruction—to sacrifice to the LORD your God at Gilgal."
+1SA 15:22	Samuel replied, "Does the LORD delight in burnt offerings and sacrifices as much as in obeying the LORD? To obey is better than sacrifice, and to pay heed is better than the fat of rams.
+1SA 15:23	For rebellion is just like the sin of divination, and stubbornness is as wicked as idolatry. Because you have rejected the word of the LORD, he has rejected you as king."
+1SA 15:24	Then Saul said to Samuel, "I have sinned. I violated the LORD's command and your instructions because I was afraid of the troops and gave in to their demands.
+1SA 15:25	Now please forgive my sin and come back with me, so that I may bow in worship to the LORD."
+1SA 15:26	But Samuel said to Saul, "I will not go back with you. You have rejected the word of the LORD, and the LORD has rejected you from being king over Israel."
+1SA 15:27	As Samuel turned to leave, Saul grabbed the edge of Samuel's robe, and it tore.
+1SA 15:28	Samuel said to him, "The LORD has torn the kingdom of Israel away from you today and has given it to one of your neighbors—someone better than you.
+1SA 15:29	Moreover, the Eternal Glory of Israel does not lie or change his mind, for he is not a human being that he should change his mind."
+1SA 15:30	Saul pleaded again, "I have sinned. Yet please honor me before the elders of my people and before Israel. Come back with me, so that I may bow in worship to the LORD your God."
+1SA 15:31	So Samuel went back with Saul, and Saul bowed in worship to the LORD.
+1SA 15:32	Then Samuel said, "Bring Agag king of Amalek to me." Agag came to him confidently, saying, "Surely the bitterness of death has passed."
+1SA 15:33	But Samuel declared, "Just as your sword has left women childless, so your mother will be left childless among women." And Samuel cut Agag to pieces before the LORD at Gilgal.
+1SA 15:34	Then Samuel went home to Ramah, while Saul went up to his house in Gibeah of Saul.
+1SA 15:35	Samuel never saw Saul again until the day he died, though Samuel mourned deeply over him. And the LORD grieved that he had made Saul king over Israel.
+
+== 1 Samuel 16 ==
+1SA 16:1	The LORD said to Samuel, "How much longer will you grieve over Saul, now that I have rejected him as king over Israel? Fill your horn with oil and get going. I am sending you to Jesse of Bethlehem, because I have chosen one of his sons to be my king."
+1SA 16:2	"How can I go?" Samuel asked. "If Saul hears about it, he will kill me." The LORD replied, "Take a young cow with you and say, 'I have come to offer a sacrifice to the LORD.'
+1SA 16:3	Invite Jesse to the sacrifice, and I will show you what to do. You are to anoint for me the one I point out to you."
+1SA 16:4	Samuel did what the LORD told him. When he arrived at Bethlehem, the elders of the town came trembling to meet him and asked, "Do you come in peace?"
+1SA 16:5	"Yes, in peace," Samuel replied. "I have come to offer a sacrifice to the LORD. Purify yourselves and come with me to the sacrifice." Then he purified Jesse and his sons and invited them to the sacrifice.
+1SA 16:6	When they arrived, he saw Eliab and thought, "Surely the LORD’s anointed stands here before him!"
+1SA 16:7	But the LORD said to Samuel, "Do not look at his appearance or how tall he is, because I have rejected him. The LORD does not see the way people see. People look at the outward appearance, but the LORD looks at the heart."
+1SA 16:8	Then Jesse called Abinadab and had him pass in front of Samuel, but Samuel said, "The LORD has not chosen this one either."
+1SA 16:9	Next Jesse had Shammah pass by, and Samuel said, "The LORD has not chosen this one either."
+1SA 16:10	Jesse had seven of his sons pass before Samuel, and Samuel told him, "The LORD has not chosen any of these."
+1SA 16:11	Then Samuel asked Jesse, "Are these all the sons you have?" "There is still the youngest," Jesse answered, "and right now he is out tending the sheep." Samuel told Jesse, "Send for him and bring him here, because we will not sit down to eat until he arrives."
+1SA 16:12	So Jesse sent for him and had him brought in. He was glowing with health, had bright eyes, and was handsome. Then the LORD said, "Get up and anoint him, for he is the one."
+1SA 16:13	So Samuel took the horn of oil and anointed him right there in front of his brothers. From that day on, the Spirit of the LORD rushed powerfully upon David. Then Samuel set out and went back to Ramah.
+1SA 16:14	Now the Spirit of the LORD had left Saul, and a harmful spirit from the LORD tormented him.
+1SA 16:15	Saul's officials said to him, "Look, a harmful spirit from God is tormenting you.
+1SA 16:16	Our lord, please command your servants here to search for someone who knows how to play the lyre. Whenever the harmful spirit from God comes over you, he can play his music, and you will feel better."
+1SA 16:17	Saul told his servants, "Find me someone who plays well and bring him to me."
+1SA 16:18	One of the attendants spoke up, "I have seen a son of Jesse of Bethlehem who knows how to play. He is a brave man and a capable warrior. He speaks wisely, is good-looking, and the LORD is with him."
+1SA 16:19	So Saul sent messengers to Jesse with this order: "Send me your son David, who is with the sheep."
+1SA 16:20	Jesse loaded a donkey with bread, a skin of wine, and a young goat, and sent them with his son David to Saul.
+1SA 16:21	David came to Saul and entered his service. Saul grew to love him deeply, and David became his armor-bearer.
+1SA 16:22	Then Saul sent word to Jesse: "Please let David stay in my service, for I am very pleased with him."
+1SA 16:23	Whenever the spirit from God came over Saul, David would pick up his lyre and play. Then relief would come to Saul; he would feel better, and the harmful spirit would leave him.
+
+== 1 Samuel 17 ==
+1SA 17:1	The Philistines gathered their armies for war. They assembled at Socoh in Judah and set up camp at Ephes-dammim, between Socoh and Azekah.
+1SA 17:2	Saul and the men of Israel also gathered and camped in the Valley of Elah, where they lined up for battle to face the Philistines.
+1SA 17:3	The Philistines stood on a hill on one side, and the Israelites stood on a hill on the other side, with the valley between them.
+1SA 17:4	Then a champion named Goliath, from Gath, stepped out from the Philistine camp. He was six cubits and a span tall.
+1SA 17:5	He wore a bronze helmet on his head and was dressed in a coat of scale armor made of bronze that weighed five thousand shekels.
+1SA 17:6	He had bronze shin guards on his legs and a bronze javelin slung between his shoulders.
+1SA 17:7	The shaft of his spear was as thick as a weaver's beam, and its iron point weighed six hundred shekels. His shield-bearer walked ahead of him.
+1SA 17:8	Goliath stood and shouted to the ranks of Israel, "Why have you come out to line up for battle? Am I not the Philistine, and are you not Saul's servants? Choose a man for yourselves and have him come down to face me.
+1SA 17:9	If he is able to fight me and kill me, we will become your servants. But if I overpower him and kill him, you will become our servants and serve us."
+1SA 17:10	Then the Philistine added, "Today I defy the ranks of Israel! Give me a man so we can fight each other!"
+1SA 17:11	When Saul and all Israel heard what the Philistine said, they were shattered and terrified.
+1SA 17:12	Now David was the son of an Ephrathite named Jesse, from Bethlehem in Judah. Jesse had eight sons, and in Saul's time he was an old man, well along in years.
+1SA 17:13	Jesse's three oldest sons had followed Saul to the war. The names of the three sons who went to battle were Eliab the firstborn, Abinadab the second, and Shammah the third.
+1SA 17:14	David was the youngest. The three oldest followed Saul,
+1SA 17:15	while David went back and forth from Saul's service to tend his father's sheep in Bethlehem.
+1SA 17:16	For forty days, the Philistine came forward every morning and evening and took his stand.
+1SA 17:17	One day Jesse said to his son David, "Take this ephah of roasted grain and these ten loaves of bread for your brothers, and hurry with them to your brothers at the camp.
+1SA 17:18	Also take these ten rounds of cheese to the commander of their unit of a thousand. Check on your brothers to see how they are doing, and bring back some token from them to show they are well.
+1SA 17:19	They are with Saul and all the men of Israel in the Valley of Elah, fighting against the Philistines."
+1SA 17:20	Early the next morning, David left the flock with a keeper, loaded up the supplies, and set out just as Jesse had instructed him. He reached the perimeter of the camp just as the army was marching out to the battle lines, shouting the war cry.
+1SA 17:21	Israel and the Philistines were drawing up their battle lines facing each other.
+1SA 17:22	David left his gear with the keeper of the supplies, ran to the battle line, and went to ask his brothers how they were doing.
+1SA 17:23	While he was talking with them, the champion—the Philistine from Gath named Goliath—stepped forward from the Philistine lines and shouted his usual challenge, and David heard it.
+1SA 17:24	As soon as all the men of Israel saw the man, they ran away from him in sheer terror.
+1SA 17:25	The men of Israel were saying, "Have you seen this man who keeps coming out? He comes out to defy Israel! The king will give great wealth to the man who kills him. He will also give him his daughter in marriage and exempt his father's family from taxes and service in Israel."
+1SA 17:26	David asked the men standing near him, "What will be done for the man who kills that Philistine and removes this disgrace from Israel? Who is this uncircumcised Philistine that he dares to defy the armies of the living God?"
+1SA 17:27	The soldiers repeated to him what they had been saying: "That is what will be done for the man who kills him."
+1SA 17:28	When David's oldest brother Eliab heard him speaking with the men, Eliab burned with anger against David. "Why did you come down here?" he demanded. "And who did you leave those few sheep with in the wilderness? I know your arrogance and your dishonest motives—you just came down to watch the battle!"
+1SA 17:29	"What have I done now?" David replied. "I only asked a question!"
+1SA 17:30	Then he turned away from him toward someone else and asked the same thing, and the soldiers gave him the same answer as before.
+1SA 17:31	What David said was overheard and reported to Saul, so Saul sent for him.
+1SA 17:32	David said to Saul, "No one should lose courage because of him. Your servant will go and fight this Philistine."
+1SA 17:33	Saul replied to David, "You cannot go out against this Philistine and fight him. You are just a youth, and he has been a warrior since his youth."
+1SA 17:34	But David said to Saul, "Your servant has been tending his father's sheep. Whenever a lion or a bear came and carried off a lamb from the flock,
+1SA 17:35	I went after it, struck it, and rescued the lamb from its mouth. When it turned on me, I grabbed it by its jaw, struck it down, and killed it.
+1SA 17:36	Your servant has killed both lions and bears, and this uncircumcised Philistine will end up just like one of them, because he has defied the armies of the living God."
+1SA 17:37	David added, "The LORD, who rescued me from the paw of the lion and the paw of the bear, will rescue me from the hand of this Philistine." Saul said to David, "Go, and may the LORD be with you."
+1SA 17:38	Then Saul dressed David in his own military tunic. He put a bronze helmet on his head and dressed him in coat armor.
+1SA 17:39	David strapped Saul's sword over the tunic and tried to walk around, because he was not used to them. "I cannot walk in these," David said to Saul, "because I am not used to them." So David took them off.
+1SA 17:40	Instead, he took his staff in his hand, chose five smooth stones from the stream bed, and put them in the pouch of his shepherd's bag. Then, with his sling in his hand, he approached the Philistine.
+1SA 17:41	Meanwhile, the Philistine kept coming closer and closer to David, with his shield-bearer walking ahead of him.
+1SA 17:42	When the Philistine looked David over and saw that he was just a youth, healthy-cheeked and handsome, he despised him.
+1SA 17:43	The Philistine said to David, "Am I a dog, that you come at me with sticks?" And the Philistine cursed David by his gods.
+1SA 17:44	"Come here to me," the Philistine told David, "and I will feed your flesh to the birds of the sky and the wild animals of the field!"
+1SA 17:45	David said to the Philistine, "You come against me with a sword, a spear, and a javelin, but I come against you in the name of the LORD of Armies, the God of the ranks of Israel, whom you have defied.
+1SA 17:46	This very day the LORD will hand you over to me. I will strike you down and cut off your head. Today I will feed the dead bodies of the Philistine army to the birds of the sky and the wild animals of the earth. Then the whole world will know that there is a God in Israel,
+1SA 17:47	and everyone gathered here will know that the LORD does not save by sword or spear. For the battle belongs to the LORD, and he will hand all of you over to us!"
+1SA 17:48	When the Philistine moved forward and closed in to attack David, David quickly ran toward the battle line to meet him.
+1SA 17:49	Reaching into his bag, David took out a stone, slung it, and struck the Philistine on the forehead. The stone sank into his forehead, and he fell facedown on the ground.
+1SA 17:50	So David triumphed over the Philistine with a sling and a stone. Without a sword in his hand, he struck down the Philistine and killed him.
+1SA 17:51	David ran and stood over the Philistine. He grabbed Goliath's sword, drew it from its sheath, made sure he was dead, and cut off his head with it. When the Philistines saw that their hero was dead, they turned and ran.
+1SA 17:52	Then the men of Israel and Judah surged forward with a battle shout and pursued the Philistines all the way to the entrance of the valley and up to the gates of Ekron. Dead Philistines lay scattered along the road to Shaaraim, all the way to Gath and Ekron.
+1SA 17:53	When the Israelites returned from chasing the Philistines, they plundered their camps.
+1SA 17:54	David took the Philistine's head and brought it to Jerusalem, and he put Goliath's weapons in his own tent.
+1SA 17:55	Earlier, as Saul watched David going out to confront the Philistine, he had asked Abner, the commander of the army, "Abner, whose son is that young man?" "As surely as you live, Your Majesty," Abner replied, "I do not know."
+1SA 17:56	The king said, "Find out whose son this young man is."
+1SA 17:57	So as soon as David returned from killing the Philistine, Abner took him and brought him before Saul, with the Philistine's head still in his hand.
+1SA 17:58	Saul asked him, "Whose son are you, young man?" David answered, "I am the son of your servant Jesse of Bethlehem."
+
+== 1 Samuel 18 ==
+1SA 18:1	By the time David had finished speaking with Saul, Jonathan had formed a deep bond with David, and Jonathan loved him as much as he loved himself.
+1SA 18:2	From that day on, Saul kept David in his service and did not allow him to return to his father's house.
+1SA 18:3	Jonathan and David made a solemn covenant together, because Jonathan loved him as much as himself.
+1SA 18:4	Jonathan took off the robe he was wearing and gave it to David, along with his battle tunic—even his sword, his bow, and his belt.
+1SA 18:5	Whatever mission Saul sent him on, David succeeded, so Saul put him in command of the fighting men. This pleased all the people, as well as Saul's own officers.
+1SA 18:6	As the troops were coming home when David returned from killing the Philistine, women came out from all the towns of Israel to meet King Saul. They sang and danced for joy with tambourines and three-stringed instruments.
+1SA 18:7	As the women celebrated, they sang this refrain to one another: "Saul has struck down his thousands, and David his tens of thousands!"
+1SA 18:8	Saul became furious, and this song deeply offended him. "They have credited David with tens of thousands," he said, "and me with only thousands. What more can he get except the kingdom itself?"
+1SA 18:9	From that day forward, Saul kept a jealous eye on David.
+1SA 18:10	The next day, a tormenting spirit from God rushed upon Saul, and he raved wildly inside his house. David was playing the harp as he did every day, and Saul had a spear in his hand.
+1SA 18:11	Suddenly Saul hurled the spear, thinking, "I will pin David to the wall!" But David dodged out of his reach twice.
+1SA 18:12	Saul was afraid of David, because the LORD was with David and had turned away from Saul.
+1SA 18:13	So Saul sent David away from his presence and appointed him commander over a thousand men, and David led the troops out to battle and back.
+1SA 18:14	David succeeded in everything he undertook, because the LORD was with him.
+1SA 18:15	When Saul saw how remarkably successful he was, he stood in dread of him.
+1SA 18:16	Yet all Israel and Judah loved David, because he was the one leading them out to battle and back.
+1SA 18:17	Then Saul said to David, "Here is my oldest daughter, Merab. I will give her to you in marriage; only serve me bravely as a warrior and fight the battles of the LORD." For Saul thought to himself, "I will not lay a hand on him myself; let the Philistines strike him down."
+1SA 18:18	David answered Saul, "Who am I, and what is my family or my father's clan in Israel, that I should become the king's son-in-law?"
+1SA 18:19	Yet when the time came for Saul's daughter Merab to be given to David, she was given in marriage to Adriel of Meholah instead.
+1SA 18:20	Now Saul's daughter Michal fell in love with David. When they told Saul about it, the news pleased him.
+1SA 18:21	Saul thought, "I will give her to him so that she becomes a trap for him, and the Philistines will strike him down." So Saul said to David, "Today you have a second chance to become my son-in-law."
+1SA 18:22	Then Saul ordered his officials, "Speak to David privately and tell him, 'Look, the king is delighted with you, and all his officials love you. Now then, become the king's son-in-law.'"
+1SA 18:23	Saul's officials repeated these words privately to David, right in his ears. But David replied, "Does becoming the king's son-in-law seem like a small thing to you? I am a poor man of humble standing."
+1SA 18:24	Saul's officials reported back to him and told him what David had said.
+1SA 18:25	Saul replied, "Say this to David: 'The king wants no bride-price except a hundred Philistine foreskins, to take vengeance on the king's enemies.'" Saul's real plan was to have David fall at the hands of the Philistines.
+1SA 18:26	When his officials told David these terms, David was pleased at the prospect of becoming the king's son-in-law. Before the allotted time had run out,
+1SA 18:27	David set out with his men and killed two hundred Philistines. David brought back their foreskins and counted out the full number before the king so that he could become the king's son-in-law. Then Saul gave him his daughter Michal as his wife.
+1SA 18:28	Saul saw clearly and realized that the LORD was with David, and that his own daughter Michal loved him.
+1SA 18:29	As a result, Saul grew even more afraid of David, and Saul remained David's enemy for the rest of his life.
+1SA 18:30	The Philistine commanders continued to march out for battle, and every time they came out, David achieved greater success than any of Saul's other officers. So his name became held in the highest honor.
+
+== 1 Samuel 19 ==
+1SA 19:1	Saul told his son Jonathan and all his officials to kill David. But Saul's son Jonathan cared deeply for David,
+1SA 19:2	so Jonathan warned him, "My father Saul is looking for a chance to kill you. Please be on your guard tomorrow morning. Go to a secret place and stay hidden.
+1SA 19:3	I will go out and stand beside my father in the field where you are hiding, and I will talk to him about you. When I see how things stand, I will let you know."
+1SA 19:4	Jonathan spoke well of David to his father Saul. He said to him, "The king should not wrong his servant David. He has done nothing wrong to you; in fact, everything he has done has benefited you greatly.
+1SA 19:5	He risked his own life when he struck down the Philistine, and the LORD won a great victory for all Israel. You saw it yourself and were glad. Why then would you wrong an innocent man by killing David for no reason?"
+1SA 19:6	Saul listened to Jonathan and took this oath: "As surely as the LORD lives, David will not be put to death."
+1SA 19:7	Then Jonathan called for David and told him the whole conversation. He brought David back to Saul, and David served in his presence just as he had before.
+1SA 19:8	Once again war broke out, and David marched out to fight the Philistines. He struck them with such force that they fled before him.
+1SA 19:9	Then a tormenting spirit from the LORD came upon Saul while he was sitting in his house with his spear in his hand, and David was playing the harp.
+1SA 19:10	Saul tried to pin David to the wall with his spear, but David dodged out of Saul's reach, and the spear drove into the wall. That night David fled and escaped.
+1SA 19:11	Saul sent men to David's house to watch it and kill him in the morning. But David's wife Michal warned him, "If you do not run for your life tonight, tomorrow you will be dead."
+1SA 19:12	So Michal lowered David out through a window, and he ran away and escaped.
+1SA 19:13	Then Michal took a household idol and laid it in the bed, put some woven goat hair at its head, and covered it with a cloak.
+1SA 19:14	When Saul sent men to seize David, Michal said, "He is sick."
+1SA 19:15	Saul sent the men back to check on David with these orders: "Bring him up to me on his bed so I can put him to death."
+1SA 19:16	When the men came inside, there in the bed was the household idol, with the woven goat hair at its head.
+1SA 19:17	Saul said to Michal, "Why did you deceive me like this and let my enemy get away?" Michal answered Saul, "He told me, 'Let me go! Why should I have to kill you?'"
+1SA 19:18	Once David had fled and made his escape, he went to Samuel at Ramah and told him everything Saul had done to him. Then he and Samuel went to Naioth and stayed there.
+1SA 19:19	Word reached Saul: "David is at Naioth in Ramah."
+1SA 19:20	So Saul sent men to capture David. When they saw a group of prophets prophesying with Samuel standing there leading them, the Spirit of God came upon Saul's men, and they began prophesying too.
+1SA 19:21	When this was reported to Saul, he sent other men, and they also prophesied. Saul sent a third group of men, and they prophesied as well.
+1SA 19:22	Finally Saul himself set out for Ramah. When he arrived at the great cistern in Secu, he asked, "Where are Samuel and David?" Someone answered, "They are at Naioth in Ramah."
+1SA 19:23	As he headed from there toward Naioth in Ramah, the Spirit of God came upon him too, and he walked along prophesying all the way until he reached Naioth in Ramah.
+1SA 19:24	He even stripped off his royal robes and prophesied in front of Samuel. He lay there stripped bare all that day and all that night. That is why people say, "Is Saul also among the prophets?"
+
+== 1 Samuel 20 ==
+1SA 20:1	David fled from Naioth at Ramah. He went to Jonathan and asked him, "What have I done? What is my crime, and how have I sinned against your father, that he is trying to take my life?"
+1SA 20:2	"Never!" Jonathan replied. "You are not going to die! Listen, my father doesn't do anything, great or small, without telling me first. Why would my father hide this from me? It simply isn't true."
+1SA 20:3	Yet David took an oath and insisted, "Your father knows very well that you think highly of me. So he told himself, 'Jonathan must not know about this, or it will break his heart.' Yet as surely as the LORD lives and as surely as you live, there is only a single step between me and death."
+1SA 20:4	Jonathan said to David, "Tell me whatever you want, and I will do it for you."
+1SA 20:5	David answered Jonathan, "Look, tomorrow is the New Moon festival, and I am expected to sit down and eat with the king. Instead, let me go and hide in the countryside until the evening of the third day.
+1SA 20:6	If your father notices that I am missing, tell him, 'David urgently asked my permission to hurry home to Bethlehem, because his whole clan is holding its annual sacrifice there.'
+1SA 20:7	If he says, 'Very well,' then I, your servant, am safe. But if he loses his temper, you can be sure he has made up his mind to harm me.
+1SA 20:8	Please show unfailing love to me, your servant, because you brought me into a sacred covenant with you before the LORD. If I am guilty of any wrongdoing, kill me yourself! Why hand me over to your father?"
+1SA 20:9	"Never!" Jonathan said. "If I knew for certain that my father had decided to harm you, wouldn't I tell you?"
+1SA 20:10	David asked Jonathan, "Who will let me know if your father gives you a harsh answer?"
+1SA 20:11	"Come on," Jonathan said to David, "let's go out into the countryside." So the two of them went out into the open fields.
+1SA 20:12	Then Jonathan said to David, "By the LORD, the God of Israel, I promise to sound out my father around this time tomorrow or the next day! If he is well-disposed toward you, won't I send word to you and let you know?
+1SA 20:13	But if my father intends to harm you, may the LORD deal severely with me—and worse still—if I fail to let you know and send you away safely. May the LORD be with you, just as he used to be with my father.
+1SA 20:14	While I am still alive, show me the unfailing love of the LORD so that I will not die.
+1SA 20:15	And never cut off your unfailing love from my family—not even when the LORD wipes every last one of David's enemies off the face of the earth."
+1SA 20:16	So Jonathan made a covenant with the house of David, saying, "May the LORD call David's enemies to account."
+1SA 20:17	Jonathan had David reaffirm his oath out of his deep love for him, for he loved David as much as he loved himself.
+1SA 20:18	Then Jonathan told him, "Tomorrow is the New Moon festival. You will be missed, because your seat will be empty.
+1SA 20:19	On the third day, go all the way down quickly to the place where you hid when this trouble started, and wait beside the stone Ezel.
+1SA 20:20	I will shoot three arrows to the side of it, as though I were shooting at a target.
+1SA 20:21	Then I will send a servant boy and tell him, 'Go find the arrows.' If I explicitly tell the boy, 'Look, the arrows are on this side of you; bring them here,' then you may come out. As surely as the LORD lives, it means you are safe and there is no danger.
+1SA 20:22	But if I tell the young man, 'Look, the arrows are beyond you,' then you must leave, because the LORD is sending you away.
+1SA 20:23	As for the promise you and I have made to each other, remember that the LORD is a witness between you and me forever."
+1SA 20:24	So David hid in the countryside. When the New Moon festival arrived, the king sat down to eat the meal.
+1SA 20:25	The king sat in his usual seat against the wall. Jonathan stood up, and Abner sat beside Saul, while David's place remained empty.
+1SA 20:26	Saul said nothing that day, because he thought to himself, "Something must have happened to make him ceremonially unclean—yes, he must be unclean."
+1SA 20:27	However, on the second day of the month—the day after the New Moon—David's place was still empty. So Saul asked his son Jonathan, "Why hasn't the son of Jesse come to the meal, either yesterday or today?"
+1SA 20:28	Jonathan answered Saul, "David urgently asked my permission to go to Bethlehem.
+1SA 20:29	He said, 'Please let me go, because our family is holding a sacrifice in the town, and my brother ordered me to be there. So now, if you think well of me, please let me slip away to see my brothers.' That is why he has not come to the king's table."
+1SA 20:30	Saul's anger flared up against Jonathan. "You son of a perverse and rebellious woman!" he shouted at him. "Don't you think I know that you have sided with the son of Jesse—to your own shame and to the disgrace of the mother who bore you?
+1SA 20:31	As long as the son of Jesse lives on this earth, neither you nor your kingdom will ever be secure. Now send someone to bring him to me, for he must die!"
+1SA 20:32	"Why should he be put to death?" Jonathan answered his father Saul. "What has he done?"
+1SA 20:33	At that, Saul hurled his spear at Jonathan to strike him down. Then Jonathan knew beyond doubt that his father was determined to kill David.
+1SA 20:34	Jonathan got up from the table in fierce anger. He ate nothing at all on that second day of the festival, because he was heartbroken for David over the shameful way his father had treated him.
+1SA 20:35	In the morning, Jonathan went out to the countryside for his meeting with David, taking a young servant boy along with him.
+1SA 20:36	He told his servant, "Run and find the arrows I shoot." As the boy ran, Jonathan shot an arrow beyond him.
+1SA 20:37	When the boy reached the spot where Jonathan's arrow had landed, Jonathan called out after him, "Isn't the arrow beyond you?"
+1SA 20:38	Then Jonathan shouted after the boy, "Hurry! Move quickly! Don't stand around!" Jonathan's servant gathered up the arrows and returned to his master.
+1SA 20:39	The boy knew nothing about what this meant; only Jonathan and David understood.
+1SA 20:40	Then Jonathan handed his weapons to his servant and told him, "Go, take them back to town."
+1SA 20:41	As soon as the boy was gone, David came out from the south side of the hiding place, fell facedown on the ground, and bowed three times. Then they kissed each other and wept together, with David weeping the hardest.
+1SA 20:42	Finally Jonathan said to David, "Go in peace, for the two of us have sworn an oath in the name of the LORD, saying, 'The LORD will be a witness between me and you, and between my descendants and your descendants forever.'" Then David got up and left, and Jonathan went back into the town.
+
+== 1 Samuel 21 ==
+1SA 21:1	David went to Ahimelech the priest at Nob. Ahimelech trembled as he came to meet David and asked him, "Why are you all alone? Why is no one with you?"
+1SA 21:2	David answered Ahimelech the priest, "The king gave me a mission and told me, 'No one must know anything about the mission I am sending you on or the orders I have given you.' So I directed my young men to meet me at a certain place.
+1SA 21:3	Now then, what food do you have on hand? Give me five loaves of bread, or whatever can be found."
+1SA 21:4	The priest answered David, "I have no ordinary bread on hand. However, there is sacred bread—provided your young men have kept themselves from women."
+1SA 21:5	David answered the priest, "Certainly! Women have been kept away from us, as they always are whenever I set out. The young men's bodies are kept ritually pure even on an ordinary mission—how much purer will their bodies be today!"
+1SA 21:6	So the priest gave him the sacred bread, since there was no other bread there except the Bread of the Presence, which had been removed from before the LORD to be replaced with hot bread on the day it was taken away.
+1SA 21:7	Now one of Saul's officials happened to be there that day, detained before the LORD. His name was Doeg the Edomite, the chief of Saul's shepherds.
+1SA 21:8	Then David asked Ahimelech, "Do you happen to have a spear or a sword on hand here? I did not bring my sword or any of my weapons with me, because the king's mission was urgent."
+1SA 21:9	The priest replied, "The sword of Goliath the Philistine, whom you struck down in the Valley of Elah, is right here, wrapped in a cloth behind the ephod. If you want to take that for yourself, take it, because there is no other weapon here besides it." David said, "There is none like it! Give it to me."
+1SA 21:10	That day David set out and fled from Saul, going to Achish king of Gath.
+1SA 21:11	But the servants of Achish said to him, "Isn't this David, the king of the land? Isn't he the one they sing to one another about in their dances, saying, 'Saul has struck down his thousands, and David his tens of thousands'?"
+1SA 21:12	David took these words to heart and became very afraid of Achish king of Gath.
+1SA 21:13	So right before their eyes he altered his behavior and acted insane while in their hands. He scratched marks on the doors of the gate and let his saliva run down into his beard.
+1SA 21:14	Achish said to his servants, "Look! You can see the man is out of his mind. Why are you bringing him to me?
+1SA 21:15	Do I have a shortage of madmen, that you have brought this fellow to act crazy right in front of me? Should a man like this enter my house?"
+
+== 1 Samuel 22 ==
+1SA 22:1	David left that place and escaped to the cave of Adullam. When his brothers and his whole extended family heard about it, they went down there to join him.
+1SA 22:2	Everyone who was in trouble, in debt, or bitter about life also gathered around him, and he became their leader. About four hundred men were with him.
+1SA 22:3	From there David went to Mizpeh in Moab and asked the king of Moab, "Please let my father and mother come and stay with you until I find out what God is going to do for me."
+1SA 22:4	So he left them in the care of the king of Moab, and they stayed with him the entire time David was living in the stronghold.
+1SA 22:5	Then the prophet Gad told David, "Do not stay in the stronghold. Go into the land of Judah." So David left and went to the forest of Hereth.
+1SA 22:6	Word reached Saul that David and the men with him had been located. At the time, Saul was sitting on the hill at Gibeah under the tamarisk tree, spear in hand, with all his officials standing around him.
+1SA 22:7	Saul said to his officials standing beside him, "Listen here, men of Benjamin! Is Jesse's son going to give fields and vineyards to every one of you? Is he going to make all of you commanders of thousands and commanders of hundreds?
+1SA 22:8	Is that why you have all conspired against me? Not one of you told me when my own son made a pact with Jesse's son! None of you feels sorry for me or bothers to inform me that my son has stirred up my servant to ambush me, as he is doing today!"
+1SA 22:9	Doeg the Edomite, who was standing there in charge of Saul's officials, spoke up. "I saw Jesse's son come to Ahimelech son of Ahitub at Nob," he said.
+1SA 22:10	"Ahimelech asked the LORD for guidance on David's behalf and gave him provisions. He even gave him the sword of Goliath the Philistine."
+1SA 22:11	Then the king sent messengers to summon the priest Ahimelech son of Ahitub and his whole family of priests who were at Nob, and all of them came before the king.
+1SA 22:12	Saul said, "Listen now, son of Ahitub!" "Yes, my lord, I am listening," Ahimelech answered.
+1SA 22:13	Saul demanded, "Why have you and Jesse's son conspired against me? You gave him bread and a sword, and you asked God for guidance for him so that he could rise up against me and wait in ambush, as he is doing today!"
+1SA 22:14	Ahimelech answered the king, "Who among all your officials is as loyal as David? He is the king's own son-in-law, ready to carry out your orders, and highly respected in your household.
+1SA 22:15	Was that day the first time I ever asked God for guidance for him? Not at all! Please do not accuse me, your servant, or anyone in my father's family of wrongdoing, for I knew nothing whatsoever about any of this."
+1SA 22:16	But the king said, "You will certainly die, Ahimelech—you and your father's entire family!"
+1SA 22:17	Then the king ordered the guards standing beside him, "Turn and kill the priests of the LORD, because they too have sided with David! They knew he was running away, yet they did not tell me." But the king's officials refused to raise a hand to strike the priests of the LORD.
+1SA 22:18	So the king said to Doeg, "You turn and strike down the priests." Doeg the Edomite turned and struck down the priests himself. That day he killed eighty-five men who wore the linen priestly vest.
+1SA 22:19	He also put Nob, the town of the priests, to the sword—men and women, children and nursing infants, as well as cattle, donkeys, and sheep.
+1SA 22:20	However, one son of Ahimelech son of Ahitub escaped. His name was Abiathar, and he fled to join David.
+1SA 22:21	Abiathar told David that Saul had slaughtered the priests of the LORD.
+1SA 22:22	David said to Abiathar, "That day, when Doeg the Edomite was there, I knew he would surely tell Saul. I am responsible for the deaths of everyone in your father's family.
+1SA 22:23	Stay with me and do not be afraid. The man who is hunting for your life is hunting for mine too, and you will be safe with me."
+
+== 1 Samuel 23 ==
+1SA 23:1	Word came to David: "Look, the Philistines are attacking Keilah and looting the threshing floors."
+1SA 23:2	So David asked the LORD, "Should I go and attack these Philistines?" The LORD answered David, "Go, attack the Philistines and rescue Keilah."
+1SA 23:3	But David's men said to him, "We are already afraid right here in Judah. How much worse will it be if we go to Keilah against the Philistine battle lines!"
+1SA 23:4	Once again David asked the LORD, and the LORD answered him, "Get up and go down to Keilah, because I am handing the Philistines over to you."
+1SA 23:5	So David and his men went to Keilah, fought the Philistines, and drove off their livestock. He struck them with a heavy defeat and rescued the people of Keilah.
+1SA 23:6	Now when Abiathar son of Ahimelech fled to David at Keilah, he brought an ephod down with him.
+1SA 23:7	When Saul was told that David had gone to Keilah, he said, "God has handed him over to me! He has trapped himself by entering a town with gates and bars."
+1SA 23:8	Then Saul called up his whole army for battle, to go down to Keilah and besiege David and his men.
+1SA 23:9	When David learned that Saul was plotting harm against him, he said to Abiathar the priest, "Bring the ephod here."
+1SA 23:10	David prayed, "LORD, God of Israel, your servant has heard for certain that Saul plans to come to Keilah and destroy the town because of me.
+1SA 23:11	Will the leaders of Keilah hand me over to him? Will Saul come down, just as your servant has heard? LORD, God of Israel, please tell your servant." And the LORD said, "He will come down."
+1SA 23:12	Then David asked, "Will the leaders of Keilah hand me and my men over to Saul?" And the LORD said, "They will."
+1SA 23:13	So David and his men—about six hundred in all—set out and left Keilah, moving around wherever they could go. When Saul was told that David had escaped from Keilah, he called off the march.
+1SA 23:14	David stayed in the wilderness strongholds and in the hill country of the Desert of Ziph. Day after day Saul searched for him, but God did not hand David over to him.
+1SA 23:15	While David was at Horesh in the Desert of Ziph, he saw that Saul had come out to take his life.
+1SA 23:16	And Saul's son Jonathan went to David at Horesh and helped him find strength in God.
+1SA 23:17	"Don't be afraid," he told him. "My father Saul will never lay a hand on you. You will be king over Israel, and I will be second to you. Even my father Saul knows this."
+1SA 23:18	The two of them made a covenant before the LORD. Then Jonathan went home, while David remained at Horesh.
+1SA 23:19	Later, some men from Ziph went up to Saul at Gibeah and said, "David is hiding among us in the strongholds at Horesh, on the hill of Hachilah, south of the wasteland.
+1SA 23:20	Now, Your Majesty, come down whenever your heart desires, and it will be our job to hand him over to the king."
+1SA 23:21	Saul replied, "May the LORD bless you for showing me compassion.
+1SA 23:22	Please go and make even more sure. Find out and see exactly where he goes and who has seen him there, because I have been told that he is very cunning.
+1SA 23:23	Scout out all the hiding places where he might conceal himself, and come back to me with solid information. Then I will go with you, and if he is anywhere in the region, I will track him down among all the clans of Judah."
+1SA 23:24	So they set out and went ahead of Saul to Ziph. Meanwhile, David and his men were in the Desert of Maon, in the Arabah south of the wasteland.
+1SA 23:25	Saul and his men went to search for him. When David was told about it, he went down to the rocky crag and stayed in the Desert of Maon. Hearing this, Saul pursued David into the Desert of Maon.
+1SA 23:26	Saul was moving along one side of the mountain, while David and his men were on the other side, hurrying to get away from Saul. Just as Saul and his forces were closing in on David and his men to capture them,
+1SA 23:27	a messenger came to Saul and said, "Come quickly! The Philistines are raiding the land!"
+1SA 23:28	So Saul broke off his pursuit of David and went to confront the Philistines. That is why that place is called the Rock of Escape.
+1SA 23:29	From there David went up and stayed in the strongholds of En Gedi.
+
+== 1 Samuel 24 ==
+1SA 24:1	After Saul returned from pursuing the Philistines, he was told, "David is out in the wilderness of En-gedi."
+1SA 24:2	So Saul took three thousand handpicked men from all Israel and set out to look for David and his men near the Rocks of the Wild Goats.
+1SA 24:3	Along the road he came to some sheep pens where there was a cave, and Saul went inside to relieve himself. Meanwhile, David and his men were sitting far back in the recesses of that very cave.
+1SA 24:4	David's men whispered to him, "Look! Today is the day the LORD told you about when he said, 'I am handing your enemy over to you, and you can do whatever you want with him.'" So David crept up and quietly cut off a corner of Saul's robe.
+1SA 24:5	Immediately afterward, though, David's conscience bothered him deeply for cutting off the corner of Saul's robe.
+1SA 24:6	He said to his men, "The LORD forbid that I should ever do such a thing to my master, the LORD's anointed king, or lift a hand against him—for he is the LORD's anointed!"
+1SA 24:7	With these sharp words David held his men back and would not let them attack Saul. Then Saul left the cave and went on his way.
+1SA 24:8	After that, David got up, went out of the cave, and called after Saul, "My lord the king!" When Saul looked back, David bowed low with his face to the ground in respect.
+1SA 24:9	David said to Saul, "Why do you listen to people who tell you, 'David is out to harm you'?
+1SA 24:10	Look! Today you have seen with your own eyes how the LORD put you within my grasp inside the cave. I was urged to kill you, yet I took pity on you and said, 'I will not lift a hand against my master, because he is the LORD's anointed.'
+1SA 24:11	Look, my father—look right here at the corner of your robe in my hand! Since I cut off the corner of your robe and did not kill you, you can see and know for certain that I have no malice or rebellion in me. I have not wronged you, yet you are hunting me down to take my life.
+1SA 24:12	May the LORD judge between you and me, and may the LORD avenge the wrongs you have done to me—but I will never lay a hand on you.
+1SA 24:13	As the old proverb says, 'Wicked deeds come from wicked people.' So I will never lay a hand on you.
+1SA 24:14	Who has the king of Israel come out to capture? Who are you chasing after? A dead dog? A single flea?
+1SA 24:15	May the LORD be our judge and decide between you and me. May he examine my case, defend me, and rescue me from your power by his righteous verdict."
+1SA 24:16	When David finished saying all this to Saul, Saul asked, "Is that your voice, my son David?" And Saul wept aloud.
+1SA 24:17	He said to David, "You are far more righteous than I am, because you have treated me with kindness while I have treated you with cruelty.
+1SA 24:18	Today you have shown how good you have been to me: when the LORD put me at your mercy, you did not kill me.
+1SA 24:19	When a man catches his enemy, does he ever let him go unharmed? May the LORD reward you richly for what you have done for me today.
+1SA 24:20	Now I know for sure that you will become king, and that the kingdom of Israel will thrive under your rule.
+1SA 24:21	So swear an oath to me now by the LORD that you will not wipe out my descendants after I am gone or erase my name from my father's family."
+1SA 24:22	David gave Saul his oath. Then Saul went back home, while David and his men went up to their mountain stronghold.
+
+== 1 Samuel 25 ==
+1SA 25:1	When Samuel died, all Israel gathered together to mourn for him, and they buried him at his home in Ramah. After that, David set out and went down to the wilderness of Paran.
+1SA 25:2	There was a man in Maon who owned property in Carmel. He was very wealthy, owning three thousand sheep and a thousand goats. At that time, he was in Carmel shearing his sheep.
+1SA 25:3	The man's name was Nabal, and his wife's name was Abigail. She was an intelligent and beautiful woman, whereas her husband, a descendant of Caleb, was harsh and mean in his dealings.
+1SA 25:4	While David was in the wilderness, he heard that Nabal was shearing his sheep.
+1SA 25:5	So David sent ten young men and instructed them, "Go up to Carmel, visit Nabal, and give him my warm greetings.
+1SA 25:6	Say to him, 'Long life to you! Peace to you, peace to your household, and peace to everything you own!
+1SA 25:7	I just heard that your shearers are at work. While your shepherds were out in the fields with us, we never mistreated them, and nothing of theirs went missing the entire time they were in Carmel.
+1SA 25:8	Just ask your young men, and they will tell you. So please treat my young men kindly, since we have come on a festive day. Please give whatever you have on hand to your servants and to your son David.'"
+1SA 25:9	David's young men arrived, delivered this entire message to Nabal in David's name, and waited.
+1SA 25:10	Nabal answered David's servants, "Who is David? Who is this son of Jesse? Plenty of servants are breaking away from their masters these days!
+1SA 25:11	Why should I take my bread and water and the meat I slaughtered for my shearers and give it to men coming from who knows where?"
+1SA 25:12	David's young men turned around and headed back. When they arrived, they reported every word of this to David.
+1SA 25:13	David immediately told his men, "Strap on your swords!" So they all strapped on their swords, and David strapped on his own sword as well. About four hundred men went up with David, while two hundred stayed behind with the supplies.
+1SA 25:14	Meanwhile, one of Nabal's young servants told Nabal's wife Abigail, "David sent messengers from the wilderness to wish our master well, and he screamed insults at them!
+1SA 25:15	Yet those men were very good to us. They never mistreated us, and we never lost a single thing the whole time we went about near them out in the open country.
+1SA 25:16	Night and day they were like a protective wall around us the entire time we were with them tending the sheep.
+1SA 25:17	Now think this over and figure out what you can do, because disaster is sure to strike our master and his whole household. And he is such a worthless fool that nobody can reason with him!"
+1SA 25:18	Abigail acted quickly. She took two hundred loaves of bread, two skins of wine, five butchered sheep, five measures of roasted grain, a hundred clusters of raisins, and two hundred cakes of pressed figs, and loaded them onto donkeys.
+1SA 25:19	Then she told her young servants, "Go on ahead of me; I will follow right behind you." However, she did not tell her husband Nabal.
+1SA 25:20	As she was riding her donkey down into a mountain ravine, David and his men came down from the opposite direction, and she met them right there.
+1SA 25:21	David had just been saying, "It was all for nothing that I guarded everything that fellow owned in the wilderness so that not a single thing of his went missing. He has paid me back evil for good!
+1SA 25:22	May God deal severely with my enemies and worse, if by morning I leave a single male alive among all who belong to him!"
+1SA 25:23	As soon as Abigail saw David, she quickly got off her donkey, fell facedown before David, and bowed low to the ground.
+1SA 25:24	Falling at his feet, she said, "My lord, let the blame fall on me alone! Please let me speak to you, and listen to what your servant has to say.
+1SA 25:25	Please, my lord, pay no attention to that worthless man Nabal. He is just like his name—his name means 'Fool,' and foolishness goes wherever he goes! As for me, your servant, I never saw the young men you sent, my lord.
+1SA 25:26	Now, my lord, as surely as the LORD lives and as you yourself live, it is the LORD who has kept you from bloodshed and from taking matters into your own hands to avenge yourself. May your enemies and all who want to harm my lord end up like Nabal!
+1SA 25:27	Now please let this gift that I have brought to you, my lord, be given to the young men who follow under your command.
+1SA 25:28	Please forgive your servant's offense. The LORD will certainly establish a lasting dynasty for you, my lord, because you are fighting the LORD's battles, and may no wrongdoing be found in you for the rest of your life.
+1SA 25:29	Even if someone rises up to pursue you and take your life, my lord's life will be tucked safely in the bundle of the living in the care of the LORD your God—while he hurls the lives of your enemies away like stones from the pocket of a sling!
+1SA 25:30	When the LORD fulfills all the good promises he made about you and appoints you ruler over Israel,
+1SA 25:31	you will not have on your conscience the staggering burden and regret, my lord, of having shed blood needlessly or of having avenged yourself. And when the LORD brings you success, my lord, please remember me, your servant."
+1SA 25:32	David said to Abigail, "Praise be to the LORD, the God of Israel, who sent you to meet me today!
+1SA 25:33	May your good judgment be blessed, and may you yourself be blessed for keeping me today from bloodshed and from avenging myself with my own hands.
+1SA 25:34	Indeed, as surely as the LORD, the God of Israel, lives—the One who kept me from harming you—if you had not come quickly to meet me, not one male belonging to Nabal would have been left alive by daybreak!"
+1SA 25:35	Then David accepted from her what she had brought him and told her, "Go home in peace. As you can see, I have listened to you and granted your request."
+1SA 25:36	When Abigail returned to Nabal, he was holding a banquet in his house fit for a king. He was in high spirits and completely drunk, so she told him nothing at all until daybreak.
+1SA 25:37	In the morning, when Nabal was sober, his wife told him everything that had happened. His heart failed him, and he became paralyzed like a stone.
+1SA 25:38	About ten days later, the LORD struck Nabal, and he died.
+1SA 25:39	When David heard that Nabal was dead, he said, "Praise be to the LORD, who has defended my honor against Nabal's insult and kept me, his servant, from doing wrong! The LORD has brought Nabal's wickedness back on his own head." Then David sent word to Abigail, asking her to become his wife.
+1SA 25:40	David's servants went to Abigail at Carmel and told her, "David has sent us to bring you back to become his wife."
+1SA 25:41	She stood up, bowed low with her face to the ground, and said, "Here I am, ready to be a servant and wash the feet of my lord's servants."
+1SA 25:42	Abigail quickly got ready and mounted her donkey, attended by five of her female servants. She followed David's messengers and became his wife.
+1SA 25:43	David had also married Ahinoam of Jezreel, and so both women were now his wives.
+1SA 25:44	Saul, meanwhile, had given his daughter Michal, David's wife, to Palti son of Laish, who was from Gallim.
+
+== 1 Samuel 26 ==
+1SA 26:1	People from Ziph came to Saul at Gibeah and told him, "David is hiding on the hill of Hachilah, overlooking Jeshimon."
+1SA 26:2	So Saul set out and went down to the wilderness of Ziph, taking three thousand of Israel's finest troops with him to search for David there.
+1SA 26:3	Saul camped beside the road on the hill of Hachilah, overlooking Jeshimon, while David was staying in the wilderness. When David realized that Saul had come into the wilderness after him,
+1SA 26:4	he sent out scouts and confirmed that Saul had indeed arrived.
+1SA 26:5	Then David set out and went to the place where Saul had pitched his camp. David saw the exact spot where Saul and his army commander, Abner son of Ner, were sleeping. Saul was lying inside the camp perimeter, with the troops camped all around him.
+1SA 26:6	David turned to Ahimelech the Hittite and Abishai son of Zeruiah, Joab's brother, and asked, "Who will go down into the camp with me to Saul?" "I'll go down with you," Abishai answered.
+1SA 26:7	So David and Abishai slipped into the army camp that night. There was Saul, fast asleep inside the camp perimeter, with his spear stuck in the ground near his head, while Abner and the troops lay asleep all around him.
+1SA 26:8	Abishai whispered to David, "Today God has handed your enemy over to you! Let me pin him to the ground with one thrust of the spear. I won't need to strike him twice!"
+1SA 26:9	But David said to Abishai, "Don't kill him! Who can lay a hand on the LORD's anointed king and remain guiltless?"
+1SA 26:10	David added, "As surely as the LORD lives, the LORD himself will strike him down—either his time will come and he will die naturally, or he will go into battle and be swept away.
+1SA 26:11	The LORD forbid that I should ever lay a hand on the LORD's anointed! Instead, grab the spear and the water jug near his head, and let's get out of here."
+1SA 26:12	So David took the spear and the water jug from near Saul's head, and the two of them left. No one saw them, no one knew what happened, and no one woke up. Every single man was sound asleep, because the LORD had put them all into a deep sleep.
+1SA 26:13	David crossed over to the other side and stood on top of a hill far off, leaving a wide distance between them.
+1SA 26:14	Then David shouted to the troops and to Abner son of Ner, "Aren't you going to answer, Abner?" Abner called back, "Who are you to shout at the king?"
+1SA 26:15	David said to Abner, "Aren't you a great warrior? Who in all Israel can match you? Why then didn't you guard your master the king? Someone just came in to kill your master the king!
+1SA 26:16	You have failed badly in your duty. As surely as the LORD lives, you and your men deserve to die, because you didn't protect your master, the LORD's anointed. Look around right now! Where are the king's spear and the water jug that were right beside his head?"
+1SA 26:17	Saul recognized David's voice and called out, "Is that your voice, my son David?" "It is my voice, my lord the king," David replied.
+1SA 26:18	He continued, "Why is my lord hunting down his servant? What have I done? What crime am I guilty of?
+1SA 26:19	Please, my lord the king, listen to what your servant has to say. If the LORD has stirred you up against me, then may he accept an offering to make peace. But if human beings have done this, may they be cursed before the LORD! For today they have driven me out so I can no longer share in the LORD's inheritance, effectively telling me, 'Go serve other gods.'
+1SA 26:20	Now don't let my blood fall to the ground far away from the LORD's presence. The king of Israel has marched out to hunt down a single flea—like someone chasing a partridge through the mountains!"
+1SA 26:21	Then Saul said, "I have sinned. Come back, my son David. I won't try to harm you anymore, because today you treated my life as precious. I have acted like a fool and made a terrible mistake."
+1SA 26:22	David answered, "Here is the king's spear. Have one of your young men come over and get it.
+1SA 26:23	The LORD rewards each person for doing what is right and faithful. Today the LORD handed you over to me, yet I refused to lay a hand on the LORD's anointed.
+1SA 26:24	Just as I valued your life so highly today, may the LORD value my life highly and rescue me from every trouble."
+1SA 26:25	Saul said to David, "May you be blessed, my son David! You will do great things, and you will surely succeed." Then David went on his way, and Saul returned home.
+
+== 1 Samuel 27 ==
+1SA 27:1	David thought to himself, "Someday Saul is going to wipe me out. My best option is to escape right away to Philistine territory. Then Saul will give up hunting for me anywhere inside Israel's borders, and I will finally be out of his reach."
+1SA 27:2	So David set out with the six hundred men who were with him, and they crossed over to Achish son of Maoch, the king of Gath.
+1SA 27:3	David and his men settled in Gath under Achish's protection. Each man brought his family, and David brought his two wives: Ahinoam from Jezreel and Abigail from Carmel, the widow of Nabal.
+1SA 27:4	When Saul received word that David had fled to Gath, he stopped searching for him.
+1SA 27:5	Then David said to Achish, "If I have earned your favor, please assign me a place in one of the country towns where I can live. Why should I, your servant, stay here in the royal city with you?"
+1SA 27:6	That same day Achish gave him the town of Ziklag. That is why Ziklag has belonged to the kings of Judah down to this very day.
+1SA 27:7	In total, David lived in Philistine territory for one year and four months.
+1SA 27:8	During that time, David and his men went up and raided the Geshurites, the Girzites, and the Amalekites—peoples who had lived in that region from ancient times, stretching all the way toward Shur and down to the land of Egypt.
+1SA 27:9	Whenever David attacked an area, he left neither man nor woman alive. He carried off the sheep, cattle, donkeys, camels, and clothing, and then returned to Achish.
+1SA 27:10	When Achish asked, "Where did you raid today?" David would answer, "Against the southern region of Judah," or "Against the southern territory of the Jerahmeelites," or "Against the southern territory of the Kenites."
+1SA 27:11	David never spared a single man or woman to bring back to Gath, thinking, "Otherwise they might inform on us and tell everyone, 'This is what David actually did.'" This was his regular practice the entire time he lived in Philistine territory.
+1SA 27:12	Achish trusted David completely and said to himself, "He has made his own people in Israel despise him so bitterly that he will be my servant forever."
+
+== 1 Samuel 28 ==
+1SA 28:1	In those days the Philistines gathered their armies to go to war against Israel. Achish said to David, "Make no mistake: you and your men will march out with me in the army."
+1SA 28:2	David answered Achish, "Good—then you will see for yourself what your servant can do." Achish replied to David, "Very well, I will make you my personal bodyguard for life."
+1SA 28:3	Now Samuel had died, and all Israel had mourned for him and buried him in his hometown of Ramah. Meanwhile, Saul had banished all mediums and spiritists from the land.
+1SA 28:4	The Philistines assembled, marched in, and set up camp at Shunem, while Saul gathered all Israel and camped at Gilboa.
+1SA 28:5	When Saul saw the Philistine army, he was terrified, and his heart pounded with fear.
+1SA 28:6	He asked the LORD for guidance, but the LORD did not answer him—not through dreams, not through the sacred lots of Urim, and not through the prophets.
+1SA 28:7	Then Saul told his attendants, "Find me a woman who is a medium, so I can go and consult her." His attendants answered him, "There is a woman who is a medium in Endor."
+1SA 28:8	So Saul disguised himself by putting on other clothes, and he set out at night with two men. When they came to the woman, he said, "Consult a spirit for me, please, and call up for me the person I name to you."
+1SA 28:9	But the woman said to him, "Look, you know what Saul has done—how he has wiped out the mediums and spiritists from the land. Why are you setting a trap for my life to get me killed?"
+1SA 28:10	Saul swore an oath to her by the LORD: "As surely as the LORD lives, you will not be punished for this."
+1SA 28:11	Then the woman asked, "Whom should I call up for you?" He answered, "Call up Samuel for me."
+1SA 28:12	When the woman saw Samuel, she let out a loud scream and said to Saul, "Why did you deceive me? You are Saul!"
+1SA 28:13	The king told her, "Don't be afraid. What do you see?" The woman replied to Saul, "I see a divine spirit coming up out of the ground."
+1SA 28:14	"What does he look like?" he asked her. She answered, "An old man is coming up, wrapped in a robe." Then Saul knew that it was Samuel, and he bowed low with his face to the ground in respect.
+1SA 28:15	Samuel said to Saul, "Why have you disturbed me by having me called up?" Saul answered, "I am in terrible trouble. The Philistines are fighting against me, and God has turned away from me. He no longer answers me, either through prophets or through dreams. That is why I called on you to tell me what I should do."
+1SA 28:16	Samuel replied, "Why do you ask me, now that the LORD has turned away from you and become your enemy?
+1SA 28:17	The LORD has carried out for himself just what he warned through me: the LORD has torn the kingdom out of your hands and given it to your neighbor David.
+1SA 28:18	Because you did not obey the LORD or carry out his fierce anger against Amalek, the LORD has done this to you today.
+1SA 28:19	The LORD will also hand both Israel and you over to the Philistines, and tomorrow you and your sons will be with me. The LORD will hand Israel's entire army over to the Philistines as well."
+1SA 28:20	Immediately Saul collapsed full-length on the ground, terrified by Samuel's words. His strength was completely gone, too, because he had not eaten anything all day and all night.
+1SA 28:21	When the woman came over to Saul and saw how shaken he was, she said to him, "Look, I, your servant, obeyed you. I risked my own life and did what you asked me to do.
+1SA 28:22	Now please listen to your servant as well. Let me set a piece of bread before you so that you can eat and have enough strength to go on your way."
+1SA 28:23	He refused and said, "I won't eat." But when his attendants joined the woman in urging him, he gave in to them. He got up from the floor and sat on the couch.
+1SA 28:24	The woman had a fattened calf at the house, and she quickly slaughtered it. Then she took flour, kneaded it, and baked unleavened bread.
+1SA 28:25	She served the meal to Saul and his attendants, and they ate. Then they got up and left that same night.
+
+== 1 Samuel 29 ==
+1SA 29:1	The Philistines gathered all their forces at Aphek, while Israel camped by the spring in Jezreel.
+1SA 29:2	As the Philistine rulers marched forward with their units of hundreds and thousands, David and his men marched at the rear with Achish.
+1SA 29:3	The Philistine commanders asked, "What are these Hebrews doing here?" Achish answered the Philistine commanders, "Isn't this David, the officer of King Saul of Israel? He has been with me for over a year—in fact, for quite some time—and from the day he defected until today, I have found no fault in him at all."
+1SA 29:4	But the Philistine commanders were furious with Achish. "Send the man back!" they demanded. "Make him return to the place you assigned him. He must not go down into battle with us, or he will turn against us during the fighting. What better way could this man win back his master's favor than with the heads of our own men?
+1SA 29:5	Isn't this the David they sang about in their dances: 'Saul has struck down his thousands, and David his tens of thousands'?"
+1SA 29:6	So Achish called David over and said to him, "As surely as the LORD lives, you have been completely trustworthy. I would be glad to have you serving with me in the army, because I have found nothing wrong in you from the day you came to me until today. Yet the Philistine rulers do not trust you.
+1SA 29:7	So turn back now and go in peace, so that you don't do anything to displease the Philistine rulers."
+1SA 29:8	"What have I done?" David asked Achish. "What fault have you found in me, your servant, from the day I entered your service until today, that I shouldn't go and fight the enemies of my lord the king?"
+1SA 29:9	Achish answered David, "I know that in my eyes you are as good as an angel of God. Even so, the Philistine commanders have insisted, 'He must not go up into battle with us.'
+1SA 29:10	Now get up early in the morning, along with your master's servants who came with you. Rise early, and leave as soon as it is light."
+1SA 29:11	So David and his men got up early in the morning to return to the land of the Philistines, while the Philistines marched up to Jezreel.
+
+== 1 Samuel 30 ==
+1SA 30:1	On the third day, David and his men arrived in Ziklag. Meanwhile, the Amalekites had raided the Negev and Ziklag. They had attacked Ziklag and burned it to the ground.
+1SA 30:2	They had taken captive the women and everyone else in it, both young and old. They had not killed anyone, but had carried them off and gone on their way.
+1SA 30:3	When David and his men reached the town, they found it destroyed by fire, and their wives, sons, and daughters taken captive.
+1SA 30:4	Then David and the men with him wept aloud until they had no strength left to weep.
+1SA 30:5	David’s two wives had also been taken captive—Ahinoam of Jezreel and Abigail, the widow of Nabal of Carmel.
+1SA 30:6	David was in terrible distress because the men were talking of stoning him; every one of them was bitter in spirit over his sons and daughters. But David found strength in the LORD his God.
+1SA 30:7	Then David said to Abiathar the priest, the son of Ahimelech, "Please bring me the ephod." So Abiathar brought the ephod to David.
+1SA 30:8	David asked the LORD, "Should I pursue this raiding party? Will I overtake them?" The LORD answered him, "Pursue them. You will certainly overtake them and rescue the captives."
+1SA 30:9	So David set out with the six hundred men who were with him, and they came to the Besor Ravine, where some stayed behind.
+1SA 30:10	David and four hundred men continued the pursuit, while two hundred men stayed behind because they were too exhausted to cross the Besor Ravine.
+1SA 30:11	Along the way, they found an Egyptian in the open country and brought him to David. They gave him water to drink and food to eat—
+1SA 30:12	a piece of pressed fig cake and two clusters of raisins. Once he ate, his strength returned, for he had not eaten any food or drunk any water for three days and three nights.
+1SA 30:13	David asked him, "Who do you belong to, and where are you from?" He answered, "I am a young Egyptian, the slave of an Amalekite. My master abandoned me three days ago when I got sick.
+1SA 30:14	We raided the Negev of the Kerethites, the territory belonging to Judah, and the Negev of Caleb, and we burned Ziklag."
+1SA 30:15	David asked him, "Will you lead me down to this raiding party?" He replied, "Swear to me by God that you will not kill me or hand me over to my master, and I will lead you down to them."
+1SA 30:16	So he led David down, and there they were, spread out across the whole countryside—eating, drinking, and celebrating because of all the vast plunder they had taken from the land of the Philistines and from the land of Judah.
+1SA 30:17	David fought them from twilight until the evening of the next day. None of them escaped, except four hundred young men who mounted camels and fled.
+1SA 30:18	David recovered everything the Amalekites had taken, including his two wives.
+1SA 30:19	Nothing was missing: neither young nor old, neither sons nor daughters, nor any of the plunder or anything else they had taken for themselves. David brought everything back.
+1SA 30:20	David also took all the flocks and herds. His men drove them ahead of the other livestock and said, "This is David’s plunder."
+1SA 30:21	Then David came back to the two hundred men who had been too exhausted to follow him and had been left at the Besor Ravine. They came out to meet David and the men with him. As David approached the men, he greeted them warmly.
+1SA 30:22	But all the wicked troublemakers among the men who had gone with David spoke up and said, "Because they didn't go with us, we won't give them any of the plunder we recovered. However, each man may take his wife and children and leave."
+1SA 30:23	David replied, "No, my brothers, you must not do that with what the LORD has given us. He protected us and handed over to us the raiding party that attacked us.
+1SA 30:24	Who could agree with what you are saying? The share of the man who stays with the supplies will be the same as the share of the man who goes down into battle. All will share alike."
+1SA 30:25	From that day forward, David made this a statute and a rule for Israel, and it remains so to this day.
+1SA 30:26	When David arrived in Ziklag, he sent some of the plunder to his friends, the elders of Judah, with this message: "Here is a gift for you from the plunder of the LORD’s enemies."
+1SA 30:27	He sent it to those in Bethel, Ramoth Negev, and Jattir;
+1SA 30:28	to those in Aroer, Siphmoth, and Eshtemoa;
+1SA 30:29	to those in Racal, the towns of the Jerahmeelites, and the towns of the Kenites;
+1SA 30:30	to those in Hormah, Bor Ashan, and Athach;
+1SA 30:31	and to those in Hebron, and to all the other places where David and his men had roamed.
+
+== 1 Samuel 31 ==
+1SA 31:1	Now the Philistines were fighting against Israel. The men of Israel fled before the Philistines, and many fell dead on Mount Gilboa.
+1SA 31:2	The Philistines closed in on Saul and his sons, and they killed Saul's sons Jonathan, Abinadab, and Malchi-shua.
+1SA 31:3	The fighting grew fierce around Saul. Then the enemy archers caught up with him, and he was badly wounded by them.
+1SA 31:4	Saul said to his armor-bearer, "Draw your sword and run me through with it. Otherwise these uncircumcised men will come and run me through and abuse me." But his armor-bearer refused, because he was terrified. So Saul took his own sword and fell on it.
+1SA 31:5	When his armor-bearer saw that Saul was dead, he too fell on his sword and died with him.
+1SA 31:6	So Saul, his three sons, his armor-bearer, and all his men died together that same day.
+1SA 31:7	When the Israelites on the other side of the valley and across the Jordan saw that the Israelite army had fled and that Saul and his sons were dead, they abandoned their towns and ran away. Then the Philistines came and moved into them.
+1SA 31:8	The next day, when the Philistines came to strip the dead, they found Saul and his three sons fallen on Mount Gilboa.
+1SA 31:9	They cut off Saul's head and stripped off his armor. Then they sent messengers throughout the land of the Philistines to spread the news in the temples of their idols and among the people.
+1SA 31:10	They put his armor in the temple of the Ashtoreths, and they fastened his body to the wall of Beth-shan.
+1SA 31:11	When the people living in Jabesh-gilead heard what the Philistines had done to Saul,
+1SA 31:12	all their brave warriors set out and marched through the night. They took the bodies of Saul and his sons down from the wall of Beth-shan, brought them back to Jabesh, and burned them there.
+1SA 31:13	Then they took their bones and buried them under the tamarisk tree in Jabesh, and they fasted for seven days.

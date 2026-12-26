@@ -227,11 +227,11 @@ class AIBOfflineJourneysComposeTest {
             }.isSuccess
         }
 
-        composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(9)
+        composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(8)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("reader_verse_9").assertTextContains("[[", substring = true)
 
-        composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(22)
+        composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(21)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("reader_footnote_9_20")
             .assertIsDisplayed()

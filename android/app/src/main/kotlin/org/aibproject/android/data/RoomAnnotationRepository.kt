@@ -10,8 +10,11 @@ import org.aibproject.android.domain.AnnotationRepository
 import org.aibproject.android.model.AibBookmark
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.HighlightColor
+import org.aibproject.android.model.HighlightSpan
 import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
+import org.aibproject.android.model.VerseHighlightSpanRequest
 import org.aibproject.android.model.matchesAnnotationQuery
+import org.aibproject.android.model.mergeVerseHighlightSpans
 
 /**
  * Room-backed [AnnotationRepository] storing user bookmarks and highlights in [UserDatabase].
@@ -155,22 +158,29 @@ class RoomAnnotationRepository(
         color: HighlightColor,
     ): AibHighlight {
         val now = nowMs()
-        val existing = highlightDao.getByVerse(bookCode, chapter, verse)
-        val entity = HighlightEntity(
-            id = existing?.id ?: 0L,
-            bookCode = bookCode,
-            bookName = bookName,
-            chapter = chapter,
-            verse = verse,
-            editionSlug = editionSlug,
-            verseTextSnapshot = verseTextSnapshot,
-            colorKey = color.key,
-            createdAtEpochMs = existing?.createdAtEpochMs ?: now,
-            updatedAtEpochMs = now,
-        )
-        val rowId = highlightDao.upsert(entity)
-        val savedId = existing?.id ?: rowId
-        return entity.copy(id = savedId).toDomain()
+        return userDatabase.withTransaction {
+            val existingAll = highlightDao.getAllByVerse(bookCode, chapter, verse)
+            val earliestCreated = existingAll.minOfOrNull { it.createdAtEpochMs } ?: now
+            val reusedId = existingAll.firstOrNull { it.startChar == null && it.endChar == null }?.id ?: 0L
+            highlightDao.deleteByVerse(bookCode, chapter, verse)
+            val entity = HighlightEntity(
+                id = reusedId,
+                bookCode = bookCode,
+                bookName = bookName,
+                chapter = chapter,
+                verse = verse,
+                editionSlug = editionSlug,
+                verseTextSnapshot = verseTextSnapshot,
+                colorKey = color.key,
+                startChar = null,
+                endChar = null,
+                createdAtEpochMs = earliestCreated,
+                updatedAtEpochMs = now,
+            )
+            val rowId = highlightDao.upsert(entity)
+            val savedId = if (reusedId > 0L) reusedId else rowId
+            entity.copy(id = savedId).toDomain()
+        }
     }
 
     /**
@@ -204,6 +214,87 @@ class RoomAnnotationRepository(
         highlightDao.deleteByVerse(bookCode, chapter, verse)
     }
 
+    override suspend fun removeHighlightById(id: Long) {
+        highlightDao.deleteById(id)
+    }
+
+    override suspend fun restoreHighlight(highlight: AibHighlight): AibHighlight {
+        val entity = HighlightEntity(
+            id = highlight.id.coerceAtLeast(0L),
+            bookCode = highlight.bookCode,
+            bookName = highlight.bookName,
+            chapter = highlight.chapter,
+            verse = highlight.verse,
+            editionSlug = highlight.editionSlug,
+            verseTextSnapshot = highlight.verseTextSnapshot,
+            colorKey = highlight.color.key,
+            startChar = highlight.startChar,
+            endChar = highlight.endChar,
+            createdAtEpochMs = highlight.createdAtEpochMs,
+            updatedAtEpochMs = highlight.updatedAtEpochMs,
+        )
+        val rowId = highlightDao.upsert(entity)
+        val resolvedId = if (entity.id > 0L) entity.id else rowId
+        return entity.copy(id = resolvedId).toDomain()
+    }
+
+    override suspend fun setHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        bookName: String,
+        chapter: Int,
+        verseSpans: List<VerseHighlightSpanRequest>,
+        color: HighlightColor?,
+    ) {
+        if (verseSpans.isEmpty()) return
+        val now = nowMs()
+        userDatabase.withTransaction {
+            for (req in verseSpans) {
+                val textLen = req.fullVerseText.length
+                if (textLen <= 0) continue
+                val existingEntities = highlightDao.getAllByVerse(bookCode, chapter, req.verse)
+                val existingSpans = existingEntities.map { entity ->
+                    val s = (entity.startChar ?: 0).coerceIn(0, textLen)
+                    val e = (entity.endChar ?: textLen).coerceIn(s, textLen)
+                    HighlightSpan(s, e, HighlightColor.fromKey(entity.colorKey))
+                }
+                val merged = mergeVerseHighlightSpans(
+                    existing = existingSpans,
+                    rangeStart = req.startChar,
+                    rangeEnd = req.endChar,
+                    color = color,
+                    textLength = textLen,
+                )
+                highlightDao.deleteByVerse(bookCode, chapter, req.verse)
+                if (merged.isEmpty()) continue
+                val earliestCreated = existingEntities.minOfOrNull { it.createdAtEpochMs } ?: now
+                val newEntities = merged.map { span ->
+                    val isWhole = span.start <= 0 && span.end >= textLen
+                    val snapshot = if (isWhole) {
+                        req.fullVerseText
+                    } else {
+                        req.fullVerseText.substring(span.start, span.end).trim().ifEmpty { req.fullVerseText }
+                    }
+                    HighlightEntity(
+                        id = 0L,
+                        bookCode = bookCode,
+                        bookName = bookName,
+                        chapter = chapter,
+                        verse = req.verse,
+                        editionSlug = editionSlug,
+                        verseTextSnapshot = snapshot,
+                        colorKey = span.color.key,
+                        startChar = if (isWhole) null else span.start,
+                        endChar = if (isWhole) null else span.end,
+                        createdAtEpochMs = earliestCreated,
+                        updatedAtEpochMs = now,
+                    )
+                }
+                highlightDao.upsertAll(newEntities)
+            }
+        }
+    }
+
     override suspend fun setHighlights(
         editionSlug: String,
         bookCode: String,
@@ -220,9 +311,12 @@ class RoomAnnotationRepository(
             val existingByVerse = uniqueVerses
                 .chunked(500)
                 .flatMap { chunk -> highlightDao.getByVerses(bookCode, chapter, chunk) }
-                .associateBy { it.verse }
+                .groupBy { it.verse }
+            highlightDao.deleteForVerses(bookCode, chapter, uniqueVerses)
             val entities = uniqueVerses.map { verse ->
-                val existing = existingByVerse[verse]
+                val existingList = existingByVerse[verse].orEmpty()
+                val existing = existingList.firstOrNull { it.startChar == null && it.endChar == null }
+                    ?: existingList.firstOrNull()
                 val resolvedBookName = when {
                     bookName != bookCode -> bookName
                     existing != null -> existing.bookName
@@ -241,6 +335,8 @@ class RoomAnnotationRepository(
                     editionSlug = editionSlug,
                     verseTextSnapshot = resolvedSnapshot,
                     colorKey = color.key,
+                    startChar = null,
+                    endChar = null,
                     createdAtEpochMs = existing?.createdAtEpochMs ?: now,
                     updatedAtEpochMs = now,
                 )
@@ -289,6 +385,8 @@ class RoomAnnotationRepository(
         editionSlug = editionSlug,
         verseTextSnapshot = verseTextSnapshot,
         color = HighlightColor.fromKey(colorKey),
+        startChar = startChar,
+        endChar = endChar,
         createdAtEpochMs = createdAtEpochMs,
         updatedAtEpochMs = updatedAtEpochMs,
     )

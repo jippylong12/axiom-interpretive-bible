@@ -127,7 +127,7 @@ def _build_reading_plans(
         for b in sorted(books_by_code.values(), key=lambda x: x["book_number"])
         if b["testament"] == "NT"
     ]
-    ot_codes = ["PSA", "ECC", "DAN", "1KI"]
+    ot_codes = ["ECC", "DAN", "1KI"]
 
     specs = [
         (
@@ -149,7 +149,7 @@ def _build_reading_plans(
         (
             "wisdom-prophecy-14",
             "Wisdom, Kings & Prophecy in 14 Days",
-            "Read Psalm 23, Ecclesiastes, Daniel, and 1 Kings across two weeks.",
+            "Read Ecclesiastes, Daniel, and 1 Kings across two focused weeks.",
             14,
             3,
             chapters_for(ot_codes),
@@ -449,8 +449,8 @@ def build_seed_sqlite(output_path: pathlib.Path = OUTPUT_SQLITE_PATH) -> dict[st
 
         assert ed_count == 6, f"Expected 6 editions, got {ed_count}"
         assert main_count == 1, f"Expected 1 main edition, got {main_count}"
-        assert bk_count >= 30, f"Expected >= 30 books, got {bk_count}"
-        assert aibm_verses >= 9300, f"Expected >= 9300 AIBM verses, got {aibm_verses}"
+        assert bk_count == 66, f"Expected 66 books, got {bk_count}"
+        assert aibm_verses >= 31000, f"Expected >= 31000 AIBM verses, got {aibm_verses}"
         assert fts_count == all_verses, f"FTS mismatch: {fts_count} != {all_verses}"
         assert plan_count == 4, f"Expected 4 reading plans, got {plan_count}"
 

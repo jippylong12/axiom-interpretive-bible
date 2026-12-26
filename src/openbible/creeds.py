@@ -74,7 +74,8 @@ FLAVOR_CREEDS: List[Dict[str, Any]] = [
             "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
             "Unpack genuinely opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action'), while keeping vivid concrete biblical imagery that is already clear in modern English ('under the soles of his feet', 'footstool', 'shepherd', 'rock', 'chasing after the wind') rather than flattening it into awkward abstractions.",
             "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
-            "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+            "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text.",
+            "When a Hebrew psalm opens with a canonical manuscript superscription merged at the start of [V1] (attribution, historical setting, tune, or liturgical direction), translate every word of the superscription faithfully at the head of [V1] as a distinct introductory title ending with a period ('.') before the opening poetic sentence—translating transparent phrases ('For the music director', 'with stringed instruments', 'to the tune of...') while following critical Hebrew scholarship by transliterating philologically uncertain ancient musical/genre terms ('a miktam', 'a maskil', 'a shiggaion', 'according to the Gittith', 'according to the Sheminith') and rendering סֶלָה consistently as 'Selah.' at sentence boundaries (or '—Selah—' when a sentence continues mid-clause across a verse break) rather than omitting or speculatively paraphrasing them."
         ],
         "glossary_rules": {
             "יְהוָה (YHWH)": "the LORD",
@@ -84,7 +85,9 @@ FLAVOR_CREEDS: List[Dict[str, Any]] = [
             "παρακαλέω (parakaleō)": "encourage / urge",
             "μακροθυμία (makrothymia)": "patience",
             "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
-            "חֶסֶד (chesed)": "unfailing love"
+            "חֶסֶד (chesed)": "unfailing love",
+            "לַמְנַצֵּחַ (lamnatseach)": "For the music director",
+            "סֶלָה (selah)": "Selah"
         },
         "forbidden_patterns": [
             "Never use archaic words (unto, brethren, wherefore, aught, thou, hath) or stiff Latinisms ('propitiation', 'supplication') when natural modern English expresses the exact concept.",

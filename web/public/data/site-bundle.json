@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T05:52:13.181761+00:00",
+  "generated_at": "2026-12-26T22:51:40.367377+00:00",
   "project": {
     "name": "Axiom Interpretive Bible",
     "short_name": "AIB",
@@ -16,22 +16,22 @@
     "canonical_books": 66,
     "root_manuscript_tokens": 580657,
     "root_manuscript_verses": 46950,
-    "aibm_verses_published": 15194,
-    "aibm_books_with_text": 36,
-    "aibm_complete_books": 35,
-    "paid_api_runs": 601,
-    "total_verses_generated_all_tests": 16555,
-    "carbon_mean_creed_score": 2.37,
-    "actual_billed_spend_usd": 31.6802
+    "aibm_verses_published": 31085,
+    "aibm_books_with_text": 66,
+    "aibm_complete_books": 66,
+    "paid_api_runs": 1317,
+    "total_verses_generated_all_tests": 32470,
+    "carbon_mean_creed_score": 2.38,
+    "actual_billed_spend_usd": 67.9483
   },
   "economics": {
-    "per_verse_flex_usd": 0.001768,
-    "per_verse_standard_usd": 0.003536,
-    "gospels_1x_flex_usd": 6.67,
-    "nt_1x_flex_usd": 14.06,
-    "ot_1x_flex_usd": 40.92,
-    "full_bible_1x_flex_usd": 54.98,
-    "full_bible_6x_flex_usd": 329.88,
+    "per_verse_flex_usd": 0.002033,
+    "per_verse_standard_usd": 0.004066,
+    "gospels_1x_flex_usd": 7.67,
+    "nt_1x_flex_usd": 13.04,
+    "ot_1x_flex_usd": 50.16,
+    "full_bible_1x_flex_usd": 63.2,
+    "full_bible_6x_flex_usd": 379.2,
     "models": [
       {
         "model_id": "gemini-4-carbon",
@@ -39,13 +39,13 @@
         "tier": "Frontier Reasoning",
         "input_per_1m_usd": 4.0,
         "output_per_1m_usd": 20.0,
-        "chapters_run": 577,
-        "verses_translated": 16279,
-        "actual_spend_usd": 31.2134,
-        "projected_1_nt_standard_usd": 27.86,
-        "projected_1_nt_batch_usd": 14.06,
-        "projected_1_full_bible_batch_usd": 54.98,
-        "projected_6_flavors_full_bible_batch_usd": 329.85
+        "chapters_run": 1293,
+        "verses_translated": 32194,
+        "actual_spend_usd": 67.4815,
+        "projected_1_nt_standard_usd": 31.72,
+        "projected_1_nt_batch_usd": 16.0,
+        "projected_1_full_bible_batch_usd": 62.56,
+        "projected_6_flavors_full_bible_batch_usd": 375.35
       },
       {
         "model_id": "gemini-4-neon",
@@ -96,7 +96,7 @@
         "name": "Modern English",
         "native": "English",
         "speakers_m": 1500,
-        "status": "in_progress"
+        "status": "complete"
       },
       {
         "code": "es",
@@ -228,17 +228,20 @@
         "Break long ancient periodic sentences into natural, well-paced contemporary sentences with clear subject-verb-object flow.",
         "Unpack genuinely opaque ancient idioms ('bowels', 'horn of salvation', 'gird up the loins') into their exact intended meaning ('deep affection', 'mighty Savior', 'prepare for action'), while keeping vivid concrete biblical imagery that is already clear in modern English ('under the soles of his feet', 'footstool', 'shepherd', 'rock', 'chasing after the wind') rather than flattening it into awkward abstractions.",
         "Clarify ambiguous pronouns using syntactic referent data when English readers would otherwise misidentify who is speaking or acting.",
-        "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text."
+        "Keep tone warm, direct, and dignified—never slangy, flippant, or paraphrased beyond what the Greek/Hebrew lexical evidence supports, and never tack on extra motivational phrases absent from the root text.",
+        "When a Hebrew psalm opens with a canonical manuscript superscription merged at the start of [V1] (attribution, historical setting, tune, or liturgical direction), translate every word of the superscription faithfully at the head of [V1] as a distinct introductory title ending with a period ('.') before the opening poetic sentence—translating transparent phrases ('For the music director', 'with stringed instruments', 'to the tune of...') while following critical Hebrew scholarship by transliterating philologically uncertain ancient musical/genre terms ('a miktam', 'a maskil', 'a shiggaion', 'according to the Gittith', 'according to the Sheminith') and rendering סֶלָה consistently as 'Selah.' at sentence boundaries (or '—Selah—' when a sentence continues mid-clause across a verse break) rather than omitting or speculatively paraphrasing them."
       ],
       "glossary_rules": {
         "σάρξ (sarx)": "human nature / selfish impulses (when ethical) or physical body (when literal)",
+        "סֶלָה (selah)": "Selah",
         "חֶסֶד (chesed)": "unfailing love",
         "יְהוָה (YHWH)": "the LORD",
         "ὑπομονή (hypomonē)": "steadfast endurance / perseverance",
         "κοινωνία (koinōnia)": "shared life / partnership",
         "σπλάγχνα (splanchna)": "deep affection / tender heart",
         "παρακαλέω (parakaleō)": "encourage / urge",
-        "μακροθυμία (makrothymia)": "patience"
+        "μακροθυμία (makrothymia)": "patience",
+        "לַמְנַצֵּחַ (lamnatseach)": "For the music director"
       },
       "active_focus": true
     },
@@ -460,6 +463,106 @@
       }
     },
     {
+      "book_number": 6,
+      "code": "JOS",
+      "name": "Joshua",
+      "testament": "OT",
+      "chapter_count": 24,
+      "canonical_verses": 658,
+      "translated_chapters": 24,
+      "translated_verses": 658,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.4,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_JOS.txt",
+        "usfm": "./downloads/books/AIBM_en_JOS.usfm",
+        "json": "./downloads/books/AIBM_en_JOS.json"
+      }
+    },
+    {
+      "book_number": 7,
+      "code": "JDG",
+      "name": "Judges",
+      "testament": "OT",
+      "chapter_count": 21,
+      "canonical_verses": 618,
+      "translated_chapters": 21,
+      "translated_verses": 618,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.39,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_JDG.txt",
+        "usfm": "./downloads/books/AIBM_en_JDG.usfm",
+        "json": "./downloads/books/AIBM_en_JDG.json"
+      }
+    },
+    {
+      "book_number": 8,
+      "code": "RUT",
+      "name": "Ruth",
+      "testament": "OT",
+      "chapter_count": 4,
+      "canonical_verses": 85,
+      "translated_chapters": 4,
+      "translated_verses": 85,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.46,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_RUT.txt",
+        "usfm": "./downloads/books/AIBM_en_RUT.usfm",
+        "json": "./downloads/books/AIBM_en_RUT.json"
+      }
+    },
+    {
+      "book_number": 9,
+      "code": "1SA",
+      "name": "1 Samuel",
+      "testament": "OT",
+      "chapter_count": 31,
+      "canonical_verses": 810,
+      "translated_chapters": 31,
+      "translated_verses": 810,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.4,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_1SA.txt",
+        "usfm": "./downloads/books/AIBM_en_1SA.usfm",
+        "json": "./downloads/books/AIBM_en_1SA.json"
+      }
+    },
+    {
+      "book_number": 10,
+      "code": "2SA",
+      "name": "2 Samuel",
+      "testament": "OT",
+      "chapter_count": 24,
+      "canonical_verses": 695,
+      "translated_chapters": 24,
+      "translated_verses": 695,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.38,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_2SA.txt",
+        "usfm": "./downloads/books/AIBM_en_2SA.usfm",
+        "json": "./downloads/books/AIBM_en_2SA.json"
+      }
+    },
+    {
       "book_number": 11,
       "code": "1KI",
       "name": "1 Kings",
@@ -480,23 +583,183 @@
       }
     },
     {
+      "book_number": 12,
+      "code": "2KI",
+      "name": "2 Kings",
+      "testament": "OT",
+      "chapter_count": 25,
+      "canonical_verses": 719,
+      "translated_chapters": 25,
+      "translated_verses": 719,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.4,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_2KI.txt",
+        "usfm": "./downloads/books/AIBM_en_2KI.usfm",
+        "json": "./downloads/books/AIBM_en_2KI.json"
+      }
+    },
+    {
+      "book_number": 13,
+      "code": "1CH",
+      "name": "1 Chronicles",
+      "testament": "OT",
+      "chapter_count": 29,
+      "canonical_verses": 942,
+      "translated_chapters": 29,
+      "translated_verses": 942,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_1CH.txt",
+        "usfm": "./downloads/books/AIBM_en_1CH.usfm",
+        "json": "./downloads/books/AIBM_en_1CH.json"
+      }
+    },
+    {
+      "book_number": 14,
+      "code": "2CH",
+      "name": "2 Chronicles",
+      "testament": "OT",
+      "chapter_count": 36,
+      "canonical_verses": 822,
+      "translated_chapters": 36,
+      "translated_verses": 822,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.39,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_2CH.txt",
+        "usfm": "./downloads/books/AIBM_en_2CH.usfm",
+        "json": "./downloads/books/AIBM_en_2CH.json"
+      }
+    },
+    {
+      "book_number": 15,
+      "code": "EZR",
+      "name": "Ezra",
+      "testament": "OT",
+      "chapter_count": 10,
+      "canonical_verses": 280,
+      "translated_chapters": 10,
+      "translated_verses": 280,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.37,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_EZR.txt",
+        "usfm": "./downloads/books/AIBM_en_EZR.usfm",
+        "json": "./downloads/books/AIBM_en_EZR.json"
+      }
+    },
+    {
+      "book_number": 16,
+      "code": "NEH",
+      "name": "Nehemiah",
+      "testament": "OT",
+      "chapter_count": 13,
+      "canonical_verses": 406,
+      "translated_chapters": 13,
+      "translated_verses": 405,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.39,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_NEH.txt",
+        "usfm": "./downloads/books/AIBM_en_NEH.usfm",
+        "json": "./downloads/books/AIBM_en_NEH.json"
+      }
+    },
+    {
+      "book_number": 17,
+      "code": "EST",
+      "name": "Esther",
+      "testament": "OT",
+      "chapter_count": 10,
+      "canonical_verses": 167,
+      "translated_chapters": 10,
+      "translated_verses": 167,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.42,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_EST.txt",
+        "usfm": "./downloads/books/AIBM_en_EST.usfm",
+        "json": "./downloads/books/AIBM_en_EST.json"
+      }
+    },
+    {
+      "book_number": 18,
+      "code": "JOB",
+      "name": "Job",
+      "testament": "OT",
+      "chapter_count": 42,
+      "canonical_verses": 1070,
+      "translated_chapters": 42,
+      "translated_verses": 1070,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.36,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_JOB.txt",
+        "usfm": "./downloads/books/AIBM_en_JOB.usfm",
+        "json": "./downloads/books/AIBM_en_JOB.json"
+      }
+    },
+    {
       "book_number": 19,
       "code": "PSA",
       "name": "Psalms",
       "testament": "OT",
       "chapter_count": 150,
       "canonical_verses": 2461,
-      "translated_chapters": 1,
-      "translated_verses": 6,
-      "is_complete": false,
+      "translated_chapters": 150,
+      "translated_verses": 2461,
+      "is_complete": true,
       "multi_flavor_sample": true,
       "flavors_count": 6,
-      "mean_creed_score": 2.53,
-      "audit_status": "partial_sample",
+      "mean_creed_score": 2.45,
+      "audit_status": "agent_reviewed",
       "downloads": {
         "txt": "./downloads/books/AIBM_en_PSA.txt",
         "usfm": "./downloads/books/AIBM_en_PSA.usfm",
         "json": "./downloads/books/AIBM_en_PSA.json"
+      }
+    },
+    {
+      "book_number": 20,
+      "code": "PRO",
+      "name": "Proverbs",
+      "testament": "OT",
+      "chapter_count": 31,
+      "canonical_verses": 915,
+      "translated_chapters": 31,
+      "translated_verses": 915,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.41,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_PRO.txt",
+        "usfm": "./downloads/books/AIBM_en_PRO.usfm",
+        "json": "./downloads/books/AIBM_en_PRO.json"
       }
     },
     {
@@ -520,6 +783,106 @@
       }
     },
     {
+      "book_number": 22,
+      "code": "SNG",
+      "name": "Song of Songs",
+      "testament": "OT",
+      "chapter_count": 8,
+      "canonical_verses": 117,
+      "translated_chapters": 8,
+      "translated_verses": 117,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_SNG.txt",
+        "usfm": "./downloads/books/AIBM_en_SNG.usfm",
+        "json": "./downloads/books/AIBM_en_SNG.json"
+      }
+    },
+    {
+      "book_number": 23,
+      "code": "ISA",
+      "name": "Isaiah",
+      "testament": "OT",
+      "chapter_count": 66,
+      "canonical_verses": 1292,
+      "translated_chapters": 66,
+      "translated_verses": 1292,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_ISA.txt",
+        "usfm": "./downloads/books/AIBM_en_ISA.usfm",
+        "json": "./downloads/books/AIBM_en_ISA.json"
+      }
+    },
+    {
+      "book_number": 24,
+      "code": "JER",
+      "name": "Jeremiah",
+      "testament": "OT",
+      "chapter_count": 52,
+      "canonical_verses": 1364,
+      "translated_chapters": 52,
+      "translated_verses": 1364,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.37,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_JER.txt",
+        "usfm": "./downloads/books/AIBM_en_JER.usfm",
+        "json": "./downloads/books/AIBM_en_JER.json"
+      }
+    },
+    {
+      "book_number": 25,
+      "code": "LAM",
+      "name": "Lamentations",
+      "testament": "OT",
+      "chapter_count": 5,
+      "canonical_verses": 154,
+      "translated_chapters": 5,
+      "translated_verses": 154,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.37,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_LAM.txt",
+        "usfm": "./downloads/books/AIBM_en_LAM.usfm",
+        "json": "./downloads/books/AIBM_en_LAM.json"
+      }
+    },
+    {
+      "book_number": 26,
+      "code": "EZK",
+      "name": "Ezekiel",
+      "testament": "OT",
+      "chapter_count": 48,
+      "canonical_verses": 1273,
+      "translated_chapters": 48,
+      "translated_verses": 1273,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.31,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_EZK.txt",
+        "usfm": "./downloads/books/AIBM_en_EZK.usfm",
+        "json": "./downloads/books/AIBM_en_EZK.json"
+      }
+    },
+    {
       "book_number": 27,
       "code": "DAN",
       "name": "Daniel",
@@ -537,6 +900,246 @@
         "txt": "./downloads/books/AIBM_en_DAN.txt",
         "usfm": "./downloads/books/AIBM_en_DAN.usfm",
         "json": "./downloads/books/AIBM_en_DAN.json"
+      }
+    },
+    {
+      "book_number": 28,
+      "code": "HOS",
+      "name": "Hosea",
+      "testament": "OT",
+      "chapter_count": 14,
+      "canonical_verses": 197,
+      "translated_chapters": 14,
+      "translated_verses": 197,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.28,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_HOS.txt",
+        "usfm": "./downloads/books/AIBM_en_HOS.usfm",
+        "json": "./downloads/books/AIBM_en_HOS.json"
+      }
+    },
+    {
+      "book_number": 29,
+      "code": "JOL",
+      "name": "Joel",
+      "testament": "OT",
+      "chapter_count": 3,
+      "canonical_verses": 73,
+      "translated_chapters": 3,
+      "translated_verses": 73,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.38,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_JOL.txt",
+        "usfm": "./downloads/books/AIBM_en_JOL.usfm",
+        "json": "./downloads/books/AIBM_en_JOL.json"
+      }
+    },
+    {
+      "book_number": 30,
+      "code": "AMO",
+      "name": "Amos",
+      "testament": "OT",
+      "chapter_count": 9,
+      "canonical_verses": 146,
+      "translated_chapters": 9,
+      "translated_verses": 146,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.34,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_AMO.txt",
+        "usfm": "./downloads/books/AIBM_en_AMO.usfm",
+        "json": "./downloads/books/AIBM_en_AMO.json"
+      }
+    },
+    {
+      "book_number": 31,
+      "code": "OBA",
+      "name": "Obadiah",
+      "testament": "OT",
+      "chapter_count": 1,
+      "canonical_verses": 21,
+      "translated_chapters": 1,
+      "translated_verses": 21,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.24,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_OBA.txt",
+        "usfm": "./downloads/books/AIBM_en_OBA.usfm",
+        "json": "./downloads/books/AIBM_en_OBA.json"
+      }
+    },
+    {
+      "book_number": 32,
+      "code": "JON",
+      "name": "Jonah",
+      "testament": "OT",
+      "chapter_count": 4,
+      "canonical_verses": 48,
+      "translated_chapters": 4,
+      "translated_verses": 48,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.5,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_JON.txt",
+        "usfm": "./downloads/books/AIBM_en_JON.usfm",
+        "json": "./downloads/books/AIBM_en_JON.json"
+      }
+    },
+    {
+      "book_number": 33,
+      "code": "MIC",
+      "name": "Micah",
+      "testament": "OT",
+      "chapter_count": 7,
+      "canonical_verses": 105,
+      "translated_chapters": 7,
+      "translated_verses": 105,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_MIC.txt",
+        "usfm": "./downloads/books/AIBM_en_MIC.usfm",
+        "json": "./downloads/books/AIBM_en_MIC.json"
+      }
+    },
+    {
+      "book_number": 34,
+      "code": "NAM",
+      "name": "Nahum",
+      "testament": "OT",
+      "chapter_count": 3,
+      "canonical_verses": 47,
+      "translated_chapters": 3,
+      "translated_verses": 47,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.41,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_NAM.txt",
+        "usfm": "./downloads/books/AIBM_en_NAM.usfm",
+        "json": "./downloads/books/AIBM_en_NAM.json"
+      }
+    },
+    {
+      "book_number": 35,
+      "code": "HAB",
+      "name": "Habakkuk",
+      "testament": "OT",
+      "chapter_count": 3,
+      "canonical_verses": 56,
+      "translated_chapters": 3,
+      "translated_verses": 56,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.38,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_HAB.txt",
+        "usfm": "./downloads/books/AIBM_en_HAB.usfm",
+        "json": "./downloads/books/AIBM_en_HAB.json"
+      }
+    },
+    {
+      "book_number": 36,
+      "code": "ZEP",
+      "name": "Zephaniah",
+      "testament": "OT",
+      "chapter_count": 3,
+      "canonical_verses": 53,
+      "translated_chapters": 3,
+      "translated_verses": 53,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.33,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_ZEP.txt",
+        "usfm": "./downloads/books/AIBM_en_ZEP.usfm",
+        "json": "./downloads/books/AIBM_en_ZEP.json"
+      }
+    },
+    {
+      "book_number": 37,
+      "code": "HAG",
+      "name": "Haggai",
+      "testament": "OT",
+      "chapter_count": 2,
+      "canonical_verses": 38,
+      "translated_chapters": 2,
+      "translated_verses": 38,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.24,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_HAG.txt",
+        "usfm": "./downloads/books/AIBM_en_HAG.usfm",
+        "json": "./downloads/books/AIBM_en_HAG.json"
+      }
+    },
+    {
+      "book_number": 38,
+      "code": "ZEC",
+      "name": "Zechariah",
+      "testament": "OT",
+      "chapter_count": 14,
+      "canonical_verses": 211,
+      "translated_chapters": 14,
+      "translated_verses": 211,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.35,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_ZEC.txt",
+        "usfm": "./downloads/books/AIBM_en_ZEC.usfm",
+        "json": "./downloads/books/AIBM_en_ZEC.json"
+      }
+    },
+    {
+      "book_number": 39,
+      "code": "MAL",
+      "name": "Malachi",
+      "testament": "OT",
+      "chapter_count": 4,
+      "canonical_verses": 55,
+      "translated_chapters": 4,
+      "translated_verses": 55,
+      "is_complete": true,
+      "multi_flavor_sample": false,
+      "flavors_count": 1,
+      "mean_creed_score": 2.38,
+      "audit_status": "agent_reviewed",
+      "downloads": {
+        "txt": "./downloads/books/AIBM_en_MAL.txt",
+        "usfm": "./downloads/books/AIBM_en_MAL.usfm",
+        "json": "./downloads/books/AIBM_en_MAL.json"
       }
     },
     {

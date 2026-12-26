@@ -134,20 +134,24 @@ struct SeedAndSchemaTests {
                 )
             }
 
+            // Highlights v2 supports multiple word/phrase spans per verse
             try db.execute(
                 sql: """
-                INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, updated_at)
-                VALUES ('h1', 'clear-modern', 'GAL', 5, 22, 'gold', 1700000000)
+                INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at)
+                VALUES ('h1', 'clear-modern', 'GAL', 5, 22, 'gold', 0, 10, 'But the fr', 1700000000)
                 """
             )
-            #expect(throws: DatabaseError.self) {
-                try db.execute(
-                    sql: """
-                    INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, updated_at)
-                    VALUES ('h2', 'clear-modern', 'GAL', 5, 22, 'sage', 1700000001)
-                    """
-                )
-            }
+            try db.execute(
+                sql: """
+                INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, start_char, end_char, snippet, updated_at)
+                VALUES ('h2', 'clear-modern', 'GAL', 5, 22, 'sage', 15, 25, 'Spirit is', 1700000001)
+                """
+            )
+            let spanCount = try Int.fetchOne(
+                db,
+                sql: "SELECT COUNT(*) FROM highlights WHERE book_code = 'GAL' AND chapter = 5 AND verse = 22"
+            ) ?? 0
+            #expect(spanCount == 2)
 
             try db.execute(
                 sql: """

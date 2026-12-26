@@ -3,11 +3,10 @@ package org.aibproject.android.ui.reader
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +34,7 @@ import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material.icons.rounded.AutoStories
@@ -63,17 +63,22 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -83,16 +88,14 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -146,6 +149,10 @@ fun ReaderScreen(
         onApplyHighlightToSelection = viewModel::applyHighlightToSelection,
         onClearHighlightsFromSelection = viewModel::clearHighlightsFromSelection,
         onClearSelection = viewModel::clearSelection,
+        onStartTextSelection = viewModel::startTextSelection,
+        onUpdateTextSelection = viewModel::updateTextSelection,
+        onApplyHighlightToTextSelection = viewModel::applyHighlightToTextSelection,
+        onClearTextSelection = viewModel::clearTextSelection,
         onReplayOnboarding = onReplayOnboarding,
         modifier = modifier,
     )
@@ -176,6 +183,10 @@ fun ReaderScreen(
     onApplyHighlightToSelection: (HighlightColor) -> Unit = {},
     onClearHighlightsFromSelection: () -> Unit = {},
     onClearSelection: () -> Unit = {},
+    onStartTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit = { _, _ -> },
+    onUpdateTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit = { _, _ -> },
+    onApplyHighlightToTextSelection: (HighlightColor?) -> Unit = {},
+    onClearTextSelection: () -> Unit = {},
     onReplayOnboarding: () -> Unit = {},
 ) {
     var showBookChapterSheet by rememberSaveable { mutableStateOf(false) }
@@ -187,8 +198,8 @@ fun ReaderScreen(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    LaunchedEffect(uiState.selectedVerses) {
-        if (uiState.selectedVerses.isEmpty()) {
+    LaunchedEffect(uiState.selectedVerses, uiState.textSelection) {
+        if (uiState.selectedVerses.isEmpty() && uiState.textSelection == null) {
             copiedSelectionFeedback = false
         }
     }
@@ -231,7 +242,7 @@ fun ReaderScreen(
                     ) {
                         Surface(
                             onClick = { showBookChapterSheet = true },
-                            shape = RoundedCornerShape(20.dp),
+                            shape = RoundedCornerShape(22.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier
@@ -243,13 +254,16 @@ fun ReaderScreen(
                                 .testTag("reader_book_chapter_button"),
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                horizontalArrangement = Arrangement.spacedBy(3.dp),
                             ) {
                                 Text(
                                     text = currentBookName,
-                                    style = tabularFiguresStyle(MaterialTheme.typography.titleSmall),
+                                    style = tabularFiguresStyle(MaterialTheme.typography.titleMedium).copy(
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier
@@ -258,7 +272,10 @@ fun ReaderScreen(
                                 )
                                 Text(
                                     text = " $currentChapter",
-                                    style = tabularFiguresStyle(MaterialTheme.typography.titleSmall),
+                                    style = tabularFiguresStyle(MaterialTheme.typography.titleMedium).copy(
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
                                     maxLines = 1,
                                     softWrap = false,
                                     modifier = Modifier.clearAndSetSemantics {},
@@ -266,7 +283,7 @@ fun ReaderScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.KeyboardArrowDown,
                                     contentDescription = "Choose book and chapter",
-                                    modifier = Modifier.requiredSize(18.dp),
+                                    modifier = Modifier.requiredSize(20.dp),
                                 )
                             }
                         }
@@ -277,11 +294,11 @@ fun ReaderScreen(
                             color = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier
-                                .heightIn(min = 48.dp)
+                                .heightIn(min = 44.dp)
                                 .testTag("reader_edition_button"),
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
@@ -438,8 +455,10 @@ fun ReaderScreen(
                             uiState = uiState,
                             darkTheme = darkTheme,
                             onVerseClick = onVerseClick,
-                            onVerseLongClick = onVerseLongClick,
                             onToggleVerseSelection = onToggleVerseSelection,
+                            onStartTextSelection = onStartTextSelection,
+                            onUpdateTextSelection = onUpdateTextSelection,
+                            onClearTextSelection = onClearTextSelection,
                             onScrollToVerseConsumed = onScrollToVerseConsumed,
                         )
                     }
@@ -452,9 +471,42 @@ fun ReaderScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     SnackbarHost(hostState = snackbarHostState)
-                    if (uiState.selectedVerses.isNotEmpty()) {
+                    val activeTextSel = uiState.textSelection?.takeIf { !it.isEmpty }
+                    if (activeTextSel != null) {
+                        val rangeLabel = uiState.selectedTextRangeLabel() ?: "Selected text"
+                        val anchorVerse = uiState.selectedTextAnchorVerse()
                         ReaderSelectionActionBar(
-                            selectedCount = uiState.selectedVerses.size,
+                            label = rangeLabel,
+                            copiedFeedback = copiedSelectionFeedback,
+                            onApplyHighlight = { color -> onApplyHighlightToTextSelection(color) },
+                            onClearHighlights = { onApplyHighlightToTextSelection(null) },
+                            onCopy = {
+                                val citation = uiState.formatSelectedTextCitation()
+                                if (!citation.isNullOrBlank()) {
+                                    val clipboard = context.getSystemService(ClipboardManager::class.java)
+                                    clipboard?.setPrimaryClip(
+                                        ClipData.newPlainText("Scripture citation", citation),
+                                    )
+                                    copiedSelectionFeedback = true
+                                    scope.launch {
+                                        snackbarHostState.currentSnackbarData?.dismiss()
+                                        snackbarHostState.showSnackbar("Copied citation to clipboard")
+                                    }
+                                }
+                            },
+                            onBookmark = anchorVerse?.let { verse ->
+                                {
+                                    onClearTextSelection()
+                                    onVerseClick(verse)
+                                }
+                            },
+                            onDone = onClearTextSelection,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                        )
+                    } else if (uiState.selectedVerses.isNotEmpty()) {
+                        val selectedCount = uiState.selectedVerses.size
+                        ReaderSelectionActionBar(
+                            label = "$selectedCount ${if (selectedCount == 1) "verse" else "verses"}",
                             copiedFeedback = copiedSelectionFeedback,
                             onApplyHighlight = onApplyHighlightToSelection,
                             onClearHighlights = onClearHighlightsFromSelection,
@@ -472,6 +524,7 @@ fun ReaderScreen(
                                     }
                                 }
                             },
+                            onBookmark = null,
                             onDone = onClearSelection,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                         )
@@ -706,8 +759,10 @@ private fun ScriptureChapterPane(
     uiState: ReaderUiState,
     darkTheme: Boolean,
     onVerseClick: (AibVerse) -> Unit,
-    onVerseLongClick: (AibVerse) -> Unit,
     onToggleVerseSelection: (AibVerse) -> Unit,
+    onStartTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit,
+    onUpdateTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit,
+    onClearTextSelection: () -> Unit,
     onScrollToVerseConsumed: () -> Unit,
 ) {
     val listState = rememberLazyListState()
@@ -716,6 +771,14 @@ private fun ScriptureChapterPane(
         verses.chunked(5)
     } else {
         emptyList()
+    }
+    val selectionRegistry = remember(
+        payload.edition.slug,
+        payload.book.code,
+        payload.chapter,
+        uiState.preferences.flowingMode,
+    ) {
+        ChapterSelectionRegistry()
     }
 
     LaunchedEffect(payload.edition.slug, payload.book.code, payload.chapter) {
@@ -729,117 +792,114 @@ private fun ScriptureChapterPane(
         payload.book.code,
         payload.chapter,
         uiState.scrollToVerse,
-        uiState.preferences.showChapterHeadings,
     ) {
         val targetVerse = uiState.scrollToVerse ?: return@LaunchedEffect
-        val headerOffset = if (uiState.preferences.showChapterHeadings) 1 else 0
         val targetItemIndex = if (uiState.preferences.flowingMode) {
             val paraIdx = flowingParagraphs.indexOfFirst { chunk -> chunk.any { it.verse == targetVerse } }
-            if (paraIdx >= 0) paraIdx + headerOffset else 0
+            if (paraIdx >= 0) paraIdx else 0
         } else {
             val verseIdx = verses.indexOfFirst { it.verse == targetVerse }
-            if (verseIdx >= 0) verseIdx + headerOffset else 0
+            if (verseIdx >= 0) verseIdx else 0
         }
         listState.animateScrollToItem(targetItemIndex)
         onScrollToVerseConsumed()
     }
 
-    LazyColumn(
-        state = listState,
-        modifier = Modifier
-            .fillMaxSize()
-            .testTag("reader_scripture_list"),
-        contentPadding = PaddingValues(
-            start = 20.dp,
-            top = 20.dp,
-            end = 20.dp,
-            bottom = if (uiState.selectedVerses.isNotEmpty()) 148.dp else 20.dp,
-        ),
-        verticalArrangement = Arrangement.spacedBy(if (uiState.preferences.flowingMode) 14.dp else 10.dp),
-    ) {
-        if (uiState.preferences.showChapterHeadings) {
-            item(key = "chapter_header_${payload.edition.slug}_${payload.book.code}_${payload.chapter}") {
-                CenteredMeasureBox {
-                    Column(
-                        modifier = Modifier.testTag("reader_chapter_heading"),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Text(
-                            text = "${payload.book.name} ${payload.chapter}",
-                            style = tabularFiguresStyle(MaterialTheme.typography.headlineMedium),
-                            color = MaterialTheme.colorScheme.onBackground,
+    val hasSelectionBar = uiState.selectedVerses.isNotEmpty() ||
+        (uiState.textSelection != null && !uiState.textSelection.isEmpty)
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("reader_scripture_list"),
+            contentPadding = PaddingValues(
+                start = 20.dp,
+                top = 16.dp,
+                end = 20.dp,
+                bottom = if (hasSelectionBar) 160.dp else 24.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(if (uiState.preferences.flowingMode) 16.dp else 10.dp),
+        ) {
+            if (uiState.preferences.flowingMode) {
+                items(
+                    items = flowingParagraphs,
+                    key = { chunk -> "para_${payload.book.code}_${payload.chapter}_${chunk.first().verse}" },
+                ) { chunk ->
+                    CenteredMeasureBox {
+                        FlowingParagraphItem(
+                            verses = chunk,
+                            uiState = uiState,
+                            darkTheme = darkTheme,
+                            selectionRegistry = selectionRegistry,
+                            onVerseClick = { verse ->
+                                if (uiState.textSelection != null) {
+                                    onClearTextSelection()
+                                } else if (uiState.isSelectionMode) {
+                                    onToggleVerseSelection(verse)
+                                } else {
+                                    onVerseClick(verse)
+                                }
+                            },
+                            onStartTextSelection = onStartTextSelection,
                         )
-                        Text(
-                            text = "${payload.edition.shortCode} · ${payload.edition.displayName}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    }
+                }
+            } else {
+                items(
+                    items = verses,
+                    key = { verse -> "verse_${verse.editionSlug}_${verse.bookCode}_${verse.chapter}_${verse.verse}" },
+                ) { verse ->
+                    CenteredMeasureBox {
+                        VerseRowItem(
+                            verse = verse,
+                            uiState = uiState,
+                            darkTheme = darkTheme,
+                            selectionRegistry = selectionRegistry,
+                            onVerseClick = {
+                                if (uiState.textSelection != null) {
+                                    onClearTextSelection()
+                                } else if (uiState.isSelectionMode) {
+                                    onToggleVerseSelection(verse)
+                                } else {
+                                    onVerseClick(verse)
+                                }
+                            },
+                            onStartTextSelection = onStartTextSelection,
                         )
-                        Spacer(modifier = Modifier.height(6.dp))
+                    }
+                }
+            }
+
+            if (payload.bracketedPericopes.isNotEmpty()) {
+                item(key = "footnotes_divider_${payload.book.code}_${payload.chapter}") {
+                    CenteredMeasureBox {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        }
+                    }
+                }
+                items(
+                    items = payload.bracketedPericopes,
+                    key = { fn -> "fn_${fn.bookCode}_${fn.chapter}_${fn.verseStart}_${fn.verseEnd}" },
+                ) { footnote ->
+                    CenteredMeasureBox {
+                        ManuscriptFootnoteItem(footnote = footnote)
                     }
                 }
             }
         }
 
-        if (uiState.preferences.flowingMode) {
-            items(
-                items = flowingParagraphs,
-                key = { chunk -> "para_${payload.book.code}_${payload.chapter}_${chunk.first().verse}" },
-            ) { chunk ->
-                CenteredMeasureBox {
-                    FlowingParagraphItem(
-                        verses = chunk,
-                        uiState = uiState,
-                        darkTheme = darkTheme,
-                        onVerseClick = { verse ->
-                            if (uiState.isSelectionMode) {
-                                onToggleVerseSelection(verse)
-                            } else {
-                                onVerseClick(verse)
-                            }
-                        },
-                    )
-                }
-            }
-        } else {
-            items(
-                items = verses,
-                key = { verse -> "verse_${verse.editionSlug}_${verse.bookCode}_${verse.chapter}_${verse.verse}" },
-            ) { verse ->
-                CenteredMeasureBox {
-                    VerseRowItem(
-                        verse = verse,
-                        uiState = uiState,
-                        darkTheme = darkTheme,
-                        onVerseClick = {
-                            if (uiState.isSelectionMode) {
-                                onToggleVerseSelection(verse)
-                            } else {
-                                onVerseClick(verse)
-                            }
-                        },
-                        onVerseLongClick = { onVerseLongClick(verse) },
-                    )
-                }
-            }
-        }
-
-        if (payload.bracketedPericopes.isNotEmpty()) {
-            item(key = "footnotes_divider_${payload.book.code}_${payload.chapter}") {
-                CenteredMeasureBox {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Spacer(modifier = Modifier.height(8.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    }
-                }
-            }
-            items(
-                items = payload.bracketedPericopes,
-                key = { fn -> "fn_${fn.bookCode}_${fn.chapter}_${fn.verseStart}_${fn.verseEnd}" },
-            ) { footnote ->
-                CenteredMeasureBox {
-                    ManuscriptFootnoteItem(footnote = footnote)
-                }
-            }
+        val activeTextSelection = uiState.textSelection?.takeIf { !it.isEmpty }
+        if (activeTextSelection != null) {
+            SelectionDragHandlesOverlay(
+                selection = activeTextSelection,
+                registry = selectionRegistry,
+                onUpdateSelection = onUpdateTextSelection,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 }
@@ -862,75 +922,67 @@ private fun CenteredMeasureBox(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun VerseRowItem(
     verse: AibVerse,
     uiState: ReaderUiState,
     darkTheme: Boolean,
+    selectionRegistry: ChapterSelectionRegistry,
     onVerseClick: () -> Unit,
-    onVerseLongClick: () -> Unit,
+    onStartTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit,
 ) {
-    val highlight = uiState.highlightsByVerse[verse.verse]
     val bookmark = uiState.bookmarksByVerse[verse.verse]
     val isSelected = verse.verse in uiState.selectedVerses
     val bodyStyle = scriptureBodyStyle(uiState.preferences.fontScale, uiState.preferences.lineSpacing)
     val supSize = (bodyStyle.fontSize.value * 0.66f).sp
+    val blockKey = "verse_${verse.verse}"
 
-    val annotated = buildAnnotatedString {
-        if (uiState.preferences.showVerseNumbers) {
-            withStyle(
-                SpanStyle(
-                    fontSize = supSize,
-                    fontWeight = FontWeight.SemiBold,
-                    baselineShift = BaselineShift.Superscript,
-                    fontFeatureSettings = "tnum",
-                    color = MaterialTheme.colorScheme.primary,
-                ),
-            ) {
-                append("${verse.verse}\u00A0")
-            }
-        }
-        val textStyle = if (highlight != null) {
-            SpanStyle(background = AibHighlightColors.container(highlight.color, darkTheme))
-        } else {
-            SpanStyle()
-        }
-        withStyle(textStyle) {
-            append(verse.text)
+    val styled = buildStyledScriptureText(
+        verses = listOf(verse),
+        showVerseNumbers = uiState.preferences.showVerseNumbers,
+        supSize = supSize,
+        verseNumberColor = MaterialTheme.colorScheme.primary,
+        highlightsByVerse = uiState.highlightsByVerse,
+        darkTheme = darkTheme,
+        checklistSelectedVerses = emptySet(),
+        checklistSelectionTint = Color.Transparent,
+        textSelection = uiState.textSelection,
+        textSelectionTint = MaterialTheme.colorScheme.primary.copy(alpha = if (darkTheme) 0.34f else 0.24f),
+    )
+
+    var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val currentMappings by rememberUpdatedState(styled.mappings)
+    val currentOnVerseClick by rememberUpdatedState(onVerseClick)
+    val currentOnStartSelection by rememberUpdatedState(onStartTextSelection)
+
+    DisposableEffect(selectionRegistry, blockKey) {
+        onDispose {
+            selectionRegistry.unregister(blockKey)
         }
     }
 
     val selectionShape = RoundedCornerShape(12.dp)
-    val rowBackground = if (isSelected) {
-        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.42f)
-    } else {
-        Color.Transparent
-    }
     val rowModifier = Modifier
         .fillMaxWidth()
-        .clip(selectionShape)
-        .background(rowBackground)
         .then(
             if (isSelected) {
-                Modifier.border(
-                    width = 1.dp,
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
-                    shape = selectionShape,
-                )
+                Modifier
+                    .clip(selectionShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.42f))
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
+                        shape = selectionShape,
+                    )
             } else {
                 Modifier
             },
         )
-        .combinedClickable(
-            onClick = onVerseClick,
-            onLongClick = onVerseLongClick,
-        )
         .padding(
             horizontal = if (uiState.isSelectionMode) 8.dp else 0.dp,
-            vertical = if (uiState.isSelectionMode) 6.dp else 2.dp,
+            vertical = if (uiState.isSelectionMode) 6.dp else 4.dp,
         )
-        .semantics {
+        .semantics(mergeDescendants = true) {
             if (uiState.isSelectionMode) {
                 selected = isSelected
             }
@@ -958,14 +1010,39 @@ private fun VerseRowItem(
                 modifier = Modifier
                     .padding(top = 4.dp)
                     .size(20.dp)
+                    .clickable(onClick = onVerseClick)
                     .testTag("reader_verse_checkbox_${verse.verse}"),
             )
         }
         Text(
-            text = annotated,
+            text = styled.annotated,
             style = bodyStyle,
             color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.weight(1f),
+            onTextLayout = { result ->
+                layoutResult = result
+                selectionRegistry.updateLayout(blockKey, result, currentMappings)
+            },
+            modifier = Modifier
+                .weight(1f)
+                .onGloballyPositioned { coords ->
+                    selectionRegistry.updatePosition(blockKey, coords.positionInRoot())
+                }
+                .pointerInput(verse.verse) {
+                    detectTapGestures(
+                        onTap = { currentOnVerseClick() },
+                        onLongPress = { offset ->
+                            val layout = layoutResult ?: return@detectTapGestures
+                            val annotatedIdx = layout.getOffsetForPosition(offset)
+                            val point = mapAnnotatedOffsetToVersePoint(annotatedIdx, currentMappings)
+                                ?: VerseCharPoint(verse.verse, 0)
+                            val bounds = wordBoundsAt(verse.text, point.charOffset)
+                            currentOnStartSelection(
+                                VerseCharPoint(verse.verse, bounds.first),
+                                VerseCharPoint(verse.verse, bounds.last),
+                            )
+                        },
+                    )
+                },
         )
         if (bookmark != null) {
             Icon(
@@ -986,11 +1063,14 @@ private fun FlowingParagraphItem(
     verses: List<AibVerse>,
     uiState: ReaderUiState,
     darkTheme: Boolean,
+    selectionRegistry: ChapterSelectionRegistry,
     onVerseClick: (AibVerse) -> Unit,
+    onStartTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit,
 ) {
     val bodyStyle = scriptureBodyStyle(uiState.preferences.fontScale, uiState.preferences.lineSpacing)
     val supSize = (bodyStyle.fontSize.value * 0.66f).sp
     val bookmarkInlineId = "bookmark_icon"
+    val blockKey = "para_${verses.first().verse}"
 
     val inlineContent = mapOf(
         bookmarkInlineId to InlineTextContent(
@@ -1009,74 +1089,86 @@ private fun FlowingParagraphItem(
         },
     )
 
-    val selectionTint = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
-    val annotated: AnnotatedString = buildAnnotatedString {
-        verses.forEachIndexed { index, verse ->
-            val highlight = uiState.highlightsByVerse[verse.verse]
-            val isBookmarked = uiState.bookmarksByVerse.containsKey(verse.verse)
-            val isSelected = verse.verse in uiState.selectedVerses
-            withLink(
-                LinkAnnotation.Clickable(
-                    tag = "verse_${verse.verse}",
-                    linkInteractionListener = { onVerseClick(verse) },
-                ),
-            ) {
-                if (uiState.preferences.showVerseNumbers) {
-                    withStyle(
-                        SpanStyle(
-                            fontSize = supSize,
-                            fontWeight = FontWeight.SemiBold,
-                            baselineShift = BaselineShift.Superscript,
-                            fontFeatureSettings = "tnum",
-                            color = MaterialTheme.colorScheme.primary,
-                        ),
-                    ) {
-                        append("${verse.verse}\u00A0")
-                    }
-                }
-                if (isBookmarked) {
-                    appendInlineContent(bookmarkInlineId, "[bookmark]")
-                    append("\u00A0")
-                }
-                val textStyle = when {
-                    isSelected -> SpanStyle(background = selectionTint)
-                    highlight != null -> SpanStyle(
-                        background = AibHighlightColors.container(highlight.color, darkTheme),
-                    )
-                    else -> SpanStyle()
-                }
-                withStyle(textStyle) {
-                    append(verse.text)
-                }
-            }
-            if (index < verses.lastIndex) {
-                append(" ")
-            }
+    val styled = buildStyledScriptureText(
+        verses = verses,
+        showVerseNumbers = uiState.preferences.showVerseNumbers,
+        supSize = supSize,
+        verseNumberColor = MaterialTheme.colorScheme.primary,
+        highlightsByVerse = uiState.highlightsByVerse,
+        darkTheme = darkTheme,
+        checklistSelectedVerses = uiState.selectedVerses,
+        checklistSelectionTint = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+        textSelection = uiState.textSelection,
+        textSelectionTint = MaterialTheme.colorScheme.primary.copy(alpha = if (darkTheme) 0.34f else 0.24f),
+        bookmarkedVerses = uiState.bookmarksByVerse.keys,
+        bookmarkInlineId = bookmarkInlineId,
+        appendInlineBookmark = { appendInlineContent(bookmarkInlineId, "[bookmark]") },
+    )
+
+    var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val currentMappings by rememberUpdatedState(styled.mappings)
+    val currentOnVerseClick by rememberUpdatedState(onVerseClick)
+    val currentOnStartSelection by rememberUpdatedState(onStartTextSelection)
+
+    DisposableEffect(selectionRegistry, blockKey) {
+        onDispose {
+            selectionRegistry.unregister(blockKey)
         }
     }
 
     Text(
-        text = annotated,
+        text = styled.annotated,
         inlineContent = inlineContent,
         style = bodyStyle,
         color = MaterialTheme.colorScheme.onBackground,
+        onTextLayout = { result ->
+            layoutResult = result
+            selectionRegistry.updateLayout(blockKey, result, currentMappings)
+        },
         modifier = Modifier
             .fillMaxWidth()
+            .onGloballyPositioned { coords ->
+                selectionRegistry.updatePosition(blockKey, coords.positionInRoot())
+            }
+            .pointerInput(blockKey) {
+                detectTapGestures(
+                    onTap = { offset ->
+                        val layout = layoutResult ?: return@detectTapGestures
+                        val annotatedIdx = layout.getOffsetForPosition(offset)
+                        val tappedVerse = findVerseAtAnnotatedOffset(annotatedIdx, currentMappings)
+                            ?: verses.firstOrNull()
+                            ?: return@detectTapGestures
+                        currentOnVerseClick(tappedVerse)
+                    },
+                    onLongPress = { offset ->
+                        val layout = layoutResult ?: return@detectTapGestures
+                        val annotatedIdx = layout.getOffsetForPosition(offset)
+                        val point = mapAnnotatedOffsetToVersePoint(annotatedIdx, currentMappings)
+                            ?: return@detectTapGestures
+                        val verseObj = verses.firstOrNull { it.verse == point.verse } ?: return@detectTapGestures
+                        val bounds = wordBoundsAt(verseObj.text, point.charOffset)
+                        currentOnStartSelection(
+                            VerseCharPoint(verseObj.verse, bounds.first),
+                            VerseCharPoint(verseObj.verse, bounds.last),
+                        )
+                    },
+                )
+            }
             .testTag("reader_flowing_para_${verses.first().verse}"),
     )
 }
 
 @Composable
 private fun ReaderSelectionActionBar(
-    selectedCount: Int,
+    label: String,
     copiedFeedback: Boolean,
     onApplyHighlight: (HighlightColor) -> Unit,
     onClearHighlights: () -> Unit,
     onCopy: () -> Unit,
+    onBookmark: (() -> Unit)?,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val countLabel = "$selectedCount ${if (selectedCount == 1) "verse" else "verses"}"
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -1098,20 +1190,36 @@ private fun ReaderSelectionActionBar(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
-                    text = countLabel,
+                    text = label,
                     style = tabularFiguresStyle(MaterialTheme.typography.titleSmall),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .weight(1f)
                         .testTag("reader_selection_count"),
                 )
 
+                if (onBookmark != null) {
+                    IconButton(
+                        onClick = onBookmark,
+                        modifier = Modifier
+                            .sizeIn(minWidth = 44.dp, minHeight = 44.dp)
+                            .testTag("reader_selection_bookmark_button"),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.BookmarkAdd,
+                            contentDescription = "Bookmark verse",
+                        )
+                    }
+                }
+
                 FilledTonalButton(
                     onClick = onCopy,
                     modifier = Modifier
-                        .heightIn(min = 48.dp)
+                        .heightIn(min = 44.dp)
                         .testTag("reader_selection_copy_button"),
                 ) {
                     Icon(
@@ -1126,7 +1234,7 @@ private fun ReaderSelectionActionBar(
                 TextButton(
                     onClick = onDone,
                     modifier = Modifier
-                        .heightIn(min = 48.dp)
+                        .heightIn(min = 44.dp)
                         .testTag("reader_selection_done_button"),
                 ) {
                     Text(text = "Done")
@@ -1146,7 +1254,7 @@ private fun ReaderSelectionActionBar(
                             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                             .clickable(role = Role.Button, onClick = { onApplyHighlight(color) })
                             .semantics {
-                                contentDescription = "Highlight selected verses ${color.label}"
+                                contentDescription = "Highlight selection ${color.label}"
                             }
                             .testTag("reader_selection_highlight_${color.key}"),
                         contentAlignment = Alignment.Center,
@@ -1170,7 +1278,7 @@ private fun ReaderSelectionActionBar(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.FormatColorReset,
-                        contentDescription = "Clear highlights on selected verses",
+                        contentDescription = "Clear highlights on selection",
                     )
                 }
             }

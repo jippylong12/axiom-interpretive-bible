@@ -225,7 +225,11 @@ class SavedViewModel(
             message = "Removed ${highlight.bookName} ${highlight.chapter}:${highlight.verse} highlight",
         )
         viewModelScope.launch {
-            annotationRepository.removeHighlight(highlight.bookCode, highlight.chapter, highlight.verse)
+            if (highlight.id > 0L) {
+                annotationRepository.removeHighlightById(highlight.id)
+            } else {
+                annotationRepository.removeHighlight(highlight.bookCode, highlight.chapter, highlight.verse)
+            }
         }
     }
 
@@ -238,16 +242,7 @@ class SavedViewModel(
                     annotationRepository.restoreBookmark(item.bookmark)
                 }
                 is LastDeletedAnnotation.Highlight -> {
-                    val h = item.highlight
-                    annotationRepository.setHighlight(
-                        bookCode = h.bookCode,
-                        bookName = h.bookName,
-                        chapter = h.chapter,
-                        verse = h.verse,
-                        editionSlug = h.editionSlug,
-                        verseTextSnapshot = h.verseTextSnapshot,
-                        color = h.color,
-                    )
+                    annotationRepository.restoreHighlight(item.highlight)
                 }
             }
         }

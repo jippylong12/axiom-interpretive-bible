@@ -36,7 +36,6 @@ public struct ReaderTypographySheet: View {
             || abs(viewModel.lineSpacingMultiplier - ReaderPreferences.defaultLineSpacingMultiplier) > 0.01
             || viewModel.isFlowingParagraphMode
             || !viewModel.showVerseNumbers
-            || !viewModel.showChapterHeadings
             || viewModel.appearanceMode != .system
     }
 
@@ -273,17 +272,6 @@ public struct ReaderTypographySheet: View {
             .tint(AIBTheme.primary)
             .frame(minHeight: 44)
             .accessibilityIdentifier("typography.showVerseNumbersToggle")
-
-            Toggle(
-                "Chapter Headings",
-                isOn: Binding(
-                    get: { viewModel.showChapterHeadings },
-                    set: { viewModel.setShowChapterHeadings($0) }
-                )
-            )
-            .tint(AIBTheme.primary)
-            .frame(minHeight: 44)
-            .accessibilityIdentifier("typography.showChapterHeadingsToggle")
         }
         .padding(14)
         .background(AIBTheme.paperElevated, in: RoundedRectangle(cornerRadius: 12))

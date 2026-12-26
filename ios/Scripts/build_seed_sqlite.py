@@ -474,6 +474,8 @@ def build_seed_sqlite() -> dict[str, int]:
         pericopes_count = conn.execute(
             "SELECT COUNT(*) FROM bracketed_pericopes"
         ).fetchone()[0]
+        assert books_count == 66, f"Expected 66 books, got {books_count}"
+        assert aibm_verses >= 31000, f"Expected >= 31000 AIBM verses, got {aibm_verses}"
     finally:
         conn.close()
 

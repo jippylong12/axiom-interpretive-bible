@@ -111,7 +111,9 @@ class VerseActionStateHolder(
                 annotationRepository.observeChapterHighlights(verse.bookCode, verse.chapter),
             ) { bookmarks, highlights ->
                 val matchingBookmark = bookmarks.firstOrNull { it.verse == verse.verse }
-                val matchingHighlight = highlights.firstOrNull { it.verse == verse.verse }
+                val verseHighlights = highlights.filter { it.verse == verse.verse }
+                val matchingHighlight = verseHighlights.firstOrNull { it.isWholeVerse }
+                    ?: verseHighlights.firstOrNull()
                 matchingBookmark to matchingHighlight
             }.collect { (bookmark, highlight) ->
                 _uiState.update { current ->

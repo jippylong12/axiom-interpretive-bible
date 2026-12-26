@@ -69,7 +69,7 @@ PIPELINE_SPECIMENS = [
 ]
 
 WORLD_LANGUAGES_ROADMAP = [
-    {"code": "en", "name": "Modern English", "native": "English", "speakers_m": 1500, "status": "in_progress"},
+    {"code": "en", "name": "Modern English", "native": "English", "speakers_m": 1500, "status": "complete"},
     {"code": "es", "name": "Modern Spanish", "native": "Español", "speakers_m": 560, "status": "ready_to_sponsor"},
     {"code": "zh", "name": "Mandarin Chinese", "native": "现代中文", "speakers_m": 1140, "status": "ready_to_sponsor"},
     {"code": "hi", "name": "Modern Hindi", "native": "हिन्दी", "speakers_m": 610, "status": "ready_to_sponsor"},
@@ -216,7 +216,23 @@ def build_public_site_data(output_public_dir: Path | None = None) -> Dict[str, A
                             0
                         ),
                         4
-                    ) AS total_billed_usd
+                    ) AS total_billed_usd,
+                    ROUND(
+                        COALESCE(
+                            SUM(batch_cost_usd + decision_cost_usd)
+                            FILTER (WHERE flavor_slug = 'clear-modern' AND model_id = 'gemini-4-carbon'),
+                            0
+                        ),
+                        2
+                    ) AS aibm_full_flex_usd,
+                    ROUND(
+                        COALESCE(
+                            SUM(batch_cost_usd + decision_cost_usd)
+                            FILTER (WHERE flavor_slug = 'clear-modern' AND model_id = 'gemini-4-carbon' AND book_number >= 40),
+                            0
+                        ),
+                        2
+                    ) AS aibm_nt_flex_usd
                 FROM translation_runs
                 WHERE status = 'completed'
                 """
@@ -426,10 +442,9 @@ def build_public_site_data(output_public_dir: Path | None = None) -> Dict[str, A
                     "flavors": fl_outputs,
                 })
 
-    carbon_proj = next((m for m in model_projections if m["model_id"] == "gemini-4-carbon"), None)
-    nt_batch_1x = carbon_proj["projected_1_nt_batch_usd"] if carbon_proj and carbon_proj["projected_1_nt_batch_usd"] else 11.90
-    full_batch_1x = carbon_proj["projected_1_full_bible_batch_usd"] if carbon_proj and carbon_proj["projected_1_full_bible_batch_usd"] else 46.50
-    per_verse_flex = round(full_batch_1x / 31102, 6)
+    nt_batch_1x = float(ledger_totals["aibm_nt_flex_usd"] or 13.04)
+    full_batch_1x = float(ledger_totals["aibm_full_flex_usd"] or 63.20)
+    per_verse_flex = round(full_batch_1x / max(1, len(aibm_payload["verses"])), 6)
 
     bundle = {
         "generated_at": datetime.now(timezone.utc).isoformat(),

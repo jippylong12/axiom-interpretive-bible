@@ -287,6 +287,12 @@ public struct AIBHighlight: Sendable, Equatable, Codable, Identifiable, Hashable
     public let updatedAt: Date
     public let bookName: String
     public let previewText: String
+    public let startChar: Int?
+    public let endChar: Int?
+
+    public var isWholeVerse: Bool {
+        startChar == nil || endChar == nil
+    }
 
     public init(
         id: String,
@@ -297,7 +303,9 @@ public struct AIBHighlight: Sendable, Equatable, Codable, Identifiable, Hashable
         color: HighlightColor,
         updatedAt: Date,
         bookName: String = "",
-        previewText: String = ""
+        previewText: String = "",
+        startChar: Int? = nil,
+        endChar: Int? = nil
     ) {
         self.id = id
         self.editionSlug = editionSlug
@@ -308,7 +316,102 @@ public struct AIBHighlight: Sendable, Equatable, Codable, Identifiable, Hashable
         self.updatedAt = updatedAt
         self.bookName = bookName
         self.previewText = previewText
+        self.startChar = startChar
+        self.endChar = endChar
     }
+}
+
+public struct AIBHighlightSpan: Sendable, Equatable, Hashable {
+    public let start: Int
+    public let end: Int
+    public let color: HighlightColor
+
+    public init(start: Int, end: Int, color: HighlightColor) {
+        self.start = start
+        self.end = end
+        self.color = color
+    }
+}
+
+public struct AIBVerseHighlightSpanRequest: Sendable, Equatable, Hashable {
+    public let verse: Int
+    public let fullVerseText: String
+    public let startChar: Int
+    public let endChar: Int
+
+    public init(verse: Int, fullVerseText: String, startChar: Int, endChar: Int) {
+        self.verse = verse
+        self.fullVerseText = fullVerseText
+        self.startChar = startChar
+        self.endChar = endChar
+    }
+}
+
+/// Applies `color` (or clears when `nil`) to `[rangeStart, rangeEnd)` in UTF-16 code units,
+/// trimming/splitting overlapping spans and coalescing adjacent spans of equal color.
+public func mergeVerseHighlightSpans(
+    existing: [AIBHighlightSpan],
+    rangeStart: Int,
+    rangeEnd: Int,
+    color: HighlightColor?,
+    textLength: Int
+) -> [AIBHighlightSpan] {
+    guard textLength > 0 else { return [] }
+    let clampedStart = min(max(rangeStart, 0), textLength)
+    let clampedEnd = min(max(rangeEnd, 0), textLength)
+    guard clampedStart < clampedEnd else { return existing }
+
+    var remaining: [AIBHighlightSpan] = []
+    for span in existing {
+        let s = min(max(span.start, 0), textLength)
+        let e = min(max(span.end, 0), textLength)
+        guard s < e else { continue }
+        if e <= clampedStart || s >= clampedEnd {
+            remaining.append(AIBHighlightSpan(start: s, end: e, color: span.color))
+        } else {
+            if s < clampedStart {
+                remaining.append(AIBHighlightSpan(start: s, end: clampedStart, color: span.color))
+            }
+            if e > clampedEnd {
+                remaining.append(AIBHighlightSpan(start: clampedEnd, end: e, color: span.color))
+            }
+        }
+    }
+
+    if let color {
+        remaining.append(AIBHighlightSpan(start: clampedStart, end: clampedEnd, color: color))
+    }
+
+    guard !remaining.isEmpty else { return [] }
+    remaining.sort { $0.start < $1.start }
+
+    var merged: [AIBHighlightSpan] = []
+    for span in remaining {
+        if let last = merged.last, last.color == span.color, last.end >= span.start {
+            merged[merged.count - 1] = AIBHighlightSpan(
+                start: last.start,
+                end: max(last.end, span.end),
+                color: last.color
+            )
+        } else {
+            merged.append(span)
+        }
+    }
+    return merged
+}
+
+public func formatCleanSelectedTextCitation(
+    bookName: String,
+    chapter: Int,
+    startVerse: Int,
+    endVerse: Int,
+    selectedText: String,
+    editionShortCode: String
+) -> String {
+    let trimmed = selectedText.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return "" }
+    let range = startVerse == endVerse ? "\(startVerse)" : "\(startVerse)\u{2013}\(endVerse)"
+    return "\(trimmed)\n\u{2014} \(bookName) \(chapter):\(range) (\(editionShortCode))"
 }
 
 // MARK: - Offline Reading Plans

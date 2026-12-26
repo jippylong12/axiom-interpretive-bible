@@ -48,6 +48,12 @@ public protocol AnnotationRepositoryProtocol: Sendable {
         chapter: Int
     ) throws -> (bookmarks: [Int: AIBBookmark], highlights: [Int: AIBHighlight])
 
+    func chapterHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int
+    ) throws -> [Int: [AIBHighlight]]
+
     @discardableResult
     func upsertBookmark(
         editionSlug: String,
@@ -82,6 +88,18 @@ public protocol AnnotationRepositoryProtocol: Sendable {
         verses: [Int],
         color: HighlightColor?
     ) async throws
+
+    func setHighlightSpans(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verseSpans: [AIBVerseHighlightSpanRequest],
+        color: HighlightColor?
+    ) async throws
+
+    func removeHighlight(id: String) throws
+
+    func restoreHighlight(_ highlight: AIBHighlight) throws
 
     func listBookmarks(searchQuery: String?) throws -> [AIBBookmark]
 

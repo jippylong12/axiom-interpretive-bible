@@ -15,7 +15,7 @@ BANNED_ARCHAISMS = re.compile(
 )
 LEAKED_MARKUP = re.compile(r"(\[V\d+\]|\[PARAGRAPH|\[\d+\]|\*\s|Footnote:)", re.IGNORECASE)
 SELF_CORRECTION_GLITCH = re.compile(
-    r"(\bedit\s*[:—-]|\bno,\s*wait\b|\bwait\s*:|,\s*(?:buy|bit)\s+(?:only|will|not|I|we|he|she|they|you|it)\b|\bcorridor-free\b)",
+    r"(\bedit\s*[:—-]|\bno,\s*wait\b|\bwait\s*[:—]\s*no\b|,\s*(?:buy|bit)\s+(?:only|will|not|I|we|he|she|they|you)\b|\bcorridor-free\b|\butilities-free\b)",
     re.IGNORECASE,
 )
 
@@ -61,7 +61,7 @@ def audit_translated_book(
 
                 cur.execute(
                     """
-                    SELECT chapter, verse, translated_text, creed_score
+                    SELECT chapter, verse, translated_text, creed_score, on_topic_prob
                     FROM v_latest_translations
                     WHERE book_number = %s AND flavor_slug = %s AND model_id = %s AND target_language_code = %s
                     ORDER BY chapter, verse
@@ -82,11 +82,29 @@ def audit_translated_book(
                     findings.append(item)
                     fl_findings.append(item)
 
+                prev_ended_sentence = True
                 for (ch, v), row in sorted(tr_rows.items()):
                     txt = row["translated_text"]
                     src_txt = src_rows.get((ch, v), "")
                     src_words = max(1, len(src_txt.split()))
                     tr_words = len(txt.split())
+
+                    lead_alpha = txt.lstrip("\"'“‘([ ")
+                    if lead_alpha and lead_alpha[0].islower() and (v == 1 or prev_ended_sentence):
+                        item = {
+                            "severity": "WARN",
+                            "flavor": fl["short_code"],
+                            "ref": f"{book.code} {ch}:{v}",
+                            "check": "lowercase_sentence_start",
+                            "detail": f"Lowercase start after sentence boundary: {txt[:100]}",
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
+                    r_trimmed = txt.rstrip()
+                    if r_trimmed.endswith(("'", "’")):
+                        prev_ended_sentence = False
+                    else:
+                        prev_ended_sentence = r_trimmed.rstrip("\"”)] ").endswith((".", "!", "?"))
 
                     arch_matches = [
                         m.group(0) for m in BANNED_ARCHAISMS.finditer(txt)
@@ -134,6 +152,18 @@ def audit_translated_book(
                             "ref": f"{book.code} {ch}:{v}",
                             "check": "low_creed_rubric_score",
                             "detail": f"Low Decision-2 creed score ({float(creed_sc):.3f}/3.0): {txt[:100]}",
+                        }
+                        findings.append(item)
+                        fl_findings.append(item)
+
+                    topic_sc = row.get("on_topic_prob")
+                    if topic_sc is not None and float(topic_sc) < 0.03:
+                        item = {
+                            "severity": "WARN",
+                            "flavor": fl["short_code"],
+                            "ref": f"{book.code} {ch}:{v}",
+                            "check": "low_on_topic_prob",
+                            "detail": f"Very low Decision-2 on-topic probability ({float(topic_sc):.3f}): {txt[:100]}",
                         }
                         findings.append(item)
                         fl_findings.append(item)

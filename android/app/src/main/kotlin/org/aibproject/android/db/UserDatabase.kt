@@ -13,6 +13,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 import java.io.File
 
@@ -42,7 +44,7 @@ data class BookmarkEntity(
 
 @Entity(
     tableName = "highlights",
-    indices = [Index(value = ["book_code", "chapter", "verse"], unique = true)],
+    indices = [Index(value = ["book_code", "chapter", "verse"])],
 )
 data class HighlightEntity(
     @PrimaryKey(autoGenerate = true)
@@ -59,6 +61,10 @@ data class HighlightEntity(
     val verseTextSnapshot: String,
     @ColumnInfo(name = "color_key")
     val colorKey: String,
+    @ColumnInfo(name = "start_char")
+    val startChar: Int? = null,
+    @ColumnInfo(name = "end_char")
+    val endChar: Int? = null,
     @ColumnInfo(name = "created_at_epoch_ms")
     val createdAtEpochMs: Long,
     @ColumnInfo(name = "updated_at_epoch_ms")
@@ -121,8 +127,11 @@ interface HighlightDao {
     @Query("SELECT * FROM highlights ORDER BY updated_at_epoch_ms DESC, id DESC")
     fun observeAll(): Flow<List<HighlightEntity>>
 
-    @Query("SELECT * FROM highlights WHERE book_code = :bookCode AND chapter = :chapter ORDER BY verse ASC")
+    @Query("SELECT * FROM highlights WHERE book_code = :bookCode AND chapter = :chapter ORDER BY verse ASC, start_char ASC, id ASC")
     fun observeForChapter(bookCode: String, chapter: Int): Flow<List<HighlightEntity>>
+
+    @Query("SELECT * FROM highlights WHERE book_code = :bookCode AND chapter = :chapter AND verse = :verse ORDER BY start_char ASC, id ASC")
+    suspend fun getAllByVerse(bookCode: String, chapter: Int, verse: Int): List<HighlightEntity>
 
     @Query("SELECT * FROM highlights WHERE book_code = :bookCode AND chapter = :chapter AND verse = :verse LIMIT 1")
     suspend fun getByVerse(bookCode: String, chapter: Int, verse: Int): HighlightEntity?
@@ -141,6 +150,9 @@ interface HighlightDao {
         if (entities.isEmpty()) return
         insertAll(entities)
     }
+
+    @Query("DELETE FROM highlights WHERE id = :id")
+    suspend fun deleteById(id: Long)
 
     @Query("DELETE FROM highlights WHERE book_code = :bookCode AND chapter = :chapter AND verse = :verse")
     suspend fun deleteByVerse(bookCode: String, chapter: Int, verse: Int)
@@ -204,7 +216,7 @@ interface ReadingPlanDao {
         PlanEnrollmentEntity::class,
         PlanCompletedReadingEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class UserDatabase : RoomDatabase() {
@@ -213,6 +225,48 @@ abstract class UserDatabase : RoomDatabase() {
     abstract fun readingPlanDao(): ReadingPlanDao
 
     companion object {
+        val MIGRATION_1_2: Migration = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS highlights_new (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        book_code TEXT NOT NULL,
+                        book_name TEXT NOT NULL,
+                        chapter INTEGER NOT NULL,
+                        verse INTEGER NOT NULL,
+                        edition_slug TEXT NOT NULL,
+                        verse_text_snapshot TEXT NOT NULL,
+                        color_key TEXT NOT NULL,
+                        start_char INTEGER,
+                        end_char INTEGER,
+                        created_at_epoch_ms INTEGER NOT NULL,
+                        updated_at_epoch_ms INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    """
+                    INSERT INTO highlights_new (
+                        id, book_code, book_name, chapter, verse, edition_slug,
+                        verse_text_snapshot, color_key, start_char, end_char,
+                        created_at_epoch_ms, updated_at_epoch_ms
+                    )
+                    SELECT
+                        id, book_code, book_name, chapter, verse, edition_slug,
+                        verse_text_snapshot, color_key, NULL, NULL,
+                        created_at_epoch_ms, updated_at_epoch_ms
+                    FROM highlights
+                    """.trimIndent(),
+                )
+                db.execSQL("DROP TABLE highlights")
+                db.execSQL("ALTER TABLE highlights_new RENAME TO highlights")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS index_highlights_book_code_chapter_verse ON highlights (book_code, chapter, verse)",
+                )
+            }
+        }
+
         fun open(
             context: Context,
             dbFile: File? = null,
@@ -220,6 +274,6 @@ abstract class UserDatabase : RoomDatabase() {
             context.applicationContext,
             UserDatabase::class.java,
             dbFile?.absolutePath ?: "aib_user.db",
-        ).build()
+        ).addMigrations(MIGRATION_1_2).build()
     }
 }

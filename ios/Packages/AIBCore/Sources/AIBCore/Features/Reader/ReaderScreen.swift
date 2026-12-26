@@ -77,7 +77,11 @@ public struct ReaderScreen: View {
             }
             .background(AIBTheme.paper.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) {
-                if !viewModel.selectedVerseNumbers.isEmpty {
+                if let activeTextSel = viewModel.textSelection, !activeTextSel.isEmpty {
+                    textSelectionActionBar
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 8)
+                } else if !viewModel.selectedVerseNumbers.isEmpty {
                     multiSelectActionBar
                         .padding(.horizontal, 12)
                         .padding(.bottom, 8)
@@ -100,7 +104,13 @@ public struct ReaderScreen: View {
             isMultiSelectArmed = false
         }
         .onChange(of: viewModel.selectedVerseNumbers.isEmpty) { _, isEmpty in
-            if isEmpty {
+            if isEmpty && viewModel.textSelection == nil {
+                copyFeedbackTask?.cancel()
+                didCopyMultiSelect = false
+            }
+        }
+        .onChange(of: viewModel.textSelection) { _, newSel in
+            if newSel == nil && viewModel.selectedVerseNumbers.isEmpty {
                 copyFeedbackTask?.cancel()
                 didCopyMultiSelect = false
             }
@@ -154,16 +164,16 @@ public struct ReaderScreen: View {
                 } label: {
                     HStack(spacing: 6) {
                         Text("\(activeBookName) \(activeChapterNumber)")
-                            .font(.headline)
+                            .font(.title3.weight(.semibold))
                             .foregroundStyle(AIBTheme.ink)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.8)
+                            .minimumScaleFactor(0.78)
 
                         Image(systemName: "chevron.down")
-                            .font(.caption.weight(.semibold))
+                            .font(.subheadline.weight(.semibold))
                             .foregroundStyle(AIBTheme.inkSecondary)
                     }
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 14)
                     .frame(minHeight: 44)
                     .background(AIBTheme.paperElevated, in: Capsule())
                     .overlay(
@@ -353,13 +363,47 @@ public struct ReaderScreen: View {
                             .padding(.horizontal, 20)
                             .padding(.top, 28)
                     } else if let payload = viewModel.currentPayload {
-                        if viewModel.showChapterHeadings {
-                            chapterHeader(payload)
-                                .padding(.horizontal, 20)
-                                .padding(.top, 20)
-                                .padding(.bottom, 16)
+                        #if canImport(UIKit)
+                        if isInMultiSelectMode {
+                            LazyVStack(
+                                alignment: .leading,
+                                spacing: viewModel.isFlowingParagraphMode ? 2 : 6
+                            ) {
+                                ForEach(payload.verses) { verse in
+                                    verseRow(verse, footnotes: payload.footnotes)
+                                        .id(Self.verseRowIdentity(
+                                            editionSlug: payload.editionSlug,
+                                            bookCode: payload.book.code,
+                                            chapter: payload.chapter,
+                                            verse: verse.verse
+                                        ))
+                                }
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.top, 12)
+                        } else {
+                            AIBSelectableChapterTextView(
+                                payload: payload,
+                                fontScale: viewModel.fontScale,
+                                lineSpacingMultiplier: viewModel.lineSpacingMultiplier,
+                                isFlowingMode: viewModel.isFlowingParagraphMode,
+                                showVerseNumbers: viewModel.showVerseNumbers,
+                                bookmarksByVerse: viewModel.chapterBookmarks,
+                                highlightSpansByVerse: viewModel.chapterHighlightSpans,
+                                activeTextSelection: viewModel.textSelection,
+                                scrollToVerse: viewModel.selectedVerseNumber,
+                                scrollToVerseTrigger: viewModel.scrollToVerseTrigger,
+                                onVerseTapped: { verse in
+                                    viewModel.selectedVerseNumber = verse.verse
+                                    onVerseTapped(verse)
+                                },
+                                onTextSelectionChanged: { selection in
+                                    viewModel.setTextSelection(selection)
+                                }
+                            )
+                            .padding(.top, 4)
                         }
-
+                        #else
                         LazyVStack(
                             alignment: .leading,
                             spacing: viewModel.isFlowingParagraphMode ? 2 : 6
@@ -375,7 +419,8 @@ public struct ReaderScreen: View {
                             }
                         }
                         .padding(.horizontal, 14)
-                        .padding(.top, viewModel.showChapterHeadings ? 0 : 12)
+                        .padding(.top, 12)
+                        #endif
 
                         if !payload.footnotes.isEmpty {
                             manuscriptFootnotesBlock(payload.footnotes)
@@ -433,19 +478,6 @@ public struct ReaderScreen: View {
         )
         withAnimation(.easeInOut(duration: 0.25)) {
             proxy.scrollTo(targetID, anchor: .center)
-        }
-    }
-
-    private func chapterHeader(_ payload: AIBChapterPayload) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("\(activeEditionShortCode) \u{00B7} \(activeEditionDisplayName)")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(AIBTheme.inkMuted)
-                .textCase(.uppercase)
-
-            Text("\(payload.book.name) \(payload.chapter)")
-                .font(.system(size: 28, weight: .semibold, design: .serif))
-                .foregroundStyle(AIBTheme.ink)
         }
     }
 
@@ -563,6 +595,142 @@ public struct ReaderScreen: View {
         }
 
         return combinedBody
+    }
+
+    // MARK: - Word / Multi-Verse Drag Text Selection Action Bar
+
+    private var textSelectionActionBar: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Text(viewModel.selectedTextRangeLabel() ?? "Selected")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(AIBTheme.ink)
+                    .lineLimit(1)
+
+                Spacer(minLength: 4)
+
+                if let anchorVerse = viewModel.selectedTextAnchorVerse() {
+                    Button {
+                        viewModel.clearTextSelection()
+                        viewModel.selectedVerseNumber = anchorVerse.verse
+                        onVerseTapped(anchorVerse)
+                    } label: {
+                        Image(systemName: "bookmark")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(AIBTheme.ink)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .background(AIBTheme.paperSunken, in: Circle())
+                            .overlay(
+                                Circle().stroke(AIBTheme.rule, lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Bookmark Verse")
+                    .accessibilityIdentifier("reader.textSelect.bookmarkButton")
+                }
+
+                Button {
+                    let formatted = viewModel.formattedSelectedTextCopyText()
+                    if !formatted.isEmpty {
+                        copyToPasteboard(formatted)
+                        didCopyMultiSelect = true
+                        copyFeedbackTask?.cancel()
+                        copyFeedbackTask = Task { @MainActor in
+                            try? await Task.sleep(for: .seconds(1.5))
+                            if !Task.isCancelled {
+                                didCopyMultiSelect = false
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: didCopyMultiSelect ? "checkmark.circle.fill" : "doc.on.doc")
+                        Text(didCopyMultiSelect ? "Copied" : "Copy")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(didCopyMultiSelect ? AIBTheme.primary : AIBTheme.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .background(AIBTheme.paperSunken, in: Capsule())
+                    .overlay(
+                        Capsule().stroke(didCopyMultiSelect ? AIBTheme.primary : AIBTheme.rule, lineWidth: 1)
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("reader.textSelect.copyButton")
+
+                Button {
+                    viewModel.clearTextSelection()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(AIBTheme.inkSecondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(AIBTheme.paperSunken, in: Circle())
+                        .overlay(
+                            Circle().stroke(AIBTheme.rule, lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Done")
+                .accessibilityIdentifier("reader.textSelect.doneButton")
+            }
+
+            HStack(spacing: 8) {
+                ForEach(HighlightColor.allCases) { color in
+                    Button {
+                        Task {
+                            await viewModel.applyHighlightToTextSelection(color)
+                            onAnnotationsChanged?()
+                        }
+                    } label: {
+                        Circle()
+                            .fill(AIBTheme.highlightSwatch(for: color))
+                            .frame(width: 28, height: 28)
+                            .overlay(
+                                Circle().stroke(AIBTheme.ink.opacity(0.2), lineWidth: 1)
+                            )
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Highlight \(color.displayName)")
+                    .accessibilityIdentifier("reader.textSelect.highlight.\(color.rawValue)")
+                }
+
+                Spacer(minLength: 4)
+
+                Button {
+                    Task {
+                        await viewModel.applyHighlightToTextSelection(nil)
+                        onAnnotationsChanged?()
+                    }
+                } label: {
+                    Image(systemName: "eraser")
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(AIBTheme.inkSecondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(AIBTheme.paperSunken, in: Circle())
+                        .overlay(
+                            Circle().stroke(AIBTheme.rule, lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear Highlight")
+                .accessibilityIdentifier("reader.textSelect.clearHighlight")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .frame(maxWidth: 520)
+        .background(AIBTheme.paperElevated, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(AIBTheme.rule, lineWidth: 1)
+        )
+        .shadow(color: Color.black.opacity(0.12), radius: 10, x: 0, y: 4)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("reader.textSelectBar")
     }
 
     // MARK: - Multi-Verse Floating Action Bar

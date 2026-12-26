@@ -125,6 +125,40 @@ public final class AIBDatabaseManager: Sendable {
             )
         }
 
+        migrator.registerMigration("v2_span_highlights") { db in
+            try db.execute(
+                sql: """
+                CREATE TABLE highlights_v2 (
+                    id TEXT PRIMARY KEY,
+                    edition_slug TEXT NOT NULL,
+                    book_code TEXT NOT NULL,
+                    chapter INTEGER NOT NULL,
+                    verse INTEGER NOT NULL,
+                    color_key TEXT NOT NULL,
+                    start_char INTEGER,
+                    end_char INTEGER,
+                    snippet TEXT NOT NULL DEFAULT '',
+                    updated_at INTEGER NOT NULL
+                );
+
+                INSERT INTO highlights_v2 (
+                    id, edition_slug, book_code, chapter, verse,
+                    color_key, start_char, end_char, snippet, updated_at
+                )
+                SELECT
+                    id, edition_slug, book_code, chapter, verse,
+                    color_key, NULL, NULL, '', updated_at
+                FROM highlights;
+
+                DROP TABLE highlights;
+                ALTER TABLE highlights_v2 RENAME TO highlights;
+
+                CREATE INDEX idx_highlights_chapter
+                    ON highlights(edition_slug, book_code, chapter);
+                """
+            )
+        }
+
         return migrator
     }
 }
