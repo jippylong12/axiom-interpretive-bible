@@ -310,13 +310,15 @@ class AIBOfflineJourneysComposeTest {
             runCatching {
                 composeRule.onNodeWithTag("reader_book_chapter_button")
                     .assertTextContains("Ecclesiastes 12", substring = true)
+                composeRule.onNodeWithTag("reader_verse_6").assertIsDisplayed()
             }.isSuccess
         }
-        composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(6)
+        composeRule.mainClock.advanceTimeBy(500L)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("reader_verse_6")
             .assertIsDisplayed()
             .assertTextContains("silver cord", substring = true)
+        composeRule.onNodeWithTag("reader_verse_1").assertDoesNotExist()
     }
 
     @Test

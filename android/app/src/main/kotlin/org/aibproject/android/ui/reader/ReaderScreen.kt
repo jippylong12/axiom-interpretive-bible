@@ -556,21 +556,23 @@ private fun ScriptureChapterPane(
         emptyList()
     }
 
-    LaunchedEffect(payload.book.code, payload.chapter, uiState.preferences.flowingMode, uiState.scrollToVerse) {
-        val targetVerse = uiState.scrollToVerse
-        if (targetVerse != null) {
-            val targetItemIndex = if (uiState.preferences.flowingMode) {
-                val paraIdx = flowingParagraphs.indexOfFirst { chunk -> chunk.any { it.verse == targetVerse } }
-                if (paraIdx >= 0) paraIdx + 1 else 0
-            } else {
-                val verseIdx = verses.indexOfFirst { it.verse == targetVerse }
-                if (verseIdx >= 0) verseIdx + 1 else 0
-            }
-            listState.animateScrollToItem(targetItemIndex)
-            onScrollToVerseConsumed()
-        } else {
+    LaunchedEffect(payload.edition.slug, payload.book.code, payload.chapter) {
+        if (uiState.scrollToVerse == null) {
             listState.scrollToItem(0)
         }
+    }
+
+    LaunchedEffect(payload.edition.slug, payload.book.code, payload.chapter, uiState.scrollToVerse) {
+        val targetVerse = uiState.scrollToVerse ?: return@LaunchedEffect
+        val targetItemIndex = if (uiState.preferences.flowingMode) {
+            val paraIdx = flowingParagraphs.indexOfFirst { chunk -> chunk.any { it.verse == targetVerse } }
+            if (paraIdx >= 0) paraIdx + 1 else 0
+        } else {
+            val verseIdx = verses.indexOfFirst { it.verse == targetVerse }
+            if (verseIdx >= 0) verseIdx + 1 else 0
+        }
+        listState.animateScrollToItem(targetItemIndex)
+        onScrollToVerseConsumed()
     }
 
     LazyColumn(
