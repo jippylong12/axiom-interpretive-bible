@@ -191,7 +191,13 @@ fun OnboardingScreen(
 
                             if (page.showWebsiteLink) {
                                 TextButton(
-                                    onClick = { uriHandler.openUri("https://aibproject.org") },
+                                    onClick = {
+                                        try {
+                                            uriHandler.openUri("https://aibproject.org")
+                                        } catch (_: RuntimeException) {
+                                            // No browser handler available on offline/restricted device.
+                                        }
+                                    },
                                     modifier = Modifier
                                         .heightIn(min = 48.dp)
                                         .testTag("onboarding_website_link"),

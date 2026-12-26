@@ -308,12 +308,23 @@ class AnnotationAndPrefsRepositoryTest {
             assertEquals(listOf(23), remaining.map { it.verse })
             assertEquals(HighlightColor.SAGE, remaining.single().color)
 
-            // Verify FakeAnnotationRepository batch highlight parity
+            // Cross-edition batch highlight removal still clears verse highlights stored under another edition
+            repo.removeHighlights(
+                editionSlug = "anchor-literal",
+                bookCode = "GAL",
+                chapter = 5,
+                verses = listOf(23),
+            )
+            assertTrue(repo.observeChapterHighlights("GAL", 5).first().isEmpty())
+
+            // Verify FakeAnnotationRepository batch highlight parity (including cross-edition removal)
             val fakeRepo = FakeAnnotationRepository()
             fakeRepo.setHighlights("clear-modern", "GAL", 5, listOf(22, 23, 24), HighlightColor.INDIGO)
             assertEquals(listOf(22, 23, 24), fakeRepo.observeChapterHighlights("GAL", 5).first().map { it.verse })
             fakeRepo.removeHighlights("clear-modern", "GAL", 5, listOf(22, 24))
             assertEquals(listOf(23), fakeRepo.observeChapterHighlights("GAL", 5).first().map { it.verse })
+            fakeRepo.removeHighlights("anchor-literal", "GAL", 5, listOf(23))
+            assertTrue(fakeRepo.observeChapterHighlights("GAL", 5).first().isEmpty())
         } finally {
             db.close()
         }

@@ -365,8 +365,7 @@ class FakeAnnotationRepository : AnnotationRepository {
         if (verseSet.isEmpty()) return
         _highlights.update { list ->
             list.filterNot {
-                it.editionSlug == editionSlug &&
-                    it.bookCode == bookCode &&
+                it.bookCode == bookCode &&
                     it.chapter == chapter &&
                     it.verse in verseSet
             }

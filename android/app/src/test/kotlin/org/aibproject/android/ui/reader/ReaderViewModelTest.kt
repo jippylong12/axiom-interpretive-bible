@@ -1,9 +1,13 @@
 package org.aibproject.android.ui.reader
 
+import android.content.ActivityNotFoundException
 import android.content.ClipboardManager
 import android.content.Context
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -53,7 +57,9 @@ import org.aibproject.android.model.MAIN_EDITION_SLUG
 import org.aibproject.android.model.MAX_READER_FONT_SCALE
 import org.aibproject.android.model.MIN_READER_FONT_SCALE
 import org.aibproject.android.model.ReaderLineSpacing
+import org.aibproject.android.model.ReaderPreferences
 import org.aibproject.android.model.ThemeMode
+import org.aibproject.android.ui.onboarding.OnboardingScreen
 import org.aibproject.android.ui.theme.AibTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -770,6 +776,74 @@ class ReaderViewModelTest {
 
             assertTrue(replayRequested)
             composeRule.onNodeWithTag("reader_chapter_heading").assertDoesNotExist()
+        }
+
+    @Test
+    fun givenNoBrowserAvailable_whenOpeningWebsiteLinkInSettingsOrOnboarding_thenDoesNotCrash() =
+        runTest {
+            var attemptedUris = 0
+            val failingUriHandler = object : UriHandler {
+                override fun openUri(uri: String) {
+                    attemptedUris += 1
+                    throw ActivityNotFoundException("No browser installed for $uri")
+                }
+            }
+
+            composeRule.setContent {
+                CompositionLocalProvider(LocalUriHandler provides failingUriHandler) {
+                    AibTheme(themeMode = ThemeMode.LIGHT) {
+                        ReaderTypographySheet(
+                            preferences = ReaderPreferences(),
+                            onFontScaleChange = {},
+                            onSetLineSpacing = {},
+                            onSetFlowingMode = {},
+                            onSetThemeMode = {},
+                            onSetShowVerseNumbers = {},
+                            onSetShowChapterHeadings = {},
+                            onReplayOnboarding = {},
+                            onDismiss = {},
+                        )
+                    }
+                }
+            }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("typography_about_website_link")
+                .performScrollTo()
+                .performClick()
+            composeRule.waitForIdle()
+            assertEquals(1, attemptedUris)
+        }
+
+    @Test
+    fun givenNoBrowserAvailable_whenOpeningWebsiteLinkInOnboarding_thenDoesNotCrash() =
+        runTest {
+            var attemptedUris = 0
+            val failingUriHandler = object : UriHandler {
+                override fun openUri(uri: String) {
+                    attemptedUris += 1
+                    throw ActivityNotFoundException("No browser installed for $uri")
+                }
+            }
+
+            composeRule.setContent {
+                CompositionLocalProvider(LocalUriHandler provides failingUriHandler) {
+                    AibTheme(themeMode = ThemeMode.LIGHT) {
+                        OnboardingScreen(onFinish = {})
+                    }
+                }
+            }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("onboarding_primary_button").performClick()
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("onboarding_primary_button").performClick()
+            composeRule.waitUntil(timeoutMillis = 5_000L) {
+                runCatching {
+                    composeRule.onNodeWithTag("onboarding_website_link").assertIsDisplayed()
+                }.isSuccess
+            }
+            composeRule.onNodeWithTag("onboarding_website_link").performClick()
+            composeRule.waitForIdle()
+            assertEquals(1, attemptedUris)
         }
 }
 

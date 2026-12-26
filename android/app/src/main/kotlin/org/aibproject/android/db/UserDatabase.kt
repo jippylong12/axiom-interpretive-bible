@@ -146,10 +146,9 @@ interface HighlightDao {
     suspend fun deleteByVerse(bookCode: String, chapter: Int, verse: Int)
 
     @Query(
-        "DELETE FROM highlights WHERE edition_slug = :editionSlug AND book_code = :bookCode AND chapter = :chapter AND verse IN (:verses)",
+        "DELETE FROM highlights WHERE book_code = :bookCode AND chapter = :chapter AND verse IN (:verses)",
     )
     suspend fun deleteForVersesQuery(
-        editionSlug: String,
         bookCode: String,
         chapter: Int,
         verses: List<Int>,
@@ -157,14 +156,13 @@ interface HighlightDao {
 
     @Transaction
     suspend fun deleteForVerses(
-        editionSlug: String,
         bookCode: String,
         chapter: Int,
         verses: List<Int>,
     ) {
         if (verses.isEmpty()) return
         verses.distinct().chunked(500).forEach { chunk ->
-            deleteForVersesQuery(editionSlug, bookCode, chapter, chunk)
+            deleteForVersesQuery(bookCode, chapter, chunk)
         }
     }
 }

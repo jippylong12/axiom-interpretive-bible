@@ -258,7 +258,6 @@ class RoomAnnotationRepository(
         val uniqueVerses = verses.distinct()
         if (uniqueVerses.isEmpty()) return
         highlightDao.deleteForVerses(
-            editionSlug = editionSlug,
             bookCode = bookCode,
             chapter = chapter,
             verses = uniqueVerses,
