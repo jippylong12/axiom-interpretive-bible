@@ -8,4 +8,13 @@ data/private_refs/*
 exports/
 web/node_modules/
 web/dist/
+.revo/
+tmp/
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+ios/Packages/AIBCore/.build/
+ios/DerivedData/
+*.xcuserdata/
 .DS_Store

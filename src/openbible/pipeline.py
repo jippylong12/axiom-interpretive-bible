@@ -475,6 +475,7 @@ def translate_chapter(
                     "Timeout",
                     "Server disconnected",
                     "Connection reset",
+                    "nodename nor servname",
                     "recitation",
                 )
             ):

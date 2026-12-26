@@ -1,0 +1,17 @@
+version: 1
+
+workspace:
+  name: "axiom-interpretive-bible"
+  exclude: [/.revo, /repos, /.venv, /data/raw, /data/private_refs, /exports, /web/node_modules, /web/dist, /.gradle, /android/.gradle, /android/build, /android/app/build, /ios/Packages/AIBCore/.build, /tmp]
+
+agents:
+  files: [README.md]
+
+repos:
+  - url: /Users/marcus.salinas/Programming/Personal/axiom-interpretive-bible
+    path: axiom-interpretive-bible
+    type: "mobile"
+    description: "Axiom Interpretive Bible (AIB) CC0 translation pipeline, web edition, and native iOS/Android offline apps"
+
+defaults:
+  branch: main
