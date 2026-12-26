@@ -3,13 +3,11 @@ import SwiftUI
 
 @main
 struct AIBBibleApp: App {
+    @State private var container = AppContainer.liveOrUITest()
+
     var body: some Scene {
         WindowGroup {
-            Text("Axiom Interpretive Bible")
-                .font(AIBTheme.scriptureFont())
-                .foregroundStyle(AIBTheme.ink)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(AIBTheme.paper.ignoresSafeArea())
+            RootTabView(container: container)
         }
     }
 }
