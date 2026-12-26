@@ -33,10 +33,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.FormatListBulleted
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.rounded.Subject
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material.icons.rounded.AutoStories
@@ -79,9 +77,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.Placeholder
@@ -133,7 +133,6 @@ fun ReaderScreen(
                 viewModel.toggleFlowingMode()
             }
         },
-        onToggleFlowingMode = viewModel::toggleFlowingMode,
         onSetThemeMode = viewModel::setThemeMode,
         onSetLineSpacing = viewModel::setLineSpacing,
         onSetShowVerseNumbers = viewModel::setShowVerseNumbers,
@@ -163,7 +162,6 @@ fun ReaderScreen(
     onNextChapter: () -> Unit,
     onSetFontScale: (Float) -> Unit,
     onSetFlowingMode: (Boolean) -> Unit,
-    onToggleFlowingMode: () -> Unit,
     onSetThemeMode: (ThemeMode) -> Unit,
     onMarkPlanChapterComplete: () -> Unit,
     onScrollToVerseConsumed: () -> Unit,
@@ -239,6 +237,9 @@ fun ReaderScreen(
                             modifier = Modifier
                                 .weight(1f, fill = false)
                                 .heightIn(min = 48.dp)
+                                .semantics {
+                                    text = AnnotatedString("$currentBookName $currentChapter")
+                                }
                                 .testTag("reader_book_chapter_button"),
                         ) {
                             Row(
@@ -247,15 +248,25 @@ fun ReaderScreen(
                                 horizontalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 Text(
-                                    text = "$currentBookName $currentChapter",
+                                    text = currentBookName,
                                     style = tabularFiguresStyle(MaterialTheme.typography.titleSmall),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier
+                                        .weight(1f, fill = false)
+                                        .clearAndSetSemantics {},
+                                )
+                                Text(
+                                    text = " $currentChapter",
+                                    style = tabularFiguresStyle(MaterialTheme.typography.titleSmall),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    modifier = Modifier.clearAndSetSemantics {},
                                 )
                                 Icon(
                                     imageVector = Icons.Rounded.KeyboardArrowDown,
                                     contentDescription = "Choose book and chapter",
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.requiredSize(18.dp),
                                 )
                             }
                         }
@@ -327,26 +338,6 @@ fun ReaderScreen(
                                 MaterialTheme.colorScheme.primary
                             } else {
                                 MaterialTheme.colorScheme.onSurface
-                            },
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onToggleFlowingMode,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("reader_layout_toggle_button"),
-                    ) {
-                        Icon(
-                            imageVector = if (uiState.preferences.flowingMode) {
-                                Icons.AutoMirrored.Rounded.FormatListBulleted
-                            } else {
-                                Icons.AutoMirrored.Rounded.Subject
-                            },
-                            contentDescription = if (uiState.preferences.flowingMode) {
-                                "Switch to verse-by-verse layout"
-                            } else {
-                                "Switch to flowing paragraph layout"
                             },
                         )
                     }

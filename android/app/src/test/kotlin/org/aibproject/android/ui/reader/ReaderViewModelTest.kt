@@ -400,7 +400,7 @@ class ReaderViewModelTest {
             listOf(
                 "reader_prev_chapter_button",
                 "reader_next_chapter_button",
-                "reader_layout_toggle_button",
+                "reader_select_button",
                 "reader_typography_button",
             ).forEach { tag ->
                 composeRule.onNodeWithTag(tag)

@@ -68,7 +68,7 @@ private val onboardingPages = listOf(
     OnboardingPage(
         eyebrow = "100% OFFLINE STUDY",
         title = "Six Offline Editions & Study Tools",
-        body = "Switch editions offline, search every verse instantaneously with FTS4, highlight passages, and follow daily reading plans with zero internet permissions.",
+        body = "Switch editions offline, search every verse instantaneously offline, highlight passages, and follow daily reading plans with zero internet permissions.",
         icon = Icons.Rounded.Search,
     ),
     OnboardingPage(

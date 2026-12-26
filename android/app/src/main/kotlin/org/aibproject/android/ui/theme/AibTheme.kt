@@ -60,6 +60,9 @@ val AibLightColorScheme = lightColorScheme(
     onSurfaceVariant = WarmArchivalOnSurfaceVariant,
     outline = WarmArchivalOutline,
     outlineVariant = WarmArchivalOutlineVariant,
+    inverseSurface = ObsidianCodexSurface,
+    inverseOnSurface = ObsidianCodexOnBackground,
+    inversePrimary = ObsidianCodexPrimary,
 )
 
 val AibDarkColorScheme = darkColorScheme(
@@ -79,6 +82,9 @@ val AibDarkColorScheme = darkColorScheme(
     onSurfaceVariant = ObsidianCodexOnSurfaceVariant,
     outline = ObsidianCodexOutline,
     outlineVariant = ObsidianCodexOutlineVariant,
+    inverseSurface = WarmArchivalSurface,
+    inverseOnSurface = WarmArchivalOnBackground,
+    inversePrimary = WarmArchivalPrimary,
 )
 
 object AibHighlightColors {
