@@ -253,4 +253,62 @@ struct SavedAndPlansViewModelTests {
         #expect(graceTarget.bookCode == "GAL")
         #expect(graceTarget.chapter == 1)
     }
+
+    @Test("SavedViewModel resolves fallback short codes for all 6 AIB editions without scriptureRepository")
+    func savedViewModelFallbackShortCodesAllSixEditions() {
+        let viewModel = SavedViewModel(annotationRepository: InMemoryAnnotationRepository(), scriptureRepository: nil)
+        #expect(viewModel.editionShortCode(for: "clear-modern") == "AIBM")
+        #expect(viewModel.editionShortCode(for: "anchor-literal") == "AIBL")
+        #expect(viewModel.editionShortCode(for: "patristic-byzantine") == "AIBP")
+        #expect(viewModel.editionShortCode(for: "catholic-literary") == "AIBC")
+        #expect(viewModel.editionShortCode(for: "messianic-hebraic") == "AIBH")
+        #expect(viewModel.editionShortCode(for: "plain-global") == "AIBG")
+    }
+
+    @Test("AppContainer.syncTabState(.read) refreshes active plan completion after Plans tab unchecks or resets a chapter")
+    func appContainerSyncTabStateRefreshesReaderActivePlanStatus() throws {
+        let userPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: userPath) }
+
+        let suiteName = "app.container.sync.test.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let fixedDate = makeLocalDate(year: 2026, month: 12, day: 25)
+        let container = try AppContainer(
+            userPath: userPath,
+            userDefaults: defaults,
+            nowProvider: { fixedDate }
+        )
+
+        container.plansViewModel.enrollAndActivate(planId: "letters-grace-7")
+        container.openFromPlan(planId: "letters-grace-7", dayNumber: 1, bookCode: "GAL", chapter: 1)
+        #expect(container.readerViewModel.isActivePlanChapterCompleted == false)
+
+        // Complete from Reader, then uncheck from Plans, then return to Read tab
+        container.readerViewModel.markPlanChapterComplete()
+        #expect(container.readerViewModel.isActivePlanChapterCompleted == true)
+
+        container.syncTabState(for: .plans)
+        container.plansViewModel.toggleReadingCompleted(
+            planId: "letters-grace-7",
+            dayNumber: 1,
+            bookCode: "GAL",
+            chapter: 1,
+            completed: false
+        )
+        container.syncTabState(for: .read)
+        #expect(container.readerViewModel.isActivePlanChapterCompleted == false)
+
+        // Complete from Plans, then return to Read tab
+        container.plansViewModel.toggleReadingCompleted(
+            planId: "letters-grace-7",
+            dayNumber: 1,
+            bookCode: "GAL",
+            chapter: 1,
+            completed: true
+        )
+        container.syncTabState(for: .read)
+        #expect(container.readerViewModel.isActivePlanChapterCompleted == true)
+    }
 }

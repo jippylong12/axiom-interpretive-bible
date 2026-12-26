@@ -54,11 +54,7 @@ public final class SavedViewModel {
     public var editingNoteText: String = ""
     public private(set) var errorMessage: String?
 
-    private var editionShortCodes: [String: String] = [
-        "clear-modern": "AIBM",
-        "anchor-literal": "AIBL",
-        "patristic-byzantine": "AIBP",
-    ]
+    private var editionShortCodes: [String: String] = [:]
 
     public init(
         annotationRepository: any AnnotationRepositoryProtocol,
@@ -224,7 +220,7 @@ public final class SavedViewModel {
     }
 
     public func editionShortCode(for editionSlug: String) -> String {
-        editionShortCodes[editionSlug] ?? editionSlug.uppercased()
+        editionShortCodes[editionSlug] ?? AIBEdition.fallbackShortCode(for: editionSlug)
     }
 
     public func referenceTitle(bookCode: String, bookName: String, chapter: Int, verse: Int) -> String {

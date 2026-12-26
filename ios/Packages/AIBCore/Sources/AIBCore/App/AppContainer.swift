@@ -223,6 +223,7 @@ public final class AppContainer {
         switch tab {
         case .read:
             readerViewModel.refreshAnnotations()
+            readerViewModel.refreshActivePlanState()
         case .search:
             syncSearchEdition()
         case .saved:

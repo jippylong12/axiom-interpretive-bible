@@ -259,7 +259,7 @@ public final class ReaderViewModel {
         }
     }
 
-    private func refreshActivePlanState() {
+    public func refreshActivePlanState() {
         guard let context = activePlanContext else {
             activePlanTitle = nil
             isActivePlanChapterCompleted = false

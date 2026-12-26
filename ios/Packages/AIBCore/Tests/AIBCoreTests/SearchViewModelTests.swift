@@ -309,4 +309,38 @@ struct SearchViewModelTests {
         #expect(switched.verse.verse == 29)
         #expect(switched.noteText.isEmpty)
     }
+
+    @Test("VerseActionController resolves fallback short codes for all 6 real AIB edition slugs without scriptureRepository")
+    func verseActionControllerFallbackShortCodesMatchAllSixSeedEditions() {
+        let annotationRepo = InMemoryAnnotationRepository()
+        let expected: [(slug: String, shortCode: String)] = [
+            ("clear-modern", "AIBM"),
+            ("anchor-literal", "AIBL"),
+            ("patristic-byzantine", "AIBP"),
+            ("catholic-literary", "AIBC"),
+            ("messianic-hebraic", "AIBH"),
+            ("plain-global", "AIBG"),
+        ]
+
+        for entry in expected {
+            let verse = AIBVerse(
+                editionSlug: entry.slug,
+                bookNumber: 43,
+                bookCode: "JHN",
+                chapter: 1,
+                verse: 1,
+                text: "In the beginning the Word already existed."
+            )
+            let controller = VerseActionController(
+                verse: verse,
+                bookName: "John",
+                editionShortCode: nil,
+                annotationRepository: annotationRepo,
+                scriptureRepository: nil
+            )
+            #expect(controller.editionShortCode == entry.shortCode)
+            #expect(controller.headerTitle == "John 1:1 · \(entry.shortCode)")
+            #expect(controller.formattedCC0Text.contains("(\(entry.shortCode), CC0)"))
+        }
+    }
 }

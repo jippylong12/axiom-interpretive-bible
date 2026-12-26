@@ -239,4 +239,18 @@ struct ScriptureAndSearchTests {
             #expect(hits.isEmpty)
         }
     }
+
+    @Test("FTS5 NOT-negated terms are excluded from matchedTerms so excluded words are not highlighted")
+    func fts5NotNegatedTermExcludedFromMatchedTerms() throws {
+        let (manager, tempUserPath) = try makeManager()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let search: any SearchRepositoryProtocol = GRDBSearchRepository(databaseManager: manager)
+        let hits = try search.search(editionSlug: "clear-modern", query: "word NOT in", limit: 50)
+        #expect(!hits.isEmpty)
+        for hit in hits {
+            #expect(hit.matchedTerms.contains("word"))
+            #expect(!hit.matchedTerms.contains("in"))
+        }
+    }
 }

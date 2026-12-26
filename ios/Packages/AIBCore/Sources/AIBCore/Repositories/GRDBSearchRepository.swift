@@ -158,16 +158,24 @@ public final class GRDBSearchRepository: SearchRepositoryProtocol, Sendable {
             }
         }
 
+        var previousWasNot = false
         for part in cleaned {
             switch part {
             case let .phrase(words):
                 ftsFragments.append("\"\(words.joined(separator: " "))\"")
-                words.forEach(appendTerm)
+                if !previousWasNot {
+                    words.forEach(appendTerm)
+                }
+                previousWasNot = false
             case let .token(word):
                 ftsFragments.append("\"\(word)\"*")
-                appendTerm(word)
+                if !previousWasNot {
+                    appendTerm(word)
+                }
+                previousWasNot = false
             case let .op(op):
                 ftsFragments.append(op)
+                previousWasNot = (op == "NOT")
             }
         }
 

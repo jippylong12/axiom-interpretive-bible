@@ -47,6 +47,11 @@ struct AnnotationAndPrefsTests {
         #expect(clamped.chapter == 1)
         #expect(clamped.verse == 1)
         #expect(clamped.fontScale == 1.45)
+
+        // Non-finite fontScale values clamp safely instead of leaking NaN
+        #expect(ReaderPreferences.clampFontScale(.nan) == ReaderPreferences.defaultFontScale)
+        #expect(ReaderPreferences.clampFontScale(.infinity) == ReaderPreferences.fontScaleRange.upperBound)
+        #expect(ReaderPreferences.clampFontScale(-.infinity) == ReaderPreferences.fontScaleRange.lowerBound)
     }
 
     private func makeTempUserDBPath() -> String {

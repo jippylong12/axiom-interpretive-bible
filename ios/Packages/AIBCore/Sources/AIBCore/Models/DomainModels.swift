@@ -69,6 +69,18 @@ public struct AIBEdition: Sendable, Equatable, Codable, Identifiable, Hashable {
         self.isMain = isMain
         self.sortOrder = sortOrder
     }
+
+    public static func fallbackShortCode(for editionSlug: String) -> String {
+        switch editionSlug {
+        case "clear-modern": "AIBM"
+        case "anchor-literal": "AIBL"
+        case "patristic-byzantine": "AIBP"
+        case "catholic-literary": "AIBC"
+        case "messianic-hebraic": "AIBH"
+        case "plain-global": "AIBG"
+        default: editionSlug.uppercased()
+        }
+    }
 }
 
 public struct AIBBook: Sendable, Equatable, Codable, Identifiable, Hashable {
@@ -445,7 +457,8 @@ public struct ReaderPreferences: Sendable, Equatable, Codable {
     }
 
     public static func clampFontScale(_ scale: Double) -> Double {
-        min(max(scale, fontScaleRange.lowerBound), fontScaleRange.upperBound)
+        guard !scale.isNaN else { return defaultFontScale }
+        return min(max(scale, fontScaleRange.lowerBound), fontScaleRange.upperBound)
     }
 
     public static let `default` = ReaderPreferences()

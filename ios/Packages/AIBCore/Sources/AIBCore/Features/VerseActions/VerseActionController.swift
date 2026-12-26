@@ -74,7 +74,7 @@ public final class VerseActionController {
             .first(where: { $0.slug == verse.editionSlug })?.shortCode {
             self.editionShortCode = resolvedCode
         } else {
-            self.editionShortCode = Self.fallbackShortCode(for: verse.editionSlug)
+            self.editionShortCode = AIBEdition.fallbackShortCode(for: verse.editionSlug)
         }
 
         loadState()
@@ -186,17 +186,5 @@ public final class VerseActionController {
         }
         didCopyRecently = true
         return formatted
-    }
-
-    private static func fallbackShortCode(for editionSlug: String) -> String {
-        switch editionSlug {
-        case "clear-modern": "AIBM"
-        case "anchor-literal": "AIBL"
-        case "patristic-byzantine": "AIBP"
-        case "catholic-heritage": "AIBC"
-        case "hebraic-roots": "AIBH"
-        case "grace-devotional": "AIBG"
-        default: editionSlug.uppercased()
-        }
     }
 }
