@@ -90,12 +90,16 @@ public struct ReaderTypographySheet: View {
                     .foregroundStyle(AIBTheme.ink)
 
                 if abs(viewModel.fontScale - ReaderPreferences.defaultFontScale) > 0.01 {
-                    Button("Reset") {
+                    Button {
                         viewModel.setFontScale(ReaderPreferences.defaultFontScale)
+                    } label: {
+                        Text("Reset")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(AIBTheme.primary)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(AIBTheme.primary)
-                    .frame(minHeight: 32)
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("typography.resetFontButton")
                 }
             }

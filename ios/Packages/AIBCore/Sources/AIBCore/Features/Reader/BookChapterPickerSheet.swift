@@ -101,13 +101,16 @@ public struct BookChapterPickerSheet: View {
                         } label: {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundStyle(AIBTheme.inkMuted)
+                                .frame(minWidth: 44, minHeight: 44)
+                                .contentShape(Rectangle())
                         }
-                        .frame(minWidth: 32, minHeight: 32)
+                        .buttonStyle(.plain)
                         .accessibilityLabel("Clear search")
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
+                .padding(.leading, 12)
+                .padding(.trailing, searchText.isEmpty ? 12 : 4)
+                .frame(minHeight: 44)
                 .background(AIBTheme.paperElevated, in: RoundedRectangle(cornerRadius: 10))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)

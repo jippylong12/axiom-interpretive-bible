@@ -13,59 +13,43 @@ public struct SearchScreen: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                searchHeader
-                Divider().overlay(AIBTheme.rule)
-                resultsViewport
-            }
-            .background(AIBTheme.paper)
-            .navigationTitle("Search")
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
+        VStack(spacing: 0) {
+            headerView
+
+            Divider()
+                .overlay(AIBTheme.rule)
+
+            resultsViewport
         }
+        .background(AIBTheme.paper.ignoresSafeArea())
     }
 
-    private var searchHeader: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(AIBTheme.inkMuted)
-                    .accessibilityHidden(true)
-
-                TextField("Search scripture...", text: $viewModel.query)
-                    #if os(iOS)
-                    .textInputAutocapitalization(.never)
-                    #endif
-                    .autocorrectionDisabled()
-                    .submitLabel(.search)
+    private var headerView: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("Search")
+                    .font(.title2.weight(.semibold))
                     .foregroundStyle(AIBTheme.ink)
-                    .accessibilityLabel("Search Scripture")
-                    .accessibilityIdentifier("search.queryField")
 
-                if !viewModel.query.isEmpty {
-                    Button {
-                        viewModel.clearSearch()
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(AIBTheme.inkMuted)
-                            .frame(minWidth: 44, minHeight: 44)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Clear Search")
-                    .accessibilityIdentifier("search.clearQueryButton")
+                Spacer(minLength: 8)
+
+                HStack(spacing: 8) {
+                    Text(viewModel.editionShortCode)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(AIBTheme.primary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(AIBTheme.paperSunken, in: Capsule())
+
+                    Text(viewModel.resultCountText)
+                        .font(.caption.weight(.medium))
+                        .monospacedDigit()
+                        .foregroundStyle(AIBTheme.inkMuted)
+                        .accessibilityIdentifier("search.resultCount")
                 }
             }
-            .padding(.leading, 12)
-            .padding(.trailing, viewModel.query.isEmpty ? 12 : 4)
-            .frame(minHeight: 44)
-            .background(AIBTheme.paper, in: RoundedRectangle(cornerRadius: 10))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(AIBTheme.rule, lineWidth: 1)
-            )
+
+            searchField
 
             Picker("Testament", selection: $viewModel.testamentFilter) {
                 ForEach(SearchTestamentFilter.allCases) { filter in
@@ -76,25 +60,57 @@ public struct SearchScreen: View {
             .accessibilityLabel("Testament Filter")
             .accessibilityIdentifier("search.testamentFilter")
 
-            HStack(spacing: 8) {
-                Text(viewModel.editionShortCode)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(AIBTheme.primary)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(AIBTheme.paperSunken, in: Capsule())
-
-                Spacer()
-
-                Text(viewModel.resultCountText)
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(AIBTheme.inkSecondary)
-                    .accessibilityIdentifier("search.resultCount")
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage)
+                    .font(.caption)
+                    .foregroundStyle(.red)
             }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.vertical, 12)
         .background(AIBTheme.paperElevated)
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(AIBTheme.inkMuted)
+                .accessibilityHidden(true)
+
+            TextField("Search scripture...", text: $viewModel.query)
+                .font(.subheadline)
+                .foregroundStyle(AIBTheme.ink)
+                #if os(iOS)
+                .textInputAutocapitalization(.never)
+                #endif
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .accessibilityLabel("Search Scripture")
+                .accessibilityIdentifier("search.queryField")
+
+            if !viewModel.query.isEmpty {
+                Button {
+                    viewModel.clearSearch()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(AIBTheme.inkMuted)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear Search")
+                .accessibilityIdentifier("search.clearQueryButton")
+            }
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, viewModel.query.isEmpty ? 12 : 4)
+        .frame(minHeight: 44)
+        .background(AIBTheme.paperSunken)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(AIBTheme.rule, lineWidth: 1)
+        )
     }
 
     @ViewBuilder

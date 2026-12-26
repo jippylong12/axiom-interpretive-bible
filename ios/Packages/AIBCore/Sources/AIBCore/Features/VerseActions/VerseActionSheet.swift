@@ -73,12 +73,12 @@ public struct VerseActionSheet: View {
             }
             .padding(.horizontal, 18)
             .padding(.top, 16)
-            .padding(.bottom, 24)
+            .padding(.bottom, 32)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(AIBTheme.paper)
-        .presentationDetents([.medium, .large])
+        .background(AIBTheme.paper.ignoresSafeArea())
+        .presentationDetents([.fraction(0.65), .large])
         .presentationDragIndicator(.visible)
     }
 
