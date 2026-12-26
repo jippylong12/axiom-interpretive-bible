@@ -28,4 +28,17 @@ platform :android do
       skip_upload_screenshots: true
     )
   end
+
+  desc "Build signed release AAB and upload as a draft to Google Play production track"
+  lane :production do
+    gradle(task: "bundle", build_type: "Release", project_dir: ".")
+    upload_to_play_store(
+      track: "production",
+      release_status: "draft",
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      skip_upload_metadata: false,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
 end
