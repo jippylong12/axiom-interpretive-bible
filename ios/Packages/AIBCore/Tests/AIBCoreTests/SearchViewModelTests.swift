@@ -1,0 +1,256 @@
+import Foundation
+import Testing
+@testable import AIBCore
+
+@Suite("SearchViewModelTests")
+@MainActor
+struct SearchViewModelTests {
+    private func makeSeedDatabase() throws -> (manager: AIBDatabaseManager, tempUserPath: String) {
+        let tempUserPath = FileManager.default.temporaryDirectory
+            .appendingPathComponent("aib_user_search_vm_test_\(UUID().uuidString).sqlite")
+            .path
+        let manager = try AIBDatabaseManager(userPath: tempUserPath)
+        return (manager, tempUserPath)
+    }
+
+    @Test("Given SearchViewModel on AIBM, searching 'silver cord' returns Ecclesiastes 12:6")
+    func searchSilverCordOnAIBMReturnsEcclesiastes12_6() throws {
+        let (manager, tempUserPath) = try makeSeedDatabase()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let searchRepo = GRDBSearchRepository(databaseManager: manager)
+        let viewModel = SearchViewModel(
+            searchRepository: searchRepo,
+            editionSlug: "clear-modern",
+            editionShortCode: "AIBM"
+        )
+
+        viewModel.search("silver cord")
+
+        #expect(viewModel.hits.contains { hit in
+            hit.bookCode == "ECC"
+                && hit.bookName == "Ecclesiastes"
+                && hit.chapter == 12
+                && hit.verse == 6
+                && hit.editionSlug == "clear-modern"
+        })
+    }
+
+    @Test("Switching filter to New Testament narrows to 0 hits cleanly, and clearFilters restores the hit")
+    func testamentFilterAndClearFiltersRestoresHit() throws {
+        let (manager, tempUserPath) = try makeSeedDatabase()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let searchRepo = GRDBSearchRepository(databaseManager: manager)
+        let viewModel = SearchViewModel(
+            searchRepository: searchRepo,
+            editionSlug: "clear-modern",
+            editionShortCode: "AIBM"
+        )
+
+        viewModel.search("silver cord")
+        #expect(viewModel.hits.count >= 1)
+
+        viewModel.testamentFilter = .newTestament
+        #expect(viewModel.hits.isEmpty)
+        #expect(viewModel.resultCountText == "0 results")
+
+        viewModel.clearFilters()
+        #expect(viewModel.testamentFilter == .all)
+        #expect(viewModel.hits.contains { $0.bookCode == "ECC" && $0.chapter == 12 && $0.verse == 6 })
+
+        viewModel.testamentFilter = .oldTestament
+        #expect(viewModel.hits.contains { $0.bookCode == "ECC" && $0.chapter == 12 && $0.verse == 6 })
+
+        viewModel.clearSearch()
+        #expect(viewModel.query.isEmpty)
+        #expect(viewModel.isQueryEmpty)
+        #expect(viewModel.hits.isEmpty)
+    }
+
+    @Test("Malformed or blank queries never throw and return clean results")
+    func malformedAndBlankQueriesAreResilient() throws {
+        let (manager, tempUserPath) = try makeSeedDatabase()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let searchRepo = GRDBSearchRepository(databaseManager: manager)
+        let viewModel = SearchViewModel(
+            searchRepository: searchRepo,
+            editionSlug: "clear-modern",
+            editionShortCode: "AIBM"
+        )
+
+        for query in ["faith*\" OR (broken:", "\"unbalanced", "faith AND OR NOT", "(((:*)))"] {
+            viewModel.search(query)
+            #expect(viewModel.errorMessage == nil)
+        }
+
+        viewModel.search("   \n\t ")
+        #expect(viewModel.isQueryEmpty)
+        #expect(viewModel.hits.isEmpty)
+        #expect(viewModel.errorMessage == nil)
+    }
+
+    @Test("Given VerseActionController on ROM 8:28, applying, toggling, and clearing highlight updates AnnotationRepositoryProtocol immediately")
+    func verseActionControllerHighlightLifecycle() throws {
+        let (manager, tempUserPath) = try makeSeedDatabase()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let scriptureRepo = GRDBScriptureRepository(databaseManager: manager)
+        let annotationRepo = GRDBAnnotationRepository(databaseManager: manager)
+        let chapterPayload = try scriptureRepo.loadChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        let rom828 = try #require(chapterPayload.verses.first { $0.verse == 28 })
+
+        let controller = VerseActionController(
+            verse: rom828,
+            annotationRepository: annotationRepo,
+            scriptureRepository: scriptureRepo
+        )
+
+        #expect(controller.headerTitle == "Romans 8:28 · AIBM")
+        #expect(controller.currentHighlight == nil)
+
+        controller.toggleHighlight(.gold)
+        #expect(controller.currentHighlight == .gold)
+        let afterGold = try annotationRepo.annotationsForChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        #expect(afterGold.highlights[28]?.color == .gold)
+
+        // Tapping same color toggles highlight off
+        controller.toggleHighlight(.gold)
+        #expect(controller.currentHighlight == nil)
+        let afterToggleOff = try annotationRepo.annotationsForChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        #expect(afterToggleOff.highlights[28] == nil)
+
+        // Applying terracotta then clearing via clearHighlight()
+        controller.applyHighlight(.terracotta)
+        #expect(controller.currentHighlight == .terracotta)
+        controller.clearHighlight()
+        #expect(controller.currentHighlight == nil)
+        let afterClear = try annotationRepo.annotationsForChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        #expect(afterClear.highlights[28] == nil)
+    }
+
+    @Test("Given VerseActionController on ROM 8:28, bookmark note clamps to 280 chars, saves, and removes via AnnotationRepositoryProtocol")
+    func verseActionControllerBookmarkClampSaveAndRemove() throws {
+        let (manager, tempUserPath) = try makeSeedDatabase()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let scriptureRepo = GRDBScriptureRepository(databaseManager: manager)
+        let annotationRepo = GRDBAnnotationRepository(databaseManager: manager)
+        let chapterPayload = try scriptureRepo.loadChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        let rom828 = try #require(chapterPayload.verses.first { $0.verse == 28 })
+
+        let controller = VerseActionController(
+            verse: rom828,
+            annotationRepository: annotationRepo,
+            scriptureRepository: scriptureRepo
+        )
+
+        #expect(controller.isBookmarked == false)
+        #expect(controller.noteCharacterCountText == "0/280")
+
+        let overlong = String(repeating: "x", count: 320)
+        controller.noteText = overlong
+        #expect(controller.noteText.count == 280)
+        #expect(controller.noteCharacterCountText == "280/280")
+
+        controller.saveBookmark()
+        #expect(controller.isBookmarked == true)
+
+        let savedAnnotations = try annotationRepo.annotationsForChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        let savedBookmark = try #require(savedAnnotations.bookmarks[28])
+        #expect(savedBookmark.note.count == 280)
+
+        // Reloading controller reflects persisted bookmark and highlight state
+        let reloaded = VerseActionController(
+            verse: rom828,
+            annotationRepository: annotationRepo,
+            scriptureRepository: scriptureRepo
+        )
+        #expect(reloaded.isBookmarked == true)
+        #expect(reloaded.noteText.count == 280)
+
+        reloaded.removeBookmark()
+        #expect(reloaded.isBookmarked == false)
+        #expect(reloaded.noteText.isEmpty)
+        let afterRemove = try annotationRepo.annotationsForChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        #expect(afterRemove.bookmarks[28] == nil)
+    }
+
+    @Test("Given VerseActionController on ROM 8:28, copyVerse formats CC0 citation and sets copied state")
+    func verseActionControllerCC0CopyFormatting() throws {
+        let (manager, tempUserPath) = try makeSeedDatabase()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let scriptureRepo = GRDBScriptureRepository(databaseManager: manager)
+        let annotationRepo = GRDBAnnotationRepository(databaseManager: manager)
+        let chapterPayload = try scriptureRepo.loadChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        let rom828 = try #require(chapterPayload.verses.first { $0.verse == 28 })
+
+        var copiedPayload: String?
+        let controller = VerseActionController(
+            verse: rom828,
+            annotationRepository: annotationRepo,
+            scriptureRepository: scriptureRepo,
+            copyHandler: { copiedPayload = $0 }
+        )
+
+        #expect(controller.didCopyRecently == false)
+        let expected = "\"\(rom828.text)\" \u{2014} Romans 8:28 (AIBM, CC0)"
+        #expect(controller.formattedCC0Text == expected)
+        #expect(controller.formattedCC0Text.contains("\u{2014} Romans 8:28 (AIBM, CC0)"))
+
+        let copied = controller.copyVerse()
+        #expect(copied == expected)
+        #expect(copiedPayload == expected)
+        #expect(controller.didCopyRecently == true)
+    }
+
+    @Test("SearchViewModel.highlightedText emphasizes matched query tokens while preserving full verse text")
+    func searchHighlightedTextPreservesTextAndMarksMatchedTerms() {
+        let verseText = "Remember him before the silver cord snaps and the golden bowl is crushed."
+        let attributed = SearchViewModel.highlightedText(
+            verseText,
+            matchedTerms: ["silver", "cord"]
+        )
+
+        #expect(String(attributed.characters) == verseText)
+
+        let runsWithEmphasis = attributed.runs.filter { $0.inlinePresentationIntent == .stronglyEmphasized }
+        let emphasizedStrings = runsWithEmphasis.map { String(attributed[$0.range].characters).lowercased() }
+        #expect(emphasizedStrings.contains("silver"))
+        #expect(emphasizedStrings.contains("cord"))
+    }
+}
