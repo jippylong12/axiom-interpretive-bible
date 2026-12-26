@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:58:45.092670+00:00",
+  "generated_at": "2026-12-26T05:52:13.181761+00:00",
   "project": {
     "name": "Axiom Interpretive Bible",
     "short_name": "AIB",
@@ -19,19 +19,19 @@
     "aibm_verses_published": 15194,
     "aibm_books_with_text": 36,
     "aibm_complete_books": 35,
-    "paid_api_runs": 600,
-    "total_verses_generated_all_tests": 16552,
+    "paid_api_runs": 601,
+    "total_verses_generated_all_tests": 16555,
     "carbon_mean_creed_score": 2.37,
-    "actual_billed_spend_usd": 31.6432
+    "actual_billed_spend_usd": 31.6802
   },
   "economics": {
-    "per_verse_flex_usd": 0.001767,
-    "per_verse_standard_usd": 0.003534,
+    "per_verse_flex_usd": 0.001768,
+    "per_verse_standard_usd": 0.003536,
     "gospels_1x_flex_usd": 6.67,
     "nt_1x_flex_usd": 14.06,
-    "ot_1x_flex_usd": 40.89,
-    "full_bible_1x_flex_usd": 54.95,
-    "full_bible_6x_flex_usd": 329.7,
+    "ot_1x_flex_usd": 40.92,
+    "full_bible_1x_flex_usd": 54.98,
+    "full_bible_6x_flex_usd": 329.88,
     "models": [
       {
         "model_id": "gemini-4-carbon",
@@ -39,13 +39,13 @@
         "tier": "Frontier Reasoning",
         "input_per_1m_usd": 4.0,
         "output_per_1m_usd": 20.0,
-        "chapters_run": 576,
-        "verses_translated": 16276,
-        "actual_spend_usd": 31.1764,
-        "projected_1_nt_standard_usd": 27.84,
+        "chapters_run": 577,
+        "verses_translated": 16279,
+        "actual_spend_usd": 31.2134,
+        "projected_1_nt_standard_usd": 27.86,
         "projected_1_nt_batch_usd": 14.06,
-        "projected_1_full_bible_batch_usd": 54.95,
-        "projected_6_flavors_full_bible_batch_usd": 329.7
+        "projected_1_full_bible_batch_usd": 54.98,
+        "projected_6_flavors_full_bible_batch_usd": 329.85
       },
       {
         "model_id": "gemini-4-neon",

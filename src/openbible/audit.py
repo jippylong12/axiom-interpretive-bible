@@ -127,7 +127,7 @@ def audit_translated_book(
                         fl_findings.append(item)
 
                     creed_sc = row.get("creed_score")
-                    if creed_sc is not None and float(creed_sc) < 0.75:
+                    if creed_sc is not None and float(creed_sc) < 1.0:
                         item = {
                             "severity": "WARN",
                             "flavor": fl["short_code"],

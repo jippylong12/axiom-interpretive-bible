@@ -483,8 +483,8 @@
       "verse": 42,
       "model_id": "gemini-4-carbon",
       "source_edition_code": "WLC",
-      "translated_text": "But the LORD told me, \"Warn them: 'Do not go up and fight, because I am not with you. If you do, you will be defeated by your enemies.'\"",
-      "creed_score": "1.770",
+      "translated_text": "But the LORD said to me, \"Tell them, 'Do not go up and fight, because I am not among you. Otherwise, you will be defeated by your enemies.'\"",
+      "creed_score": "2.285",
       "book": "DEU",
       "book_name": "Deuteronomy"
     },
@@ -494,8 +494,8 @@
       "verse": 43,
       "model_id": "gemini-4-carbon",
       "source_edition_code": "WLC",
-      "translated_text": "I told you this, carry on you did—you refused to listen. You rebelled against the LORD's command and arrogantly marched up into the hill country.",
-      "creed_score": "0.928",
+      "translated_text": "So I told you, but you would not listen. You rebelled against the LORD's command and arrogantly marched up into the hill country.",
+      "creed_score": "2.506",
       "book": "DEU",
       "book_name": "Deuteronomy"
     },
@@ -505,8 +505,8 @@
       "verse": 44,
       "model_id": "gemini-4-carbon",
       "source_edition_code": "WLC",
-      "translated_text": "Then the Amorites who lived in those hills came out against you. Like a swarm of bees, they chased you and beat you back all the way from Seir to Hormah.",
-      "creed_score": "2.479",
+      "translated_text": "Then the Amorites who lived in those hills came out against you. They chased you like bees and beat you down in Seir all the way to Hormah.",
+      "creed_score": "2.417",
       "book": "DEU",
       "book_name": "Deuteronomy"
     },
