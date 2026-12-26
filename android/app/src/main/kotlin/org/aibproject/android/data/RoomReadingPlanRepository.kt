@@ -1,11 +1,15 @@
 package org.aibproject.android.data
 
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.aibproject.android.db.PlanCompletedReadingEntity
 import org.aibproject.android.db.PlanEnrollmentEntity
 import org.aibproject.android.db.ReadingPlanDao
@@ -14,6 +18,7 @@ import org.aibproject.android.db.UserDatabase
 import org.aibproject.android.domain.ReadingPlanRepository
 import org.aibproject.android.model.AibPlanProgressSummary
 import org.aibproject.android.model.AibReadingPlanDay
+import org.aibproject.android.model.nextIncompleteDayNumber
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -26,6 +31,7 @@ class RoomReadingPlanRepository(
     private val readingPlanDao: ReadingPlanDao,
     private val nowEpochMillis: () -> Long = System::currentTimeMillis,
     private val zoneId: ZoneId = ZoneId.systemDefault(),
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ReadingPlanRepository {
 
     constructor(
@@ -33,11 +39,13 @@ class RoomReadingPlanRepository(
         userDatabase: UserDatabase,
         nowEpochMillis: () -> Long = System::currentTimeMillis,
         zoneId: ZoneId = ZoneId.systemDefault(),
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     ) : this(
         seedDatabaseAccess = seedDatabaseAccess,
         readingPlanDao = userDatabase.readingPlanDao(),
         nowEpochMillis = nowEpochMillis,
         zoneId = zoneId,
+        ioDispatcher = ioDispatcher,
     )
 
     private val writeMutex = Mutex()
@@ -48,9 +56,7 @@ class RoomReadingPlanRepository(
         }
 
     fun observeNextIncompleteDayNumber(planId: String): Flow<Int> =
-        observePlanDays(planId).map { days ->
-            if (days.isEmpty()) 1 else days.firstOrNull { !it.isDayCompleted }?.dayNumber ?: days.last().dayNumber
-        }
+        observePlanDays(planId).map { days -> days.nextIncompleteDayNumber() }
 
     suspend fun nextIncompleteDayNumber(planId: String): Int =
         observeNextIncompleteDayNumber(planId).first()
@@ -61,7 +67,7 @@ class RoomReadingPlanRepository(
                 days = seedDatabaseAccess.getReadingPlanDays(planId),
                 completedReadings = completedReadings,
             )
-        }
+        }.flowOn(ioDispatcher)
 
     suspend fun currentStreakDays(planId: String): Int =
         observeCurrentStreakDays(planId).first()
@@ -106,7 +112,7 @@ class RoomReadingPlanRepository(
                     enrolledAtEpochMs = enrollment?.enrolledAtEpochMs,
                 )
             }
-        }
+        }.flowOn(ioDispatcher)
 
     override fun observePlanDays(planId: String): Flow<List<AibReadingPlanDay>> =
         readingPlanDao.observeCompletedReadings(planId).map { completedReadings ->
@@ -119,10 +125,10 @@ class RoomReadingPlanRepository(
                     .toSet()
                 day.copy(completedReadingIndices = doneIndices)
             }
-        }
+        }.flowOn(ioDispatcher)
 
     override suspend fun enroll(planId: String) {
-        if (seedDatabaseAccess.getReadingPlan(planId) == null) return
+        if (withContext(ioDispatcher) { seedDatabaseAccess.getReadingPlan(planId) } == null) return
         writeMutex.withLock {
             val now = nowEpochMillis()
             val enrollments = readingPlanDao.observeEnrollments().first()
@@ -149,7 +155,7 @@ class RoomReadingPlanRepository(
     }
 
     override suspend fun setCurrentDay(planId: String, dayNumber: Int) {
-        val plan = seedDatabaseAccess.getReadingPlan(planId) ?: return
+        val plan = withContext(ioDispatcher) { seedDatabaseAccess.getReadingPlan(planId) } ?: return
         val clampedDay = dayNumber.coerceIn(1, plan.totalDays.coerceAtLeast(1))
         writeMutex.withLock {
             val now = nowEpochMillis()
@@ -175,7 +181,7 @@ class RoomReadingPlanRepository(
         readingIndex: Int,
         completed: Boolean,
     ) {
-        val day = seedDatabaseAccess.getReadingPlanDays(planId)
+        val day = withContext(ioDispatcher) { seedDatabaseAccess.getReadingPlanDays(planId) }
             .firstOrNull { it.dayNumber == dayNumber }
             ?: return
         if (readingIndex !in day.readings.indices) return
@@ -200,7 +206,7 @@ class RoomReadingPlanRepository(
     }
 
     override suspend fun toggleDayCompleted(planId: String, dayNumber: Int, completed: Boolean) {
-        val day = seedDatabaseAccess.getReadingPlanDays(planId)
+        val day = withContext(ioDispatcher) { seedDatabaseAccess.getReadingPlanDays(planId) }
             .firstOrNull { it.dayNumber == dayNumber }
             ?: return
         writeMutex.withLock {

@@ -12,6 +12,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import org.aibproject.android.model.HighlightColor
+import org.aibproject.android.model.MAX_READER_FONT_SCALE
+import org.aibproject.android.model.MIN_READER_FONT_SCALE
 import org.aibproject.android.model.ThemeMode
 
 val WarmArchivalBackground = Color(0xFFF7F3EB)
@@ -135,7 +137,7 @@ val AibTypography = Typography(
 )
 
 fun scriptureBodyStyle(fontScale: Float = 1.0f): TextStyle {
-    val clamped = fontScale.coerceIn(0.85f, 1.45f)
+    val clamped = fontScale.coerceIn(MIN_READER_FONT_SCALE, MAX_READER_FONT_SCALE)
     return TextStyle(
         fontFamily = FontFamily.Serif,
         fontWeight = FontWeight.Normal,

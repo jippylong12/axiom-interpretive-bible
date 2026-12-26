@@ -219,4 +219,24 @@ class ManifestAndSeedDatabaseTest {
         planRepo.enroll("gospels-30")
         assertTrue(planRepo.observePlanSummaries().first().first { it.plan.id == "gospels-30" }.isEnrolled)
     }
+
+    @Test
+    @Config(sdk = [26])
+    fun seedDatabaseWritesPackageVersionStampOnMinSdk26() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val isolatedSeedFile = tempFolder.newFile("api26_seed.sqlite")
+        val seed = SeedDatabaseAccess.fromAsset(
+            context = context,
+            targetFile = isolatedSeedFile,
+        )
+        try {
+            assertEquals(6, seed.listEditions().size)
+            val stampFile = java.io.File(isolatedSeedFile.parentFile, "${isolatedSeedFile.name}.stamp")
+            assertTrue("Expected stamp file to be written", stampFile.exists())
+            val stamp = stampFile.readText()
+            assertTrue("Expected version:timestamp stamp on API 26, got '$stamp'", stamp != "local" && stamp.contains(":"))
+        } finally {
+            seed.close()
+        }
+    }
 }

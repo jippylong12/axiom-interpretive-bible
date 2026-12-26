@@ -198,4 +198,36 @@ class ScriptureAndSearchRepositoryTest {
             assertTrue(repository.search(query = "   ", editionSlug = MAIN_EDITION_SLUG).isEmpty())
             assertTrue(repository.search(query = "AND OR NOT NEAR", editionSlug = MAIN_EDITION_SLUG).isEmpty())
         }
+
+    @Test
+    fun givenPhraseOrLowercaseQueryContainingNotOrAnd_whenSearch_thenPreservesEnglishWords() =
+        runTest {
+            val dispatcher = StandardTestDispatcher(testScheduler)
+            val repository = RoomSearchRepository(
+                seedDatabase = seedDatabase,
+                ioDispatcher = dispatcher,
+            )
+
+            assertEquals("\"not perish\"", SeedDatabaseAccess.sanitizeFtsQuery("\"not perish\""))
+            assertEquals("will not perish", SeedDatabaseAccess.sanitizeFtsQuery("will not perish"))
+            assertEquals(null, SeedDatabaseAccess.sanitizeFtsQuery("AND OR NOT NEAR"))
+
+            val exactPhraseHits = repository.search(
+                query = "\"not perish\"",
+                editionSlug = MAIN_EDITION_SLUG,
+            )
+            assertTrue(
+                "Expected John 3:16 hit for exact phrase \"not perish\"",
+                exactPhraseHits.any { it.bookCode == "JHN" && it.chapter == 3 && it.verse == 16 },
+            )
+
+            val lowercaseHits = repository.search(
+                query = "will not perish",
+                editionSlug = MAIN_EDITION_SLUG,
+            )
+            assertTrue(
+                "Expected John 3:16 hit for lowercase 'will not perish'",
+                lowercaseHits.any { it.bookCode == "JHN" && it.chapter == 3 && it.verse == 16 },
+            )
+        }
 }

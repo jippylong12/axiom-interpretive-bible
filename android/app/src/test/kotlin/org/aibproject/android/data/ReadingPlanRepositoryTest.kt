@@ -225,4 +225,30 @@ class ReadingPlanRepositoryTest {
         nowMillis = Instant.parse("2026-12-26T20:00:00Z").toEpochMilli()
         assertEquals(2, repo.currentStreakDays("letters-grace-7"))
     }
+
+    @Test
+    fun seedReadsDispatchOntoInjectedIoDispatcher() = runTest {
+        val dispatchCount = java.util.concurrent.atomic.AtomicInteger(0)
+        val countingDispatcher = object : kotlinx.coroutines.CoroutineDispatcher() {
+            override fun dispatch(context: kotlin.coroutines.CoroutineContext, block: Runnable) {
+                dispatchCount.incrementAndGet()
+                kotlinx.coroutines.Dispatchers.IO.dispatch(context, block)
+            }
+        }
+        val repo = RoomReadingPlanRepository(
+            seedDatabaseAccess = seedDb,
+            readingPlanDao = userDb.readingPlanDao(),
+            nowEpochMillis = { nowMillis },
+            zoneId = utcZone,
+            ioDispatcher = countingDispatcher,
+        )
+
+        val summaries = repo.observePlanSummaries().first()
+        assertEquals(4, summaries.size)
+        repo.enroll("letters-grace-7")
+        assertTrue(
+            "Expected RoomReadingPlanRepository to dispatch seed SQLite reads onto ioDispatcher",
+            dispatchCount.get() >= 2,
+        )
+    }
 }

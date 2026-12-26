@@ -474,6 +474,57 @@ class SearchViewModelTest {
             fallbackAnnotated.spanStyles.map { fallbackAnnotated.text.substring(it.start, it.end) },
         )
     }
+
+    @Test
+    fun givenVerseActionStateHolder_whenDismissedBeforeSaveBookmarkCompletes_thenStaleWriteDoesNotMutateState() =
+        runTest(testDispatcher) {
+            val baseRepo = FakeAnnotationRepository()
+            val saveGate = kotlinx.coroutines.CompletableDeferred<Unit>()
+            val delayedRepo = object : org.aibproject.android.domain.AnnotationRepository by baseRepo {
+                override suspend fun saveBookmark(
+                    bookCode: String,
+                    bookName: String,
+                    chapter: Int,
+                    verse: Int,
+                    editionSlug: String,
+                    verseTextSnapshot: String,
+                    note: String?,
+                ): org.aibproject.android.model.AibBookmark {
+                    saveGate.await()
+                    return baseRepo.saveBookmark(
+                        bookCode = bookCode,
+                        bookName = bookName,
+                        chapter = chapter,
+                        verse = verse,
+                        editionSlug = editionSlug,
+                        verseTextSnapshot = verseTextSnapshot,
+                        note = note,
+                    )
+                }
+            }
+            val verse1 = AibVerse(1L, MAIN_EDITION_SLUG, 43, "JHN", 1, 1, "In the beginning...")
+            val verse2 = AibVerse(2L, MAIN_EDITION_SLUG, 43, "JHN", 1, 2, "He was with God...")
+
+            val stateHolder = VerseActionStateHolder(
+                annotationRepository = delayedRepo,
+                scriptureRepository = FakeScriptureRepository(),
+                scope = this,
+            )
+
+            stateHolder.open(verse1, bookName = "John", editionShortCode = MAIN_EDITION_CODE)
+            stateHolder.onNoteDraftChange("Stale note")
+            stateHolder.saveBookmark()
+
+            // Switch to verse 2 before verse 1's saveBookmark completes
+            stateHolder.open(verse2, bookName = "John", editionShortCode = MAIN_EDITION_CODE)
+            saveGate.complete(Unit)
+            advanceUntilIdle()
+
+            assertEquals(verse2, stateHolder.uiState.value.activeVerse)
+            assertFalse("Stale save for verse 1 must not mark verse 2 bookmarked", stateHolder.uiState.value.isBookmarked)
+            assertEquals("", stateHolder.uiState.value.noteDraft)
+            stateHolder.dismiss()
+        }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)

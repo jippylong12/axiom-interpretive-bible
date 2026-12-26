@@ -3,6 +3,7 @@ package org.aibproject.android.db
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
+import androidx.core.content.pm.PackageInfoCompat
 import kotlinx.serialization.json.Json
 import org.aibproject.android.model.AibBook
 import org.aibproject.android.model.AibBracketFootnote
@@ -356,7 +357,7 @@ class SeedDatabaseAccess private constructor(
             val stampFile = File(targetFile.parentFile, "${targetFile.name}.stamp")
             val expectedStamp = runCatching {
                 val pkgInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-                "${pkgInfo.longVersionCode}:${pkgInfo.lastUpdateTime}"
+                "${PackageInfoCompat.getLongVersionCode(pkgInfo)}:${pkgInfo.lastUpdateTime}"
             }.getOrDefault("local")
 
             val currentStamp = if (stampFile.exists()) stampFile.readText() else ""
@@ -395,17 +396,20 @@ class SeedDatabaseAccess private constructor(
             if (trimmed.isEmpty()) return null
 
             // Preserve balanced exact phrase if the user wraps the query in quotes.
+            // Inside FTS4 quotes, words like "and", "or", "not", "near" are literal terms, not operators.
             if (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 3) {
                 val innerTokens = trimmed.substring(1, trimmed.length - 1)
                     .split(Regex("[^\\p{L}\\p{N}]+"))
-                    .filter { it.isNotBlank() && it.uppercase() !in ftsReservedKeywords }
+                    .filter { it.isNotBlank() }
                 if (innerTokens.isEmpty()) return null
                 return "\"${innerTokens.joinToString(" ")}\""
             }
 
+            // In SQLite FTS4, only uppercase AND/OR/NOT/NEAR are boolean operators;
+            // lowercase words like "not" or "and" are ordinary search terms.
             val tokens = trimmed
                 .split(Regex("[^\\p{L}\\p{N}]+"))
-                .filter { it.isNotBlank() && it.uppercase() !in ftsReservedKeywords }
+                .filter { it.isNotBlank() && it !in ftsReservedKeywords }
             if (tokens.isEmpty()) return null
             return tokens.joinToString(" ")
         }

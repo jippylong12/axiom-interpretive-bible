@@ -10,6 +10,7 @@ import org.aibproject.android.model.AibBookmark
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
+import org.aibproject.android.model.matchesAnnotationQuery
 
 /**
  * Room-backed [AnnotationRepository] storing user bookmarks and highlights in [UserDatabase].
@@ -46,7 +47,7 @@ class RoomAnnotationRepository(
         if (trimmed.isEmpty()) return bookmarks
         return bookmarks.map { list ->
             list.filter { item ->
-                matchesQuery(
+                matchesAnnotationQuery(
                     query = trimmed,
                     bookCode = item.bookCode,
                     bookName = item.bookName,
@@ -71,7 +72,7 @@ class RoomAnnotationRepository(
         return highlights.map { list ->
             list.filter { item ->
                 val colorMatches = colorFilter == null || item.color == colorFilter
-                val queryMatches = trimmed.isEmpty() || matchesQuery(
+                val queryMatches = trimmed.isEmpty() || matchesAnnotationQuery(
                     query = trimmed,
                     bookCode = item.bookCode,
                     bookName = item.bookName,
@@ -204,25 +205,6 @@ class RoomAnnotationRepository(
 
     private fun normalizeNote(note: String?): String? =
         note?.trim()?.take(MAX_BOOKMARK_NOTE_LENGTH)?.takeIf { it.isNotEmpty() }
-
-    private fun matchesQuery(
-        query: String,
-        bookCode: String,
-        bookName: String,
-        chapter: Int,
-        verse: Int,
-        verseText: String,
-        note: String?,
-    ): Boolean {
-        val referenceByName = "$bookName $chapter:$verse"
-        val referenceByCode = "$bookCode $chapter:$verse"
-        return bookName.contains(query, ignoreCase = true) ||
-            bookCode.contains(query, ignoreCase = true) ||
-            referenceByName.contains(query, ignoreCase = true) ||
-            referenceByCode.contains(query, ignoreCase = true) ||
-            verseText.contains(query, ignoreCase = true) ||
-            (note?.contains(query, ignoreCase = true) == true)
-    }
 
     private fun BookmarkEntity.toDomain(): AibBookmark = AibBookmark(
         id = id,

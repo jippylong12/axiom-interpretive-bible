@@ -181,3 +181,31 @@ data class ReaderPreferences(
     val flowingMode: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
 )
+
+/**
+ * Shared filter predicate for matching bookmarks and highlights by reference, verse text, or note.
+ */
+fun matchesAnnotationQuery(
+    query: String,
+    bookCode: String,
+    bookName: String,
+    chapter: Int,
+    verse: Int,
+    verseText: String,
+    note: String? = null,
+): Boolean {
+    val referenceByName = "$bookName $chapter:$verse"
+    val referenceByCode = "$bookCode $chapter:$verse"
+    return bookName.contains(query, ignoreCase = true) ||
+        bookCode.contains(query, ignoreCase = true) ||
+        referenceByName.contains(query, ignoreCase = true) ||
+        referenceByCode.contains(query, ignoreCase = true) ||
+        verseText.contains(query, ignoreCase = true) ||
+        (note?.contains(query, ignoreCase = true) == true)
+}
+
+/**
+ * Returns the first incomplete day number in a reading plan schedule, or the final day if all are complete.
+ */
+fun List<AibReadingPlanDay>.nextIncompleteDayNumber(): Int =
+    if (isEmpty()) 1 else firstOrNull { !it.isDayCompleted }?.dayNumber ?: last().dayNumber

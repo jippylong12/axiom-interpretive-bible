@@ -20,6 +20,7 @@ import org.aibproject.android.domain.ScriptureRepository
 import org.aibproject.android.model.AibPlanProgressSummary
 import org.aibproject.android.model.AibPlanReadingRef
 import org.aibproject.android.model.AibReadingPlanDay
+import org.aibproject.android.model.nextIncompleteDayNumber
 
 @Immutable
 data class ActivePlanBannerState(
@@ -100,11 +101,7 @@ class PlansViewModel(
             flowOf(null)
         } else {
             readingPlanRepository.observePlanDays(planId).map { days ->
-                val nextDay = if (readingPlanRepository is RoomReadingPlanRepository) {
-                    readingPlanRepository.nextIncompleteDayNumber(planId)
-                } else {
-                    computeNextIncompleteDay(days)
-                }
+                val nextDay = days.nextIncompleteDayNumber()
                 val streak = if (readingPlanRepository is RoomReadingPlanRepository) {
                     readingPlanRepository.currentStreakDays(planId)
                 } else {
@@ -231,9 +228,6 @@ class PlansViewModel(
             readingPlanRepository.resetPlan(planId)
         }
     }
-
-    private fun computeNextIncompleteDay(days: List<AibReadingPlanDay>): Int =
-        if (days.isEmpty()) 1 else days.firstOrNull { !it.isDayCompleted }?.dayNumber ?: days.last().dayNumber
 }
 
 internal fun formatReadingRef(

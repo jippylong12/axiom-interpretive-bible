@@ -14,6 +14,7 @@ import org.aibproject.android.domain.ScriptureRepository
 import org.aibproject.android.model.AibBookmark
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.HighlightColor
+import org.aibproject.android.model.matchesAnnotationQuery
 
 enum class SavedTab(val label: String) {
     BOOKMARKS("Bookmarks"),
@@ -117,7 +118,7 @@ class SavedViewModel(
             data.bookmarks
         } else {
             data.bookmarks.filter { item ->
-                matchesSavedQuery(
+                matchesAnnotationQuery(
                     query = trimmed,
                     bookCode = item.bookCode,
                     bookName = item.bookName,
@@ -130,7 +131,7 @@ class SavedViewModel(
         }
         val filteredHighlights = data.highlights.filter { item ->
             val colorMatches = filter.selectedColorFilter == null || item.color == filter.selectedColorFilter
-            val queryMatches = trimmed.isEmpty() || matchesSavedQuery(
+            val queryMatches = trimmed.isEmpty() || matchesAnnotationQuery(
                 query = trimmed,
                 bookCode = item.bookCode,
                 bookName = item.bookName,
@@ -234,24 +235,5 @@ class SavedViewModel(
 
     fun dismissUndo() {
         pendingUndo.value = null
-    }
-
-    private fun matchesSavedQuery(
-        query: String,
-        bookCode: String,
-        bookName: String,
-        chapter: Int,
-        verse: Int,
-        verseText: String,
-        note: String?,
-    ): Boolean {
-        val referenceByName = "$bookName $chapter:$verse"
-        val referenceByCode = "$bookCode $chapter:$verse"
-        return bookName.contains(query, ignoreCase = true) ||
-            bookCode.contains(query, ignoreCase = true) ||
-            referenceByName.contains(query, ignoreCase = true) ||
-            referenceByCode.contains(query, ignoreCase = true) ||
-            verseText.contains(query, ignoreCase = true) ||
-            (note?.contains(query, ignoreCase = true) == true)
     }
 }

@@ -116,7 +116,11 @@ class AppContainer private constructor(
             val searchRepository = RoomSearchRepository(seedDatabase, ioDispatcher = ioDispatcher)
             val annotationRepository = RoomAnnotationRepository(userDatabase)
             val readerPrefsRepository = DataStoreReaderPrefsRepository(dataStore)
-            val readingPlanRepository = RoomReadingPlanRepository(seedDatabase, userDatabase)
+            val readingPlanRepository = RoomReadingPlanRepository(
+                seedDatabaseAccess = seedDatabase,
+                userDatabase = userDatabase,
+                ioDispatcher = ioDispatcher,
+            )
 
             return AppContainer(
                 seedDatabaseAccess = seedDatabase,

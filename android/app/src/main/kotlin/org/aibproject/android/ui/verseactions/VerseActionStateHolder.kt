@@ -105,11 +105,7 @@ class VerseActionStateHolder(
                     fallbackEditionCode = initialEditionCode,
                 )
                 _uiState.update { current ->
-                    if (current.activeVerse?.id == verse.id &&
-                        current.activeVerse.bookCode == verse.bookCode &&
-                        current.activeVerse.chapter == verse.chapter &&
-                        current.activeVerse.verse == verse.verse
-                    ) {
+                    if (isSameVerse(current.activeVerse, verse)) {
                         current.copy(
                             bookName = resolvedBook,
                             editionShortCode = resolvedCode,
@@ -217,6 +213,7 @@ class VerseActionStateHolder(
                 note = noteToSave,
             )
             _uiState.update { current ->
+                if (!isSameVerse(current.activeVerse, verse)) return@update current
                 current.copy(
                     isBookmarked = true,
                     savedNote = saved.note,
@@ -236,6 +233,7 @@ class VerseActionStateHolder(
                 verse = verse.verse,
             )
             _uiState.update { current ->
+                if (!isSameVerse(current.activeVerse, verse)) return@update current
                 current.copy(
                     isBookmarked = false,
                     savedNote = null,
@@ -299,6 +297,13 @@ class VerseActionStateHolder(
         }
         return resolvedBook to resolvedCode
     }
+
+    private fun isSameVerse(current: AibVerse?, target: AibVerse): Boolean =
+        current != null &&
+            current.id == target.id &&
+            current.bookCode == target.bookCode &&
+            current.chapter == target.chapter &&
+            current.verse == target.verse
 
     private fun defaultEditionCode(editionSlug: String): String =
         if (editionSlug == MAIN_EDITION_SLUG) MAIN_EDITION_CODE else editionSlug.uppercase()

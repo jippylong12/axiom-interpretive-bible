@@ -247,7 +247,8 @@ fun AibRootApp(
                                         readerViewModel.uiState.first { state ->
                                             state.currentPayload?.edition?.slug == hit.editionSlug &&
                                                 state.currentPayload.book.code == hit.bookCode &&
-                                                state.currentPayload.chapter == hit.chapter
+                                                state.currentPayload.chapter == hit.chapter &&
+                                                state.scrollToVerse == hit.verse
                                         }
                                         navigateToTab(AibRoute.Read)
                                     }
@@ -270,7 +271,8 @@ fun AibRootApp(
                                         readerViewModel.uiState.first { state ->
                                             state.currentPayload?.edition?.slug == editionSlug &&
                                                 state.currentPayload.book.code == bookCode &&
-                                                state.currentPayload.chapter == chapter
+                                                state.currentPayload.chapter == chapter &&
+                                                state.scrollToVerse == verse
                                         }
                                         navigateToTab(AibRoute.Read)
                                     }
