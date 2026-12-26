@@ -26,8 +26,14 @@ public final class ReaderViewModel {
     public private(set) var errorMessage: String?
 
     public private(set) var fontScale: Double
+    public private(set) var lineSpacingMultiplier: Double
     public private(set) var isFlowingParagraphMode: Bool
+    public private(set) var showVerseNumbers: Bool
+    public private(set) var showChapterHeadings: Bool
     public private(set) var appearanceMode: AIBAppearanceMode
+    public var selectedVerseNumbers: Set<Int> = []
+
+    public var isMultiSelectMode: Bool { !selectedVerseNumbers.isEmpty }
 
     private var preferences: ReaderPreferences
 
@@ -47,7 +53,10 @@ public final class ReaderViewModel {
         let loaded = prefsStore.load()
         self.preferences = loaded
         self.fontScale = loaded.fontScale
+        self.lineSpacingMultiplier = loaded.lineSpacingMultiplier
         self.isFlowingParagraphMode = loaded.isFlowingParagraphMode
+        self.showVerseNumbers = loaded.showVerseNumbers
+        self.showChapterHeadings = loaded.showChapterHeadings
         self.appearanceMode = loaded.appearanceMode
 
         loadInitialState()
@@ -91,6 +100,7 @@ public final class ReaderViewModel {
         guard editions.contains(where: { $0.slug == slug }) else { return }
         preferences.editionSlug = slug
         currentEdition = editions.first { $0.slug == slug }
+        selectedVerseNumbers.removeAll()
 
         do {
             books = try scriptureRepository.listBooks(editionSlug: slug)
@@ -129,6 +139,7 @@ public final class ReaderViewModel {
         preferences.chapter = max(1, chapter)
         preferences.verse = highlightVerse ?? 1
         selectedVerseNumber = highlightVerse
+        selectedVerseNumbers.removeAll()
         activePlanContext = planContext
         if highlightVerse != nil {
             scrollToVerseTrigger += 1
@@ -190,6 +201,13 @@ public final class ReaderViewModel {
         prefsStore.save(preferences)
     }
 
+    public func setLineSpacing(_ multiplier: Double) {
+        let clamped = ReaderPreferences.clampLineSpacing(multiplier)
+        preferences.lineSpacingMultiplier = clamped
+        lineSpacingMultiplier = clamped
+        prefsStore.save(preferences)
+    }
+
     public func toggleFlowingMode() {
         let next = !preferences.isFlowingParagraphMode
         preferences.isFlowingParagraphMode = next
@@ -197,10 +215,95 @@ public final class ReaderViewModel {
         prefsStore.save(preferences)
     }
 
+    public func setShowVerseNumbers(_ show: Bool) {
+        preferences.showVerseNumbers = show
+        showVerseNumbers = show
+        prefsStore.save(preferences)
+    }
+
+    public func setShowChapterHeadings(_ show: Bool) {
+        preferences.showChapterHeadings = show
+        showChapterHeadings = show
+        prefsStore.save(preferences)
+    }
+
     public func setAppearanceMode(_ mode: AIBAppearanceMode) {
         preferences.appearanceMode = mode
         appearanceMode = mode
         prefsStore.save(preferences)
+    }
+
+    public func resetTypographyDefaults() {
+        preferences.fontScale = ReaderPreferences.defaultFontScale
+        preferences.lineSpacingMultiplier = ReaderPreferences.defaultLineSpacingMultiplier
+        preferences.isFlowingParagraphMode = false
+        preferences.showVerseNumbers = true
+        preferences.showChapterHeadings = true
+        preferences.appearanceMode = .system
+
+        fontScale = preferences.fontScale
+        lineSpacingMultiplier = preferences.lineSpacingMultiplier
+        isFlowingParagraphMode = preferences.isFlowingParagraphMode
+        showVerseNumbers = preferences.showVerseNumbers
+        showChapterHeadings = preferences.showChapterHeadings
+        appearanceMode = preferences.appearanceMode
+
+        prefsStore.save(preferences)
+    }
+
+    // MARK: - Multi-Verse Selection & Highlighting
+
+    public func toggleVerseSelection(_ verseNumber: Int) {
+        if selectedVerseNumbers.contains(verseNumber) {
+            selectedVerseNumbers.remove(verseNumber)
+        } else {
+            selectedVerseNumbers.insert(verseNumber)
+        }
+    }
+
+    public func clearVerseSelection() {
+        selectedVerseNumbers.removeAll()
+    }
+
+    public func applyHighlightToSelectedVerses(_ color: HighlightColor?) async {
+        let verses = selectedVerseNumbers.sorted()
+        guard !verses.isEmpty else { return }
+        do {
+            try await annotationRepository.setHighlights(
+                editionSlug: preferences.editionSlug,
+                bookCode: preferences.bookCode,
+                chapter: preferences.chapter,
+                verses: verses,
+                color: color
+            )
+            refreshAnnotations()
+            clearVerseSelection()
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    public func formattedMultiVerseCopyText() -> String {
+        guard let payload = currentPayload, !selectedVerseNumbers.isEmpty else { return "" }
+        let selectedVerses = payload.verses
+            .filter { selectedVerseNumbers.contains($0.verse) }
+            .sorted { $0.verse < $1.verse }
+        guard !selectedVerses.isEmpty else { return "" }
+
+        let joinedText = selectedVerses.map(\.text).joined(separator: " ")
+        let verseNumbers = selectedVerses.map(\.verse)
+        let verseReference: String
+        if verseNumbers.count == 1 {
+            verseReference = "\(verseNumbers[0])"
+        } else if let first = verseNumbers.first, let last = verseNumbers.last, last - first + 1 == verseNumbers.count {
+            verseReference = "\(first)\u{2013}\(last)"
+        } else {
+            verseReference = verseNumbers.map(String.init).joined(separator: ", ")
+        }
+
+        let shortCode = currentEdition?.shortCode ?? AIBEdition.fallbackShortCode(for: payload.editionSlug)
+        return "\(joinedText)\n\u{2014} \(payload.book.name) \(payload.chapter):\(verseReference) (\(shortCode))"
     }
 
     public func markPlanChapterComplete() {

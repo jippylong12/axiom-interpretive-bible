@@ -186,8 +186,8 @@ struct SeedAndSchemaTests {
         #expect(defaults.editionSlug == "clear-modern")
         #expect(defaults.bookCode == "JHN")
         #expect(defaults.chapter == 1)
-        #expect(ReaderPreferences.clampFontScale(2.5) == 1.45)
-        #expect(ReaderPreferences.clampFontScale(0.2) == 0.85)
+        #expect(ReaderPreferences.clampFontScale(2.5) == 1.80)
+        #expect(ReaderPreferences.clampFontScale(0.2) == 0.75)
 
         // Verify AIBTheme tokens instantiate cleanly
         _ = AIBTheme.paper

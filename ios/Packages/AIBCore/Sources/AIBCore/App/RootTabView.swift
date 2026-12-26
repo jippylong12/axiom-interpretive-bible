@@ -16,7 +16,13 @@ public struct RootTabView: View {
                 onVerseTapped: { verse in
                     container.presentVerseActions(for: verse)
                 },
-                annotationRefreshTrigger: container.annotationRefreshTrigger
+                annotationRefreshTrigger: container.annotationRefreshTrigger,
+                onAnnotationsChanged: {
+                    container.handleAnnotationChanged()
+                },
+                onReplayOnboarding: {
+                    container.replayOnboarding()
+                }
             )
             .tabItem {
                 Label("Read", systemImage: "book")
@@ -80,5 +86,20 @@ public struct RootTabView: View {
                     .preferredColorScheme(AIBTheme.colorScheme(for: container.readerViewModel.appearanceMode))
             }
         }
+        #if os(iOS)
+        .fullScreenCover(isPresented: $container.showOnboarding) {
+            OnboardingView(onDismiss: {
+                container.completeOnboarding()
+            })
+            .preferredColorScheme(AIBTheme.colorScheme(for: container.readerViewModel.appearanceMode))
+        }
+        #else
+        .sheet(isPresented: $container.showOnboarding) {
+            OnboardingView(onDismiss: {
+                container.completeOnboarding()
+            })
+            .preferredColorScheme(AIBTheme.colorScheme(for: container.readerViewModel.appearanceMode))
+        }
+        #endif
     }
 }

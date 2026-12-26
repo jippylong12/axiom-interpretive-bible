@@ -234,6 +234,76 @@ final class AIBOfflineJourneysUITests: XCTestCase {
         XCTAssertLessThanOrEqual(plansRow.frame.maxX, windowWidth + 1.0)
     }
 
+    // MARK: - Journey 5: First-Run Onboarding -> Clean Reading -> Multi-Verse Highlight Sync
+
+    @MainActor
+    func testJourney5_FirstRunOnboardingAndCleanReadingMultiVerseSelect() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-UITestResetUserDB", "-UITestShowOnboarding"]
+        app.launch()
+
+        // Stage 1: Verify OnboardingView appears
+        let closeButton = app.buttons["onboarding.closeButton"]
+        let primaryButton = app.buttons["onboarding.primaryButton"]
+        let stepIndicator = app.staticTexts["onboarding.stepIndicator"]
+        XCTAssertTrue(closeButton.waitForExistence(timeout: 8))
+        XCTAssertTrue(primaryButton.waitForExistence(timeout: 5))
+        XCTAssertEqual(stepIndicator.label, "1 of 3")
+
+        // Advance stages 1 -> 2 -> 3
+        primaryButton.tap()
+        XCTAssertTrue(app.staticTexts["2 of 3"].waitForExistence(timeout: 5))
+
+        primaryButton.tap()
+        XCTAssertTrue(app.staticTexts["3 of 3"].waitForExistence(timeout: 5))
+
+        let websiteLink = app.descendants(matching: .any)["onboarding.websiteLink"].firstMatch
+        XCTAssertTrue(websiteLink.waitForExistence(timeout: 5))
+        XCTAssertTrue(websiteLink.label.contains("Visit aibproject.org"))
+        XCTAssertTrue(primaryButton.label.contains("Start Reading"))
+
+        // Tap "Start Reading" to enter Read tab on John 1
+        primaryButton.tap()
+
+        let bookChapterButton = app.buttons["reader.bookChapterButton"]
+        XCTAssertTrue(bookChapterButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(bookChapterButton.label.contains("John 1"))
+
+        let verse1 = app.buttons["reader.verse.1"]
+        let verse2 = app.buttons["reader.verse.2"]
+        XCTAssertTrue(verse1.waitForExistence(timeout: 5))
+        XCTAssertTrue(verse2.waitForExistence(timeout: 5))
+
+        // Arm multi-verse selection, select verses 1 and 2, apply Amber Gold highlight
+        let multiSelectButton = app.buttons["reader.multiSelectButton"]
+        XCTAssertTrue(multiSelectButton.waitForExistence(timeout: 5))
+        multiSelectButton.tap()
+
+        verse1.tap()
+        verse2.tap()
+
+        let multiSelectBar = app.descendants(matching: .any)["reader.multiSelectBar"].firstMatch
+        XCTAssertTrue(multiSelectBar.waitForExistence(timeout: 5))
+
+        let goldButton = app.buttons["reader.multiSelect.highlight.gold"]
+        XCTAssertTrue(goldButton.waitForExistence(timeout: 5))
+        goldButton.tap()
+
+        // Verify selection clears cleanly
+        let clearedPredicate = NSPredicate(format: "exists == false")
+        let clearedExpectation = expectation(for: clearedPredicate, evaluatedWith: multiSelectBar)
+        wait(for: [clearedExpectation], timeout: 5)
+        XCTAssertEqual(multiSelectButton.value as? String, "Inactive")
+
+        // Verify multi-verse highlights synced to Saved -> Highlights
+        tabButton(app, title: "Saved").tap()
+        let segmentPicker = app.segmentedControls.firstMatch
+        XCTAssertTrue(segmentPicker.waitForExistence(timeout: 5))
+        segmentPicker.buttons["Highlights"].tap()
+        XCTAssertTrue(app.buttons["saved.highlight.row.JHN.1.1"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["saved.highlight.row.JHN.1.2"].waitForExistence(timeout: 5))
+    }
+
     // MARK: - Helpers
 
     @MainActor

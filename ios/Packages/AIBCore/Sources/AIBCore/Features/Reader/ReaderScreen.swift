@@ -1,22 +1,44 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
 
 public struct ReaderScreen: View {
     @Bindable private var viewModel: ReaderViewModel
     private let onVerseTapped: (AIBVerse) -> Void
     private let annotationRefreshTrigger: Int
+    private let onAnnotationsChanged: (() -> Void)?
+    private let onReplayOnboarding: (() -> Void)?
 
     @State private var isBookPickerPresented = false
     @State private var isEditionPickerPresented = false
     @State private var isTypographySheetPresented = false
+    @State private var isMultiSelectArmed = false
+    @State private var didCopyMultiSelect = false
+    @State private var copyFeedbackTask: Task<Void, Never>?
 
     public init(
         viewModel: ReaderViewModel,
         onVerseTapped: @escaping (AIBVerse) -> Void = { _ in },
-        annotationRefreshTrigger: Int = 0
+        annotationRefreshTrigger: Int = 0,
+        onAnnotationsChanged: (() -> Void)? = nil,
+        onReplayOnboarding: (() -> Void)? = nil
     ) {
         self.viewModel = viewModel
         self.onVerseTapped = onVerseTapped
         self.annotationRefreshTrigger = annotationRefreshTrigger
+        self.onAnnotationsChanged = onAnnotationsChanged
+        self.onReplayOnboarding = onReplayOnboarding
+    }
+
+    private var isInMultiSelectMode: Bool {
+        viewModel.isMultiSelectMode || isMultiSelectArmed
+    }
+
+    private var scriptureLineSpacing: CGFloat {
+        max(0, 19.0 * viewModel.fontScale * (viewModel.lineSpacingMultiplier - 1.0))
     }
 
     public func reloadAnnotations() {
@@ -53,12 +75,28 @@ public struct ReaderScreen: View {
                 readingScrollPane
             }
             .background(AIBTheme.paper.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom) {
+                if !viewModel.selectedVerseNumbers.isEmpty {
+                    multiSelectActionBar
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 8)
+                }
+            }
             #if os(iOS)
             .toolbar(.hidden, for: .navigationBar)
             #endif
         }
         .onChange(of: annotationRefreshTrigger) { _, _ in
             viewModel.refreshAnnotations()
+        }
+        .onChange(of: viewModel.currentPayload?.book.code) { _, _ in
+            isMultiSelectArmed = false
+        }
+        .onChange(of: viewModel.currentPayload?.chapter) { _, _ in
+            isMultiSelectArmed = false
+        }
+        .onChange(of: viewModel.currentEdition?.slug) { _, _ in
+            isMultiSelectArmed = false
         }
         .sheet(isPresented: $isBookPickerPresented) {
             BookChapterPickerSheet(
@@ -82,7 +120,10 @@ public struct ReaderScreen: View {
             )
         }
         .sheet(isPresented: $isTypographySheetPresented) {
-            ReaderTypographySheet(viewModel: viewModel)
+            ReaderTypographySheet(
+                viewModel: viewModel,
+                onReplayOnboarding: onReplayOnboarding
+            )
         }
     }
 
@@ -186,6 +227,25 @@ public struct ReaderScreen: View {
                 Spacer(minLength: 8)
 
                 Button {
+                    if isInMultiSelectMode {
+                        isMultiSelectArmed = false
+                        viewModel.clearVerseSelection()
+                    } else {
+                        isMultiSelectArmed = true
+                    }
+                } label: {
+                    Image(systemName: isInMultiSelectMode ? "checkmark.circle.fill" : "checkmark.circle")
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(isInMultiSelectMode ? AIBTheme.primary : AIBTheme.ink)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isInMultiSelectMode ? "Exit Verse Selection" : "Select Verses")
+                .accessibilityValue(isInMultiSelectMode ? "Active" : "Inactive")
+                .accessibilityIdentifier("reader.multiSelectButton")
+
+                Button {
                     viewModel.toggleFlowingMode()
                 } label: {
                     Image(systemName: viewModel.isFlowingParagraphMode ? "list.number" : "paragraphsign")
@@ -276,10 +336,12 @@ public struct ReaderScreen: View {
                             .padding(.horizontal, 20)
                             .padding(.top, 28)
                     } else if let payload = viewModel.currentPayload {
-                        chapterHeader(payload)
-                            .padding(.horizontal, 20)
-                            .padding(.top, 20)
-                            .padding(.bottom, 16)
+                        if viewModel.showChapterHeadings {
+                            chapterHeader(payload)
+                                .padding(.horizontal, 20)
+                                .padding(.top, 20)
+                                .padding(.bottom, 16)
+                        }
 
                         LazyVStack(
                             alignment: .leading,
@@ -296,6 +358,7 @@ public struct ReaderScreen: View {
                             }
                         }
                         .padding(.horizontal, 14)
+                        .padding(.top, viewModel.showChapterHeadings ? 0 : 12)
 
                         if !payload.footnotes.isEmpty {
                             manuscriptFootnotesBlock(payload.footnotes)
@@ -372,53 +435,85 @@ public struct ReaderScreen: View {
     private func verseRow(_ verse: AIBVerse, footnotes: [AIBBracketFootnote]) -> some View {
         let highlight = viewModel.chapterHighlights[verse.verse]
         let isBookmarked = viewModel.chapterBookmarks[verse.verse] != nil
-        let isSelected = viewModel.selectedVerseNumber == verse.verse
+        let isMultiSelected = viewModel.selectedVerseNumbers.contains(verse.verse)
+        let isSingleSelected = !isInMultiSelectMode && viewModel.selectedVerseNumber == verse.verse
         let hasFootnoteMarker = footnotes.contains { $0.verseStart == verse.verse }
 
-        let backgroundColor: Color = if let highlight {
+        let backgroundColor: Color = if isMultiSelected {
+            AIBTheme.primary.opacity(0.14)
+        } else if let highlight {
             AIBTheme.highlightFill(for: highlight.color)
-        } else if isSelected {
+        } else if isSingleSelected {
             AIBTheme.primary.opacity(0.08)
+        } else {
+            Color.clear
+        }
+
+        let borderColor: Color = if isMultiSelected {
+            AIBTheme.primary
+        } else if isSingleSelected {
+            AIBTheme.primary.opacity(0.45)
         } else {
             Color.clear
         }
 
         let isParagraphBreak = viewModel.isFlowingParagraphMode && (verse.verse % 4 == 0)
 
-        return Button {
-            viewModel.selectedVerseNumber = verse.verse
-            onVerseTapped(verse)
-        } label: {
-            HStack(alignment: .top, spacing: 6) {
-                verseContentText(
-                    verse: verse,
-                    isBookmarked: isBookmarked,
-                    hasFootnoteMarker: hasFootnoteMarker
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .multilineTextAlignment(.leading)
-
-                if isBookmarked {
-                    Image(systemName: "bookmark.fill")
-                        .font(.caption2)
-                        .foregroundStyle(AIBTheme.primary)
-                        .padding(.top, 4)
-                        .accessibilityLabel("Bookmarked")
-                }
+        return HStack(alignment: .top, spacing: 8) {
+            if isInMultiSelectMode {
+                Image(systemName: isMultiSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.body)
+                    .foregroundStyle(isMultiSelected ? AIBTheme.primary : AIBTheme.inkMuted)
+                    .padding(.top, 3)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, viewModel.isFlowingParagraphMode ? 3 : 7)
-            .background(
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(backgroundColor)
+
+            verseContentText(
+                verse: verse,
+                isBookmarked: isBookmarked,
+                hasFootnoteMarker: hasFootnoteMarker
             )
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(isSelected ? AIBTheme.primary.opacity(0.45) : Color.clear, lineWidth: 1)
-            )
-            .padding(.bottom, isParagraphBreak ? 10 : 0)
+            .lineSpacing(scriptureLineSpacing)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .multilineTextAlignment(.leading)
+
+            if isBookmarked {
+                Image(systemName: "bookmark.fill")
+                    .font(.caption2)
+                    .foregroundStyle(AIBTheme.primary)
+                    .padding(.top, 4)
+                    .accessibilityLabel("Bookmarked")
+            }
         }
-        .buttonStyle(.plain)
+        .padding(.horizontal, 8)
+        .padding(.vertical, viewModel.isFlowingParagraphMode ? 3 : 7)
+        .background(
+            RoundedRectangle(cornerRadius: 8)
+                .fill(backgroundColor)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(borderColor, lineWidth: isMultiSelected ? 1.5 : 1)
+        )
+        .padding(.bottom, isParagraphBreak ? 10 : 0)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if isInMultiSelectMode {
+                viewModel.toggleVerseSelection(verse.verse)
+                if !viewModel.isMultiSelectMode {
+                    isMultiSelectArmed = false
+                }
+            } else {
+                viewModel.selectedVerseNumber = verse.verse
+                onVerseTapped(verse)
+            }
+        }
+        .onLongPressGesture(minimumDuration: 0.45) {
+            isMultiSelectArmed = true
+            viewModel.toggleVerseSelection(verse.verse)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityValue(isMultiSelected ? "Selected" : "")
         .accessibilityIdentifier("reader.verse.\(verse.verse)")
     }
 
@@ -427,24 +522,158 @@ public struct ReaderScreen: View {
         isBookmarked: Bool,
         hasFootnoteMarker: Bool
     ) -> Text {
-        let numberText = Text("\(verse.verse) ")
-            .font(AIBTheme.verseNumberFont(scale: viewModel.fontScale))
-            .foregroundStyle(isBookmarked ? AIBTheme.primary : AIBTheme.inkMuted)
-            .baselineOffset(4)
-
         let bodyText = Text(verse.text)
             .font(AIBTheme.scriptureFont(scale: viewModel.fontScale))
             .foregroundStyle(AIBTheme.ink)
+
+        let combinedBody: Text
+        if viewModel.showVerseNumbers {
+            let numberText = Text("\(verse.verse) ")
+                .font(AIBTheme.verseNumberFont(scale: viewModel.fontScale))
+                .foregroundStyle(isBookmarked ? AIBTheme.primary : AIBTheme.inkMuted)
+                .baselineOffset(4)
+            combinedBody = numberText + bodyText
+        } else {
+            combinedBody = bodyText
+        }
 
         if hasFootnoteMarker {
             let marker = Text(" *")
                 .font(AIBTheme.verseNumberFont(scale: viewModel.fontScale))
                 .foregroundStyle(AIBTheme.primary)
                 .baselineOffset(4)
-            return numberText + bodyText + marker
+            return combinedBody + marker
         }
 
-        return numberText + bodyText
+        return combinedBody
+    }
+
+    // MARK: - Multi-Verse Floating Action Bar
+
+    private var multiSelectActionBar: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 10) {
+                Text("\(viewModel.selectedVerseNumbers.count) selected")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(AIBTheme.ink)
+                    .lineLimit(1)
+
+                Spacer(minLength: 8)
+
+                Button {
+                    let formatted = viewModel.formattedMultiVerseCopyText()
+                    if !formatted.isEmpty {
+                        copyToPasteboard(formatted)
+                        didCopyMultiSelect = true
+                        copyFeedbackTask?.cancel()
+                        copyFeedbackTask = Task { @MainActor in
+                            try? await Task.sleep(for: .seconds(1.5))
+                            if !Task.isCancelled {
+                                didCopyMultiSelect = false
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: didCopyMultiSelect ? "checkmark.circle.fill" : "doc.on.doc")
+                        Text(didCopyMultiSelect ? "Copied" : "Copy")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(didCopyMultiSelect ? AIBTheme.primary : AIBTheme.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .background(AIBTheme.paperSunken, in: Capsule())
+                    .overlay(
+                        Capsule().stroke(didCopyMultiSelect ? AIBTheme.primary : AIBTheme.rule, lineWidth: 1)
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("reader.multiSelect.copyButton")
+
+                Button {
+                    isMultiSelectArmed = false
+                    viewModel.clearVerseSelection()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(AIBTheme.inkSecondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(AIBTheme.paperSunken, in: Circle())
+                        .overlay(
+                            Circle().stroke(AIBTheme.rule, lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Done")
+                .accessibilityIdentifier("reader.multiSelect.doneButton")
+            }
+
+            HStack(spacing: 8) {
+                ForEach(HighlightColor.allCases) { color in
+                    Button {
+                        Task {
+                            await viewModel.applyHighlightToSelectedVerses(color)
+                            isMultiSelectArmed = false
+                            onAnnotationsChanged?()
+                        }
+                    } label: {
+                        Circle()
+                            .fill(AIBTheme.highlightSwatch(for: color))
+                            .frame(width: 28, height: 28)
+                            .overlay(
+                                Circle().stroke(AIBTheme.ink.opacity(0.2), lineWidth: 1)
+                            )
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Highlight \(color.displayName)")
+                    .accessibilityIdentifier("reader.multiSelect.highlight.\(color.rawValue)")
+                }
+
+                Spacer(minLength: 4)
+
+                Button {
+                    Task {
+                        await viewModel.applyHighlightToSelectedVerses(nil)
+                        isMultiSelectArmed = false
+                        onAnnotationsChanged?()
+                    }
+                } label: {
+                    Image(systemName: "eraser")
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(AIBTheme.inkSecondary)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(AIBTheme.paperSunken, in: Circle())
+                        .overlay(
+                            Circle().stroke(AIBTheme.rule, lineWidth: 1)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear Highlight")
+                .accessibilityIdentifier("reader.multiSelect.clearHighlight")
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .frame(maxWidth: 520)
+        .background(AIBTheme.paperElevated, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(AIBTheme.rule, lineWidth: 1)
+        )
+        .shadow(color: Color.black.opacity(0.12), radius: 10, x: 0, y: 4)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("reader.multiSelectBar")
+    }
+
+    private func copyToPasteboard(_ text: String) {
+        #if canImport(UIKit)
+        UIPasteboard.general.string = text
+        #elseif canImport(AppKit)
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+        #endif
     }
 
     private func manuscriptFootnotesBlock(_ footnotes: [AIBBracketFootnote]) -> some View {

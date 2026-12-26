@@ -30,6 +30,7 @@ public final class AppContainer {
     public var selectedTab: AIBRootTab = .read
     public var activeVerseActionController: VerseActionController?
     public private(set) var annotationRefreshTrigger: Int = 0
+    public var showOnboarding: Bool
     public let isUITestIsolated: Bool
     public let userDatabasePath: String
 
@@ -106,6 +107,7 @@ public final class AppContainer {
         self.plansViewModel = plansViewModel
         self.isUITestIsolated = isUITestIsolated
         self.userDatabasePath = databaseManager.userPath
+        self.showOnboarding = !prefsStore.load().hasCompletedOnboarding
 
         self.savedViewModel.load()
         self.plansViewModel.load()
@@ -128,6 +130,7 @@ public final class AppContainer {
     ) throws -> AppContainer {
         let resetFlags: Set<String> = ["-UITestResetUserDB", "-aibResetUserData"]
         let isUITestReset = arguments.contains { resetFlags.contains($0) }
+        let shouldShowOnboarding = arguments.contains("-UITestShowOnboarding")
 
         if isUITestReset {
             let runID = UUID().uuidString
@@ -139,6 +142,13 @@ public final class AppContainer {
             let suiteName = "org.aibproject.ios.uitest.\(runID)"
             let defaults = UserDefaults(suiteName: suiteName) ?? .standard
             defaults.removePersistentDomain(forName: suiteName)
+
+            if !shouldShowOnboarding {
+                let prefsStore = UserDefaultsReaderPrefsStore(userDefaults: defaults)
+                var prefs = prefsStore.load()
+                prefs.hasCompletedOnboarding = true
+                prefsStore.save(prefs)
+            }
 
             return try AppContainer(
                 seedPath: nil,
@@ -175,6 +185,17 @@ public final class AppContainer {
         annotationRefreshTrigger += 1
         readerViewModel.refreshAnnotations()
         savedViewModel.refreshResults()
+    }
+
+    public func completeOnboarding() {
+        showOnboarding = false
+        var prefs = prefsStore.load()
+        prefs.hasCompletedOnboarding = true
+        prefsStore.save(prefs)
+    }
+
+    public func replayOnboarding() {
+        showOnboarding = true
     }
 
     public func openFromSearch(_ hit: AIBSearchHit) {

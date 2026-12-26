@@ -32,15 +32,15 @@ public final class VerseActionController {
     public private(set) var errorMessage: String?
 
     public var noteCharacterCountText: String {
-        "\(noteText.count)/\(AIBBookmark.maxNoteLength)"
+        "\(noteText.count) / \(AIBBookmark.maxNoteLength)"
     }
 
     public var headerTitle: String {
         "\(bookName) \(verse.chapter):\(verse.verse) · \(editionShortCode)"
     }
 
-    public var formattedCC0Text: String {
-        "\"\(verse.text)\" \u{2014} \(bookName) \(verse.chapter):\(verse.verse) (\(editionShortCode), CC0)"
+    public var formattedCopyText: String {
+        "\"\(verse.text)\" \u{2014} \(bookName) \(verse.chapter):\(verse.verse) (\(editionShortCode))"
     }
 
     public init(
@@ -173,7 +173,7 @@ public final class VerseActionController {
 
     @discardableResult
     public func copyVerse() -> String {
-        let formatted = formattedCC0Text
+        let formatted = formattedCopyText
         if let copyHandler {
             copyHandler(formatted)
         } else {

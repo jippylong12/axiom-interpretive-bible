@@ -282,4 +282,161 @@ struct ReaderViewModelTests {
         #expect(jhn1v1 != mrk1v1)
         #expect(jhn1v1 != aiblJhn1v1)
     }
+
+    @Test("Typography settings support wider fontScale (0.75...1.80), lineSpacingMultiplier, clean reading toggles, persistence, and resetTypographyDefaults")
+    func richerTypographyCleanReadingAndReset() throws {
+        let (suiteName, defaults) = makeIsolatedDefaults()
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let tempUserPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let dbManager = try AIBDatabaseManager(userPath: tempUserPath)
+        let scriptureRepo = GRDBScriptureRepository(databaseManager: dbManager)
+        let annotationRepo = GRDBAnnotationRepository(databaseManager: dbManager)
+        let prefsStore = UserDefaultsReaderPrefsStore(userDefaults: defaults)
+        let planRepo = GRDBReadingPlanRepository(databaseManager: dbManager)
+
+        let viewModel = ReaderViewModel(
+            scriptureRepository: scriptureRepo,
+            annotationRepository: annotationRepo,
+            prefsStore: prefsStore,
+            readingPlanRepository: planRepo
+        )
+
+        // Defaults
+        #expect(viewModel.fontScale == 1.0)
+        #expect(viewModel.lineSpacingMultiplier == 1.45)
+        #expect(viewModel.showVerseNumbers == true)
+        #expect(viewModel.showChapterHeadings == true)
+
+        // Lower & upper fontScale bounds (0.75...1.80) and clamping
+        viewModel.setFontScale(0.75)
+        #expect(viewModel.fontScale == 0.75)
+        viewModel.setFontScale(0.50)
+        #expect(viewModel.fontScale == 0.75)
+        viewModel.setFontScale(1.80)
+        #expect(viewModel.fontScale == 1.80)
+        viewModel.setFontScale(2.40)
+        #expect(viewModel.fontScale == 1.80)
+
+        // Line spacing bounds (1.10...2.00) and presets
+        viewModel.setLineSpacing(1.15)
+        #expect(viewModel.lineSpacingMultiplier == 1.15)
+        viewModel.setLineSpacing(0.80)
+        #expect(viewModel.lineSpacingMultiplier == 1.10)
+        viewModel.setLineSpacing(2.50)
+        #expect(viewModel.lineSpacingMultiplier == 2.00)
+        viewModel.setLineSpacing(1.90)
+        #expect(viewModel.lineSpacingMultiplier == 1.90)
+
+        // Clean reading toggles & other typography settings
+        viewModel.setShowVerseNumbers(false)
+        viewModel.setShowChapterHeadings(false)
+        viewModel.toggleFlowingMode()
+        viewModel.setAppearanceMode(.dark)
+
+        // Persistence across reload
+        let reloaded = ReaderViewModel(
+            scriptureRepository: scriptureRepo,
+            annotationRepository: annotationRepo,
+            prefsStore: prefsStore,
+            readingPlanRepository: planRepo
+        )
+        #expect(reloaded.fontScale == 1.80)
+        #expect(reloaded.lineSpacingMultiplier == 1.90)
+        #expect(reloaded.showVerseNumbers == false)
+        #expect(reloaded.showChapterHeadings == false)
+        #expect(reloaded.isFlowingParagraphMode == true)
+        #expect(reloaded.appearanceMode == .dark)
+
+        // Reset defaults
+        reloaded.resetTypographyDefaults()
+        #expect(reloaded.fontScale == 1.0)
+        #expect(reloaded.lineSpacingMultiplier == 1.45)
+        #expect(reloaded.isFlowingParagraphMode == false)
+        #expect(reloaded.showVerseNumbers == true)
+        #expect(reloaded.showChapterHeadings == true)
+        #expect(reloaded.appearanceMode == .system)
+
+        let afterReset = ReaderViewModel(
+            scriptureRepository: scriptureRepo,
+            annotationRepository: annotationRepo,
+            prefsStore: prefsStore,
+            readingPlanRepository: planRepo
+        )
+        #expect(afterReset.fontScale == 1.0)
+        #expect(afterReset.lineSpacingMultiplier == 1.45)
+        #expect(afterReset.isFlowingParagraphMode == false)
+        #expect(afterReset.showVerseNumbers == true)
+        #expect(afterReset.showChapterHeadings == true)
+        #expect(afterReset.appearanceMode == .system)
+    }
+
+    @Test("Multi-verse selection toggles, applies and clears highlights, and formats copy text without CC0")
+    func multiVerseSelectionHighlightAndCopy() async throws {
+        let (suiteName, defaults) = makeIsolatedDefaults()
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let tempUserPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let dbManager = try AIBDatabaseManager(userPath: tempUserPath)
+        let viewModel = ReaderViewModel(
+            scriptureRepository: GRDBScriptureRepository(databaseManager: dbManager),
+            annotationRepository: GRDBAnnotationRepository(databaseManager: dbManager),
+            prefsStore: UserDefaultsReaderPrefsStore(userDefaults: defaults),
+            readingPlanRepository: GRDBReadingPlanRepository(databaseManager: dbManager)
+        )
+
+        #expect(viewModel.isMultiSelectMode == false)
+        #expect(viewModel.formattedMultiVerseCopyText().isEmpty)
+
+        // Single verse copy formatting
+        viewModel.toggleVerseSelection(1)
+        #expect(viewModel.isMultiSelectMode == true)
+        #expect(viewModel.selectedVerseNumbers == [1])
+        let v1Text = try #require(viewModel.currentPayload?.verses.first(where: { $0.verse == 1 })?.text)
+        let singleCopy = viewModel.formattedMultiVerseCopyText()
+        #expect(singleCopy == "\(v1Text)\n\u{2014} John 1:1 (AIBM)")
+        #expect(!singleCopy.contains("CC0"))
+
+        // Contiguous range copy formatting (out-of-order selection still formats ascending)
+        viewModel.toggleVerseSelection(3)
+        viewModel.toggleVerseSelection(2)
+        let v2Text = try #require(viewModel.currentPayload?.verses.first(where: { $0.verse == 2 })?.text)
+        let v3Text = try #require(viewModel.currentPayload?.verses.first(where: { $0.verse == 3 })?.text)
+        let contiguousCopy = viewModel.formattedMultiVerseCopyText()
+        #expect(contiguousCopy == "\(v1Text) \(v2Text) \(v3Text)\n\u{2014} John 1:1\u{2013}3 (AIBM)")
+        #expect(!contiguousCopy.contains("CC0"))
+
+        // Apply gold highlight to selected verses (1, 2, 3) -> refreshes & clears selection
+        await viewModel.applyHighlightToSelectedVerses(.gold)
+        #expect(viewModel.isMultiSelectMode == false)
+        #expect(viewModel.selectedVerseNumbers.isEmpty)
+        #expect(viewModel.chapterHighlights[1]?.color == .gold)
+        #expect(viewModel.chapterHighlights[2]?.color == .gold)
+        #expect(viewModel.chapterHighlights[3]?.color == .gold)
+
+        // Non-contiguous copy formatting (e.g. 1 and 3) & clearing highlight
+        viewModel.toggleVerseSelection(3)
+        viewModel.toggleVerseSelection(1)
+        let nonContiguousCopy = viewModel.formattedMultiVerseCopyText()
+        #expect(nonContiguousCopy == "\(v1Text) \(v3Text)\n\u{2014} John 1:1, 3 (AIBM)")
+        #expect(!nonContiguousCopy.contains("CC0"))
+
+        // Clear highlight on selected verses (1, 3), leaving 2 intact
+        await viewModel.applyHighlightToSelectedVerses(nil)
+        #expect(viewModel.isMultiSelectMode == false)
+        #expect(viewModel.chapterHighlights[1] == nil)
+        #expect(viewModel.chapterHighlights[2]?.color == .gold)
+        #expect(viewModel.chapterHighlights[3] == nil)
+
+        // Clear selection directly
+        viewModel.toggleVerseSelection(5)
+        #expect(viewModel.isMultiSelectMode == true)
+        viewModel.clearVerseSelection()
+        #expect(viewModel.isMultiSelectMode == false)
+        #expect(viewModel.selectedVerseNumbers.isEmpty)
+    }
 }

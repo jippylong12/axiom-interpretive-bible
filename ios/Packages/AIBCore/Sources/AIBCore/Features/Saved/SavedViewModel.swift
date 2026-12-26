@@ -51,7 +51,13 @@ public final class SavedViewModel {
     public private(set) var highlights: [AIBHighlight] = []
     public private(set) var lastDeleted: DeletedAnnotation?
     public private(set) var editingBookmarkID: String?
-    public var editingNoteText: String = ""
+    public var editingNoteText: String = "" {
+        didSet {
+            if editingNoteText.count > AIBBookmark.maxNoteLength {
+                editingNoteText = String(editingNoteText.prefix(AIBBookmark.maxNoteLength))
+            }
+        }
+    }
     public private(set) var errorMessage: String?
 
     private var editionShortCodes: [String: String] = [:]

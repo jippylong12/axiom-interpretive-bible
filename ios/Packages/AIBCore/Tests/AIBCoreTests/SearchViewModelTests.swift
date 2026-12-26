@@ -146,7 +146,7 @@ struct SearchViewModelTests {
         #expect(afterClear.highlights[28] == nil)
     }
 
-    @Test("Given VerseActionController on ROM 8:28, bookmark note clamps to 280 chars, saves, and removes via AnnotationRepositoryProtocol")
+    @Test("Given VerseActionController on ROM 8:28, bookmark note saves 1,200-char study note intact, clamps 4,500 chars to 4,000, and removes via AnnotationRepositoryProtocol")
     func verseActionControllerBookmarkClampSaveAndRemove() throws {
         let (manager, tempUserPath) = try makeSeedDatabase()
         defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
@@ -167,12 +167,31 @@ struct SearchViewModelTests {
         )
 
         #expect(controller.isBookmarked == false)
-        #expect(controller.noteCharacterCountText == "0/280")
+        #expect(controller.noteCharacterCountText == "0 / 4000")
 
-        let overlong = String(repeating: "x", count: 320)
+        let studyNote = String(repeating: "Study note. ", count: 99) + "Study notes."
+        #expect(studyNote.count == 1_200)
+        controller.noteText = studyNote
+        #expect(controller.noteText == studyNote)
+        #expect(controller.noteText.count == 1_200)
+        #expect(controller.noteCharacterCountText == "1200 / 4000")
+
+        controller.saveBookmark()
+        #expect(controller.isBookmarked == true)
+
+        let savedStudyAnnotations = try annotationRepo.annotationsForChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        let savedStudyBookmark = try #require(savedStudyAnnotations.bookmarks[28])
+        #expect(savedStudyBookmark.note == studyNote)
+        #expect(savedStudyBookmark.note.count == 1_200)
+
+        let overlong = String(repeating: "x", count: 4_500)
         controller.noteText = overlong
-        #expect(controller.noteText.count == 280)
-        #expect(controller.noteCharacterCountText == "280/280")
+        #expect(controller.noteText.count == 4_000)
+        #expect(controller.noteCharacterCountText == "4000 / 4000")
 
         controller.saveBookmark()
         #expect(controller.isBookmarked == true)
@@ -183,7 +202,7 @@ struct SearchViewModelTests {
             chapter: 8
         )
         let savedBookmark = try #require(savedAnnotations.bookmarks[28])
-        #expect(savedBookmark.note.count == 280)
+        #expect(savedBookmark.note.count == 4_000)
 
         // Reloading controller reflects persisted bookmark and highlight state
         let reloaded = VerseActionController(
@@ -192,7 +211,7 @@ struct SearchViewModelTests {
             scriptureRepository: scriptureRepo
         )
         #expect(reloaded.isBookmarked == true)
-        #expect(reloaded.noteText.count == 280)
+        #expect(reloaded.noteText.count == 4_000)
 
         reloaded.removeBookmark()
         #expect(reloaded.isBookmarked == false)
@@ -205,8 +224,8 @@ struct SearchViewModelTests {
         #expect(afterRemove.bookmarks[28] == nil)
     }
 
-    @Test("Given VerseActionController on ROM 8:28, copyVerse formats CC0 citation and sets copied state")
-    func verseActionControllerCC0CopyFormatting() throws {
+    @Test("Given VerseActionController on ROM 8:28, copyVerse formats citation without CC0 and sets copied state")
+    func verseActionControllerCopyFormatting() throws {
         let (manager, tempUserPath) = try makeSeedDatabase()
         defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
 
@@ -228,13 +247,15 @@ struct SearchViewModelTests {
         )
 
         #expect(controller.didCopyRecently == false)
-        let expected = "\"\(rom828.text)\" \u{2014} Romans 8:28 (AIBM, CC0)"
-        #expect(controller.formattedCC0Text == expected)
-        #expect(controller.formattedCC0Text.contains("\u{2014} Romans 8:28 (AIBM, CC0)"))
+        let expected = "\"\(rom828.text)\" \u{2014} Romans 8:28 (AIBM)"
+        #expect(controller.formattedCopyText == expected)
+        #expect(controller.formattedCopyText.contains("\u{2014} Romans 8:28 (AIBM)"))
+        #expect(!controller.formattedCopyText.contains("CC0"))
 
         let copied = controller.copyVerse()
         #expect(copied == expected)
         #expect(copiedPayload == expected)
+        #expect(!copied.contains("CC0"))
         #expect(controller.didCopyRecently == true)
     }
 
@@ -340,7 +361,8 @@ struct SearchViewModelTests {
             )
             #expect(controller.editionShortCode == entry.shortCode)
             #expect(controller.headerTitle == "John 1:1 · \(entry.shortCode)")
-            #expect(controller.formattedCC0Text.contains("(\(entry.shortCode), CC0)"))
+            #expect(controller.formattedCopyText.contains("(\(entry.shortCode))"))
+            #expect(!controller.formattedCopyText.contains("CC0"))
         }
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 /// and Highlights (with 4-color swatch filtering), in-place search, and Undo delete.
 public struct SavedScreen: View {
     @Bindable private var viewModel: SavedViewModel
+    @State private var expandedBookmarkNoteIDs: Set<String> = []
     private let onOpenVerse: (String, String, Int, Int) -> Void
 
     public init(
@@ -211,6 +212,7 @@ public struct SavedScreen: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
+                .scrollDismissesKeyboard(.interactively)
             }
 
         case .highlights:
@@ -241,6 +243,7 @@ public struct SavedScreen: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
+                .scrollDismissesKeyboard(.interactively)
             }
         }
     }
@@ -332,38 +335,82 @@ public struct SavedScreen: View {
             if isEditing {
                 inlineNoteEditor
             } else if !bookmark.note.isEmpty {
-                HStack(alignment: .top, spacing: 8) {
-                    Rectangle()
-                        .fill(AIBTheme.primary)
-                        .frame(width: 3)
-                        .clipShape(Capsule())
-
-                    Text(bookmark.note)
-                        .font(.callout)
-                        .foregroundStyle(AIBTheme.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.top, 2)
+                bookmarkNoteDisplay(bookmark)
             }
         }
     }
 
-    private var inlineNoteEditor: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            TextField(
-                "Add a personal note...",
-                text: Binding(
-                    get: { viewModel.editingNoteText },
-                    set: { newValue in
-                        viewModel.editingNoteText = String(newValue.prefix(AIBBookmark.maxNoteLength))
+    @ViewBuilder
+    private func bookmarkNoteDisplay(_ bookmark: AIBBookmark) -> some View {
+        let isExpanded = expandedBookmarkNoteIDs.contains(bookmark.id)
+        let isLongNote = bookmark.note.count > 260
+            || bookmark.note.components(separatedBy: "\n").count > 5
+
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 8) {
+                Rectangle()
+                    .fill(AIBTheme.primary)
+                    .frame(width: 3)
+                    .clipShape(Capsule())
+
+                Text(bookmark.note)
+                    .font(.callout)
+                    .foregroundStyle(AIBTheme.ink)
+                    .lineLimit(isExpanded ? nil : 6)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            if isLongNote {
+                Button {
+                    if isExpanded {
+                        expandedBookmarkNoteIDs.remove(bookmark.id)
+                    } else {
+                        expandedBookmarkNoteIDs.insert(bookmark.id)
                     }
-                ),
-                axis: .vertical
-            )
-            .font(.callout)
-            .foregroundStyle(AIBTheme.ink)
-            .lineLimit(2...5)
-            .padding(10)
+                } label: {
+                    Text(isExpanded ? "Show less" : "Show more")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(AIBTheme.primary)
+                        .padding(.leading, 11)
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isExpanded ? "Show less of note" : "Show full note")
+            }
+        }
+        .padding(.top, 2)
+    }
+
+    private var inlineNoteEditor: some View {
+        let noteBinding = Binding<String>(
+            get: { viewModel.editingNoteText },
+            set: { newValue in
+                viewModel.editingNoteText = String(newValue.prefix(AIBBookmark.maxNoteLength))
+            }
+        )
+
+        return VStack(alignment: .leading, spacing: 8) {
+            ZStack(alignment: .topLeading) {
+                if viewModel.editingNoteText.isEmpty {
+                    Text("Add a personal note...")
+                        .font(.callout)
+                        .foregroundStyle(AIBTheme.inkMuted)
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 14)
+                        .allowsHitTesting(false)
+                }
+
+                TextEditor(text: noteBinding)
+                    .font(.callout)
+                    .foregroundStyle(AIBTheme.ink)
+                    .scrollContentBackground(.hidden)
+                    .padding(6)
+                    .frame(minHeight: 140, maxHeight: 240)
+                    .accessibilityLabel("Bookmark Note")
+                    .accessibilityIdentifier("saved.bookmark.noteEditor")
+            }
             .background(AIBTheme.paperSunken)
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay(
@@ -372,16 +419,22 @@ public struct SavedScreen: View {
             )
 
             HStack {
-                Text("\(viewModel.editingNoteText.count)/\(AIBBookmark.maxNoteLength)")
+                Text("\(viewModel.editingNoteText.count) / \(AIBBookmark.maxNoteLength)")
                     .font(.caption)
                     .monospacedDigit()
-                    .foregroundStyle(AIBTheme.inkMuted)
+                    .foregroundStyle(
+                        viewModel.editingNoteText.count >= AIBBookmark.maxNoteLength
+                            ? AIBTheme.primary
+                            : AIBTheme.inkMuted
+                    )
+                    .accessibilityIdentifier("saved.bookmark.noteCounter")
 
                 Spacer()
 
                 Button("Cancel") {
                     viewModel.cancelEditingNote()
                 }
+                .buttonStyle(.plain)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(AIBTheme.inkSecondary)
                 .frame(minHeight: 44)
@@ -390,6 +443,7 @@ public struct SavedScreen: View {
                 Button("Save") {
                     viewModel.saveEditedNote()
                 }
+                .buttonStyle(.plain)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 16)

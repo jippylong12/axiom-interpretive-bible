@@ -95,12 +95,23 @@ struct SavedAndPlansViewModelTests {
         #expect(viewModel.lastDeleted == nil)
         #expect(viewModel.highlights.count == 2)
 
-        // Switch back to Bookmarks and edit note explicitly (clamped to 280 chars)
+        // Switch back to Bookmarks and edit note explicitly (1,200-char study note saves intact; 4,500 chars clamp to 4,000)
         viewModel.selectSegment(.bookmarks)
+        let studyNote = String(repeating: "Study note. ", count: 99) + "Study notes."
+        #expect(studyNote.count == 1_200)
         viewModel.beginEditingNote(for: createdBookmark)
-        viewModel.editingNoteText = String(repeating: "a", count: 320)
+        viewModel.editingNoteText = studyNote
+        #expect(viewModel.editingNoteText.count == 1_200)
+        viewModel.saveEditedNote()
+        #expect(viewModel.bookmarks.first?.note == studyNote)
+        #expect(viewModel.bookmarks.first?.note.count == 1_200)
+
+        viewModel.beginEditingNote(for: try #require(viewModel.bookmarks.first))
+        viewModel.editingNoteText = String(repeating: "a", count: 4_500)
+        #expect(viewModel.editingNoteText.count == 4_000)
         viewModel.saveEditedNote()
         #expect(viewModel.bookmarks.first?.note.count == AIBBookmark.maxNoteLength)
+        #expect(viewModel.bookmarks.first?.note.count == 4_000)
 
         viewModel.beginEditingNote(for: try #require(viewModel.bookmarks.first))
         viewModel.editingNoteText = "Updated reflection"

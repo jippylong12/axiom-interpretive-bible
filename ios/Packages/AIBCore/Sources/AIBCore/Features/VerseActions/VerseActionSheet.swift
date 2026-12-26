@@ -78,7 +78,7 @@ public struct VerseActionSheet: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(AIBTheme.paper.ignoresSafeArea())
-        .presentationDetents([.fraction(0.65), .large])
+        .presentationDetents([.fraction(0.78), .large])
         .presentationDragIndicator(.visible)
     }
 
@@ -196,17 +196,30 @@ public struct VerseActionSheet: View {
                     .accessibilityIdentifier("verseAction.noteCounter")
             }
 
-            TextField("Add an optional personal note...", text: Bindable(controller).noteText, axis: .vertical)
-                .lineLimit(2...4)
-                .padding(10)
-                .background(AIBTheme.paperElevated, in: RoundedRectangle(cornerRadius: 10))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(AIBTheme.rule, lineWidth: 1)
-                )
-                .foregroundStyle(AIBTheme.ink)
-                .accessibilityLabel("Personal Note")
-                .accessibilityIdentifier("verseAction.noteField")
+            ZStack(alignment: .topLeading) {
+                if controller.noteText.isEmpty {
+                    Text("Add an optional personal note...")
+                        .font(.body)
+                        .foregroundStyle(AIBTheme.inkMuted)
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 14)
+                        .allowsHitTesting(false)
+                }
+
+                TextEditor(text: Bindable(controller).noteText)
+                    .font(.body)
+                    .foregroundStyle(AIBTheme.ink)
+                    .scrollContentBackground(.hidden)
+                    .padding(6)
+                    .frame(minHeight: 150, maxHeight: 260)
+                    .accessibilityLabel("Personal Note")
+                    .accessibilityIdentifier("verseAction.noteField")
+            }
+            .background(AIBTheme.paperElevated, in: RoundedRectangle(cornerRadius: 10))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(AIBTheme.rule, lineWidth: 1)
+            )
 
             HStack(spacing: 10) {
                 Button {
@@ -251,7 +264,7 @@ public struct VerseActionSheet: View {
         } label: {
             HStack(spacing: 8) {
                 Image(systemName: controller.didCopyRecently ? "checkmark.circle.fill" : "doc.on.doc")
-                Text(controller.didCopyRecently ? "Copied" : "Copy Verse (CC0)")
+                Text(controller.didCopyRecently ? "Copied" : "Copy Verse")
             }
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(controller.didCopyRecently ? AIBTheme.primary : AIBTheme.ink)
