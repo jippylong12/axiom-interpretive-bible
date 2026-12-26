@@ -233,6 +233,11 @@ public final class ReaderViewModel {
         prefsStore.save(preferences)
     }
 
+    public func setHasCompletedOnboarding(_ completed: Bool) {
+        preferences.hasCompletedOnboarding = completed
+        prefsStore.save(preferences)
+    }
+
     public func resetTypographyDefaults() {
         preferences.fontScale = ReaderPreferences.defaultFontScale
         preferences.lineSpacingMultiplier = ReaderPreferences.defaultLineSpacingMultiplier

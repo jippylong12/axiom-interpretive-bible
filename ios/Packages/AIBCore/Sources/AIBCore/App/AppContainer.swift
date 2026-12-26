@@ -189,9 +189,7 @@ public final class AppContainer {
 
     public func completeOnboarding() {
         showOnboarding = false
-        var prefs = prefsStore.load()
-        prefs.hasCompletedOnboarding = true
-        prefsStore.save(prefs)
+        readerViewModel.setHasCompletedOnboarding(true)
     }
 
     public func replayOnboarding() {

@@ -439,4 +439,42 @@ struct ReaderViewModelTests {
         #expect(viewModel.isMultiSelectMode == false)
         #expect(viewModel.selectedVerseNumbers.isEmpty)
     }
+
+    @Test("Completing onboarding persists across subsequent ReaderViewModel preference saves and relaunch")
+    func onboardingCompletionSurvivesReaderMutations() throws {
+        let (suiteName, defaults) = makeIsolatedDefaults()
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let tempUserPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let container = try AppContainer(
+            userPath: tempUserPath,
+            userDefaults: defaults,
+            isUITestIsolated: true
+        )
+        #expect(container.showOnboarding == true)
+
+        container.completeOnboarding()
+        #expect(container.showOnboarding == false)
+        #expect(container.prefsStore.load().hasCompletedOnboarding == true)
+
+        // Mutate reader preferences after onboarding dismissal (navigation + typography)
+        container.readerViewModel.openLocation(bookCode: "JHN", chapter: 2)
+        container.readerViewModel.setFontScale(1.25)
+        container.readerViewModel.setShowVerseNumbers(false)
+
+        // Cached preferences inside ReaderViewModel must not overwrite hasCompletedOnboarding back to false
+        #expect(container.prefsStore.load().hasCompletedOnboarding == true)
+
+        let relaunched = try AppContainer(
+            userPath: tempUserPath,
+            userDefaults: defaults,
+            isUITestIsolated: true
+        )
+        #expect(relaunched.showOnboarding == false)
+        #expect(relaunched.readerViewModel.currentPayload?.chapter == 2)
+        #expect(relaunched.readerViewModel.fontScale == 1.25)
+        #expect(relaunched.readerViewModel.showVerseNumbers == false)
+    }
 }

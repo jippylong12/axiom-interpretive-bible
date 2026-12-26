@@ -18,6 +18,7 @@ public struct ReaderScreen: View {
     @State private var isMultiSelectArmed = false
     @State private var didCopyMultiSelect = false
     @State private var copyFeedbackTask: Task<Void, Never>?
+    @State private var pendingReplayOnboarding = false
 
     public init(
         viewModel: ReaderViewModel,
@@ -98,6 +99,12 @@ public struct ReaderScreen: View {
         .onChange(of: viewModel.currentEdition?.slug) { _, _ in
             isMultiSelectArmed = false
         }
+        .onChange(of: viewModel.selectedVerseNumbers.isEmpty) { _, isEmpty in
+            if isEmpty {
+                copyFeedbackTask?.cancel()
+                didCopyMultiSelect = false
+            }
+        }
         .sheet(isPresented: $isBookPickerPresented) {
             BookChapterPickerSheet(
                 books: viewModel.books,
@@ -119,10 +126,20 @@ public struct ReaderScreen: View {
                 }
             )
         }
-        .sheet(isPresented: $isTypographySheetPresented) {
+        .sheet(
+            isPresented: $isTypographySheetPresented,
+            onDismiss: {
+                if pendingReplayOnboarding {
+                    pendingReplayOnboarding = false
+                    onReplayOnboarding?()
+                }
+            }
+        ) {
             ReaderTypographySheet(
                 viewModel: viewModel,
-                onReplayOnboarding: onReplayOnboarding
+                onReplayOnboarding: onReplayOnboarding == nil ? nil : {
+                    pendingReplayOnboarding = true
+                }
             )
         }
     }

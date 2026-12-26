@@ -87,14 +87,24 @@ public struct RootTabView: View {
             }
         }
         #if os(iOS)
-        .fullScreenCover(isPresented: $container.showOnboarding) {
+        .fullScreenCover(
+            isPresented: $container.showOnboarding,
+            onDismiss: {
+                container.completeOnboarding()
+            }
+        ) {
             OnboardingView(onDismiss: {
                 container.completeOnboarding()
             })
             .preferredColorScheme(AIBTheme.colorScheme(for: container.readerViewModel.appearanceMode))
         }
         #else
-        .sheet(isPresented: $container.showOnboarding) {
+        .sheet(
+            isPresented: $container.showOnboarding,
+            onDismiss: {
+                container.completeOnboarding()
+            }
+        ) {
             OnboardingView(onDismiss: {
                 container.completeOnboarding()
             })
