@@ -1,0 +1,14 @@
+Axiom Interpretive Bible (AIB) is a 100% offline, native Scripture reader built for quiet study—free of copyright walls, accounts, ads, and tracking.
+
+Every verse is translated freshly from open-licensed ancient Hebrew, Aramaic, and Koine Greek morphological manuscripts through explicit, published translation rules (axioms) and dedicated to the worldwide Public Domain under CC0 1.0 Universal.
+
+WHAT IS INCLUDED
+• Dedicated Main Edition (AIBM — AIB Modern): Clear, natural 21st-century English spanning all 27 New Testament books, the complete 5-book Torah (Genesis through Deuteronomy), 1 Kings, Ecclesiastes, Daniel, and Psalm 23—with ongoing Old Testament expansion.
+• Five Specialized Axiom Previews: Explore sample chapters across Literal (AIBL), Patristic/Byzantine (AIBP), Literary (AIBC), Hebraic (AIBH), and Plain Global English (AIBG) charters.
+• Instant Offline Full-Text Search: SQLite FTS5 search across 16,000+ verses in milliseconds with Old/New Testament filters and highlighted matches.
+• Private Study Tools: Multi-verse highlights in four archival tones, bookmarks with personal study notes, and clean verse copying—stored strictly on your device.
+• Guided Offline Reading Plans: Track daily chapter readings and streaks locally without signing in.
+• Archival Typography: Adjust type scale, line spacing, flowing paragraphs or verse-by-verse layout, Light and Dark vellum themes, and clean distraction-free reading mode.
+
+100% OFFLINE & PRIVATE
+Axiom Interpretive Bible makes zero network requests and collects zero personal data. Everything runs locally on your iPhone or iPad.

@@ -1,9 +1,64 @@
-# Axiom Interpretive Bible — Fastlane
+fastlane documentation
+----
 
-Run commands from `ios/` (set `ASC_KEY_PATH` if your App Store Connect API key JSON is not at `~/Clients/_self/apple/asc-key.json`).
+# Installation
 
-- `cd ios && fastlane register_app` — Register `org.aibproject.ios` ("Axiom Interpretive Bible") in Apple Developer Portal & App Store Connect.
-- `cd ios && fastlane beta` — Rebuild `aib_seed.sqlite`, increment build number, archive a signed App Store IPA, and upload to TestFlight.
-- `cd ios && fastlane release` — Rebuild `aib_seed.sqlite`, archive a signed App Store IPA, and upload metadata/binary to App Store Connect (without submitting for review).
-- `cd ios && fastlane seed_db` — Rebuild `ios/Packages/AIBCore/Sources/AIBCore/Resources/aib_seed.sqlite`.
-- `cd ios && fastlane test` — Run `swift test --package-path Packages/AIBCore`.
+Make sure you have the latest version of the Xcode command line tools installed:
+
+```sh
+xcode-select --install
+```
+
+For _fastlane_ installation instructions, see [Installing _fastlane_](https://docs.fastlane.tools/#installing-fastlane)
+
+# Available Actions
+
+## iOS
+
+### ios seed_db
+
+```sh
+[bundle exec] fastlane ios seed_db
+```
+
+Rebuild the offline aib_seed.sqlite database bundled in AIBCore
+
+### ios register_app
+
+```sh
+[bundle exec] fastlane ios register_app
+```
+
+Register org.aibproject.ios (Axiom Interpretive Bible) in Apple Developer Portal and App Store Connect
+
+### ios beta
+
+```sh
+[bundle exec] fastlane ios beta
+```
+
+Build and upload a signed TestFlight beta build
+
+### ios release
+
+```sh
+[bundle exec] fastlane ios release
+```
+
+Build and upload a signed App Store Connect release candidate without submitting for review
+
+### ios test
+
+```sh
+[bundle exec] fastlane ios test
+```
+
+Run AIBCore Swift package tests
+
+----
+
+This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.
+
+More information about _fastlane_ can be found on [fastlane.tools](https://fastlane.tools).
+
+The documentation of _fastlane_ can be found on [docs.fastlane.tools](https://docs.fastlane.tools).
