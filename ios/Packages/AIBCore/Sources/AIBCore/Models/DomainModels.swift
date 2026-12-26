@@ -242,7 +242,7 @@ public struct AIBSearchHit: Sendable, Equatable, Codable, Identifiable, Hashable
 // MARK: - User Annotations
 
 public struct AIBBookmark: Sendable, Equatable, Codable, Identifiable, Hashable {
-    public static let maxNoteLength: Int = 280
+    public static let maxNoteLength: Int = 4_000
 
     public let id: String
     public let editionSlug: String
@@ -428,7 +428,9 @@ public struct ReaderPreferences: Sendable, Equatable, Codable {
     public static let defaultChapter = 1
     public static let defaultVerse = 1
     public static let defaultFontScale: Double = 1.0
-    public static let fontScaleRange: ClosedRange<Double> = 0.85...1.45
+    public static let fontScaleRange: ClosedRange<Double> = 0.75...1.80
+    public static let defaultLineSpacingMultiplier: Double = 1.45
+    public static let lineSpacingRange: ClosedRange<Double> = 1.10...2.00
 
     public var editionSlug: String
     public var bookCode: String
@@ -437,6 +439,10 @@ public struct ReaderPreferences: Sendable, Equatable, Codable {
     public var fontScale: Double
     public var isFlowingParagraphMode: Bool
     public var appearanceMode: AIBAppearanceMode
+    public var lineSpacingMultiplier: Double
+    public var showVerseNumbers: Bool
+    public var showChapterHeadings: Bool
+    public var hasCompletedOnboarding: Bool
 
     public init(
         editionSlug: String = ReaderPreferences.defaultEditionSlug,
@@ -445,7 +451,11 @@ public struct ReaderPreferences: Sendable, Equatable, Codable {
         verse: Int = ReaderPreferences.defaultVerse,
         fontScale: Double = ReaderPreferences.defaultFontScale,
         isFlowingParagraphMode: Bool = false,
-        appearanceMode: AIBAppearanceMode = .system
+        appearanceMode: AIBAppearanceMode = .system,
+        lineSpacingMultiplier: Double = ReaderPreferences.defaultLineSpacingMultiplier,
+        showVerseNumbers: Bool = true,
+        showChapterHeadings: Bool = true,
+        hasCompletedOnboarding: Bool = false
     ) {
         self.editionSlug = editionSlug
         self.bookCode = bookCode
@@ -454,11 +464,20 @@ public struct ReaderPreferences: Sendable, Equatable, Codable {
         self.fontScale = Self.clampFontScale(fontScale)
         self.isFlowingParagraphMode = isFlowingParagraphMode
         self.appearanceMode = appearanceMode
+        self.lineSpacingMultiplier = Self.clampLineSpacing(lineSpacingMultiplier)
+        self.showVerseNumbers = showVerseNumbers
+        self.showChapterHeadings = showChapterHeadings
+        self.hasCompletedOnboarding = hasCompletedOnboarding
     }
 
     public static func clampFontScale(_ scale: Double) -> Double {
-        guard !scale.isNaN else { return defaultFontScale }
+        guard scale.isFinite else { return defaultFontScale }
         return min(max(scale, fontScaleRange.lowerBound), fontScaleRange.upperBound)
+    }
+
+    public static func clampLineSpacing(_ value: Double) -> Double {
+        guard value.isFinite else { return defaultLineSpacingMultiplier }
+        return min(max(value, lineSpacingRange.lowerBound), lineSpacingRange.upperBound)
     }
 
     public static let `default` = ReaderPreferences()

@@ -371,25 +371,69 @@ public final class InMemoryAnnotationRepository: AnnotationRepositoryProtocol, @
         verse: Int,
         color: HighlightColor?
     ) throws {
-        let key = Self.verseKey(editionSlug, bookCode, chapter, verse)
+        let now = Date()
         lock.withLock {
-            guard let color else {
-                highlights.removeValue(forKey: key)
-                return
-            }
-            let existing = highlights[key]
-            highlights[key] = AIBHighlight(
-                id: existing?.id ?? UUID().uuidString,
+            applyHighlightLocked(
                 editionSlug: editionSlug,
                 bookCode: bookCode,
                 chapter: chapter,
                 verse: verse,
                 color: color,
-                updatedAt: Date(),
-                bookName: bookNames[bookCode] ?? bookCode,
-                previewText: versePreviews[key] ?? ""
+                updatedAt: now
             )
         }
+    }
+
+    public func setHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: [Int],
+        color: HighlightColor?
+    ) async throws {
+        let uniqueVerses = Set(verses)
+        guard !uniqueVerses.isEmpty else { return }
+
+        let now = Date()
+        lock.withLock {
+            for verse in uniqueVerses {
+                applyHighlightLocked(
+                    editionSlug: editionSlug,
+                    bookCode: bookCode,
+                    chapter: chapter,
+                    verse: verse,
+                    color: color,
+                    updatedAt: now
+                )
+            }
+        }
+    }
+
+    private func applyHighlightLocked(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verse: Int,
+        color: HighlightColor?,
+        updatedAt: Date
+    ) {
+        let key = Self.verseKey(editionSlug, bookCode, chapter, verse)
+        guard let color else {
+            highlights.removeValue(forKey: key)
+            return
+        }
+        let existing = highlights[key]
+        highlights[key] = AIBHighlight(
+            id: existing?.id ?? UUID().uuidString,
+            editionSlug: editionSlug,
+            bookCode: bookCode,
+            chapter: chapter,
+            verse: verse,
+            color: color,
+            updatedAt: updatedAt,
+            bookName: bookNames[bookCode] ?? bookCode,
+            previewText: versePreviews[key] ?? ""
+        )
     }
 
     public func listBookmarks(searchQuery: String?) throws -> [AIBBookmark] {

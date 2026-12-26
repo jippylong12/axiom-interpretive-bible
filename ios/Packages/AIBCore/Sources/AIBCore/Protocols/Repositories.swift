@@ -75,6 +75,14 @@ public protocol AnnotationRepositoryProtocol: Sendable {
         color: HighlightColor?
     ) throws
 
+    func setHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: [Int],
+        color: HighlightColor?
+    ) async throws
+
     func listBookmarks(searchQuery: String?) throws -> [AIBBookmark]
 
     func listHighlights(

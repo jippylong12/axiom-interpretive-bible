@@ -211,30 +211,77 @@ public final class GRDBAnnotationRepository: AnnotationRepositoryProtocol, Senda
         color: HighlightColor?
     ) throws {
         let nowSeconds = Int64(Date().timeIntervalSince1970)
-        let newID = UUID().uuidString
 
         try userWriter.write { db in
-            guard let color else {
-                try db.execute(
-                    sql: """
-                    DELETE FROM highlights
-                    WHERE edition_slug = ? AND book_code = ? AND chapter = ? AND verse = ?
-                    """,
-                    arguments: [editionSlug, bookCode, chapter, verse]
-                )
-                return
-            }
-
-            try db.execute(
-                sql: """
-                INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(edition_slug, book_code, chapter, verse)
-                DO UPDATE SET color_key = excluded.color_key, updated_at = excluded.updated_at
-                """,
-                arguments: [newID, editionSlug, bookCode, chapter, verse, color.rawValue, nowSeconds]
+            try Self.applyHighlight(
+                db,
+                editionSlug: editionSlug,
+                bookCode: bookCode,
+                chapter: chapter,
+                verse: verse,
+                color: color,
+                timestampSeconds: nowSeconds
             )
         }
+    }
+
+    public func setHighlights(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verses: [Int],
+        color: HighlightColor?
+    ) async throws {
+        let uniqueVerses = Set(verses)
+        guard !uniqueVerses.isEmpty else { return }
+
+        let nowSeconds = Int64(Date().timeIntervalSince1970)
+
+        try await userWriter.write { db in
+            for verse in uniqueVerses {
+                try Self.applyHighlight(
+                    db,
+                    editionSlug: editionSlug,
+                    bookCode: bookCode,
+                    chapter: chapter,
+                    verse: verse,
+                    color: color,
+                    timestampSeconds: nowSeconds
+                )
+            }
+        }
+    }
+
+    private static func applyHighlight(
+        _ db: Database,
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verse: Int,
+        color: HighlightColor?,
+        timestampSeconds: Int64
+    ) throws {
+        guard let color else {
+            try db.execute(
+                sql: """
+                DELETE FROM highlights
+                WHERE edition_slug = ? AND book_code = ? AND chapter = ? AND verse = ?
+                """,
+                arguments: [editionSlug, bookCode, chapter, verse]
+            )
+            return
+        }
+
+        let newID = UUID().uuidString
+        try db.execute(
+            sql: """
+            INSERT INTO highlights (id, edition_slug, book_code, chapter, verse, color_key, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(edition_slug, book_code, chapter, verse)
+            DO UPDATE SET color_key = excluded.color_key, updated_at = excluded.updated_at
+            """,
+            arguments: [newID, editionSlug, bookCode, chapter, verse, color.rawValue, timestampSeconds]
+        )
     }
 
     public func listBookmarks(searchQuery: String?) throws -> [AIBBookmark] {

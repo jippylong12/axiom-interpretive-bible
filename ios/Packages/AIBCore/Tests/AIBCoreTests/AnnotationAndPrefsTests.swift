@@ -16,23 +16,54 @@ struct AnnotationAndPrefsTests {
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
         let initialStore = UserDefaultsReaderPrefsStore(userDefaults: defaults)
-        #expect(initialStore.load() == ReaderPreferences.default)
+        let loadedDefaults = initialStore.load()
+        #expect(loadedDefaults == ReaderPreferences.default)
+        #expect(loadedDefaults.lineSpacingMultiplier == 1.45)
+        #expect(loadedDefaults.showVerseNumbers == true)
+        #expect(loadedDefaults.showChapterHeadings == true)
+        #expect(loadedDefaults.hasCompletedOnboarding == false)
 
-        let custom = ReaderPreferences(
+        let customLow = ReaderPreferences(
             editionSlug: "anchor-literal",
             bookCode: "DAN",
             chapter: 3,
             verse: 25,
-            fontScale: 1.25,
+            fontScale: 0.75,
             isFlowingParagraphMode: true,
-            appearanceMode: .dark
+            appearanceMode: .dark,
+            lineSpacingMultiplier: 1.85,
+            showVerseNumbers: false,
+            showChapterHeadings: false,
+            hasCompletedOnboarding: true
         )
-        initialStore.save(custom)
+        initialStore.save(customLow)
 
         let reloadedStore = UserDefaultsReaderPrefsStore(userDefaults: defaults)
-        #expect(reloadedStore.load() == custom)
+        let reloadedLow = reloadedStore.load()
+        #expect(reloadedLow == customLow)
+        #expect(reloadedLow.fontScale == 0.75)
+        #expect(reloadedLow.lineSpacingMultiplier == 1.85)
+        #expect(reloadedLow.showVerseNumbers == false)
+        #expect(reloadedLow.showChapterHeadings == false)
+        #expect(reloadedLow.hasCompletedOnboarding == true)
 
-        // Clamping & normalization guard on fontScale (0.85...1.45) and chapter/verse (>= 1)
+        let customHigh = ReaderPreferences(
+            editionSlug: "clear-modern",
+            bookCode: "JHN",
+            chapter: 1,
+            verse: 1,
+            fontScale: 1.80,
+            isFlowingParagraphMode: false,
+            appearanceMode: .system,
+            lineSpacingMultiplier: 1.85,
+            showVerseNumbers: false,
+            showChapterHeadings: false,
+            hasCompletedOnboarding: true
+        )
+        initialStore.save(customHigh)
+        #expect(reloadedStore.load() == customHigh)
+
+        // Clamping & normalization guard on fontScale (0.75...1.80), lineSpacingMultiplier (1.10...2.00), and chapter/verse (>= 1)
         let outOfBounds = ReaderPreferences(
             editionSlug: "clear-modern",
             bookCode: "JHN",
@@ -40,18 +71,41 @@ struct AnnotationAndPrefsTests {
             verse: -3,
             fontScale: 2.5,
             isFlowingParagraphMode: false,
-            appearanceMode: .light
+            appearanceMode: .light,
+            lineSpacingMultiplier: 3.0
         )
         initialStore.save(outOfBounds)
         let clamped = reloadedStore.load()
         #expect(clamped.chapter == 1)
         #expect(clamped.verse == 1)
-        #expect(clamped.fontScale == 1.45)
+        #expect(clamped.fontScale == 1.80)
+        #expect(clamped.lineSpacingMultiplier == 2.00)
 
-        // Non-finite fontScale values clamp safely instead of leaking NaN
+        let belowBounds = ReaderPreferences(
+            fontScale: 0.2,
+            lineSpacingMultiplier: 0.5
+        )
+        initialStore.save(belowBounds)
+        let clampedBelow = reloadedStore.load()
+        #expect(clampedBelow.fontScale == 0.75)
+        #expect(clampedBelow.lineSpacingMultiplier == 1.10)
+
+        // Non-finite fontScale & lineSpacingMultiplier values clamp safely to defaults instead of leaking NaN/Infinity
+        let nonFinite = ReaderPreferences(
+            fontScale: .nan,
+            lineSpacingMultiplier: .nan
+        )
+        initialStore.save(nonFinite)
+        let reloadedNonFinite = reloadedStore.load()
+        #expect(reloadedNonFinite.fontScale == ReaderPreferences.defaultFontScale)
+        #expect(reloadedNonFinite.lineSpacingMultiplier == ReaderPreferences.defaultLineSpacingMultiplier)
+
         #expect(ReaderPreferences.clampFontScale(.nan) == ReaderPreferences.defaultFontScale)
-        #expect(ReaderPreferences.clampFontScale(.infinity) == ReaderPreferences.fontScaleRange.upperBound)
-        #expect(ReaderPreferences.clampFontScale(-.infinity) == ReaderPreferences.fontScaleRange.lowerBound)
+        #expect(ReaderPreferences.clampFontScale(.infinity) == ReaderPreferences.defaultFontScale)
+        #expect(ReaderPreferences.clampFontScale(-.infinity) == ReaderPreferences.defaultFontScale)
+        #expect(ReaderPreferences.clampLineSpacing(.nan) == ReaderPreferences.defaultLineSpacingMultiplier)
+        #expect(ReaderPreferences.clampLineSpacing(.infinity) == ReaderPreferences.defaultLineSpacingMultiplier)
+        #expect(ReaderPreferences.clampLineSpacing(-.infinity) == ReaderPreferences.defaultLineSpacingMultiplier)
     }
 
     private func makeTempUserDBPath() -> String {
@@ -60,7 +114,7 @@ struct AnnotationAndPrefsTests {
             .path
     }
 
-    @Test("Bookmark creation clamps note to 280 chars, updates in place without duplicates, deletes, and toggles")
+    @Test("Bookmark creation preserves 1,500-char study note, clamps 4,500-char note to 4,000 chars, updates in place without duplicates, deletes, and toggles")
     func bookmarkLifecycleAndClamping() throws {
         let userPath = makeTempUserDBPath()
         defer { try? FileManager.default.removeItem(atPath: userPath) }
@@ -68,8 +122,8 @@ struct AnnotationAndPrefsTests {
         let dbManager = try AIBDatabaseManager(userPath: userPath)
         let repo = GRDBAnnotationRepository(databaseManager: dbManager)
 
-        // 350-char note with leading/trailing whitespace
-        let rawNote = "  " + String(repeating: "a", count: 350) + "  "
+        // 4,500-char note with leading/trailing whitespace clamps to 4,000 chars
+        let rawNote = "  " + String(repeating: "a", count: 4_500) + "  "
         let created = try repo.upsertBookmark(
             editionSlug: "clear-modern",
             bookCode: "ROM",
@@ -78,8 +132,9 @@ struct AnnotationAndPrefsTests {
             note: rawNote
         )
 
-        #expect(created.note.count == 280)
-        #expect(created.note == String(repeating: "a", count: 280))
+        #expect(AIBBookmark.maxNoteLength == 4_000)
+        #expect(created.note.count == 4_000)
+        #expect(created.note == String(repeating: "a", count: 4_000))
         #expect(created.bookName == "Romans")
         #expect(!created.previewText.isEmpty)
 
@@ -91,7 +146,20 @@ struct AnnotationAndPrefsTests {
         )
         #expect(chapterAnnotations.bookmarks.count == 1)
         #expect(chapterAnnotations.bookmarks[28]?.id == created.id)
-        #expect(chapterAnnotations.bookmarks[28]?.note.count == 280)
+        #expect(chapterAnnotations.bookmarks[28]?.note.count == 4_000)
+
+        // 1,500-char study note is preserved in full without truncation
+        let studyNote = String(repeating: "b", count: 1_500)
+        let preserved = try repo.upsertBookmark(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8,
+            verse: 28,
+            note: studyNote
+        )
+        #expect(preserved.id == created.id)
+        #expect(preserved.note.count == 1_500)
+        #expect(preserved.note == studyNote)
 
         // Updating in place preserves original id and creates no duplicate rows
         let updated = try repo.upsertBookmark(
@@ -226,6 +294,52 @@ struct AnnotationAndPrefsTests {
         )
         #expect(afterClear.highlights[22] == nil)
         #expect(try repo.listHighlights(colorFilter: nil, searchQuery: nil).count == 1)
+    }
+
+    @Test("Batch setHighlights applies color across multiple verses atomically and clears with nil")
+    func batchHighlightsApplyAndClear() async throws {
+        let userPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: userPath) }
+
+        let dbManager = try AIBDatabaseManager(userPath: userPath)
+        let grdbRepo = GRDBAnnotationRepository(databaseManager: dbManager)
+        let inMemoryRepo = InMemoryAnnotationRepository()
+
+        for repo in [grdbRepo as any AnnotationRepositoryProtocol, inMemoryRepo as any AnnotationRepositoryProtocol] {
+            try await repo.setHighlights(
+                editionSlug: "clear-modern",
+                bookCode: "JHN",
+                chapter: 1,
+                verses: [1, 2, 3],
+                color: .gold
+            )
+
+            let applied = try repo.annotationsForChapter(
+                editionSlug: "clear-modern",
+                bookCode: "JHN",
+                chapter: 1
+            )
+            #expect(applied.highlights.count == 3)
+            #expect(applied.highlights[1]?.color == .gold)
+            #expect(applied.highlights[2]?.color == .gold)
+            #expect(applied.highlights[3]?.color == .gold)
+
+            try await repo.setHighlights(
+                editionSlug: "clear-modern",
+                bookCode: "JHN",
+                chapter: 1,
+                verses: [1, 2, 3],
+                color: nil
+            )
+
+            let cleared = try repo.annotationsForChapter(
+                editionSlug: "clear-modern",
+                bookCode: "JHN",
+                chapter: 1
+            )
+            #expect(cleared.highlights.isEmpty)
+            #expect(try repo.listHighlights(colorFilter: nil, searchQuery: nil).isEmpty)
+        }
     }
 
     @Test("Re-initializing AIBDatabaseManager with a fresh seed database leaves user bookmarks and highlights intact")

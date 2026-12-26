@@ -10,6 +10,10 @@ public final class UserDefaultsReaderPrefsStore: ReaderPrefsStoreProtocol, @unch
         static let fontScale = "aib.readerPrefs.fontScale"
         static let isFlowingParagraphMode = "aib.readerPrefs.isFlowingParagraphMode"
         static let appearanceMode = "aib.readerPrefs.appearanceMode"
+        static let lineSpacingMultiplier = "aib.readerPrefs.lineSpacingMultiplier"
+        static let showVerseNumbers = "aib.readerPrefs.showVerseNumbers"
+        static let showChapterHeadings = "aib.readerPrefs.showChapterHeadings"
+        static let hasCompletedOnboarding = "aib.readerPrefs.hasCompletedOnboarding"
     }
 
     private let userDefaults: UserDefaults
@@ -47,6 +51,22 @@ public final class UserDefaultsReaderPrefsStore: ReaderPrefsStoreProtocol, @unch
             .flatMap(AIBAppearanceMode.init(rawValue:))
             ?? defaults.appearanceMode
 
+        let lineSpacingMultiplier = userDefaults.object(forKey: Keys.lineSpacingMultiplier) != nil
+            ? userDefaults.double(forKey: Keys.lineSpacingMultiplier)
+            : defaults.lineSpacingMultiplier
+
+        let showVerseNumbers = userDefaults.object(forKey: Keys.showVerseNumbers) != nil
+            ? userDefaults.bool(forKey: Keys.showVerseNumbers)
+            : defaults.showVerseNumbers
+
+        let showChapterHeadings = userDefaults.object(forKey: Keys.showChapterHeadings) != nil
+            ? userDefaults.bool(forKey: Keys.showChapterHeadings)
+            : defaults.showChapterHeadings
+
+        let hasCompletedOnboarding = userDefaults.object(forKey: Keys.hasCompletedOnboarding) != nil
+            ? userDefaults.bool(forKey: Keys.hasCompletedOnboarding)
+            : defaults.hasCompletedOnboarding
+
         return ReaderPreferences(
             editionSlug: editionSlug,
             bookCode: bookCode,
@@ -54,7 +74,11 @@ public final class UserDefaultsReaderPrefsStore: ReaderPrefsStoreProtocol, @unch
             verse: verse,
             fontScale: fontScale,
             isFlowingParagraphMode: isFlowingParagraphMode,
-            appearanceMode: appearanceMode
+            appearanceMode: appearanceMode,
+            lineSpacingMultiplier: lineSpacingMultiplier,
+            showVerseNumbers: showVerseNumbers,
+            showChapterHeadings: showChapterHeadings,
+            hasCompletedOnboarding: hasCompletedOnboarding
         )
     }
 
@@ -66,7 +90,11 @@ public final class UserDefaultsReaderPrefsStore: ReaderPrefsStoreProtocol, @unch
             verse: preferences.verse,
             fontScale: preferences.fontScale,
             isFlowingParagraphMode: preferences.isFlowingParagraphMode,
-            appearanceMode: preferences.appearanceMode
+            appearanceMode: preferences.appearanceMode,
+            lineSpacingMultiplier: preferences.lineSpacingMultiplier,
+            showVerseNumbers: preferences.showVerseNumbers,
+            showChapterHeadings: preferences.showChapterHeadings,
+            hasCompletedOnboarding: preferences.hasCompletedOnboarding
         )
 
         userDefaults.set(normalized.editionSlug, forKey: Keys.editionSlug)
@@ -76,5 +104,9 @@ public final class UserDefaultsReaderPrefsStore: ReaderPrefsStoreProtocol, @unch
         userDefaults.set(normalized.fontScale, forKey: Keys.fontScale)
         userDefaults.set(normalized.isFlowingParagraphMode, forKey: Keys.isFlowingParagraphMode)
         userDefaults.set(normalized.appearanceMode.rawValue, forKey: Keys.appearanceMode)
+        userDefaults.set(normalized.lineSpacingMultiplier, forKey: Keys.lineSpacingMultiplier)
+        userDefaults.set(normalized.showVerseNumbers, forKey: Keys.showVerseNumbers)
+        userDefaults.set(normalized.showChapterHeadings, forKey: Keys.showChapterHeadings)
+        userDefaults.set(normalized.hasCompletedOnboarding, forKey: Keys.hasCompletedOnboarding)
     }
 }
