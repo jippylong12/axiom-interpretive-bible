@@ -1,0 +1,269 @@
+package org.aibproject.android.data
+
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import org.aibproject.android.db.PlanCompletedReadingEntity
+import org.aibproject.android.db.PlanEnrollmentEntity
+import org.aibproject.android.db.ReadingPlanDao
+import org.aibproject.android.db.SeedDatabaseAccess
+import org.aibproject.android.db.UserDatabase
+import org.aibproject.android.domain.ReadingPlanRepository
+import org.aibproject.android.model.AibPlanProgressSummary
+import org.aibproject.android.model.AibReadingPlanDay
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+/**
+ * Room + Seed SQLite implementation of [ReadingPlanRepository].
+ */
+class RoomReadingPlanRepository(
+    private val seedDatabaseAccess: SeedDatabaseAccess,
+    private val readingPlanDao: ReadingPlanDao,
+    private val nowEpochMillis: () -> Long = System::currentTimeMillis,
+    private val zoneId: ZoneId = ZoneId.systemDefault(),
+) : ReadingPlanRepository {
+
+    constructor(
+        seedDatabaseAccess: SeedDatabaseAccess,
+        userDatabase: UserDatabase,
+        nowEpochMillis: () -> Long = System::currentTimeMillis,
+        zoneId: ZoneId = ZoneId.systemDefault(),
+    ) : this(
+        seedDatabaseAccess = seedDatabaseAccess,
+        readingPlanDao = userDatabase.readingPlanDao(),
+        nowEpochMillis = nowEpochMillis,
+        zoneId = zoneId,
+    )
+
+    private val writeMutex = Mutex()
+
+    fun observeActivePlanId(): Flow<String?> =
+        readingPlanDao.observeEnrollments().map { enrollments ->
+            enrollments.firstOrNull { it.isActive }?.planId
+        }
+
+    fun observeNextIncompleteDayNumber(planId: String): Flow<Int> =
+        observePlanDays(planId).map { days ->
+            if (days.isEmpty()) 1 else days.firstOrNull { !it.isDayCompleted }?.dayNumber ?: days.last().dayNumber
+        }
+
+    suspend fun nextIncompleteDayNumber(planId: String): Int =
+        observeNextIncompleteDayNumber(planId).first()
+
+    fun observeCurrentStreakDays(planId: String): Flow<Int> =
+        readingPlanDao.observeCompletedReadings(planId).map { completedReadings ->
+            computeStreakDays(
+                days = seedDatabaseAccess.getReadingPlanDays(planId),
+                completedReadings = completedReadings,
+            )
+        }
+
+    suspend fun currentStreakDays(planId: String): Int =
+        observeCurrentStreakDays(planId).first()
+
+    override fun observePlanSummaries(): Flow<List<AibPlanProgressSummary>> =
+        combine(
+            readingPlanDao.observeEnrollments(),
+            readingPlanDao.observeAllCompletedReadings(),
+        ) { enrollments, completedReadings ->
+            val enrollmentsByPlan = enrollments.associateBy(PlanEnrollmentEntity::planId)
+            val completedByPlan = completedReadings.groupBy(PlanCompletedReadingEntity::planId)
+            seedDatabaseAccess.listReadingPlans().map { plan ->
+                val days = seedDatabaseAccess.getReadingPlanDays(plan.id)
+                val planCompleted = completedByPlan[plan.id].orEmpty()
+                val completedByDay = planCompleted
+                    .groupBy({ it.dayNumber }, { it.readingIndex })
+                    .mapValues { it.value.toSet() }
+
+                val totalReadingsCount = days.sumOf { it.readings.size }
+                val completedReadingsCount = days.sumOf { day ->
+                    val doneIndices = completedByDay[day.dayNumber].orEmpty()
+                    day.readings.indices.count { it in doneIndices }
+                }
+                val completedDaysCount = days.count { day ->
+                    val doneIndices = completedByDay[day.dayNumber].orEmpty()
+                    day.readings.isNotEmpty() && day.readings.indices.all { it in doneIndices }
+                }
+                val progressPercent = if (totalReadingsCount <= 0) {
+                    0
+                } else {
+                    ((completedReadingsCount * 100.0) / totalReadingsCount).toInt().coerceIn(0, 100)
+                }
+                val enrollment = enrollmentsByPlan[plan.id]
+                AibPlanProgressSummary(
+                    plan = plan,
+                    isEnrolled = enrollment != null,
+                    currentDay = enrollment?.currentDay ?: 1,
+                    completedDaysCount = completedDaysCount,
+                    completedReadingsCount = completedReadingsCount,
+                    totalReadingsCount = totalReadingsCount,
+                    progressPercent = progressPercent,
+                    enrolledAtEpochMs = enrollment?.enrolledAtEpochMs,
+                )
+            }
+        }
+
+    override fun observePlanDays(planId: String): Flow<List<AibReadingPlanDay>> =
+        readingPlanDao.observeCompletedReadings(planId).map { completedReadings ->
+            val completedByDay = completedReadings
+                .groupBy({ it.dayNumber }, { it.readingIndex })
+                .mapValues { it.value.toSet() }
+            seedDatabaseAccess.getReadingPlanDays(planId).map { day ->
+                val doneIndices = completedByDay[day.dayNumber].orEmpty()
+                    .filter { it in day.readings.indices }
+                    .toSet()
+                day.copy(completedReadingIndices = doneIndices)
+            }
+        }
+
+    override suspend fun enroll(planId: String) {
+        if (seedDatabaseAccess.getReadingPlan(planId) == null) return
+        writeMutex.withLock {
+            val now = nowEpochMillis()
+            val enrollments = readingPlanDao.observeEnrollments().first()
+            enrollments
+                .filter { it.planId != planId && it.isActive }
+                .forEach { other ->
+                    readingPlanDao.upsertEnrollment(
+                        other.copy(isActive = false, updatedAtEpochMs = now),
+                    )
+                }
+            val existing = enrollments.firstOrNull { it.planId == planId }
+            val updated = existing?.copy(
+                isActive = true,
+                updatedAtEpochMs = now,
+            ) ?: PlanEnrollmentEntity(
+                planId = planId,
+                currentDay = 1,
+                isActive = true,
+                enrolledAtEpochMs = now,
+                updatedAtEpochMs = now,
+            )
+            readingPlanDao.upsertEnrollment(updated)
+        }
+    }
+
+    override suspend fun setCurrentDay(planId: String, dayNumber: Int) {
+        val plan = seedDatabaseAccess.getReadingPlan(planId) ?: return
+        val clampedDay = dayNumber.coerceIn(1, plan.totalDays.coerceAtLeast(1))
+        writeMutex.withLock {
+            val now = nowEpochMillis()
+            val enrollments = readingPlanDao.observeEnrollments().first()
+            val existing = enrollments.firstOrNull { it.planId == planId }
+            val updated = existing?.copy(
+                currentDay = clampedDay,
+                updatedAtEpochMs = now,
+            ) ?: PlanEnrollmentEntity(
+                planId = planId,
+                currentDay = clampedDay,
+                isActive = enrollments.none { it.isActive },
+                enrolledAtEpochMs = now,
+                updatedAtEpochMs = now,
+            )
+            readingPlanDao.upsertEnrollment(updated)
+        }
+    }
+
+    override suspend fun setReadingCompleted(
+        planId: String,
+        dayNumber: Int,
+        readingIndex: Int,
+        completed: Boolean,
+    ) {
+        val day = seedDatabaseAccess.getReadingPlanDays(planId)
+            .firstOrNull { it.dayNumber == dayNumber }
+            ?: return
+        if (readingIndex !in day.readings.indices) return
+        writeMutex.withLock {
+            if (completed) {
+                readingPlanDao.upsertCompletedReading(
+                    PlanCompletedReadingEntity(
+                        planId = planId,
+                        dayNumber = dayNumber,
+                        readingIndex = readingIndex,
+                        completedAtEpochMs = nowEpochMillis(),
+                    ),
+                )
+            } else {
+                readingPlanDao.deleteCompletedReading(
+                    planId = planId,
+                    dayNumber = dayNumber,
+                    readingIndex = readingIndex,
+                )
+            }
+        }
+    }
+
+    override suspend fun toggleDayCompleted(planId: String, dayNumber: Int, completed: Boolean) {
+        val day = seedDatabaseAccess.getReadingPlanDays(planId)
+            .firstOrNull { it.dayNumber == dayNumber }
+            ?: return
+        writeMutex.withLock {
+            if (completed) {
+                val now = nowEpochMillis()
+                day.readings.indices.forEach { readingIndex ->
+                    readingPlanDao.upsertCompletedReading(
+                        PlanCompletedReadingEntity(
+                            planId = planId,
+                            dayNumber = dayNumber,
+                            readingIndex = readingIndex,
+                            completedAtEpochMs = now,
+                        ),
+                    )
+                }
+            } else {
+                day.readings.indices.forEach { readingIndex ->
+                    readingPlanDao.deleteCompletedReading(
+                        planId = planId,
+                        dayNumber = dayNumber,
+                        readingIndex = readingIndex,
+                    )
+                }
+            }
+        }
+    }
+
+    override suspend fun resetPlan(planId: String) {
+        writeMutex.withLock {
+            readingPlanDao.deleteAllCompletedForPlan(planId)
+            readingPlanDao.deleteEnrollment(planId)
+        }
+    }
+
+    private fun computeStreakDays(
+        days: List<AibReadingPlanDay>,
+        completedReadings: List<PlanCompletedReadingEntity>,
+    ): Int {
+        if (days.isEmpty() || completedReadings.isEmpty()) return 0
+        val completedByDay = completedReadings.groupBy(PlanCompletedReadingEntity::dayNumber)
+        val completedDates: Set<LocalDate> = buildSet {
+            for (day in days) {
+                if (day.readings.isEmpty()) continue
+                val dayCompletions = completedByDay[day.dayNumber].orEmpty()
+                    .filter { it.readingIndex in day.readings.indices }
+                val completedIndices = dayCompletions.map { it.readingIndex }.toSet()
+                if (completedIndices.size >= day.readings.size) {
+                    val completedAtMs = dayCompletions.maxOf { it.completedAtEpochMs }
+                    add(Instant.ofEpochMilli(completedAtMs).atZone(zoneId).toLocalDate())
+                }
+            }
+        }
+        val today = Instant.ofEpochMilli(nowEpochMillis()).atZone(zoneId).toLocalDate()
+        var cursor = when {
+            today in completedDates -> today
+            today.minusDays(1) in completedDates -> today.minusDays(1)
+            else -> return 0
+        }
+        var streak = 0
+        while (cursor in completedDates) {
+            streak++
+            cursor = cursor.minusDays(1)
+        }
+        return streak
+    }
+}
