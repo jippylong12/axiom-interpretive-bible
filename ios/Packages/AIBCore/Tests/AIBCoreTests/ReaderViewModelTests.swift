@@ -249,4 +249,37 @@ struct ReaderViewModelTests {
         let lettersPlan = try #require(summaries.first { $0.plan.id == "letters-grace-7" })
         #expect(lettersPlan.completedReadingsCount == 1)
     }
+
+    @Test("ReaderScreen verseRowIdentity includes edition, book, chapter, and verse to avoid stale row reuse across chapter switches")
+    func readerScreenVerseRowIdentityIncludesChapterContext() {
+        let jhn1v1 = ReaderScreen.verseRowIdentity(
+            editionSlug: "clear-modern",
+            bookCode: "JHN",
+            chapter: 1,
+            verse: 1
+        )
+        let jhn2v1 = ReaderScreen.verseRowIdentity(
+            editionSlug: "clear-modern",
+            bookCode: "JHN",
+            chapter: 2,
+            verse: 1
+        )
+        let mrk1v1 = ReaderScreen.verseRowIdentity(
+            editionSlug: "clear-modern",
+            bookCode: "MRK",
+            chapter: 1,
+            verse: 1
+        )
+        let aiblJhn1v1 = ReaderScreen.verseRowIdentity(
+            editionSlug: "anchor-literal",
+            bookCode: "JHN",
+            chapter: 1,
+            verse: 1
+        )
+
+        #expect(jhn1v1 == "clear-modern-JHN-1-1")
+        #expect(jhn1v1 != jhn2v1)
+        #expect(jhn1v1 != mrk1v1)
+        #expect(jhn1v1 != aiblJhn1v1)
+    }
 }

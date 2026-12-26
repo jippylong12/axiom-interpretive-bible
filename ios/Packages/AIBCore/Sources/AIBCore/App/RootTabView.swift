@@ -18,7 +18,6 @@ public struct RootTabView: View {
                 },
                 annotationRefreshTrigger: container.annotationRefreshTrigger
             )
-            .id(container.readerContentIdentity)
             .tabItem {
                 Label("Read", systemImage: "book")
             }

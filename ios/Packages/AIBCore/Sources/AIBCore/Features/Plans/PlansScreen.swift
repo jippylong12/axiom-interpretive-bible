@@ -24,6 +24,7 @@ public struct PlansScreen: View {
             catalogList
         }
         .background(AIBTheme.paper.ignoresSafeArea())
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("plans.screen")
         .sheet(item: $viewModel.presentedPlan) { summary in
             PlanDetailSheet(
@@ -151,6 +152,7 @@ public struct PlansScreen: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .stroke(AIBTheme.rule, lineWidth: 1)
         )
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("plans.active.strip")
     }
 
@@ -232,6 +234,7 @@ public struct PlansScreen: View {
 
             rowActionButton(for: summary)
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("plans.row.\(summary.plan.id)")
     }
 

@@ -253,4 +253,60 @@ struct SearchViewModelTests {
         #expect(emphasizedStrings.contains("silver"))
         #expect(emphasizedStrings.contains("cord"))
     }
+
+    @Test("VerseActionControllerBox preserves controller and unsaved note edits across re-renders for the same verse")
+    func verseActionControllerBoxPreservesStateAcrossRerenders() throws {
+        let (manager, tempUserPath) = try makeSeedDatabase()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let scriptureRepo = GRDBScriptureRepository(databaseManager: manager)
+        let annotationRepo = GRDBAnnotationRepository(databaseManager: manager)
+        let chapterPayload = try scriptureRepo.loadChapter(
+            editionSlug: "clear-modern",
+            bookCode: "ROM",
+            chapter: 8
+        )
+        let rom828 = try #require(chapterPayload.verses.first { $0.verse == 28 })
+        let rom829 = try #require(chapterPayload.verses.first { $0.verse == 29 })
+
+        let box = VerseActionControllerBox()
+        var creationCount = 0
+
+        let first = box.resolve(verseID: rom828.id) {
+            creationCount += 1
+            return VerseActionController(
+                verse: rom828,
+                annotationRepository: annotationRepo,
+                scriptureRepository: scriptureRepo
+            )
+        }
+        first.noteText = "In-progress draft note"
+
+        // Re-render for the same verse must return the same controller and keep unsaved noteText
+        let second = box.resolve(verseID: rom828.id) {
+            creationCount += 1
+            return VerseActionController(
+                verse: rom828,
+                annotationRepository: annotationRepo,
+                scriptureRepository: scriptureRepo
+            )
+        }
+        #expect(creationCount == 1)
+        #expect(first === second)
+        #expect(second.noteText == "In-progress draft note")
+
+        // Switching to a different verse creates a fresh controller
+        let switched = box.resolve(verseID: rom829.id) {
+            creationCount += 1
+            return VerseActionController(
+                verse: rom829,
+                annotationRepository: annotationRepo,
+                scriptureRepository: scriptureRepo
+            )
+        }
+        #expect(creationCount == 2)
+        #expect(switched !== first)
+        #expect(switched.verse.verse == 29)
+        #expect(switched.noteText.isEmpty)
+    }
 }

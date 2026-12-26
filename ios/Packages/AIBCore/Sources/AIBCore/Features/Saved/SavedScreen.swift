@@ -29,6 +29,7 @@ public struct SavedScreen: View {
                 undoToastBanner(for: lastDeleted)
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("saved.screen")
         .onAppear {
             viewModel.load()
@@ -577,6 +578,7 @@ public struct SavedScreen: View {
         .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 2)
         .padding(.horizontal, 16)
         .padding(.bottom, 10)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("saved.undo.banner")
     }
 

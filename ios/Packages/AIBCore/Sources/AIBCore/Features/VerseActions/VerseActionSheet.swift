@@ -1,11 +1,40 @@
 import SwiftUI
 
+@MainActor
+final class VerseActionControllerBox {
+    var verseID: String?
+    var controller: VerseActionController?
+
+    func resolve(
+        verseID: String,
+        make: () -> VerseActionController
+    ) -> VerseActionController {
+        if let controller, self.verseID == verseID {
+            return controller
+        }
+        let created = make()
+        self.verseID = verseID
+        self.controller = created
+        return created
+    }
+}
+
 public struct VerseActionSheet: View {
     @Environment(\.dismiss) private var dismiss
-    @Bindable private var controller: VerseActionController
+    @State private var ownedBox: VerseActionControllerBox
+    private let externalController: VerseActionController?
+    private let verseID: String
+    private let makeController: () -> VerseActionController
+
+    private var controller: VerseActionController {
+        externalController ?? ownedBox.resolve(verseID: verseID, make: makeController)
+    }
 
     public init(controller: VerseActionController) {
-        self._controller = Bindable(controller)
+        self.externalController = controller
+        self.verseID = controller.verse.id
+        self.makeController = { controller }
+        self._ownedBox = State(initialValue: VerseActionControllerBox())
     }
 
     public init(
@@ -16,26 +45,31 @@ public struct VerseActionSheet: View {
         scriptureRepository: (any ScriptureRepositoryProtocol)? = nil,
         onAnnotationChanged: (() -> Void)? = nil
     ) {
-        let controller = VerseActionController(
-            verse: verse,
-            bookName: bookName,
-            editionShortCode: editionShortCode,
-            annotationRepository: annotationRepository,
-            scriptureRepository: scriptureRepository,
-            onAnnotationChanged: onAnnotationChanged
-        )
-        self._controller = Bindable(controller)
+        self.externalController = nil
+        self.verseID = verse.id
+        self.makeController = {
+            VerseActionController(
+                verse: verse,
+                bookName: bookName,
+                editionShortCode: editionShortCode,
+                annotationRepository: annotationRepository,
+                scriptureRepository: scriptureRepository,
+                onAnnotationChanged: onAnnotationChanged
+            )
+        }
+        self._ownedBox = State(initialValue: VerseActionControllerBox())
     }
 
     public var body: some View {
+        let controller = self.controller
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                headerRow
-                versePreviewCard
-                highlightSection
+                headerRow(controller: controller)
+                versePreviewCard(controller: controller)
+                highlightSection(controller: controller)
                 Divider().overlay(AIBTheme.rule)
-                bookmarkSection
-                copyVerseButton
+                bookmarkSection(controller: controller)
+                copyVerseButton(controller: controller)
             }
             .padding(.horizontal, 18)
             .padding(.top, 16)
@@ -48,7 +82,7 @@ public struct VerseActionSheet: View {
         .presentationDragIndicator(.visible)
     }
 
-    private var headerRow: some View {
+    private func headerRow(controller: VerseActionController) -> some View {
         HStack(spacing: 12) {
             Text(controller.headerTitle)
                 .font(.headline.monospacedDigit())
@@ -72,7 +106,7 @@ public struct VerseActionSheet: View {
         }
     }
 
-    private var versePreviewCard: some View {
+    private func versePreviewCard(controller: VerseActionController) -> some View {
         Text(controller.verse.text)
             .font(.system(.subheadline, design: .serif))
             .foregroundStyle(AIBTheme.ink)
@@ -89,7 +123,7 @@ public struct VerseActionSheet: View {
             )
     }
 
-    private var highlightSection: some View {
+    private func highlightSection(controller: VerseActionController) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Highlight")
                 .font(.caption.weight(.semibold))
@@ -140,7 +174,7 @@ public struct VerseActionSheet: View {
         }
     }
 
-    private var bookmarkSection: some View {
+    private func bookmarkSection(controller: VerseActionController) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Label(
@@ -162,7 +196,7 @@ public struct VerseActionSheet: View {
                     .accessibilityIdentifier("verseAction.noteCounter")
             }
 
-            TextField("Add an optional personal note...", text: $controller.noteText, axis: .vertical)
+            TextField("Add an optional personal note...", text: Bindable(controller).noteText, axis: .vertical)
                 .lineLimit(2...4)
                 .padding(10)
                 .background(AIBTheme.paperElevated, in: RoundedRectangle(cornerRadius: 10))
@@ -211,7 +245,7 @@ public struct VerseActionSheet: View {
         }
     }
 
-    private var copyVerseButton: some View {
+    private func copyVerseButton(controller: VerseActionController) -> some View {
         Button {
             controller.copyVerse()
         } label: {

@@ -287,7 +287,12 @@ public struct ReaderScreen: View {
                         ) {
                             ForEach(payload.verses) { verse in
                                 verseRow(verse, footnotes: payload.footnotes)
-                                    .id(verse.verse)
+                                    .id(Self.verseRowIdentity(
+                                        editionSlug: payload.editionSlug,
+                                        bookCode: payload.book.code,
+                                        chapter: payload.chapter,
+                                        verse: verse.verse
+                                    ))
                             }
                         }
                         .padding(.horizontal, 14)
@@ -310,7 +315,10 @@ public struct ReaderScreen: View {
                 scrollToTargetIfNeeded(using: proxy)
             }
             .onChange(of: viewModel.scrollToVerseTrigger) { _, _ in
-                scrollToTargetIfNeeded(using: proxy)
+                Task { @MainActor in
+                    await Task.yield()
+                    scrollToTargetIfNeeded(using: proxy)
+                }
             }
             .onChange(of: viewModel.currentPayload?.book.code) { _, _ in
                 if viewModel.selectedVerseNumber == nil {
@@ -325,10 +333,26 @@ public struct ReaderScreen: View {
         }
     }
 
+    static func verseRowIdentity(
+        editionSlug: String,
+        bookCode: String,
+        chapter: Int,
+        verse: Int
+    ) -> String {
+        "\(editionSlug)-\(bookCode)-\(chapter)-\(verse)"
+    }
+
     private func scrollToTargetIfNeeded(using proxy: ScrollViewProxy) {
-        guard let target = viewModel.selectedVerseNumber else { return }
+        guard let payload = viewModel.currentPayload,
+              let target = viewModel.selectedVerseNumber else { return }
+        let targetID = Self.verseRowIdentity(
+            editionSlug: payload.editionSlug,
+            bookCode: payload.book.code,
+            chapter: payload.chapter,
+            verse: target
+        )
         withAnimation(.easeInOut(duration: 0.25)) {
-            proxy.scrollTo(target, anchor: .center)
+            proxy.scrollTo(targetID, anchor: .center)
         }
     }
 
@@ -530,6 +554,7 @@ public struct ReaderScreen: View {
             RoundedRectangle(cornerRadius: 14)
                 .stroke(AIBTheme.rule, lineWidth: 1)
         )
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("reader.unavailablePreviewCard")
     }
 }
