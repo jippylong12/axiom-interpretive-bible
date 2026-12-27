@@ -1,0 +1,4 @@
+Version 1.1.0 — 60 Offline Reading Plans:
+• Browse 60 built-in reading plans from 3 to 365 days (Chronological 365, M'Cheyne 365, Whole Bible, New Testament, Wisdom & Psalms, Old Testament, Topical, and Seasonal tracks).
+• Instant search, category/length/status filters, and sorting.
+• Track local start dates, last-read dates, projected finish/completion dates, and daily streaks 100% offline.
