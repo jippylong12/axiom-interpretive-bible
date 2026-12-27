@@ -85,6 +85,7 @@ public final class GRDBSearchRepository: SearchRepositoryProtocol, Sendable {
 
     private static let infixOperators: Set<String> = ["AND", "OR", "NOT"]
     private static let strippedOperators: Set<String> = ["NEAR"]
+    private static let unquotedStopWords: Set<String> = ["the", "of", "a", "an"]
 
     private static func sanitizeQuery(_ rawQuery: String) -> SanitizedQuery? {
         let trimmed = rawQuery.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -145,6 +146,25 @@ public final class GRDBSearchRepository: SearchRepositoryProtocol, Sendable {
             cleaned.removeLast()
         }
 
+        let hasContentWord = cleaned.contains { part in
+            switch part {
+            case .phrase:
+                return true
+            case let .token(word):
+                return !unquotedStopWords.contains(word.lowercased())
+            case .op:
+                return false
+            }
+        }
+        if hasContentWord && !cleaned.contains(where: { if case .op = $0 { return true }; return false }) {
+            cleaned = cleaned.filter { part in
+                if case let .token(word) = part {
+                    return !unquotedStopWords.contains(word.lowercased())
+                }
+                return true
+            }
+        }
+
         guard !cleaned.isEmpty else { return nil }
 
         var ftsFragments: [String] = []
@@ -168,7 +188,11 @@ public final class GRDBSearchRepository: SearchRepositoryProtocol, Sendable {
                 }
                 previousWasNot = false
             case let .token(word):
-                ftsFragments.append("\"\(word)\"*")
+                if word.count >= 4 {
+                    ftsFragments.append("\"\(word)\"*")
+                } else {
+                    ftsFragments.append("\"\(word)\"")
+                }
                 if !previousWasNot {
                     appendTerm(word)
                 }

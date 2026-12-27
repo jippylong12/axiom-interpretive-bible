@@ -56,14 +56,16 @@ struct SeedAndSchemaTests {
             ) ?? 0
             #expect(silverCordHit >= 1)
 
-            // 5. 4 Reading plans with non-empty days
+            // 5. 60 Reading plans with 3,191 daily schedules and legacy slugs preserved
             let planIds = try String.fetchAll(
                 db,
                 sql: "SELECT id FROM reading_plans ORDER BY sort_order ASC"
             )
-            #expect(planIds == ["gospels-30", "nt-90", "wisdom-prophecy-14", "letters-grace-7"])
+            #expect(planIds.count == 60)
+            let legacySlugs: Set<String> = ["gospels-30", "nt-90", "wisdom-prophecy-14", "letters-grace-7"]
+            #expect(legacySlugs.isSubset(of: Set(planIds)))
             let planDaysCount = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM reading_plan_days") ?? 0
-            #expect(planDaysCount == 30 + 90 + 14 + 7)
+            #expect(planDaysCount == 3_191)
 
             // 6. Bracketed pericopes use manuscript-only footnote wording
             let mark16Footnote = try String.fetchOne(
@@ -84,7 +86,7 @@ struct SeedAndSchemaTests {
                 sql: """
                 SELECT display_name || ' ' || tradition_family || ' ' || tagline || ' ' || creed_summary FROM editions
                 UNION ALL SELECT footnote_text FROM bracketed_pericopes
-                UNION ALL SELECT title || ' ' || subtitle FROM reading_plans
+                UNION ALL SELECT title || ' ' || subtitle || ' ' || category_label || ' ' || tags FROM reading_plans
                 UNION ALL SELECT text FROM verses
                 """
             )

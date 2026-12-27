@@ -100,7 +100,11 @@ class ManifestAndSeedDatabaseTest {
             assertTrue("Malformed FTS query should safely return hits or empty without throwing", malformedHits.size >= 0)
 
             val plans = seed.listReadingPlans()
-            assertEquals(listOf("gospels-30", "nt-90", "wisdom-prophecy-14", "letters-grace-7"), plans.map { it.id })
+            assertEquals(60, plans.size)
+            assertEquals(
+                listOf("gospels-30", "nt-90", "wisdom-prophecy-14", "letters-grace-7"),
+                plans.take(4).map { it.id },
+            )
             val gospelsDays = seed.getReadingPlanDays("gospels-30")
             assertEquals(30, gospelsDays.size)
             assertEquals("MAT", gospelsDays.first().readings.first().bookCode)
@@ -113,6 +117,7 @@ class ManifestAndSeedDatabaseTest {
             )
             val forbiddenPattern = Regex("\\b(${externalNames.joinToString("|")})\\b")
             val allStrings = editions.flatMap { listOf(it.displayName, it.tagline, it.creedSummary) } +
+                plans.flatMap { listOf(it.title, it.subtitle, it.categoryLabel, it.tags) } +
                 mark16Pericopes.map { it.footnoteText } +
                 john1.map { it.text }
             assertFalse(

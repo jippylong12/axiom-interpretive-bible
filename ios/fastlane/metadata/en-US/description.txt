@@ -7,7 +7,7 @@ WHAT IS INCLUDED
 • Five Specialized Axiom Previews: Explore sample chapters across Literal (AIBL), Patristic/Byzantine (AIBP), Literary (AIBC), Hebraic (AIBH), and Plain Global English (AIBG) charters.
 • Instant Offline Full-Text Search: SQLite FTS5 search across 31,000+ verses in milliseconds with Old/New Testament filters and highlighted matches.
 • Private Study Tools: Multi-verse highlights in four archival tones, bookmarks with personal study notes, and clean verse copying—stored strictly on your device.
-• Guided Offline Reading Plans: Track daily chapter readings and streaks locally without signing in.
+• 60 Guided Offline Reading Plans: Browse, search, filter, and sort 3-day to 365-day schedules (including Chronological, M'Cheyne, New Testament, Wisdom, Topical, and Seasonal tracks) with local progress and streaks.
 • Archival Typography: Adjust type scale, line spacing, flowing paragraphs or verse-by-verse layout, Light and Dark vellum themes, and clean distraction-free reading mode.
 
 100% OFFLINE & PRIVATE

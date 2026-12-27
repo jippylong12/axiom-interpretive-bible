@@ -117,6 +117,13 @@ class RoomReadingPlanRepository(
                     ((completedReadingsCount * 100.0) / totalReadingsCount).toInt().coerceIn(0, 100)
                 }
                 val enrollment = enrollmentsByPlan[plan.id]
+                val lastReadAtMs = planCompleted.maxOfOrNull { it.completedAtEpochMs }
+                val earliestReadAtMs = planCompleted.minOfOrNull { it.completedAtEpochMs }
+                val startedAtMs = enrollment?.enrolledAtEpochMs ?: earliestReadAtMs
+                val isCompleted = totalReadingsCount > 0 &&
+                    completedReadingsCount >= totalReadingsCount &&
+                    completedDaysCount >= plan.totalDays
+                val completedAtMs = if (isCompleted) (lastReadAtMs ?: startedAtMs) else null
                 AibPlanProgressSummary(
                     plan = plan,
                     isEnrolled = enrollment != null,
@@ -125,7 +132,10 @@ class RoomReadingPlanRepository(
                     completedReadingsCount = completedReadingsCount,
                     totalReadingsCount = totalReadingsCount,
                     progressPercent = progressPercent,
-                    enrolledAtEpochMs = enrollment?.enrolledAtEpochMs,
+                    enrolledAtEpochMs = startedAtMs,
+                    isActive = enrollment?.isActive == true,
+                    lastReadAtEpochMs = lastReadAtMs,
+                    completedAtEpochMs = completedAtMs,
                 )
             }
         }.flowOn(ioDispatcher)

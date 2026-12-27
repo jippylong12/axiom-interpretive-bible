@@ -155,12 +155,8 @@ struct SavedAndPlansViewModelTests {
         )
         viewModel.load()
 
-        #expect(viewModel.plans.map(\.plan.id) == [
-            "gospels-30",
-            "nt-90",
-            "wisdom-prophecy-14",
-            "letters-grace-7",
-        ])
+        #expect(viewModel.plans.count == 60)
+        #expect(Set(["gospels-30", "nt-90", "wisdom-prophecy-14", "letters-grace-7"]).isSubset(of: Set(viewModel.plans.map(\.plan.id))))
         #expect(viewModel.activePlan == nil)
 
         // Enroll in gospels-30 -> promotes it to active plan header
@@ -263,6 +259,79 @@ struct SavedAndPlansViewModelTests {
         #expect(graceTarget.dayNumber == 1)
         #expect(graceTarget.bookCode == "GAL")
         #expect(graceTarget.chapter == 1)
+    }
+
+    @Test("PlansViewModel filters by search query, category, duration, status, sorts, and surfaces started/lastRead/completed metadata")
+    func plansViewModelSearchFilterSortAndProgressMetadata() throws {
+        let userPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: userPath) }
+
+        let dbManager = try AIBDatabaseManager(userPath: userPath)
+        let planRepo = GRDBReadingPlanRepository(databaseManager: dbManager)
+        final class MutableClock: @unchecked Sendable {
+            var now: Date
+            init(_ now: Date) { self.now = now }
+        }
+        let clock = MutableClock(makeLocalDate(year: 2026, month: 12, day: 25))
+
+        let viewModel = PlansViewModel(
+            readingPlanRepository: planRepo,
+            nowProvider: { clock.now }
+        )
+        viewModel.load()
+        #expect(viewModel.filteredPlans.count == 60)
+
+        // Category + Duration filtering
+        viewModel.categoryFilter = .wholeBible
+        #expect(viewModel.filteredPlans.count == 7)
+        viewModel.durationFilter = .year120To365
+        #expect(viewModel.filteredPlans.allSatisfy { $0.plan.category == "whole-bible" && $0.totalDays >= 120 })
+
+        // Search across book names and clear filters
+        viewModel.clearFilters()
+        #expect(viewModel.hasActiveFilters == false)
+        viewModel.updateSearchQuery("Chronological 365")
+        #expect(viewModel.filteredPlans.map(\.plan.id).contains("bible-chronological-365"))
+
+        viewModel.updateSearchQuery("Revelation")
+        #expect(viewModel.filteredPlans.map(\.plan.id).contains("nt-90"))
+
+        viewModel.clearFilters()
+
+        // Sort shortestFirst and longestFirst
+        viewModel.sortOrder = .shortestFirst
+        #expect(viewModel.filteredPlans.first?.totalDays == 3)
+        #expect(viewModel.filteredPlans.last?.totalDays == 365)
+
+        viewModel.sortOrder = .longestFirst
+        #expect(viewModel.filteredPlans.first?.totalDays == 365)
+        #expect(viewModel.filteredPlans.last?.totalDays == 3)
+
+        viewModel.sortOrder = .recommended
+
+        // Enroll and complete a 3-day plan across 3 dates to verify In Progress -> Completed + metadata
+        viewModel.enrollAndActivate(planId: "easter-triduum-3")
+        viewModel.statusFilter = .inProgress
+        #expect(viewModel.filteredPlans.map(\.plan.id) == ["easter-triduum-3"])
+        let startedSummary = try #require(viewModel.activePlan)
+        #expect(startedSummary.startedAt == clock.now)
+        #expect(viewModel.startedDateText(for: startedSummary)?.contains("2026") == true)
+
+        viewModel.toggleDayCompleted(planId: "easter-triduum-3", dayNumber: 1, completed: true)
+        clock.now = makeLocalDate(year: 2026, month: 12, day: 26)
+        viewModel.toggleDayCompleted(planId: "easter-triduum-3", dayNumber: 2, completed: true)
+        #expect(viewModel.lastReadDateText(for: try #require(viewModel.activePlan)) == "Last read Today")
+
+        clock.now = makeLocalDate(year: 2026, month: 12, day: 27)
+        viewModel.toggleDayCompleted(planId: "easter-triduum-3", dayNumber: 3, completed: true)
+
+        viewModel.statusFilter = .completed
+        #expect(viewModel.filteredPlans.map(\.plan.id) == ["easter-triduum-3"])
+        let completedSummary = try #require(viewModel.filteredPlans.first)
+        #expect(completedSummary.isCompleted == true)
+        #expect(completedSummary.startedAt == makeLocalDate(year: 2026, month: 12, day: 25))
+        #expect(completedSummary.completedAt == makeLocalDate(year: 2026, month: 12, day: 27))
+        #expect(viewModel.finishStatusText(for: completedSummary)?.hasPrefix("Completed ") == true)
     }
 
     @Test("SavedViewModel resolves fallback short codes for all 6 AIB editions without scriptureRepository")

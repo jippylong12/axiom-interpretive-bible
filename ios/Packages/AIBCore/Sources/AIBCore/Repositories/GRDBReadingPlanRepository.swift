@@ -1,15 +1,15 @@
 import Foundation
 import GRDB
 
-public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sendable {
-    private struct RawPlanDay: Sendable {
+public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, @unchecked Sendable {
+    private struct DecodedPlanDay: Sendable {
         let planId: String
         let dayNumber: Int
         let label: String
-        let readingsJSON: String
+        let entries: [SeedReadingEntry]
     }
 
-    private struct SeedReadingEntry: Decodable {
+    private struct SeedReadingEntry: Decodable, Sendable {
         let bookCode: String
         let chapter: Int
 
@@ -17,6 +17,12 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
             case bookCode = "book_code"
             case chapter
         }
+    }
+
+    private struct CachedSeedCatalog: Sendable {
+        let plans: [AIBReadingPlan]
+        let daysByPlan: [String: [DecodedPlanDay]]
+        let bookNames: [String: String]
     }
 
     private struct CompletionKey: Hashable, Sendable {
@@ -28,6 +34,8 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
 
     private let seedReader: any DatabaseReader
     private let userWriter: any DatabaseWriter
+    private let cacheLock = NSLock()
+    private var cachedCatalog: CachedSeedCatalog?
 
     public init(seedReader: any DatabaseReader, userWriter: any DatabaseWriter) {
         self.seedReader = seedReader
@@ -38,24 +46,62 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
         self.init(seedReader: databaseManager.seedReader, userWriter: databaseManager.userWriter)
     }
 
-    public func listPlans(now: Date) throws -> [AIBPlanProgressSummary] {
-        let (plans, rawDaysByPlan, bookNames) = try seedReader.read { db in
-            let planRows = try Row.fetchAll(
-                db,
-                sql: """
-                SELECT id, title, subtitle, total_days, sort_order
-                FROM reading_plans
-                ORDER BY sort_order ASC
-                """
-            )
-            let plans = planRows.map { row in
-                AIBReadingPlan(
-                    id: row["id"],
-                    title: row["title"],
-                    subtitle: row["subtitle"],
-                    totalDays: row["total_days"],
-                    sortOrder: row["sort_order"]
-                )
+    private func loadSeedCatalog() throws -> CachedSeedCatalog {
+        cacheLock.lock()
+        if let cachedCatalog {
+            cacheLock.unlock()
+            return cachedCatalog
+        }
+        cacheLock.unlock()
+
+        let loaded = try seedReader.read { db in
+            let columnNames = Set(try db.columns(in: "reading_plans").map(\.name))
+            let hasEnrichedColumns = columnNames.contains("category")
+                && columnNames.contains("category_label")
+                && columnNames.contains("tags")
+                && columnNames.contains("total_chapters")
+                && columnNames.contains("estimated_daily_minutes")
+                && columnNames.contains("daily_pace_label")
+
+            let planSQL = hasEnrichedColumns
+                ? """
+                  SELECT id, title, subtitle, category, category_label, tags,
+                         total_days, total_chapters, estimated_daily_minutes,
+                         daily_pace_label, sort_order
+                  FROM reading_plans
+                  ORDER BY sort_order ASC
+                  """
+                : """
+                  SELECT id, title, subtitle, total_days, sort_order
+                  FROM reading_plans
+                  ORDER BY sort_order ASC
+                  """
+
+            let planRows = try Row.fetchAll(db, sql: planSQL)
+            let plans: [AIBReadingPlan] = planRows.map { row in
+                if hasEnrichedColumns {
+                    return AIBReadingPlan(
+                        id: row["id"],
+                        title: row["title"],
+                        subtitle: row["subtitle"],
+                        category: row["category"],
+                        categoryLabel: row["category_label"],
+                        tags: row["tags"],
+                        totalDays: row["total_days"],
+                        totalChapters: row["total_chapters"],
+                        estimatedDailyMinutes: row["estimated_daily_minutes"],
+                        dailyPaceLabel: row["daily_pace_label"],
+                        sortOrder: row["sort_order"]
+                    )
+                } else {
+                    return AIBReadingPlan(
+                        id: row["id"],
+                        title: row["title"],
+                        subtitle: row["subtitle"],
+                        totalDays: row["total_days"],
+                        sortOrder: row["sort_order"]
+                    )
+                }
             }
 
             let dayRows = try Row.fetchAll(
@@ -66,32 +112,52 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
                 ORDER BY plan_id ASC, day_number ASC
                 """
             )
-            var daysByPlan: [String: [RawPlanDay]] = [:]
+            let decoder = JSONDecoder()
+            var daysByPlan: [String: [DecodedPlanDay]] = [:]
+            daysByPlan.reserveCapacity(plans.count)
             for row in dayRows {
-                let raw = RawPlanDay(
-                    planId: row["plan_id"],
-                    dayNumber: row["day_number"],
-                    label: row["label"],
-                    readingsJSON: row["readings_json"]
+                let planId: String = row["plan_id"]
+                let dayNumber: Int = row["day_number"]
+                let label: String = row["label"]
+                let readingsJSON: String = row["readings_json"]
+                let entries = try decoder.decode([SeedReadingEntry].self, from: Data(readingsJSON.utf8))
+                daysByPlan[planId, default: []].append(
+                    DecodedPlanDay(
+                        planId: planId,
+                        dayNumber: dayNumber,
+                        label: label,
+                        entries: entries
+                    )
                 )
-                daysByPlan[raw.planId, default: []].append(raw)
             }
 
             let bookNames = try Self.fetchBookNames(db)
-            return (plans, daysByPlan, bookNames)
+            return CachedSeedCatalog(plans: plans, daysByPlan: daysByPlan, bookNames: bookNames)
         }
 
-        let (enrolledPlans, activePlanId, completedKeys, completionDatesByPlan) = try userWriter.read { db in
+        cacheLock.lock()
+        cachedCatalog = loaded
+        cacheLock.unlock()
+        return loaded
+    }
+
+    public func listPlans(now: Date) throws -> [AIBPlanProgressSummary] {
+        let catalog = try loadSeedCatalog()
+
+        let (enrolledPlans, startedDatesByPlan, activePlanId, completedKeys, completionDatesByPlan) = try userWriter.read { db in
             let enrollmentRows = try Row.fetchAll(
                 db,
-                sql: "SELECT plan_id, is_active FROM plan_enrollments"
+                sql: "SELECT plan_id, started_at, is_active FROM plan_enrollments"
             )
             var enrolled = Set<String>()
+            var startedByPlan: [String: Date] = [:]
             var activeId: String?
             for row in enrollmentRows {
                 let planId: String = row["plan_id"]
+                let startedAtEpoch: Int64 = row["started_at"]
                 let isActive: Int = row["is_active"]
                 enrolled.insert(planId)
+                startedByPlan[planId] = Date(timeIntervalSince1970: TimeInterval(startedAtEpoch))
                 if isActive != 0 {
                     activeId = planId
                 }
@@ -124,13 +190,13 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
                 )
             }
 
-            return (enrolled, activeId, keys, datesByPlan)
+            return (enrolled, startedByPlan, activeId, keys, datesByPlan)
         }
 
-        return try plans.map { plan in
-            let days = try Self.buildDays(
-                rawDays: rawDaysByPlan[plan.id] ?? [],
-                bookNames: bookNames,
+        return catalog.plans.map { plan in
+            let days = Self.buildDays(
+                decodedDays: catalog.daysByPlan[plan.id] ?? [],
+                bookNames: catalog.bookNames,
                 completedKeys: completedKeys
             )
             let totalReadings = days.reduce(0) { $0 + $1.readings.count }
@@ -138,10 +204,15 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
             let completedDays = days.filter(\.isDayComplete).count
             let completionRatio = totalReadings > 0 ? Double(completedReadings) / Double(totalReadings) : 0.0
             let nextIncomplete = days.first(where: { !$0.isDayComplete })?.dayNumber ?? max(1, plan.totalDays)
+            let completionDates = completionDatesByPlan[plan.id] ?? []
             let streak = Self.computeStreakDays(
-                completionDates: completionDatesByPlan[plan.id] ?? [],
+                completionDates: completionDates,
                 now: now
             )
+            let lastReadAt = completionDates.max()
+            let startedAt = startedDatesByPlan[plan.id] ?? completionDates.min()
+            let isCompleted = totalReadings > 0 && completedReadings >= totalReadings && completedDays >= plan.totalDays
+            let completedAt = isCompleted ? (lastReadAt ?? startedAt) : nil
 
             return AIBPlanProgressSummary(
                 plan: plan,
@@ -153,34 +224,17 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
                 totalDays: plan.totalDays,
                 completionRatio: completionRatio,
                 nextIncompleteDayNumber: nextIncomplete,
-                currentStreakDays: streak
+                currentStreakDays: streak,
+                startedAt: startedAt,
+                lastReadAt: lastReadAt,
+                completedAt: completedAt
             )
         }
     }
 
     public func loadPlanDays(planId: String) throws -> [AIBReadingPlanDay] {
-        let (rawDays, bookNames) = try seedReader.read { db in
-            let dayRows = try Row.fetchAll(
-                db,
-                sql: """
-                SELECT plan_id, day_number, label, readings_json
-                FROM reading_plan_days
-                WHERE plan_id = ?
-                ORDER BY day_number ASC
-                """,
-                arguments: [planId]
-            )
-            let rawDays = dayRows.map { row in
-                RawPlanDay(
-                    planId: row["plan_id"],
-                    dayNumber: row["day_number"],
-                    label: row["label"],
-                    readingsJSON: row["readings_json"]
-                )
-            }
-            let bookNames = try Self.fetchBookNames(db)
-            return (rawDays, bookNames)
-        }
+        let catalog = try loadSeedCatalog()
+        let decodedDays = catalog.daysByPlan[planId] ?? []
 
         let completedKeys = try userWriter.read { db in
             let completionRows = try Row.fetchAll(
@@ -202,9 +256,9 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
             })
         }
 
-        return try Self.buildDays(
-            rawDays: rawDays,
-            bookNames: bookNames,
+        return Self.buildDays(
+            decodedDays: decodedDays,
+            bookNames: catalog.bookNames,
             completedKeys: completedKeys
         )
     }
@@ -262,26 +316,16 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
         completed: Bool,
         now: Date
     ) throws {
-        let readingsJSON: String? = try seedReader.read { db in
-            try String.fetchOne(
-                db,
-                sql: """
-                SELECT readings_json
-                FROM reading_plan_days
-                WHERE plan_id = ? AND day_number = ?
-                """,
-                arguments: [planId, dayNumber]
-            )
+        let catalog = try loadSeedCatalog()
+        guard let day = catalog.daysByPlan[planId]?.first(where: { $0.dayNumber == dayNumber }) else {
+            return
         }
-        guard let readingsJSON else { return }
-
-        let entries = try JSONDecoder().decode([SeedReadingEntry].self, from: Data(readingsJSON.utf8))
         let timestamp = Int64(now.timeIntervalSince1970)
 
         try userWriter.write { db in
             if completed {
                 try Self.ensureEnrolled(db, planId: planId, startedAt: timestamp)
-                for entry in entries {
+                for entry in day.entries {
                     try Self.upsertCompletedReading(
                         db,
                         planId: planId,
@@ -358,14 +402,12 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, Sen
     }
 
     private static func buildDays(
-        rawDays: [RawPlanDay],
+        decodedDays: [DecodedPlanDay],
         bookNames: [String: String],
         completedKeys: Set<CompletionKey>
-    ) throws -> [AIBReadingPlanDay] {
-        let decoder = JSONDecoder()
-        return try rawDays.map { raw in
-            let entries = try decoder.decode([SeedReadingEntry].self, from: Data(raw.readingsJSON.utf8))
-            let readings = entries.map { entry in
+    ) -> [AIBReadingPlanDay] {
+        decodedDays.map { raw in
+            let readings = raw.entries.map { entry in
                 let key = CompletionKey(
                     planId: raw.planId,
                     dayNumber: raw.dayNumber,

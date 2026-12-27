@@ -2,6 +2,10 @@ package org.aibproject.android.model
 
 import androidx.compose.runtime.Immutable
 import kotlinx.serialization.Serializable
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 const val MAIN_EDITION_SLUG = "clear-modern"
 const val MAIN_EDITION_CODE = "AIBM"
@@ -191,6 +195,53 @@ fun mergeVerseHighlightSpans(
     return merged
 }
 
+enum class PlanStatusFilter(val label: String) {
+    ALL("All"),
+    IN_PROGRESS("In Progress"),
+    COMPLETED("Completed"),
+    ;
+
+    fun matches(summary: AibPlanProgressSummary): Boolean = when (this) {
+        ALL -> true
+        IN_PROGRESS -> summary.isInProgress
+        COMPLETED -> summary.isCompleted
+    }
+}
+
+enum class PlanCategoryFilter(val slug: String, val label: String) {
+    ALL("all", "All Categories"),
+    WHOLE_BIBLE("whole-bible", "Whole Bible"),
+    NEW_TESTAMENT("new-testament", "New Testament"),
+    WISDOM("wisdom", "Wisdom & Psalms"),
+    OLD_TESTAMENT("old-testament", "Old Testament"),
+    TOPICAL("topical", "Topical"),
+    SEASONAL("seasonal", "Seasonal & Story"),
+    ;
+
+    fun matches(plan: AibReadingPlan): Boolean =
+        this == ALL || plan.category == slug
+}
+
+enum class PlanDurationFilter(val label: String, private val dayRange: IntRange) {
+    ANY("Any Length", 1..3650),
+    SHORT_3_10("3\u201310 Days", 3..10),
+    MEDIUM_14_30("14\u201330 Days", 14..30),
+    LONG_40_90("40\u201390 Days", 40..90),
+    YEAR_120_365("120\u2013365 Days", 120..365),
+    ;
+
+    fun matches(plan: AibReadingPlan): Boolean =
+        this == ANY || plan.totalDays in dayRange
+}
+
+enum class PlanSortOrder(val label: String) {
+    RECOMMENDED("Recommended"),
+    SHORTEST_FIRST("Shortest (3d \u2192 365d)"),
+    LONGEST_FIRST("Longest (365d \u2192 3d)"),
+    RECENTLY_READ("Recently Read"),
+    TITLE_AZ("Title (A\u2013Z)"),
+}
+
 @Immutable
 data class AibReadingPlan(
     val id: String,
@@ -198,6 +249,12 @@ data class AibReadingPlan(
     val subtitle: String,
     val totalDays: Int,
     val sortOrder: Int,
+    val category: String = "new-testament",
+    val categoryLabel: String = "New Testament",
+    val tags: String = "",
+    val totalChapters: Int = 0,
+    val estimatedDailyMinutes: Int = 10,
+    val dailyPaceLabel: String = "",
 )
 
 @Immutable
@@ -230,7 +287,75 @@ data class AibPlanProgressSummary(
     val totalReadingsCount: Int,
     val progressPercent: Int,
     val enrolledAtEpochMs: Long? = null,
-)
+    val isActive: Boolean = false,
+    val lastReadAtEpochMs: Long? = null,
+    val completedAtEpochMs: Long? = null,
+) {
+    val isCompleted: Boolean
+        get() = totalReadingsCount > 0 &&
+            completedReadingsCount >= totalReadingsCount &&
+            completedDaysCount >= plan.totalDays
+
+    val isInProgress: Boolean
+        get() = (isEnrolled || completedReadingsCount > 0) && !isCompleted
+
+    val remainingDaysCount: Int
+        get() = (plan.totalDays - completedDaysCount).coerceAtLeast(0)
+
+    fun projectedFinishEpochMs(
+        nowEpochMs: Long = System.currentTimeMillis(),
+        zoneId: ZoneId = ZoneId.systemDefault(),
+    ): Long? {
+        if (!isInProgress) return null
+        val today = Instant.ofEpochMilli(nowEpochMs).atZone(zoneId).toLocalDate()
+        val remaining = remainingDaysCount
+        if (remaining <= 0) return today.atStartOfDay(zoneId).toInstant().toEpochMilli()
+        val readToday = lastReadAtEpochMs?.let {
+            Instant.ofEpochMilli(it).atZone(zoneId).toLocalDate() == today
+        } ?: false
+        val offsetDays = if (readToday) remaining.toLong() else (remaining - 1).coerceAtLeast(0).toLong()
+        return today.plusDays(offsetDays).atStartOfDay(zoneId).toInstant().toEpochMilli()
+    }
+}
+
+private val planShortDateFormatter: DateTimeFormatter =
+    DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
+
+fun formatPlanEpochDate(
+    epochMs: Long,
+    zoneId: ZoneId = ZoneId.systemDefault(),
+): String = Instant.ofEpochMilli(epochMs).atZone(zoneId).toLocalDate().format(planShortDateFormatter)
+
+fun formatPlanMetadataSummary(
+    summary: AibPlanProgressSummary,
+    nowEpochMs: Long = System.currentTimeMillis(),
+    zoneId: ZoneId = ZoneId.systemDefault(),
+): String? {
+    val parts = mutableListOf<String>()
+    val startedMs = summary.enrolledAtEpochMs
+    if (startedMs != null) {
+        parts += "Started ${formatPlanEpochDate(startedMs, zoneId)}"
+    }
+    val lastReadMs = summary.lastReadAtEpochMs
+    if (lastReadMs != null) {
+        val today = Instant.ofEpochMilli(nowEpochMs).atZone(zoneId).toLocalDate()
+        val lastDate = Instant.ofEpochMilli(lastReadMs).atZone(zoneId).toLocalDate()
+        parts += when (lastDate) {
+            today -> "Last read Today"
+            today.minusDays(1) -> "Last read Yesterday"
+            else -> "Last read ${lastDate.format(planShortDateFormatter)}"
+        }
+    }
+    if (summary.isCompleted && summary.completedAtEpochMs != null) {
+        parts += "Completed ${formatPlanEpochDate(summary.completedAtEpochMs, zoneId)}"
+    } else {
+        val projectedMs = summary.projectedFinishEpochMs(nowEpochMs, zoneId)
+        if (projectedMs != null) {
+            parts += "Est. finish ${formatPlanEpochDate(projectedMs, zoneId)}"
+        }
+    }
+    return parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
+}
 
 enum class ThemeMode(val key: String) {
     SYSTEM("system"),

@@ -37,6 +37,7 @@
       <nav class="editorial-nav" aria-label="Primary navigation">
         <a href="./?page=home" class="nav-link" data-nav-page="home" aria-current="page">Home</a>
         <a href="./?page=read" class="nav-link" data-nav-page="read">Read</a>
+        <a href="./?page=plans" class="nav-link" data-nav-page="plans">Plans</a>
         <a href="./?page=editions" class="nav-link" data-nav-page="editions">6 Editions</a>
         <a href="./?page=methodology" class="nav-link" data-nav-page="methodology">How It Works</a>
         <a href="./?page=home#download" class="nav-link" id="nav-download-jump">Download</a>
@@ -242,7 +243,7 @@
             <h3 class="sub-heading" style="margin: 8px 0 6px;">Carry AIB completely offline on iPhone, iPad &amp; Android.</h3>
             <p class="editorial-prose" style="margin: 0; font-size: 15.5px; max-inline-size: 64ch;">
               Built purely natively with bundled SQLite Scripture—zero accounts, zero network permissions, and zero tracking.
-              Includes instant full-text search, bookmarks, verse highlights, personal study notes, and offline reading plans.
+              Includes instant full-text search, bookmarks, verse highlights, personal study notes, and 60 offline reading plans.
             </p>
           </div>
           <div class="store-badges-group">
@@ -331,6 +332,8 @@
           ·
           <a href="https://play.google.com/store/apps/details?id=org.aibproject.android" data-store-link="android" target="_blank" rel="noopener noreferrer">Google Play (Android)</a>
           ·
+          <a href="./?page=plans" data-nav-page="plans">60 Reading Plans</a>
+          ·
           <a href="./?page=editions" data-nav-page="editions">6 Editions</a>
           ·
           <a href="./?page=methodology" data-nav-page="methodology">How It Works &amp; Cost Figures</a>
@@ -371,8 +374,85 @@
       </div>
     </div>
 
+    <div id="reader-plan-banner-mount"></div>
+
     <div class="reader-paper">
       <div id="reader-mount"></div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       PAGE 2B: 60 OFFLINE BIBLE READING PLANS (SEARCH, FILTER, SORT & LOCAL TRACKER)
+       ===================================================================== -->
+  <main id="page-plans" class="editions-page plans-page" hidden>
+    <div class="editions-shell">
+      <header class="editions-header">
+        <p class="kicker">60 Guided Schedules · 100% Local Browser Progress</p>
+        <h1 class="editorial-display">Offline Reading Plans</h1>
+        <p class="monograph-lead">
+          Sixty structured journeys through <strong>AIB Modern (<code>AIBM</code>)</strong>—from 3-day focus tracks to 365-day Chronological and M&rsquo;Cheyne schedules.
+          Your progress, streaks, start dates, and projected finish dates stay strictly in your browser&rsquo;s local storage with zero accounts or tracking.
+        </p>
+      </header>
+
+      <div id="plans-active-banner" hidden></div>
+
+      <section class="plans-controls-bar" aria-label="Filter and sort reading plans">
+        <div class="plans-controls-toprow">
+          <div class="plans-status-tabs" id="plans-status-tabs" role="group" aria-label="Filter plans by progress status"></div>
+          <span class="plans-count-label" id="plans-count-label">60 offline plans</span>
+        </div>
+
+        <div class="plans-controls-grid">
+          <div class="plans-search-wrap">
+            <label class="sr-only" for="plans-search-input">Search reading plans</label>
+            <input
+              type="search"
+              id="plans-search-input"
+              class="plans-search-input"
+              placeholder="Search 60 plans, books, topics, or days (e.g. Chronological, Isaiah, 30)…"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="plans-selects-row">
+            <label class="sr-only" for="plans-category-select">Category</label>
+            <select id="plans-category-select" class="brand-select">
+              <option value="all">All Categories</option>
+              <option value="whole-bible">Whole Bible</option>
+              <option value="new-testament">New Testament</option>
+              <option value="wisdom">Wisdom &amp; Psalms</option>
+              <option value="old-testament">Old Testament</option>
+              <option value="topical">Topical</option>
+              <option value="seasonal">Seasonal &amp; Story</option>
+            </select>
+
+            <label class="sr-only" for="plans-duration-select">Duration</label>
+            <select id="plans-duration-select" class="brand-select">
+              <option value="any">Any Length</option>
+              <option value="3-10">3–10 Days</option>
+              <option value="14-30">14–30 Days</option>
+              <option value="40-90">40–90 Days</option>
+              <option value="120-365">120–365 Days</option>
+            </select>
+
+            <label class="sr-only" for="plans-sort-select">Sort plans</label>
+            <select id="plans-sort-select" class="brand-select">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="shortest">Sort: Shortest (3d → 365d)</option>
+              <option value="longest">Sort: Longest (365d → 3d)</option>
+              <option value="recent">Sort: Recently Read</option>
+              <option value="title">Sort: Title (A–Z)</option>
+            </select>
+
+            <button type="button" class="text-toggle-btn" id="plans-clear-filters-btn" hidden>
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div id="plans-catalog-mount"></div>
     </div>
   </main>
 
@@ -673,7 +753,7 @@
         <h2>2. Public Website (<code>aibproject.org</code>)</h2>
         <p>
           Our public website serves static Public Domain (<code>CC0 1.0 Universal</code>) Scripture texts and methodology documentation without user accounts, cookies, or ad trackers.
-          Your Light/Dark theme preference is stored locally in your browser's <code>localStorage</code> and is never transmitted to a server.
+          Your Light/Dark theme preference and offline reading-plan progress are stored locally in your browser's <code>localStorage</code> and are never transmitted to a server.
         </p>
       </section>
 
@@ -742,6 +822,20 @@
       </section>
     </article>
   </main>
+
+  <!-- Native Modal Dialog for Day-by-Day Reading Plan Checklist -->
+  <dialog id="plan-detail-dialog" class="plan-dialog" closedby="any" aria-labelledby="plan-dialog-title">
+    <div class="plan-dialog-head">
+      <div>
+        <p class="kicker" id="plan-dialog-kicker" style="margin-bottom:4px;"></p>
+        <h1 class="plan-dialog-heading" id="plan-dialog-title">Reading Plan</h1>
+        <p class="plan-subtitle-text" id="plan-dialog-subtitle"></p>
+      </div>
+      <button type="button" class="tool-btn" id="plan-dialog-close" aria-label="Close plan schedule" title="Close">✕</button>
+    </div>
+    <div id="plan-dialog-meta" class="plan-dialog-meta"></div>
+    <div id="plan-dialog-days" class="plan-dialog-days"></div>
+  </dialog>
 
   <script type="module" src="./src/main.js"></script>
 </body>

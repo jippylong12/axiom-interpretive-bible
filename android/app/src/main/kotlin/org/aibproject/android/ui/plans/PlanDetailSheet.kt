@@ -53,6 +53,7 @@ import org.aibproject.android.ui.theme.tabularFiguresStyle
 fun PlanDetailSheet(
     summary: AibPlanProgressSummary,
     days: List<AibReadingPlanDay>,
+    metadataLabel: String? = null,
     isActivePlan: Boolean,
     hasAnyActivePlan: Boolean,
     bookNamesByCode: Map<String, String>,
@@ -74,6 +75,7 @@ fun PlanDetailSheet(
         PlanDetailSheetContent(
             summary = summary,
             days = days,
+            metadataLabel = metadataLabel,
             isActivePlan = isActivePlan,
             hasAnyActivePlan = hasAnyActivePlan,
             bookNamesByCode = bookNamesByCode,
@@ -129,6 +131,7 @@ fun PlanDetailSheet(
 internal fun PlanDetailSheetContent(
     summary: AibPlanProgressSummary,
     days: List<AibReadingPlanDay>,
+    metadataLabel: String? = null,
     isActivePlan: Boolean,
     hasAnyActivePlan: Boolean,
     bookNamesByCode: Map<String, String>,
@@ -154,6 +157,11 @@ internal fun PlanDetailSheetContent(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
+                        text = "${summary.plan.categoryLabel} · ${summary.plan.totalDays} days",
+                        style = tabularFiguresStyle(MaterialTheme.typography.labelMedium),
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
                         text = summary.plan.title,
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -163,6 +171,13 @@ internal fun PlanDetailSheetContent(
                         style = tabularFiguresStyle(MaterialTheme.typography.labelMedium),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (!metadataLabel.isNullOrBlank()) {
+                        Text(
+                            text = metadataLabel,
+                            style = tabularFiguresStyle(MaterialTheme.typography.labelSmall),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
 
                 if (summary.isEnrolled || summary.completedReadingsCount > 0) {

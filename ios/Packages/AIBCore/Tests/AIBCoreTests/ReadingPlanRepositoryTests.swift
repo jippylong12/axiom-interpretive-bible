@@ -21,7 +21,7 @@ struct ReadingPlanRepositoryTests {
         return Calendar.current.date(from: components)!
     }
 
-    @Test("Fresh database lists all 4 seeded plans at 0% progress with valid daily readings")
+    @Test("Fresh database lists all 60 seeded plans at 0% progress with valid daily readings")
     func listPlansAndLoadDaysFromBundledSeed() throws {
         let userPath = makeTempUserDBPath()
         defer { try? FileManager.default.removeItem(atPath: userPath) }
@@ -31,16 +31,25 @@ struct ReadingPlanRepositoryTests {
         let now = makeLocalDate(year: 2026, month: 12, day: 25)
 
         let summaries = try repository.listPlans(now: now)
-        #expect(summaries.map(\.plan.id) == [
+        #expect(summaries.count == 60)
+        let legacyIds: Set<String> = [
             "gospels-30",
             "nt-90",
             "wisdom-prophecy-14",
             "letters-grace-7",
-        ])
+        ]
+        #expect(legacyIds.isSubset(of: Set(summaries.map(\.plan.id))))
+        let allowedDurations: Set<Int> = [3, 5, 7, 10, 14, 21, 30, 40, 60, 90, 120, 180, 365]
 
         for summary in summaries {
+            #expect(allowedDurations.contains(summary.plan.totalDays))
+            #expect(!summary.plan.category.isEmpty)
+            #expect(!summary.plan.categoryLabel.isEmpty)
             #expect(summary.isEnrolled == false)
             #expect(summary.isActive == false)
+            #expect(summary.startedAt == nil)
+            #expect(summary.lastReadAt == nil)
+            #expect(summary.completedAt == nil)
             #expect(summary.completedReadingsCount == 0)
             #expect(summary.totalReadingsCount > 0)
             #expect(summary.completedDaysCount == 0)
@@ -124,10 +133,14 @@ struct ReadingPlanRepositoryTests {
         #expect(twoDay.isActive == true)
         #expect(twoDay.completedDaysCount == 2)
         #expect(twoDay.completedReadingsCount == 6)
-        #expect(twoDay.totalReadingsCount == 20)
-        #expect(abs(twoDay.completionRatio - (6.0 / 20.0)) < 0.0001)
+        #expect(twoDay.totalReadingsCount == 21)
+        #expect(abs(twoDay.completionRatio - (6.0 / 21.0)) < 0.0001)
         #expect(twoDay.nextIncompleteDayNumber == 3)
         #expect(twoDay.currentStreakDays == 2)
+        #expect(twoDay.startedAt == dec25)
+        #expect(twoDay.lastReadAt == dec26)
+        #expect(twoDay.completedAt == nil)
+        #expect(twoDay.projectedFinishDate(now: dec26) == makeLocalDate(year: 2026, month: 12, day: 31, hour: 0))
 
         // Streak remains 2 on the following day before today's reading, and drops to 0 after a missed day
         let nextDaySummary = try #require(

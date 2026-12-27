@@ -1,4 +1,5 @@
 import { createHexagonPrismScene } from "./hexagon-prism.js";
+import { createPlansController } from "./plans-page.js";
 
 // Centralized App Store & Google Play URLs
 export const MOBILE_STORE_URLS = {
@@ -45,8 +46,9 @@ const SLUG_TO_CODE = {
 const state = {
   bundle: null,
   prism: null,
+  plans: null,
   bookCache: new Map(),
-  page: "home", // 'home' | 'read' | 'editions' | 'methodology'
+  page: "home", // 'home' | 'read' | 'plans' | 'editions' | 'methodology'
   facetIdx: 0, // 0..5 around the 6-sided Axiom Hexagon (0 = AIBM Main)
   versionSlug: "clear-modern", // Global active AIB edition across the entire site
   specimenIdx: 0,
@@ -72,7 +74,8 @@ function readUrl() {
   const pg =
     p.get("page") ||
     (pathClean === "/privacy" ? "privacy" : pathClean === "/terms" ? "terms" : null);
-  if (["home", "read", "editions", "methodology", "privacy", "terms"].includes(pg)) state.page = pg;
+  if (["home", "read", "plans", "editions", "methodology", "privacy", "terms"].includes(pg)) state.page = pg;
+  if (state.plans) state.plans.readUrlFilters(p);
   if (p.get("book")) state.book = p.get("book").toUpperCase();
   const ch = parseInt(p.get("ch") ?? "", 10);
   if (ch >= 1) state.chapter = ch;
@@ -112,6 +115,8 @@ function syncUrl(push = false) {
     p.set("ch", String(state.chapter));
     if (!state.flowing) p.set("flow", "0");
     if (state.compareAll) p.set("compare", "1");
+  } else if (state.page === "plans" && state.plans) {
+    state.plans.writeUrlFilters(p);
   }
   const qs = p.toString();
   const next = `${basePath}${qs ? `?${qs}` : ""}${window.location.hash}`;
@@ -732,6 +737,7 @@ async function renderReader() {
     .map(Number)
     .sort((a, b) => a - b);
   if (!chList.includes(state.chapter)) state.chapter = chList[0] || 1;
+  state.plans?.notifyReaderChapter(state.book, state.chapter);
 
   const chSel = document.getElementById("reader-ch-select");
   chSel.innerHTML = chList.map((c) => `<option value="${c}">Ch. ${c}</option>`).join("");
@@ -942,10 +948,12 @@ async function renderReader() {
    Page Router & Event Wiring
    ========================================================================== */
 async function showPage(pageName, push = true) {
-  if (!["home", "read", "editions", "methodology", "privacy", "terms"].includes(pageName)) pageName = "home";
+  if (!["home", "read", "plans", "editions", "methodology", "privacy", "terms"].includes(pageName)) pageName = "home";
   state.page = pageName;
   document.getElementById("page-home").hidden = pageName !== "home";
   document.getElementById("page-read").hidden = pageName !== "read";
+  const plansEl = document.getElementById("page-plans");
+  if (plansEl) plansEl.hidden = pageName !== "plans";
   document.getElementById("page-editions").hidden = pageName !== "editions";
   document.getElementById("page-methodology").hidden = pageName !== "methodology";
   const privEl = document.getElementById("page-privacy");
@@ -963,13 +971,36 @@ async function showPage(pageName, push = true) {
 
   if (pageName === "read") {
     await renderReader();
+  } else if (pageName === "plans" && state.plans) {
+    await state.plans.ensureCatalogLoaded();
+    state.plans.renderPlansPage();
   } else if (pageName === "editions") {
     renderEditionsPage();
   }
 }
 
 async function init() {
+  state.plans = createPlansController({
+    getBookName(code) {
+      const b = (state.bundle?.books || []).find((x) => x.code === code);
+      return b ? b.name : code;
+    },
+    async onOpenChapterInReader(bookCode, chapter) {
+      state.compareAll = false;
+      if (state.versionSlug !== "clear-modern") {
+        await setActiveEdition("clear-modern", { pushUrl: false, animateHex: false });
+      }
+      state.book = bookCode;
+      state.chapter = chapter;
+      await showPage("read", true);
+    },
+    onFilterUrlSync() {
+      if (state.page === "plans") syncUrl(false);
+    },
+  });
+
   readUrl();
+  state.plans.setupDomListeners();
 
   for (const el of document.querySelectorAll("[data-store-link]")) {
     const key = el.dataset.storeLink;

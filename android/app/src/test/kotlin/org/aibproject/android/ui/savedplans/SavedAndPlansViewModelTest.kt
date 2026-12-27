@@ -40,6 +40,10 @@ import org.aibproject.android.db.UserDatabase
 import org.aibproject.android.domain.FakeScriptureRepository
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAX_BOOKMARK_NOTE_LENGTH
+import org.aibproject.android.model.PlanCategoryFilter
+import org.aibproject.android.model.PlanDurationFilter
+import org.aibproject.android.model.PlanSortOrder
+import org.aibproject.android.model.PlanStatusFilter
 import org.aibproject.android.model.ThemeMode
 import org.aibproject.android.ui.plans.PlansScreen
 import org.aibproject.android.ui.plans.PlansViewModel
@@ -233,14 +237,45 @@ class SavedAndPlansViewModelTest {
             )
         }
 
-        val initial = viewModel.uiState.awaitMatching { !it.isLoading && it.summaries.size == 4 }
+        val initial = viewModel.uiState.awaitMatching { !it.isLoading && it.summaries.size == 60 }
         assertNull(initial.activePlanId)
         assertNull(initial.activeBanner)
+        assertEquals(60, initial.filteredSummaries.size)
         assertEquals(
             listOf("gospels-30", "nt-90", "wisdom-prophecy-14", "letters-grace-7"),
-            initial.summaries.map { it.plan.id },
+            initial.summaries.take(4).map { it.plan.id },
         )
         assertTrue(initial.summaries.all { it.progressPercent == 0 && !it.isEnrolled })
+
+        // Verify search, category, duration, and sort controls
+        viewModel.selectCategoryFilter(PlanCategoryFilter.WHOLE_BIBLE)
+        val wholeBibleFiltered = viewModel.uiState.awaitMatching {
+            it.categoryFilter == PlanCategoryFilter.WHOLE_BIBLE && it.filteredSummaries.size == 7
+        }
+        assertTrue(wholeBibleFiltered.filteredSummaries.all { it.plan.category == "whole-bible" })
+
+        viewModel.selectDurationFilter(PlanDurationFilter.YEAR_120_365)
+        val yearFiltered = viewModel.uiState.awaitMatching {
+            it.durationFilter == PlanDurationFilter.YEAR_120_365
+        }
+        assertTrue(yearFiltered.filteredSummaries.all { it.plan.totalDays >= 120 })
+
+        viewModel.clearFilters()
+        viewModel.updateSearchQuery("Chronological 365")
+        val searchFiltered = viewModel.uiState.awaitMatching {
+            it.searchQuery == "Chronological 365" && it.filteredSummaries.isNotEmpty()
+        }
+        assertTrue(searchFiltered.filteredSummaries.any { it.plan.id == "bible-chronological-365" })
+
+        viewModel.clearFilters()
+        viewModel.selectSortOrder(PlanSortOrder.SHORTEST_FIRST)
+        val shortestSorted = viewModel.uiState.awaitMatching {
+            it.sortOrder == PlanSortOrder.SHORTEST_FIRST && it.filteredSummaries.size == 60
+        }
+        assertEquals(3, shortestSorted.filteredSummaries.first().plan.totalDays)
+        assertEquals(365, shortestSorted.filteredSummaries.last().plan.totalDays)
+        viewModel.selectSortOrder(PlanSortOrder.RECOMMENDED)
+        viewModel.uiState.awaitMatching { it.sortOrder == PlanSortOrder.RECOMMENDED }
 
         // Enroll in gospels-30
         viewModel.enrollPlan("gospels-30")
@@ -312,6 +347,35 @@ class SavedAndPlansViewModelTest {
                 !it.summaries.first { s -> s.plan.id == "letters-grace-7" }.isEnrolled
         }
         assertNull(allCleared.activeBanner)
+
+        // Complete a 3-day plan across dates and verify In Progress -> Completed + metadata timestamps
+        nowMillis = Instant.parse("2026-12-25T10:00:00Z").toEpochMilli()
+        val startMs = nowMillis
+        viewModel.enrollPlan("easter-triduum-3")
+        viewModel.selectStatusFilter(PlanStatusFilter.IN_PROGRESS)
+        val inProg = viewModel.uiState.awaitMatching {
+            it.statusFilter == PlanStatusFilter.IN_PROGRESS &&
+                it.filteredSummaries.map { s -> s.plan.id } == listOf("easter-triduum-3")
+        }
+        assertEquals(startMs, inProg.filteredSummaries.single().enrolledAtEpochMs)
+
+        viewModel.toggleDayCompleted("easter-triduum-3", dayNumber = 1, completed = true)
+        nowMillis = Instant.parse("2026-12-26T10:00:00Z").toEpochMilli()
+        viewModel.toggleDayCompleted("easter-triduum-3", dayNumber = 2, completed = true)
+        nowMillis = Instant.parse("2026-12-27T10:00:00Z").toEpochMilli()
+        val finishMs = nowMillis
+        viewModel.toggleDayCompleted("easter-triduum-3", dayNumber = 3, completed = true)
+
+        viewModel.selectStatusFilter(PlanStatusFilter.COMPLETED)
+        val completedState = viewModel.uiState.awaitMatching {
+            it.statusFilter == PlanStatusFilter.COMPLETED &&
+                it.filteredSummaries.map { s -> s.plan.id } == listOf("easter-triduum-3")
+        }
+        val completedPlan = completedState.filteredSummaries.single()
+        assertTrue(completedPlan.isCompleted)
+        assertEquals(startMs, completedPlan.enrolledAtEpochMs)
+        assertEquals(finishMs, completedPlan.completedAtEpochMs)
+        viewModel.clearFilters()
     }
 
     @Test

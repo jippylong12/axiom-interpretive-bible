@@ -19,6 +19,7 @@ from typing import Any
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "web" / "public" / "data"
 SITE_BUNDLE_PATH = DATA_DIR / "site-bundle.json"
+READING_PLANS_PATH = DATA_DIR / "reading-plans.json"
 BOOKS_DIR = DATA_DIR / "books"
 OUTPUT_SQLITE_PATH = (
     REPO_ROOT / "android" / "app" / "src" / "main" / "assets" / "aib_seed.sqlite"
@@ -113,63 +114,46 @@ def _distribute_chapters(
 def _build_reading_plans(
     books_by_code: dict[str, dict[str, Any]],
     available_chapters_aibm: dict[str, list[int]],
-) -> tuple[list[tuple[str, str, str, int, int]], list[tuple[str, int, str, str]]]:
-    def chapters_for(codes: list[str]) -> list[tuple[str, str, int]]:
-        items: list[tuple[str, str, int]] = []
-        for code in codes:
-            book_name = books_by_code[code]["name"]
-            for ch in available_chapters_aibm[code]:
-                items.append((code, book_name, ch))
-        return items
+) -> tuple[list[tuple[Any, ...]], list[tuple[str, int, str, str]]]:
+    if not READING_PLANS_PATH.exists():
+        raise FileNotFoundError(f"Missing {READING_PLANS_PATH}")
+    plans_doc = json.loads(READING_PLANS_PATH.read_text(encoding="utf-8"))
+    plans_list = plans_doc["plans"]
+    assert len(plans_list) == 60, f"Expected 60 plans in reading-plans.json, got {len(plans_list)}"
 
-    nt_codes = [
-        b["code"]
-        for b in sorted(books_by_code.values(), key=lambda x: x["book_number"])
-        if b["testament"] == "NT"
-    ]
-    ot_codes = ["ECC", "DAN", "1KI"]
-
-    specs = [
-        (
-            "gospels-30",
-            "Gospels in 30 Days",
-            "Walk through Matthew, Mark, Luke, and John in one month.",
-            30,
-            1,
-            chapters_for(["MAT", "MRK", "LUK", "JHN"]),
-        ),
-        (
-            "nt-90",
-            "New Testament in 90 Days",
-            "Read all 27 New Testament books from Matthew to Revelation in 90 daily readings.",
-            90,
-            2,
-            chapters_for(nt_codes),
-        ),
-        (
-            "wisdom-prophecy-14",
-            "Wisdom, Kings & Prophecy in 14 Days",
-            "Read Ecclesiastes, Daniel, and 1 Kings across two focused weeks.",
-            14,
-            3,
-            chapters_for(ot_codes),
-        ),
-        (
-            "letters-grace-7",
-            "Letters of Grace in 7 Days",
-            "A one-week journey through Galatians, Ephesians, Philippians, Colossians, and Philemon.",
-            7,
-            4,
-            chapters_for(["GAL", "EPH", "PHP", "COL", "PHM"]),
-        ),
-    ]
-
-    plans: list[tuple[str, str, str, int, int]] = []
+    plans: list[tuple[Any, ...]] = []
     plan_days: list[tuple[str, int, str, str]] = []
-    for plan_id, title, subtitle, total_days, sort_order, ordered in specs:
-        plans.append((plan_id, title, subtitle, total_days, sort_order))
-        for day_num, label, readings_json in _distribute_chapters(ordered, total_days):
-            plan_days.append((plan_id, day_num, label, readings_json))
+    for p in plans_list:
+        plan_id = p["id"]
+        days = p["days"]
+        total_ranges = sum(len(d["ranges"]) for d in days)
+        plans.append(
+            (
+                plan_id,
+                p["title"],
+                p["subtitle"],
+                p["category"],
+                p["category_label"],
+                p["tags"],
+                int(p["total_days"]),
+                int(p["total_chapters"]),
+                total_ranges,
+                int(p["estimated_daily_minutes"]),
+                p["daily_pace_label"],
+                int(p["sort_order"]),
+            )
+        )
+        for d in days:
+            ranges = d["ranges"]
+            assert ranges, f"Empty ranges in {plan_id} day {d['day_number']}"
+            plan_days.append(
+                (
+                    plan_id,
+                    int(d["day_number"]),
+                    d["label"],
+                    json.dumps(ranges, separators=(",", ":"), ensure_ascii=False),
+                )
+            )
     return plans, plan_days
 
 
@@ -256,7 +240,14 @@ def build_seed_sqlite(output_path: pathlib.Path = OUTPUT_SQLITE_PATH) -> dict[st
                 id TEXT NOT NULL PRIMARY KEY,
                 title TEXT NOT NULL,
                 subtitle TEXT NOT NULL,
+                category TEXT NOT NULL,
+                category_label TEXT NOT NULL,
+                tags TEXT NOT NULL,
                 total_days INTEGER NOT NULL,
+                total_chapters INTEGER NOT NULL,
+                total_readings INTEGER NOT NULL,
+                estimated_daily_minutes INTEGER NOT NULL,
+                daily_pace_label TEXT NOT NULL,
                 sort_order INTEGER NOT NULL
             );
 
@@ -418,8 +409,10 @@ def build_seed_sqlite(output_path: pathlib.Path = OUTPUT_SQLITE_PATH) -> dict[st
         plans, plan_days = _build_reading_plans(books_by_code, available_chapters_aibm)
         cur.executemany(
             """
-            INSERT INTO reading_plans(id, title, subtitle, total_days, sort_order)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO reading_plans(
+                id, title, subtitle, category, category_label, tags,
+                total_days, total_chapters, total_readings, estimated_daily_minutes, daily_pace_label, sort_order
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             plans,
         )
@@ -452,7 +445,7 @@ def build_seed_sqlite(output_path: pathlib.Path = OUTPUT_SQLITE_PATH) -> dict[st
         assert bk_count == 66, f"Expected 66 books, got {bk_count}"
         assert aibm_verses >= 31000, f"Expected >= 31000 AIBM verses, got {aibm_verses}"
         assert fts_count == all_verses, f"FTS mismatch: {fts_count} != {all_verses}"
-        assert plan_count == 4, f"Expected 4 reading plans, got {plan_count}"
+        assert plan_count == 60, f"Expected 60 reading plans, got {plan_count}"
 
         # Verify every plan reading chapter exists in AIBM verses
         for plan_id, day_num, label, readings_json in plan_days:

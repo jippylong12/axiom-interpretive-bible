@@ -604,6 +604,7 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
     private let daysByPlan: [String: [AIBReadingPlanDay]]
     private var activePlanId: String?
     private var enrolledPlans: Set<String> = []
+    private var enrollmentDates: [String: Date] = [:]
     private var completions: [ReadingCompletionKey: Date] = [:]
 
     public init(
@@ -624,6 +625,13 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
                 let ratio = totalReadings > 0 ? Double(completedReadings) / Double(totalReadings) : 0.0
                 let nextIncomplete = days.first(where: { !$0.isDayComplete })?.dayNumber ?? max(1, plan.totalDays)
                 let streak = computeStreakLocked(planId: plan.id, now: now)
+                let planDates = completions
+                    .filter { $0.key.planId == plan.id }
+                    .map(\.value)
+                let lastReadAt = planDates.max()
+                let startedAt = enrollmentDates[plan.id] ?? planDates.min()
+                let isCompleted = totalReadings > 0 && completedReadings >= totalReadings && completedDays >= plan.totalDays
+                let completedAt = isCompleted ? (lastReadAt ?? startedAt) : nil
                 return AIBPlanProgressSummary(
                     plan: plan,
                     isEnrolled: enrolledPlans.contains(plan.id),
@@ -634,7 +642,10 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
                     totalDays: plan.totalDays,
                     completionRatio: ratio,
                     nextIncompleteDayNumber: nextIncomplete,
-                    currentStreakDays: streak
+                    currentStreakDays: streak,
+                    startedAt: startedAt,
+                    lastReadAt: lastReadAt,
+                    completedAt: completedAt
                 )
             }
         }
@@ -647,6 +658,9 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
     public func setActivePlan(planId: String, now: Date) throws {
         lock.withLock {
             enrolledPlans.insert(planId)
+            if enrollmentDates[planId] == nil {
+                enrollmentDates[planId] = now
+            }
             activePlanId = planId
         }
     }
@@ -668,6 +682,9 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
             )
             if completed {
                 enrolledPlans.insert(planId)
+                if enrollmentDates[planId] == nil {
+                    enrollmentDates[planId] = now
+                }
                 completions[key] = now
             } else {
                 completions.removeValue(forKey: key)
@@ -683,7 +700,12 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
     ) throws {
         lock.withLock {
             guard let day = daysByPlan[planId]?.first(where: { $0.dayNumber == dayNumber }) else { return }
-            if completed { enrolledPlans.insert(planId) }
+            if completed {
+                enrolledPlans.insert(planId)
+                if enrollmentDates[planId] == nil {
+                    enrollmentDates[planId] = now
+                }
+            }
             for ref in day.readings {
                 let key = ReadingCompletionKey(
                     planId: planId,
@@ -703,6 +725,7 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
     public func resetPlanProgress(planId: String) throws {
         lock.withLock {
             enrolledPlans.remove(planId)
+            enrollmentDates.removeValue(forKey: planId)
             if activePlanId == planId { activePlanId = nil }
             completions = completions.filter { $0.key.planId != planId }
         }

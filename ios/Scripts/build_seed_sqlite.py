@@ -17,6 +17,7 @@ import sys
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "web" / "public" / "data"
 SITE_BUNDLE_PATH = DATA_DIR / "site-bundle.json"
+READING_PLANS_PATH = DATA_DIR / "reading-plans.json"
 BOOKS_DIR = DATA_DIR / "books"
 OUTPUT_SQLITE_PATH = (
     REPO_ROOT
@@ -97,68 +98,43 @@ def distribute_chapters(
 def build_reading_plans(
     books_by_code: dict[str, dict], nt_books_ordered: list[dict]
 ) -> tuple[list[tuple], list[tuple]]:
-    book_names = {code: b["name"] for code, b in books_by_code.items()}
-
-    def chapters_for(codes: list[str]) -> list[tuple[str, int]]:
-        result: list[tuple[str, int]] = []
-        for code in codes:
-            count = int(books_by_code[code]["chapter_count"])
-            for ch in range(1, count + 1):
-                result.append((code, ch))
-        return result
-
-    plan_specs = [
-        (
-            "gospels-30",
-            "Gospels in 30 Days",
-            "Walk through Matthew, Mark, Luke, and John in 30 daily readings.",
-            30,
-            0,
-            chapters_for(["MAT", "MRK", "LUK", "JHN"]),
-        ),
-        (
-            "nt-90",
-            "New Testament in 90 Days",
-            "Read the entire New Testament from Matthew to Revelation in 90 days.",
-            90,
-            1,
-            chapters_for([b["code"] for b in nt_books_ordered]),
-        ),
-        (
-            "wisdom-prophecy-14",
-            "Wisdom & Prophecy: Ecclesiastes & Daniel in 14 Days",
-            "Explore Ecclesiastes and Daniel together across two focused weeks.",
-            14,
-            2,
-            chapters_for(["ECC", "DAN"]),
-        ),
-        (
-            "letters-grace-7",
-            "Letters of Grace in 7 Days",
-            "Read Galatians, Ephesians, Philippians, and Colossians in one week.",
-            7,
-            3,
-            chapters_for(["GAL", "EPH", "PHP", "COL"]),
-        ),
-    ]
+    if not READING_PLANS_PATH.exists():
+        raise FileNotFoundError(f"Missing {READING_PLANS_PATH}")
+    plans_doc = json.loads(READING_PLANS_PATH.read_text(encoding="utf-8"))
+    plans_list = plans_doc["plans"]
+    assert len(plans_list) == 60, f"Expected 60 plans in reading-plans.json, got {len(plans_list)}"
 
     plan_rows: list[tuple] = []
     day_rows: list[tuple] = []
 
-    for plan_id, title, subtitle, total_days, sort_order, all_chapters in plan_specs:
-        plan_rows.append((plan_id, title, subtitle, total_days, sort_order))
-        distributed = distribute_chapters(all_chapters, total_days)
-        for day_num, day_chapters in enumerate(distributed, start=1):
-            label = format_day_label(day_chapters, book_names)
-            readings_payload = [
-                {"book_code": code, "chapter": ch} for code, ch in day_chapters
-            ]
+    for p in plans_list:
+        plan_id = p["id"]
+        plan_rows.append(
+            (
+                plan_id,
+                p["title"],
+                p["subtitle"],
+                p["category"],
+                p["category_label"],
+                p["tags"],
+                int(p["total_days"]),
+                int(p["total_chapters"]),
+                int(p["estimated_daily_minutes"]),
+                p["daily_pace_label"],
+                int(p["sort_order"]),
+            )
+        )
+        for d in p["days"]:
+            ch_entries = d["chapters"]
+            assert ch_entries, f"Empty day in {plan_id} day {d['day_number']}"
+            for ce in ch_entries:
+                assert ce["book_code"] in books_by_code, f"Unknown book {ce['book_code']}"
             day_rows.append(
                 (
                     plan_id,
-                    day_num,
-                    label,
-                    json.dumps(readings_payload, separators=(",", ":")),
+                    int(d["day_number"]),
+                    d["label"],
+                    json.dumps(ch_entries, separators=(",", ":")),
                 )
             )
 
@@ -259,7 +235,13 @@ def build_seed_sqlite() -> dict[str, int]:
                 id TEXT PRIMARY KEY,
                 title TEXT NOT NULL,
                 subtitle TEXT NOT NULL,
+                category TEXT NOT NULL,
+                category_label TEXT NOT NULL,
+                tags TEXT NOT NULL,
                 total_days INTEGER NOT NULL,
+                total_chapters INTEGER NOT NULL,
+                estimated_daily_minutes INTEGER NOT NULL,
+                daily_pace_label TEXT NOT NULL,
                 sort_order INTEGER NOT NULL
             );
 
@@ -421,13 +403,15 @@ def build_seed_sqlite() -> dict[str, int]:
             """
         )
 
-        # 4. Seed 4 offline reading plans
+        # 4. Seed 60 offline reading plans
         nt_books_ordered = [b for b in books if b["testament"] == "NT"]
         plan_rows, day_rows = build_reading_plans(books_by_code, nt_books_ordered)
         conn.executemany(
             """
-            INSERT INTO reading_plans (id, title, subtitle, total_days, sort_order)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO reading_plans (
+                id, title, subtitle, category, category_label, tags,
+                total_days, total_chapters, estimated_daily_minutes, daily_pace_label, sort_order
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             plan_rows,
         )

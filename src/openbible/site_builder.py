@@ -10,6 +10,7 @@ from .canon import BOOKS, BY_CODE, BY_NUMBER, resolve_book
 from .db import PROJECT_ROOT, get_conn
 from .export import export_flavor_data, format_as_json, format_as_txt, format_as_usfm
 from .pipeline import ACTIVE_DEFAULT_FLAVOR, SRGNT_GOSPEL_OVERLAYS
+from .reading_plans import export_reading_plans_json
 
 WEB_DIR = PROJECT_ROOT / "web"
 PUBLIC_DIR = WEB_DIR / "public"
@@ -494,6 +495,8 @@ def build_public_site_data(output_public_dir: Path | None = None) -> Dict[str, A
         },
     }
 
+    plans_stats = export_reading_plans_json(data_dir / "reading-plans.json")
+
     (data_dir / "site-bundle.json").write_text(
         json.dumps(bundle, ensure_ascii=False, indent=2),
         encoding="utf-8",
@@ -502,5 +505,7 @@ def build_public_site_data(output_public_dir: Path | None = None) -> Dict[str, A
         "aibm_verses": len(aibm_payload["verses"]),
         "books_exported": len(books_manifest),
         "complete_books": sum(1 for b in books_manifest if b["is_complete"]),
+        "reading_plans": plans_stats["plan_count"],
+        "reading_plan_days": plans_stats["total_day_rows"],
         "bundle_path": str(data_dir / "site-bundle.json"),
     }

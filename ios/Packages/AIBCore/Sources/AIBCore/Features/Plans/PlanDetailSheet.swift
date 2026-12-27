@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// Day-by-day checklist sheet for an offline Reading Plan, allowing direct
-/// check/uncheck per reading or day, opening a reading in the Reader,
+/// check/uncheck per reading or day, surfacing local progress metadata
+/// (Started, Last Read, Est. Finish / Completed), opening a reading in the Reader,
 /// and gating destructive progress reset behind an explicit confirmation dialog.
 public struct PlanDetailSheet: View {
     private let summary: AIBPlanProgressSummary
@@ -51,6 +52,21 @@ public struct PlanDetailSheet: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 8) {
+                        Text(summary.plan.categoryLabel)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(AIBTheme.primary)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(AIBTheme.paperSunken)
+                            .clipShape(Capsule())
+
+                        Text("\(summary.totalDays) days · \(summary.totalReadingsCount) chapters")
+                            .font(.caption.weight(.medium))
+                            .monospacedDigit()
+                            .foregroundStyle(AIBTheme.inkMuted)
+                    }
+
                     Text(summary.plan.title)
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(AIBTheme.ink)
@@ -76,13 +92,58 @@ public struct PlanDetailSheet: View {
                 .accessibilityLabel("Close plan checklist")
             }
 
+            if let metadataLine = viewModel.metadataLineText(for: summary) {
+                HStack(spacing: 8) {
+                    Image(systemName: summary.isCompleted ? "checkmark.seal.fill" : "calendar.badge.clock")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(summary.isCompleted ? AIBTheme.accentGold : AIBTheme.primary)
+
+                    Text(metadataLine)
+                        .font(.caption.weight(.medium))
+                        .monospacedDigit()
+                        .foregroundStyle(AIBTheme.inkSecondary)
+
+                    Spacer(minLength: 4)
+
+                    if summary.currentStreakDays > 0 {
+                        Label(viewModel.streakText(for: summary), systemImage: "flame.fill")
+                            .font(.caption.weight(.semibold))
+                            .monospacedDigit()
+                            .foregroundStyle(AIBTheme.accentGold)
+                    }
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+                .background(AIBTheme.paperSunken)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            }
+
             HStack(spacing: 12) {
-                Text("\(summary.completedReadingsCount)/\(summary.totalReadingsCount) readings · \(PlansViewModel.completionPercentage(for: summary))%")
+                Text("\(summary.completedDaysCount)/\(summary.totalDays) days · \(summary.completedReadingsCount)/\(summary.totalReadingsCount) chapters · \(PlansViewModel.completionPercentage(for: summary))%")
                     .font(.caption.weight(.medium))
                     .monospacedDigit()
                     .foregroundStyle(AIBTheme.inkSecondary)
 
                 Spacer(minLength: 8)
+
+                if !summary.isActive && !summary.isCompleted && summary.isEnrolled {
+                    Button {
+                        viewModel.enrollAndActivate(planId: summary.plan.id)
+                    } label: {
+                        Text("Make Active")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(AIBTheme.primary)
+                            .padding(.horizontal, 10)
+                            .frame(minHeight: 44)
+                            .background(AIBTheme.paperSunken)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .stroke(AIBTheme.primary, lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
 
                 if summary.isEnrolled || summary.completedReadingsCount > 0 {
                     Button(role: .destructive) {

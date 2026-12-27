@@ -270,73 +270,103 @@ class SeedDatabaseAccess private constructor(
         }
     }
 
-    fun listReadingPlans(): List<AibReadingPlan> {
+    private val cachedReadingPlans: List<AibReadingPlan> by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        val columns = mutableSetOf<String>()
+        db.rawQuery("PRAGMA table_info(reading_plans)", null).use { cursor ->
+            val nameIdx = cursor.getColumnIndex("name")
+            while (cursor.moveToNext()) {
+                if (nameIdx >= 0) {
+                    columns += cursor.getString(nameIdx)
+                }
+            }
+        }
+        val hasEnriched = "category" in columns &&
+            "category_label" in columns &&
+            "tags" in columns &&
+            "total_chapters" in columns &&
+            "estimated_daily_minutes" in columns &&
+            "daily_pace_label" in columns
+
         val result = mutableListOf<AibReadingPlan>()
-        db.rawQuery(
+        val sql = if (hasEnriched) {
+            """
+            SELECT id, title, subtitle, total_days, sort_order,
+                   category, category_label, tags, total_chapters,
+                   estimated_daily_minutes, daily_pace_label
+            FROM reading_plans
+            ORDER BY sort_order ASC
+            """.trimIndent()
+        } else {
             """
             SELECT id, title, subtitle, total_days, sort_order
             FROM reading_plans
             ORDER BY sort_order ASC
-            """.trimIndent(),
-            null,
-        ).use { cursor ->
+            """.trimIndent()
+        }
+        db.rawQuery(sql, null).use { cursor ->
             while (cursor.moveToNext()) {
-                result += AibReadingPlan(
-                    id = cursor.getString(0),
-                    title = cursor.getString(1),
-                    subtitle = cursor.getString(2),
-                    totalDays = cursor.getInt(3),
-                    sortOrder = cursor.getInt(4),
-                )
+                result += if (hasEnriched) {
+                    AibReadingPlan(
+                        id = cursor.getString(0),
+                        title = cursor.getString(1),
+                        subtitle = cursor.getString(2),
+                        totalDays = cursor.getInt(3),
+                        sortOrder = cursor.getInt(4),
+                        category = cursor.getString(5),
+                        categoryLabel = cursor.getString(6),
+                        tags = cursor.getString(7),
+                        totalChapters = cursor.getInt(8),
+                        estimatedDailyMinutes = cursor.getInt(9),
+                        dailyPaceLabel = cursor.getString(10),
+                    )
+                } else {
+                    AibReadingPlan(
+                        id = cursor.getString(0),
+                        title = cursor.getString(1),
+                        subtitle = cursor.getString(2),
+                        totalDays = cursor.getInt(3),
+                        sortOrder = cursor.getInt(4),
+                    )
+                }
             }
         }
-        return result
+        result
     }
 
-    fun getReadingPlan(planId: String): AibReadingPlan? {
-        db.rawQuery(
-            """
-            SELECT id, title, subtitle, total_days, sort_order
-            FROM reading_plans
-            WHERE id = ?
-            LIMIT 1
-            """.trimIndent(),
-            arrayOf(planId),
-        ).use { cursor ->
-            if (!cursor.moveToFirst()) return null
-            return AibReadingPlan(
-                id = cursor.getString(0),
-                title = cursor.getString(1),
-                subtitle = cursor.getString(2),
-                totalDays = cursor.getInt(3),
-                sortOrder = cursor.getInt(4),
-            )
-        }
+    private val cachedReadingPlansById: Map<String, AibReadingPlan> by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        cachedReadingPlans.associateBy(AibReadingPlan::id)
     }
 
-    fun getReadingPlanDays(planId: String): List<AibReadingPlanDay> {
-        val result = mutableListOf<AibReadingPlanDay>()
+    private val cachedPlanDaysByPlan: Map<String, List<AibReadingPlanDay>> by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        val grouped = LinkedHashMap<String, MutableList<AibReadingPlanDay>>()
         db.rawQuery(
             """
             SELECT plan_id, day_number, label, readings_json
             FROM reading_plan_days
-            WHERE plan_id = ?
-            ORDER BY day_number ASC
+            ORDER BY plan_id ASC, day_number ASC
             """.trimIndent(),
-            arrayOf(planId),
+            null,
         ).use { cursor ->
             while (cursor.moveToNext()) {
+                val planId = cursor.getString(0)
                 val refs = json.decodeFromString<List<AibPlanReadingRef>>(cursor.getString(3))
-                result += AibReadingPlanDay(
-                    planId = cursor.getString(0),
+                grouped.getOrPut(planId) { mutableListOf() } += AibReadingPlanDay(
+                    planId = planId,
                     dayNumber = cursor.getInt(1),
                     label = cursor.getString(2),
                     readings = refs,
                 )
             }
         }
-        return result
+        grouped
     }
+
+    fun listReadingPlans(): List<AibReadingPlan> = cachedReadingPlans
+
+    fun getReadingPlan(planId: String): AibReadingPlan? = cachedReadingPlansById[planId]
+
+    fun getReadingPlanDays(planId: String): List<AibReadingPlanDay> =
+        cachedPlanDaysByPlan[planId].orEmpty()
 
     override fun close() {
         if (db.isOpen) {

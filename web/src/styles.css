@@ -2072,3 +2072,524 @@ select:focus-visible,
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
+
+/* ==========================================================================
+   60 OFFLINE READING PLANS TRACKER & NATIVE MODAL DIALOG
+   ========================================================================== */
+.plan-active-card {
+  border: 2px solid var(--terracotta);
+  border-radius: 8px;
+  background: var(--paper-elevated);
+  padding: 20px 22px;
+  margin-block-end: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plan-active-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.plan-active-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block-end: 6px;
+}
+
+.plan-active-title {
+  margin: 0 0 4px;
+  font-family: var(--font-book);
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 600;
+}
+
+.plan-active-ratio {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--terracotta);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-meta-line {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-active-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.plan-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--terracotta-soft);
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--rule));
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-cat-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.plan-progress-track {
+  block-size: 8px;
+  background: var(--paper-sunken);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.plan-progress-track.compact {
+  block-size: 6px;
+}
+
+.plan-progress-fill {
+  block-size: 100%;
+  background: var(--terracotta);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+/* Bounded Filter & Sort Controls */
+.plans-controls-bar {
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--paper-elevated);
+  padding: 14px 16px;
+  margin-block-end: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plans-controls-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.plans-status-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.plan-status-pill {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.plan-status-pill:hover {
+  border-color: var(--terracotta);
+  color: var(--ink);
+}
+
+.plan-status-pill[aria-pressed="true"] {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: light-dark(#fdfbf7, #141311);
+}
+
+.plans-count-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.plans-controls-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (width < 920px) {
+  .plans-controls-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.plans-search-input {
+  inline-size: 100%;
+  block-size: 38px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  padding: 0 12px;
+}
+
+.plans-search-input:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 1px;
+}
+
+.plans-selects-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plans-table td {
+  vertical-align: middle;
+}
+
+.plan-title-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-inline-size: 46ch;
+}
+
+.plan-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plan-subtitle-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.plan-pace-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.plan-pace-cell span {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.plan-table-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-inline-size: 200px;
+}
+
+.plan-table-progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.plan-meta-caption {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.plan-unstarted-label {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.plan-action-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.plan-row-btn {
+  padding: 6px 13px;
+  font-size: 13px;
+}
+
+.plans-empty-box {
+  border: 1px dashed var(--rule-strong);
+  border-radius: 8px;
+  background: var(--paper-elevated);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.plans-empty-box h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-book);
+  font-size: 20px;
+}
+
+.plans-empty-box p {
+  margin: 0 auto 16px;
+  max-inline-size: 46ch;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+}
+
+/* Reader Active Plan Banner */
+.reader-plan-banner {
+  background: var(--paper-sunken);
+  border-block-end: 1px solid var(--rule-strong);
+}
+
+.reader-plan-banner-inner {
+  max-inline-size: 980px;
+  margin-inline: auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader-plan-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--ink-secondary);
+}
+
+.reader-plan-info strong {
+  color: var(--ink);
+}
+
+.reader-plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.compact-btn {
+  padding: 5px 12px;
+  font-size: 12.5px;
+}
+
+/* Native Modal Dialog (Modern Web Guidance `dialog` + `prevent-page-scroll-under-modal-dialog`) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(12 12 14 / 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.plan-dialog {
+  inline-size: min(760px, calc(100vw - 24px));
+  max-block-size: min(84dvh, 780px);
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--paper-elevated);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+}
+
+.plan-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-dialog-head {
+  padding: 18px 20px 12px;
+  border-block-end: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.plan-dialog-heading {
+  margin: 0 0 4px;
+  font-family: var(--font-book);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.plan-dialog-meta {
+  padding: 12px 20px;
+  background: var(--paper-sunken);
+  border-block-end: 1px solid var(--rule);
+}
+
+.plan-dialog-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin-block-end: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-dialog-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block-start: 10px;
+}
+
+.plan-reset-confirm-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.btn-editorial.danger {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+}
+
+.danger-link {
+  color: light-dark(#9e281d, #f28b82);
+}
+
+.plan-dialog-days {
+  padding: 8px 20px 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-day-row {
+  padding: 12px 0;
+  border-block-end: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan-day-row:last-child {
+  border-block-end: 0;
+}
+
+.plan-day-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 14.5px;
+}
+
+.plan-day-check-label input[type="checkbox"] {
+  inline-size: 17px;
+  block-size: 17px;
+  cursor: pointer;
+}
+
+.plan-day-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.plan-day-title {
+  color: var(--ink-secondary);
+}
+
+.plan-day-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-inline-start: 26px;
+}
+
+.plan-chapter-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  overflow: hidden;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-chapter-chip.is-done {
+  border-color: color-mix(in srgb, var(--terracotta) 50%, var(--rule));
+  background: var(--terracotta-soft);
+}
+
+.plan-ch-toggle {
+  appearance: none;
+  border: 0;
+  border-inline-end: 1px solid var(--rule);
+  background: transparent;
+  color: var(--terracotta);
+  font-weight: 700;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.plan-ch-open {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.plan-ch-open:hover {
+  color: var(--terracotta);
+  text-decoration: underline;
+}

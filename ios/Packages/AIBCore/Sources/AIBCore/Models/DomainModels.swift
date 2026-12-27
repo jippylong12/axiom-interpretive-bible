@@ -416,24 +416,179 @@ public func formatCleanSelectedTextCitation(
 
 // MARK: - Offline Reading Plans
 
+public enum AIBPlanStatusFilter: String, Sendable, Equatable, Codable, CaseIterable, Identifiable, Hashable {
+    case all
+    case inProgress
+    case completed
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .all: "All"
+        case .inProgress: "In Progress"
+        case .completed: "Completed"
+        }
+    }
+
+    public func matches(_ summary: AIBPlanProgressSummary) -> Bool {
+        switch self {
+        case .all:
+            return true
+        case .inProgress:
+            return summary.isInProgress
+        case .completed:
+            return summary.isCompleted
+        }
+    }
+}
+
+public enum AIBPlanCategoryFilter: String, Sendable, Equatable, Codable, CaseIterable, Identifiable, Hashable {
+    case all = "all"
+    case wholeBible = "whole-bible"
+    case newTestament = "new-testament"
+    case wisdom = "wisdom"
+    case oldTestament = "old-testament"
+    case topical = "topical"
+    case seasonal = "seasonal"
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .all: "All Categories"
+        case .wholeBible: "Whole Bible"
+        case .newTestament: "New Testament"
+        case .wisdom: "Wisdom & Psalms"
+        case .oldTestament: "Old Testament"
+        case .topical: "Topical"
+        case .seasonal: "Seasonal & Story"
+        }
+    }
+
+    public var shortName: String {
+        switch self {
+        case .all: "Category"
+        case .wholeBible: "Whole Bible"
+        case .newTestament: "New Testament"
+        case .wisdom: "Wisdom"
+        case .oldTestament: "Old Testament"
+        case .topical: "Topical"
+        case .seasonal: "Seasonal"
+        }
+    }
+
+    public func matches(_ plan: AIBReadingPlan) -> Bool {
+        switch self {
+        case .all:
+            return true
+        default:
+            return plan.category == rawValue
+        }
+    }
+}
+
+public enum AIBPlanDurationFilter: String, Sendable, Equatable, Codable, CaseIterable, Identifiable, Hashable {
+    case any
+    case short3To10
+    case medium14To30
+    case long40To90
+    case year120To365
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .any: "Any Length"
+        case .short3To10: "3\u{2013}10 Days"
+        case .medium14To30: "14\u{2013}30 Days"
+        case .long40To90: "40\u{2013}90 Days"
+        case .year120To365: "120\u{2013}365 Days"
+        }
+    }
+
+    public var shortName: String {
+        switch self {
+        case .any: "Length"
+        case .short3To10: "3\u{2013}10d"
+        case .medium14To30: "14\u{2013}30d"
+        case .long40To90: "40\u{2013}90d"
+        case .year120To365: "120\u{2013}365d"
+        }
+    }
+
+    public func matches(_ plan: AIBReadingPlan) -> Bool {
+        switch self {
+        case .any:
+            return true
+        case .short3To10:
+            return (3...10).contains(plan.totalDays)
+        case .medium14To30:
+            return (14...30).contains(plan.totalDays)
+        case .long40To90:
+            return (40...90).contains(plan.totalDays)
+        case .year120To365:
+            return (120...365).contains(plan.totalDays)
+        }
+    }
+}
+
+public enum AIBPlanSortOrder: String, Sendable, Equatable, Codable, CaseIterable, Identifiable, Hashable {
+    case recommended
+    case shortestFirst
+    case longestFirst
+    case recentlyRead
+    case titleAZ
+
+    public var id: String { rawValue }
+
+    public var displayName: String {
+        switch self {
+        case .recommended: "Recommended"
+        case .shortestFirst: "Shortest (3d \u{2192} 365d)"
+        case .longestFirst: "Longest (365d \u{2192} 3d)"
+        case .recentlyRead: "Recently Read"
+        case .titleAZ: "Title (A\u{2013}Z)"
+        }
+    }
+}
+
 public struct AIBReadingPlan: Sendable, Equatable, Codable, Identifiable, Hashable {
     public let id: String
     public let title: String
     public let subtitle: String
+    public let category: String
+    public let categoryLabel: String
+    public let tags: String
     public let totalDays: Int
+    public let totalChapters: Int
+    public let estimatedDailyMinutes: Int
+    public let dailyPaceLabel: String
     public let sortOrder: Int
 
     public init(
         id: String,
         title: String,
         subtitle: String,
+        category: String = "new-testament",
+        categoryLabel: String = "New Testament",
+        tags: String = "",
         totalDays: Int,
+        totalChapters: Int = 0,
+        estimatedDailyMinutes: Int = 10,
+        dailyPaceLabel: String = "",
         sortOrder: Int
     ) {
         self.id = id
         self.title = title
         self.subtitle = subtitle
+        self.category = category
+        self.categoryLabel = categoryLabel
+        self.tags = tags
         self.totalDays = totalDays
+        self.totalChapters = totalChapters
+        self.estimatedDailyMinutes = estimatedDailyMinutes
+        self.dailyPaceLabel = dailyPaceLabel
         self.sortOrder = sortOrder
     }
 }
@@ -497,6 +652,30 @@ public struct AIBPlanProgressSummary: Sendable, Equatable, Codable, Identifiable
     public let completionRatio: Double
     public let nextIncompleteDayNumber: Int
     public let currentStreakDays: Int
+    public let startedAt: Date?
+    public let lastReadAt: Date?
+    public let completedAt: Date?
+
+    public var isCompleted: Bool {
+        totalReadingsCount > 0 && completedReadingsCount >= totalReadingsCount && completedDaysCount >= totalDays
+    }
+
+    public var isInProgress: Bool {
+        (isEnrolled || completedReadingsCount > 0) && !isCompleted
+    }
+
+    public var remainingDaysCount: Int {
+        max(0, totalDays - completedDaysCount)
+    }
+
+    public func projectedFinishDate(now: Date, calendar: Calendar = .current) -> Date? {
+        guard isInProgress else { return nil }
+        let remaining = remainingDaysCount
+        guard remaining > 0 else { return calendar.startOfDay(for: now) }
+        let readToday = lastReadAt.map { calendar.isDate($0, inSameDayAs: now) } ?? false
+        let offset = readToday ? remaining : max(0, remaining - 1)
+        return calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: now))
+    }
 
     public init(
         plan: AIBReadingPlan,
@@ -508,7 +687,10 @@ public struct AIBPlanProgressSummary: Sendable, Equatable, Codable, Identifiable
         totalDays: Int,
         completionRatio: Double,
         nextIncompleteDayNumber: Int,
-        currentStreakDays: Int
+        currentStreakDays: Int,
+        startedAt: Date? = nil,
+        lastReadAt: Date? = nil,
+        completedAt: Date? = nil
     ) {
         self.plan = plan
         self.isEnrolled = isEnrolled
@@ -520,6 +702,9 @@ public struct AIBPlanProgressSummary: Sendable, Equatable, Codable, Identifiable
         self.completionRatio = completionRatio
         self.nextIncompleteDayNumber = nextIncompleteDayNumber
         self.currentStreakDays = currentStreakDays
+        self.startedAt = startedAt
+        self.lastReadAt = lastReadAt
+        self.completedAt = completedAt
     }
 }
 

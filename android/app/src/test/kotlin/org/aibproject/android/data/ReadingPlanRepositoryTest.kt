@@ -61,11 +61,15 @@ class ReadingPlanRepositoryTest {
         val repo = createRepository()
 
         val summaries = repo.observePlanSummaries().first()
+        assertEquals(60, summaries.size)
         assertEquals(
             listOf("gospels-30", "nt-90", "wisdom-prophecy-14", "letters-grace-7"),
-            summaries.map { it.plan.id },
+            summaries.take(4).map { it.plan.id },
         )
+        val allowedDurations = setOf(3, 5, 7, 10, 14, 21, 30, 40, 60, 90, 120, 180, 365)
         summaries.forEach { summary ->
+            assertTrue(summary.plan.totalDays in allowedDurations)
+            assertTrue(summary.plan.category.isNotBlank())
             assertFalse(summary.isEnrolled)
             assertEquals(1, summary.currentDay)
             assertEquals(0, summary.completedDaysCount)
@@ -244,7 +248,7 @@ class ReadingPlanRepositoryTest {
         )
 
         val summaries = repo.observePlanSummaries().first()
-        assertEquals(4, summaries.size)
+        assertEquals(60, summaries.size)
         repo.enroll("letters-grace-7")
         assertTrue(
             "Expected RoomReadingPlanRepository to dispatch seed SQLite reads onto ioDispatcher",
