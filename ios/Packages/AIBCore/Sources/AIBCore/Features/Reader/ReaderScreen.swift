@@ -932,27 +932,61 @@ public struct ReaderScreen: View {
         }
     }
 
+    private static let comparativeSamplePassages: [(label: String, bookCode: String, chapter: Int)] = [
+        ("John 1", "JHN", 1),
+        ("John 3", "JHN", 3),
+        ("Psalm 23", "PSA", 23),
+        ("Romans 8", "ROM", 8),
+        ("Galatians 5", "GAL", 5),
+        ("Philippians 2", "PHP", 2),
+        ("Philemon 1", "PHM", 1),
+    ]
+
     private var unavailablePreviewCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 10) {
-                Image(systemName: "book.closed")
+                Image(systemName: "books.vertical")
                     .font(.title2)
                     .foregroundStyle(AIBTheme.primary)
 
-                Text("\(activeBookName) is not yet in \(activeEditionShortCode)")
+                Text("Comparative Study Sampler (\(activeEditionShortCode))")
                     .font(.headline)
                     .foregroundStyle(AIBTheme.ink)
             }
 
-            Text("\(activeEditionDisplayName) is a specialized preview edition with focused chapter coverage. You can return to the complete Main Bible right away to read \(activeBookName) \(activeChapterNumber).")
+            Text("\(activeEditionDisplayName) provides 12 curated reference chapters across six books so you can compare how different translation axioms render the same Greek and Hebrew manuscripts. Open a comparative chapter in \(activeEditionShortCode) below, or return to the complete 66-book Main Bible (AIBM) to read \(activeBookName) \(activeChapterNumber).")
                 .font(.subheadline)
                 .foregroundStyle(AIBTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 112, maximum: 160), spacing: 8)],
+                alignment: .leading,
+                spacing: 8
+            ) {
+                ForEach(Self.comparativeSamplePassages, id: \.label) { sample in
+                    Button {
+                        viewModel.openLocation(bookCode: sample.bookCode, chapter: sample.chapter)
+                    } label: {
+                        Text(sample.label)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(AIBTheme.ink)
+                            .frame(maxWidth: .infinity, minHeight: 38)
+                            .background(AIBTheme.paperSunken, in: RoundedRectangle(cornerRadius: 8))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .stroke(AIBTheme.rule, lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("reader.samplePassage.\(sample.bookCode).\(sample.chapter)")
+                }
+            }
+
             Button {
                 viewModel.switchToMainEdition()
             } label: {
-                Text("Switch to AIBM (Main Bible)")
+                Text("Switch to AIBM (Complete 66-Book Bible)")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.white)
                     .frame(maxWidth: .infinity, minHeight: 44)

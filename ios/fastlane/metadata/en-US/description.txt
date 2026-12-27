@@ -3,12 +3,12 @@ Axiom Interpretive Bible (AIB) is a 100% offline, native Scripture reader built 
 Every verse is translated freshly from open-licensed ancient Hebrew, Aramaic, and Koine Greek morphological manuscripts through explicit, published translation rules (axioms) and dedicated to the worldwide Public Domain under CC0 1.0 Universal.
 
 WHAT IS INCLUDED
-• Dedicated Main Edition (AIBM — AIB Modern): Complete 66-book Bible in clear, natural 21st-century English spanning all 39 Old Testament and 27 New Testament books (1,189 chapters, 31,085 verses from Genesis to Revelation).
-• Five Specialized Axiom Previews: Explore sample chapters across Literal (AIBL), Patristic/Byzantine (AIBP), Literary (AIBC), Hebraic (AIBH), and Plain Global English (AIBG) charters.
-• Instant Offline Full-Text Search: SQLite FTS5 search across 31,000+ verses in milliseconds with Old/New Testament filters and highlighted matches.
-• Private Study Tools: Multi-verse highlights in four archival tones, bookmarks with personal study notes, and clean verse copying—stored strictly on your device.
-• 60 Guided Offline Reading Plans: Browse, search, filter, and sort 3-day to 365-day schedules (including Chronological, M'Cheyne, New Testament, Wisdom, Topical, and Seasonal tracks) with local progress and streaks.
-• Archival Typography: Adjust type scale, line spacing, flowing paragraphs or verse-by-verse layout, Light and Dark vellum themes, and clean distraction-free reading mode.
+• Complete 66-Book Main Bible (AIBM — AIB Modern): All 39 Old Testament and 27 New Testament books (1,189 chapters, 31,085 verses from Genesis to Revelation) in clear, natural 21st-century English.
+• Five Comparative Axiom Study Samplers: Compare 12 curated reference chapters (John 1 & 3, Psalm 23, Romans 8, Galatians 1–6, Philippians 2, and Philemon) side by side across Literal (AIBL), Patristic/Byzantine (AIBP), Literary (AIBC), Hebraic (AIBH), and Plain Global English (AIBG) translation charters.
+• Instant Offline Full-Text Search: SQLite FTS5 search across all 31,085 verses in milliseconds with Old/New Testament filters and highlighted matches.
+• Private Study Tools: Word-level and multi-verse highlights in four archival tones, bookmarks with personal study notes, and clean verse copying—stored strictly on your device.
+• 60 Guided Offline Reading Plans: Browse, search, filter, and sort 3-day to 365-day schedules (including Chronological, M'Cheyne, New Testament, Wisdom, Topical, and Seasonal tracks) with local progress, start dates, and streaks.
+• Archival Typography: Adjust type scale, line spacing, flowing paragraphs or verse-by-verse layout, Light and Dark vellum themes, and distraction-free clean reading mode.
 
 100% OFFLINE & PRIVATE
 Axiom Interpretive Bible makes zero network requests and collects zero personal data. Everything runs locally on your iPhone or iPad.

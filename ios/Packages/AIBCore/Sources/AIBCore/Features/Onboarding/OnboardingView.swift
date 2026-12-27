@@ -25,8 +25,8 @@ public struct OnboardingView: View {
         Stage(
             id: 1,
             symbolName: "books.vertical",
-            headline: "Six Transparent Editions, 100% Offline",
-            subtitle: "Read AIBM (Clear Modern) alongside five distinct translation traditions, search every verse instantly offline, and keep private highlights, study notes, and reading plans strictly on your device.",
+            headline: "Complete 66-Book Bible, 100% Offline",
+            subtitle: "Read all 66 canonical books (31,085 verses) in AIBM (AIB Modern), compare curated chapters across five sister translation charters, search every verse instantly offline, and keep highlights, study notes, and 60 reading plans strictly on your device.",
             showsWebsiteLink: false
         ),
         Stage(

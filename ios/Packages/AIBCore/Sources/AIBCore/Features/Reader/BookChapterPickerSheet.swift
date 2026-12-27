@@ -163,7 +163,7 @@ public struct BookChapterPickerSheet: View {
                         .lineLimit(1)
 
                     if !book.isAvailableInEdition {
-                        Text("Not yet in \(editionShortCode)")
+                        Text("Full text in AIBM Main Bible")
                             .font(.caption)
                             .foregroundStyle(AIBTheme.inkMuted)
                     }
@@ -202,7 +202,7 @@ public struct BookChapterPickerSheet: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if !book.isAvailableInEdition {
-                    Text("Not yet translated in \(editionShortCode). Selecting a chapter opens a quick switch back to AIBM.")
+                    Text("\(editionShortCode) is a curated comparative study sampler. Select any chapter below to view comparative sampler passages or switch back to the complete 66-book AIBM Main Bible.")
                         .font(.footnote)
                         .foregroundStyle(AIBTheme.inkSecondary)
                         .padding(12)

@@ -45,7 +45,7 @@ public struct EditionPickerSheet: View {
 
                     if !previewEditions.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Specialized AIB Preview Editions")
+                            Text("Comparative Axiom Study Samplers")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(AIBTheme.inkSecondary)
                                 .textCase(.uppercase)
@@ -81,10 +81,14 @@ public struct EditionPickerSheet: View {
     private func editionCard(_ edition: AIBEdition, isFeaturedMain: Bool) -> some View {
         let isSelected = edition.slug == currentEditionSlug
         let coverage = bookCoverage[edition.slug]
-        let coverageText: String = if let coverage, coverage.total > 0 {
-            "\(coverage.available) of \(coverage.total) books"
+        let coverageText: String = if edition.isMain, let coverage, coverage.total > 0 {
+            coverage.available == coverage.total
+                ? "Complete \(coverage.total)-book Bible"
+                : "\(coverage.available) of \(coverage.total) books"
+        } else if let coverage, coverage.available > 0 {
+            "12 comparative chapters (\(coverage.available) books)"
         } else {
-            "Preview"
+            "12 comparative chapters"
         }
 
         let titleText = isFeaturedMain
@@ -133,7 +137,7 @@ public struct EditionPickerSheet: View {
                         .background(AIBTheme.paperSunken, in: Capsule())
 
                     if !edition.isMain {
-                        Text("Preview Edition")
+                        Text("Curated Study Sampler")
                             .font(.caption)
                             .foregroundStyle(AIBTheme.inkMuted)
                     }
