@@ -1,0 +1,3 @@
+Version 1.1.2 — Chapter Swiping & Search Arrival Guidance:
+• Swipe left or right across any chapter to step smoothly to the next or previous chapter (automatically yields whenever verse or drag-handle highlighting is active).
+• Improved Search-to-Reader navigation: tapping a search result highlights the target verse and matched words across all typography and paragraph layouts, with a compact match bar to step through results in place.

@@ -1,1 +1,2 @@
-Complete 66-book Bible (all 1,189 chapters and 31,085 verses from Genesis to Revelation), 60 offline guided reading plans (3 to 365 days) with search and filtering, and comparative study samplers across five translation charters—100% offline.
+• Swipe left or right across any chapter to step smoothly to the next or previous chapter without interfering with verse or drag-handle highlighting.
+• Enhanced Search-to-Reader guidance: jumping from Search now spotlights the exact target verse and matched words across all font sizes, paragraph modes, and hidden-verse-number layouts, with an in-reader match bar to step through results.
