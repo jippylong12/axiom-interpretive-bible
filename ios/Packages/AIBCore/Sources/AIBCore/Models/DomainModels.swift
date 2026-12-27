@@ -655,6 +655,7 @@ public struct AIBPlanProgressSummary: Sendable, Equatable, Codable, Identifiable
     public let startedAt: Date?
     public let lastReadAt: Date?
     public let completedAt: Date?
+    public let lastCompletedDayAt: Date?
 
     public var isCompleted: Bool {
         totalReadingsCount > 0 && completedReadingsCount >= totalReadingsCount && completedDaysCount >= totalDays
@@ -672,8 +673,8 @@ public struct AIBPlanProgressSummary: Sendable, Equatable, Codable, Identifiable
         guard isInProgress else { return nil }
         let remaining = remainingDaysCount
         guard remaining > 0 else { return calendar.startOfDay(for: now) }
-        let readToday = lastReadAt.map { calendar.isDate($0, inSameDayAs: now) } ?? false
-        let offset = readToday ? remaining : max(0, remaining - 1)
+        let completedDayToday = lastCompletedDayAt.map { calendar.isDate($0, inSameDayAs: now) } ?? false
+        let offset = completedDayToday ? remaining : max(0, remaining - 1)
         return calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: now))
     }
 
@@ -690,7 +691,8 @@ public struct AIBPlanProgressSummary: Sendable, Equatable, Codable, Identifiable
         currentStreakDays: Int,
         startedAt: Date? = nil,
         lastReadAt: Date? = nil,
-        completedAt: Date? = nil
+        completedAt: Date? = nil,
+        lastCompletedDayAt: Date? = nil
     ) {
         self.plan = plan
         self.isEnrolled = isEnrolled
@@ -705,6 +707,7 @@ public struct AIBPlanProgressSummary: Sendable, Equatable, Codable, Identifiable
         self.startedAt = startedAt
         self.lastReadAt = lastReadAt
         self.completedAt = completedAt
+        self.lastCompletedDayAt = lastCompletedDayAt
     }
 }
 

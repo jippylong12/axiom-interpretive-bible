@@ -67,6 +67,8 @@ private data class ActivePlanDetail(
     val days: List<AibReadingPlanDay>,
     val nextIncompleteDayNumber: Int,
     val streakDays: Int,
+    val lastReadAtEpochMs: Long? = null,
+    val lastCompletedDayAtEpochMs: Long? = null,
 )
 
 private data class InspectedPlanState(
@@ -135,6 +137,8 @@ class PlansViewModel(
                     days = snapshot.days,
                     nextIncompleteDayNumber = snapshot.days.nextIncompleteDayNumber(),
                     streakDays = snapshot.streakDays,
+                    lastReadAtEpochMs = snapshot.lastReadAtEpochMs,
+                    lastCompletedDayAtEpochMs = snapshot.lastCompletedDayAtEpochMs,
                 )
             }
         } else {
@@ -184,14 +188,18 @@ class PlansViewModel(
             val isCompleted = totalReadingsCount > 0 &&
                 completedReadingsCount >= totalReadingsCount &&
                 completedDaysCount >= rawActiveSummary.plan.totalDays
+            val resolvedLastReadMs = activeDetail.lastReadAtEpochMs ?: rawActiveSummary.lastReadAtEpochMs
+            val resolvedLastCompletedDayMs = activeDetail.lastCompletedDayAtEpochMs ?: rawActiveSummary.lastCompletedDayAtEpochMs
             rawActiveSummary.copy(
                 isActive = true,
                 completedDaysCount = completedDaysCount,
                 completedReadingsCount = completedReadingsCount,
                 totalReadingsCount = totalReadingsCount,
                 progressPercent = progressPercent,
+                lastReadAtEpochMs = resolvedLastReadMs,
+                lastCompletedDayAtEpochMs = resolvedLastCompletedDayMs,
                 completedAtEpochMs = if (isCompleted) {
-                    rawActiveSummary.completedAtEpochMs ?: rawActiveSummary.lastReadAtEpochMs ?: nowMs
+                    resolvedLastReadMs ?: rawActiveSummary.completedAtEpochMs ?: rawActiveSummary.enrolledAtEpochMs ?: nowMs
                 } else {
                     null
                 },

@@ -572,6 +572,9 @@ class FakeReadingPlanRepository : ReadingPlanRepository {
         readingIndex: Int,
         completed: Boolean,
     ) {
+        if (completed) {
+            enroll(planId)
+        }
         this.completed.update { map ->
             val current = map[planId].orEmpty()
             val updated = if (completed) current + (dayNumber to readingIndex) else current - (dayNumber to readingIndex)
@@ -581,6 +584,9 @@ class FakeReadingPlanRepository : ReadingPlanRepository {
 
     override suspend fun toggleDayCompleted(planId: String, dayNumber: Int, completed: Boolean) {
         val day = planDaysSeed[planId].orEmpty().firstOrNull { it.dayNumber == dayNumber } ?: return
+        if (completed) {
+            enroll(planId)
+        }
         this.completed.update { map ->
             val current = map[planId].orEmpty().toMutableSet()
             day.readings.indices.forEach { idx ->

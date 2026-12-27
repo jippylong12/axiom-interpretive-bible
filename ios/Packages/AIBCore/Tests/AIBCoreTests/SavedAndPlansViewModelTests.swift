@@ -316,6 +316,21 @@ struct SavedAndPlansViewModelTests {
         let startedSummary = try #require(viewModel.activePlan)
         #expect(startedSummary.startedAt == clock.now)
         #expect(viewModel.startedDateText(for: startedSummary)?.contains("2026") == true)
+        #expect(startedSummary.projectedFinishDate(now: clock.now) == makeLocalDate(year: 2026, month: 12, day: 27, hour: 0))
+
+        // Partial Day-1 completion (1 of 2 readings on Day 1) keeps projected finish steady on Dec 27
+        viewModel.openPlanDetail(planId: "easter-triduum-3")
+        let triduumDay1First = try #require(viewModel.selectedPlanDays.first?.readings.first)
+        viewModel.toggleReadingCompleted(
+            planId: "easter-triduum-3",
+            dayNumber: 1,
+            bookCode: triduumDay1First.bookCode,
+            chapter: triduumDay1First.chapter,
+            completed: true
+        )
+        let partialDay1 = try #require(viewModel.activePlan)
+        #expect(partialDay1.completedDaysCount == 0)
+        #expect(partialDay1.projectedFinishDate(now: clock.now) == makeLocalDate(year: 2026, month: 12, day: 27, hour: 0))
 
         viewModel.toggleDayCompleted(planId: "easter-triduum-3", dayNumber: 1, completed: true)
         clock.now = makeLocalDate(year: 2026, month: 12, day: 26)
@@ -332,6 +347,15 @@ struct SavedAndPlansViewModelTests {
         #expect(completedSummary.startedAt == makeLocalDate(year: 2026, month: 12, day: 25))
         #expect(completedSummary.completedAt == makeLocalDate(year: 2026, month: 12, day: 27))
         #expect(viewModel.finishStatusText(for: completedSummary)?.hasPrefix("Completed ") == true)
+
+        // Activating a second plan and resetting it must not resurrect completed easter-triduum-3 into activePlan
+        viewModel.enrollAndActivate(planId: "gospels-30")
+        #expect(viewModel.activePlan?.plan.id == "gospels-30")
+        viewModel.requestReset(planId: "gospels-30")
+        viewModel.confirmReset()
+        #expect(viewModel.activePlan == nil)
+        viewModel.statusFilter = .completed
+        #expect(viewModel.filteredPlans.map(\.plan.id) == ["easter-triduum-3"])
     }
 
     @Test("SavedViewModel resolves fallback short codes for all 6 AIB editions without scriptureRepository")

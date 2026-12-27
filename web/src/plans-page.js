@@ -122,6 +122,10 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
         .then((doc) => {
           catalogDoc = doc;
           return doc;
+        })
+        .catch((err) => {
+          loadPromise = null;
+          throw err;
         });
     }
     return loadPromise;
@@ -171,9 +175,11 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
 
     let minTs = null;
     let maxTs = null;
+    let maxCompletedDayTs = null;
 
     for (const day of plan.days) {
       let dayAllDone = day.chapters.length > 0;
+      let dayMaxTs = null;
       for (const ch of day.chapters) {
         totalReadingsCount += 1;
         const key = `${day.day_number}:${ch.book_code}:${ch.chapter}`;
@@ -182,6 +188,7 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
           completedReadingsCount += 1;
           if (minTs === null || ts < minTs) minTs = ts;
           if (maxTs === null || ts > maxTs) maxTs = ts;
+          if (dayMaxTs === null || ts > dayMaxTs) dayMaxTs = ts;
         } else {
           dayAllDone = false;
           if (!nextReading) {
@@ -196,6 +203,9 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
       }
       if (dayAllDone) {
         completedDaysCount += 1;
+        if (dayMaxTs !== null && (maxCompletedDayTs === null || dayMaxTs > maxCompletedDayTs)) {
+          maxCompletedDayTs = dayMaxTs;
+        }
       } else if (!foundIncompleteDay) {
         foundIncompleteDay = true;
         nextIncompleteDayNumber = day.day_number;
@@ -225,7 +235,7 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
         ? Math.min(100, Math.max(0, Math.round((completedReadingsCount / totalReadingsCount) * 100)))
         : 0;
 
-    const startedAt = rec.startedAt || minTs || null;
+    const startedAt = [rec.startedAt, minTs].filter((v) => typeof v === "number" && v > 0).sort((a, b) => a - b)[0] || null;
     const lastReadAt = maxTs || null;
     const completedAt = isCompleted ? lastReadAt || startedAt || nowMs : null;
     const streakDays = computeStreakDays(plan, completedMap, nowMs);
@@ -234,8 +244,8 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
     if (isInProgress) {
       const remaining = Math.max(0, plan.total_days - completedDaysCount);
       const todayKey = toLocalDayKey(nowMs);
-      const readToday = lastReadAt ? toLocalDayKey(lastReadAt) === todayKey : false;
-      const offsetDays = remaining <= 0 ? 0 : readToday ? remaining : Math.max(0, remaining - 1);
+      const completedDayToday = maxCompletedDayTs ? toLocalDayKey(maxCompletedDayTs) === todayKey : false;
+      const offsetDays = remaining <= 0 ? 0 : completedDayToday ? remaining : Math.max(0, remaining - 1);
       const proj = new Date(nowMs);
       proj.setHours(12, 0, 0, 0);
       proj.setDate(proj.getDate() + offsetDays);
@@ -294,11 +304,7 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
 
   function getActiveSummary(summaries) {
     if (!summaries.length) return null;
-    return (
-      summaries.find((s) => s.isActive) ||
-      summaries.find((s) => s.isInProgress) ||
-      null
-    );
+    return summaries.find((s) => s.isActive) || null;
   }
 
   function filterAndSortSummaries(summaries) {
@@ -408,7 +414,12 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
   function resetPlan(planId) {
     delete stored.plans[planId];
     if (stored.activePlanId === planId) {
-      const nextRemaining = Object.keys(stored.plans).find((id) => stored.plans[id]?.enrolled);
+      const plansById = new Map((catalogDoc?.plans || []).map((p) => [p.id, p]));
+      const nextRemaining = Object.keys(stored.plans).find((id) => {
+        if (!stored.plans[id]?.enrolled) return false;
+        const plan = plansById.get(id);
+        return plan ? buildSummary(plan).isInProgress : true;
+      });
       stored.activePlanId = nextRemaining || null;
     }
     pendingResetConfirm = false;
@@ -787,9 +798,15 @@ export function createPlansController({ getBookName, onOpenChapterInReader, onFi
       }
     }
     if (!matchedDay) {
-      matchedDay = activeSummary.plan.days.find((d) =>
-        d.chapters.some((c) => c.book_code === bookCode && c.chapter === chapter)
-      );
+      matchedDay =
+        activeSummary.plan.days.find(
+          (d) =>
+            d.chapters.some((c) => c.book_code === bookCode && c.chapter === chapter) &&
+            !activeSummary.completedMap[`${d.day_number}:${bookCode}:${chapter}`]
+        ) ||
+        activeSummary.plan.days.find((d) =>
+          d.chapters.some((c) => c.book_code === bookCode && c.chapter === chapter)
+        );
     }
 
     if (!matchedDay) {

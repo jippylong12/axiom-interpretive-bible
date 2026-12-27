@@ -290,6 +290,7 @@ data class AibPlanProgressSummary(
     val isActive: Boolean = false,
     val lastReadAtEpochMs: Long? = null,
     val completedAtEpochMs: Long? = null,
+    val lastCompletedDayAtEpochMs: Long? = null,
 ) {
     val isCompleted: Boolean
         get() = totalReadingsCount > 0 &&
@@ -310,10 +311,10 @@ data class AibPlanProgressSummary(
         val today = Instant.ofEpochMilli(nowEpochMs).atZone(zoneId).toLocalDate()
         val remaining = remainingDaysCount
         if (remaining <= 0) return today.atStartOfDay(zoneId).toInstant().toEpochMilli()
-        val readToday = lastReadAtEpochMs?.let {
+        val completedDayToday = lastCompletedDayAtEpochMs?.let {
             Instant.ofEpochMilli(it).atZone(zoneId).toLocalDate() == today
         } ?: false
-        val offsetDays = if (readToday) remaining.toLong() else (remaining - 1).coerceAtLeast(0).toLong()
+        val offsetDays = if (completedDayToday) remaining.toLong() else (remaining - 1).coerceAtLeast(0).toLong()
         return today.plusDays(offsetDays).atStartOfDay(zoneId).toInstant().toEpochMilli()
     }
 }

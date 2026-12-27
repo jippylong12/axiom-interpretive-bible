@@ -255,4 +255,33 @@ class ReadingPlanRepositoryTest {
             dispatchCount.get() >= 2,
         )
     }
+
+    @Test
+    fun completingReadingWithoutPriorEnrollPreservesOriginalStartDateAndSteadyProjectedFinishOnPartialDay() = runTest {
+        val repo = createRepository()
+        val t1 = Instant.parse("2026-12-25T10:00:00Z").toEpochMilli()
+        val t2 = Instant.parse("2026-12-28T15:00:00Z").toEpochMilli()
+        val expectedDec27StartOfDay = Instant.parse("2026-12-27T00:00:00Z").toEpochMilli()
+
+        // Complete 1 of Day 1's 2 range readings in easter-triduum-3 at t1 without calling enroll()
+        nowMillis = t1
+        repo.setReadingCompleted("easter-triduum-3", dayNumber = 1, readingIndex = 0, completed = true)
+
+        val afterPartial = repo.observePlanSummaries().first().first { it.plan.id == "easter-triduum-3" }
+        assertTrue(afterPartial.isEnrolled)
+        assertEquals(t1, afterPartial.enrolledAtEpochMs)
+        assertEquals(0, afterPartial.completedDaysCount)
+        assertEquals(
+            expectedDec27StartOfDay,
+            afterPartial.projectedFinishEpochMs(nowEpochMs = t1, zoneId = utcZone),
+        )
+
+        // Calling enroll() days later at t2 must keep startedAt / enrolledAtEpochMs anchored at t1
+        nowMillis = t2
+        repo.enroll("easter-triduum-3")
+        val afterLaterEnroll = repo.observePlanSummaries().first().first { it.plan.id == "easter-triduum-3" }
+        assertTrue(afterLaterEnroll.isEnrolled)
+        assertTrue(afterLaterEnroll.isActive)
+        assertEquals(t1, afterLaterEnroll.enrolledAtEpochMs)
+    }
 }

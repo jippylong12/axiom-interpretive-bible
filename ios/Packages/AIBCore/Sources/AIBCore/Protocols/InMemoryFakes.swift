@@ -629,7 +629,18 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
                     .filter { $0.key.planId == plan.id }
                     .map(\.value)
                 let lastReadAt = planDates.max()
-                let startedAt = enrollmentDates[plan.id] ?? planDates.min()
+                let startedAt = [enrollmentDates[plan.id], planDates.min()].compactMap { $0 }.min()
+                let lastCompletedDayAt: Date? = days.compactMap { day -> Date? in
+                    guard day.isDayComplete else { return nil }
+                    return day.readings.compactMap { ref in
+                        completions[ReadingCompletionKey(
+                            planId: plan.id,
+                            dayNumber: day.dayNumber,
+                            bookCode: ref.bookCode,
+                            chapter: ref.chapter
+                        )]
+                    }.max()
+                }.max()
                 let isCompleted = totalReadings > 0 && completedReadings >= totalReadings && completedDays >= plan.totalDays
                 let completedAt = isCompleted ? (lastReadAt ?? startedAt) : nil
                 return AIBPlanProgressSummary(
@@ -645,7 +656,8 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
                     currentStreakDays: streak,
                     startedAt: startedAt,
                     lastReadAt: lastReadAt,
-                    completedAt: completedAt
+                    completedAt: completedAt,
+                    lastCompletedDayAt: lastCompletedDayAt
                 )
             }
         }
@@ -685,6 +697,9 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
                 if enrollmentDates[planId] == nil {
                     enrollmentDates[planId] = now
                 }
+                if activePlanId == nil {
+                    activePlanId = planId
+                }
                 completions[key] = now
             } else {
                 completions.removeValue(forKey: key)
@@ -704,6 +719,9 @@ public final class InMemoryReadingPlanRepository: ReadingPlanRepositoryProtocol,
                 enrolledPlans.insert(planId)
                 if enrollmentDates[planId] == nil {
                     enrollmentDates[planId] = now
+                }
+                if activePlanId == nil {
+                    activePlanId = planId
                 }
             }
             for ref in day.readings {

@@ -64,6 +64,8 @@ class RoomReadingPlanRepository(
     data class PlanDaysSnapshot(
         val days: List<AibReadingPlanDay>,
         val streakDays: Int,
+        val lastReadAtEpochMs: Long? = null,
+        val lastCompletedDayAtEpochMs: Long? = null,
     )
 
     fun observePlanDaysWithStreak(planId: String): Flow<PlanDaysSnapshot> =
@@ -74,7 +76,24 @@ class RoomReadingPlanRepository(
                 days = rawDays,
                 completedReadings = completedReadings,
             )
-            PlanDaysSnapshot(days = days, streakDays = streakDays)
+            val lastReadAtMs = completedReadings.maxOfOrNull { it.completedAtEpochMs }
+            val completedByDay = completedReadings.groupBy(PlanCompletedReadingEntity::dayNumber)
+            val lastCompletedDayAtMs = rawDays.mapNotNull { day ->
+                if (day.readings.isEmpty()) return@mapNotNull null
+                val dayEntities = completedByDay[day.dayNumber].orEmpty()
+                    .filter { it.readingIndex in day.readings.indices }
+                if (dayEntities.map { it.readingIndex }.toSet().size >= day.readings.size) {
+                    dayEntities.maxOfOrNull { it.completedAtEpochMs }
+                } else {
+                    null
+                }
+            }.maxOrNull()
+            PlanDaysSnapshot(
+                days = days,
+                streakDays = streakDays,
+                lastReadAtEpochMs = lastReadAtMs,
+                lastCompletedDayAtEpochMs = lastCompletedDayAtMs,
+            )
         }.flowOn(ioDispatcher)
 
     fun observeCurrentStreakDays(planId: String): Flow<Int> =
@@ -119,14 +138,25 @@ class RoomReadingPlanRepository(
                 val enrollment = enrollmentsByPlan[plan.id]
                 val lastReadAtMs = planCompleted.maxOfOrNull { it.completedAtEpochMs }
                 val earliestReadAtMs = planCompleted.minOfOrNull { it.completedAtEpochMs }
-                val startedAtMs = enrollment?.enrolledAtEpochMs ?: earliestReadAtMs
+                val startedAtMs = listOfNotNull(enrollment?.enrolledAtEpochMs, earliestReadAtMs).minOrNull()
+                val completedEntitiesByDay = planCompleted.groupBy(PlanCompletedReadingEntity::dayNumber)
+                val lastCompletedDayAtMs = days.mapNotNull { day ->
+                    if (day.readings.isEmpty()) return@mapNotNull null
+                    val dayEntities = completedEntitiesByDay[day.dayNumber].orEmpty()
+                        .filter { it.readingIndex in day.readings.indices }
+                    if (dayEntities.map { it.readingIndex }.toSet().size >= day.readings.size) {
+                        dayEntities.maxOfOrNull { it.completedAtEpochMs }
+                    } else {
+                        null
+                    }
+                }.maxOrNull()
                 val isCompleted = totalReadingsCount > 0 &&
                     completedReadingsCount >= totalReadingsCount &&
                     completedDaysCount >= plan.totalDays
                 val completedAtMs = if (isCompleted) (lastReadAtMs ?: startedAtMs) else null
                 AibPlanProgressSummary(
                     plan = plan,
-                    isEnrolled = enrollment != null,
+                    isEnrolled = enrollment != null || completedReadingsCount > 0,
                     currentDay = enrollment?.currentDay ?: 1,
                     completedDaysCount = completedDaysCount,
                     completedReadingsCount = completedReadingsCount,
@@ -136,6 +166,7 @@ class RoomReadingPlanRepository(
                     isActive = enrollment?.isActive == true,
                     lastReadAtEpochMs = lastReadAtMs,
                     completedAtEpochMs = completedAtMs,
+                    lastCompletedDayAtEpochMs = lastCompletedDayAtMs,
                 )
             }
         }.flowOn(ioDispatcher)
@@ -211,6 +242,20 @@ class RoomReadingPlanRepository(
         }
     }
 
+    private suspend fun ensureEnrolledLocked(planId: String, now: Long) {
+        val enrollments = readingPlanDao.observeEnrollments().first()
+        if (enrollments.any { it.planId == planId }) return
+        readingPlanDao.upsertEnrollment(
+            PlanEnrollmentEntity(
+                planId = planId,
+                currentDay = 1,
+                isActive = enrollments.none { it.isActive },
+                enrolledAtEpochMs = now,
+                updatedAtEpochMs = now,
+            ),
+        )
+    }
+
     override suspend fun setReadingCompleted(
         planId: String,
         dayNumber: Int,
@@ -223,12 +268,14 @@ class RoomReadingPlanRepository(
         if (readingIndex !in day.readings.indices) return
         writeMutex.withLock {
             if (completed) {
+                val now = nowEpochMillis()
+                ensureEnrolledLocked(planId, now)
                 readingPlanDao.upsertCompletedReading(
                     PlanCompletedReadingEntity(
                         planId = planId,
                         dayNumber = dayNumber,
                         readingIndex = readingIndex,
-                        completedAtEpochMs = nowEpochMillis(),
+                        completedAtEpochMs = now,
                     ),
                 )
             } else {
@@ -248,6 +295,7 @@ class RoomReadingPlanRepository(
         writeMutex.withLock {
             if (completed) {
                 val now = nowEpochMillis()
+                ensureEnrolledLocked(planId, now)
                 day.readings.indices.forEach { readingIndex ->
                     readingPlanDao.upsertCompletedReading(
                         PlanCompletedReadingEntity(

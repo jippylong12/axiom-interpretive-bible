@@ -50,8 +50,6 @@ public final class PlansViewModel {
 
     public var activePlan: AIBPlanProgressSummary? {
         plans.first(where: \.isActive)
-            ?? plans.first(where: \.isInProgress)
-            ?? plans.first(where: \.isEnrolled)
     }
 
     public var selectedPlan: AIBPlanProgressSummary? {

@@ -144,7 +144,7 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, @un
     public func listPlans(now: Date) throws -> [AIBPlanProgressSummary] {
         let catalog = try loadSeedCatalog()
 
-        let (enrolledPlans, startedDatesByPlan, activePlanId, completedKeys, completionDatesByPlan) = try userWriter.read { db in
+        let (enrolledPlans, startedDatesByPlan, activePlanId, completedKeys, completionTimeByKey, completionDatesByPlan) = try userWriter.read { db in
             let enrollmentRows = try Row.fetchAll(
                 db,
                 sql: "SELECT plan_id, started_at, is_active FROM plan_enrollments"
@@ -171,6 +171,7 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, @un
                 """
             )
             var keys = Set<CompletionKey>()
+            var timeByKey: [CompletionKey: Date] = [:]
             var datesByPlan: [String: [Date]] = [:]
             for row in completionRows {
                 let planId: String = row["plan_id"]
@@ -179,23 +180,25 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, @un
                 let chapter: Int = row["chapter"]
                 let completedAt: Int64 = row["completed_at"]
 
-                keys.insert(CompletionKey(
+                let key = CompletionKey(
                     planId: planId,
                     dayNumber: dayNumber,
                     bookCode: bookCode,
                     chapter: chapter
-                ))
-                datesByPlan[planId, default: []].append(
-                    Date(timeIntervalSince1970: TimeInterval(completedAt))
                 )
+                let completionDate = Date(timeIntervalSince1970: TimeInterval(completedAt))
+                keys.insert(key)
+                timeByKey[key] = completionDate
+                datesByPlan[planId, default: []].append(completionDate)
             }
 
-            return (enrolled, startedByPlan, activeId, keys, datesByPlan)
+            return (enrolled, startedByPlan, activeId, keys, timeByKey, datesByPlan)
         }
 
         return catalog.plans.map { plan in
+            let decodedDays = catalog.daysByPlan[plan.id] ?? []
             let days = Self.buildDays(
-                decodedDays: catalog.daysByPlan[plan.id] ?? [],
+                decodedDays: decodedDays,
                 bookNames: catalog.bookNames,
                 completedKeys: completedKeys
             )
@@ -210,13 +213,32 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, @un
                 now: now
             )
             let lastReadAt = completionDates.max()
-            let startedAt = startedDatesByPlan[plan.id] ?? completionDates.min()
+            let startedAt = [startedDatesByPlan[plan.id], completionDates.min()].compactMap { $0 }.min()
+            let lastCompletedDayAt: Date? = decodedDays.compactMap { rawDay -> Date? in
+                guard !rawDay.entries.isEmpty else { return nil }
+                var maxDayDate: Date?
+                for entry in rawDay.entries {
+                    let key = CompletionKey(
+                        planId: rawDay.planId,
+                        dayNumber: rawDay.dayNumber,
+                        bookCode: entry.bookCode,
+                        chapter: entry.chapter
+                    )
+                    guard let date = completionTimeByKey[key] else { return nil }
+                    if let cur = maxDayDate {
+                        if date > cur { maxDayDate = date }
+                    } else {
+                        maxDayDate = date
+                    }
+                }
+                return maxDayDate
+            }.max()
             let isCompleted = totalReadings > 0 && completedReadings >= totalReadings && completedDays >= plan.totalDays
             let completedAt = isCompleted ? (lastReadAt ?? startedAt) : nil
 
             return AIBPlanProgressSummary(
                 plan: plan,
-                isEnrolled: enrolledPlans.contains(plan.id),
+                isEnrolled: enrolledPlans.contains(plan.id) || completedReadings > 0,
                 isActive: activePlanId == plan.id,
                 completedReadingsCount: completedReadings,
                 totalReadingsCount: totalReadings,
@@ -227,7 +249,8 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, @un
                 currentStreakDays: streak,
                 startedAt: startedAt,
                 lastReadAt: lastReadAt,
-                completedAt: completedAt
+                completedAt: completedAt,
+                lastCompletedDayAt: lastCompletedDayAt
             )
         }
     }
@@ -361,12 +384,13 @@ public final class GRDBReadingPlanRepository: ReadingPlanRepositoryProtocol, @un
     }
 
     private static func ensureEnrolled(_ db: Database, planId: String, startedAt: Int64) throws {
+        let hasActive = (try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM plan_enrollments WHERE is_active != 0") ?? 0) > 0
         try db.execute(
             sql: """
             INSERT OR IGNORE INTO plan_enrollments (plan_id, started_at, is_active)
-            VALUES (?, ?, 0)
+            VALUES (?, ?, ?)
             """,
-            arguments: [planId, startedAt]
+            arguments: [planId, startedAt, hasActive ? 0 : 1]
         )
     }
 
