@@ -58,6 +58,11 @@ class ManifestAndSeedDatabaseTest {
             "No network permissions should be present, found: $requested",
             requested.any { it.contains("INTERNET", ignoreCase = true) || it.contains("NETWORK", ignoreCase = true) },
         )
+        assertEquals("AIB", context.getString(R.string.app_name))
+        assertEquals(
+            "AIB",
+            context.packageManager.getApplicationLabel(context.applicationInfo).toString(),
+        )
     }
 
     @Test

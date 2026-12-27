@@ -1,2 +1,3 @@
+• Shortened the Home Screen / App Library label to "AIB" so it never truncates under the icon.
 • Swipe left or right across any chapter to step smoothly to the next or previous chapter without interfering with verse or drag-handle highlighting.
-• Enhanced Search-to-Reader guidance: jumping from Search now spotlights the exact target verse and matched words across all font sizes, paragraph modes, and hidden-verse-number layouts, with an in-reader match bar to step through results.
+• Enhanced Search-to-Reader guidance: jumping from Search spotlights the exact target verse and matched words across all font sizes, paragraph modes, and hidden-verse-number layouts, with an in-reader match bar to step through results.

@@ -1,0 +1,3 @@
+Version 1.1.3 — Compact App Drawer Name & Polish:
+• Shortened the launcher and app-drawer label to "AIB" for a cleaner home screen without truncation.
+• Includes left/right chapter swiping and Search-to-Reader target verse & matched-word guidance across all reading layouts.
