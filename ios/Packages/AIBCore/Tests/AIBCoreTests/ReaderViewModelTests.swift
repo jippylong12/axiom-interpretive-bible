@@ -543,4 +543,143 @@ struct ReaderViewModelTests {
         #expect(v2Spans[0].startChar == 0)
         #expect(v2Spans[0].endChar == v2HeadEnd)
     }
+
+    @Test("Search arrival populates guidance context, matched terms, prev/next search hit stepping, recentering, and clean dismissal on manual navigation")
+    func searchArrivalGuidanceAndPrevNextStepping() throws {
+        let (suiteName, defaults) = makeIsolatedDefaults()
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let tempUserPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let container = try AppContainer(
+            userPath: tempUserPath,
+            userDefaults: defaults,
+            isUITestIsolated: true
+        )
+        container.completeOnboarding()
+
+        container.searchViewModel.search("light")
+        let hits = container.searchViewModel.hits
+        #expect(hits.count >= 3)
+
+        let secondHit = hits[1]
+        container.openFromSearch(secondHit)
+
+        let reader = container.readerViewModel
+        #expect(container.selectedTab == .read)
+        #expect(reader.currentPayload?.book.code == secondHit.bookCode)
+        #expect(reader.currentPayload?.chapter == secondHit.chapter)
+        #expect(reader.focusedVerseNumber == secondHit.verse)
+        #expect(reader.searchArrivalContext?.query == "light")
+        #expect(reader.searchArrivalContext?.currentIndex == 1)
+        #expect(reader.searchArrivalContext?.hits.count == hits.count)
+        #expect(reader.activeFocusedSearchTerms.contains("light"))
+
+        // Tapping a neighboring verse for VerseActionSheet updates selectedVerseNumber
+        // WITHOUT stealing focusedVerseNumber or activeFocusedSearchTerms from the search hit!
+        reader.selectedVerseNumber = secondHit.verse + 1
+        #expect(reader.focusedVerseNumber == secondHit.verse)
+        #expect(reader.activeFocusedSearchTerms.contains("light"))
+
+        // Step to next search hit directly inside Reader
+        let thirdHit = hits[2]
+        reader.goNextSearchHit()
+        #expect(reader.searchArrivalContext?.currentIndex == 2)
+        #expect(reader.currentPayload?.book.code == thirdHit.bookCode)
+        #expect(reader.currentPayload?.chapter == thirdHit.chapter)
+        #expect(reader.focusedVerseNumber == thirdHit.verse)
+
+        // Step back to previous search hit
+        reader.goPreviousSearchHit()
+        #expect(reader.searchArrivalContext?.currentIndex == 1)
+        #expect(reader.focusedVerseNumber == secondHit.verse)
+
+        // Recenter bumps scrollToVerseTrigger and restores focusedVerseNumber
+        let triggerBefore = reader.scrollToVerseTrigger
+        reader.recenterSearchArrival()
+        #expect(reader.scrollToVerseTrigger == triggerBefore + 1)
+        #expect(reader.focusedVerseNumber == secondHit.verse)
+
+        // Manual chapter swipe/next navigation clears search arrival guidance and focusedVerseNumber cleanly
+        reader.goNextChapter()
+        #expect(reader.searchArrivalContext == nil)
+        #expect(reader.focusedVerseNumber == nil)
+        #expect(reader.activeFocusedSearchTerms.isEmpty)
+
+        // In normal non-search reading, tapping a verse leaves focusedVerseNumber == nil
+        reader.selectedVerseNumber = 3
+        #expect(reader.focusedVerseNumber == nil)
+    }
+
+    @Test("AIBTextSelectionRangeMapper preserves exact selected word across focusedVerse prefix changes without UTF-16 drift")
+    func selectionRangeMapperRebasesAcrossFocusedPrefixShift() throws {
+        let (suiteName, defaults) = makeIsolatedDefaults()
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let tempUserPath = makeTempUserDBPath()
+        defer { try? FileManager.default.removeItem(atPath: tempUserPath) }
+
+        let dbManager = try AIBDatabaseManager(userPath: tempUserPath)
+        let scriptureRepo = GRDBScriptureRepository(databaseManager: dbManager)
+        let psa36 = try scriptureRepo.loadChapter(editionSlug: "clear-modern", bookCode: "PSA", chapter: 36)
+
+        let v9Text = try #require(psa36.verses.first(where: { $0.verse == 9 })?.text)
+        let v10Text = try #require(psa36.verses.first(where: { $0.verse == 10 })?.text)
+        let loveRange = (v10Text as NSString).range(of: "love")
+        #expect(loveRange.location != NSNotFound)
+
+        let selection = AIBTextRangeSelection(
+            anchor: AIBVerseCharPoint(verse: 10, charOffset: loveRange.location),
+            focus: AIBVerseCharPoint(verse: 10, charOffset: NSMaxRange(loveRange))
+        )
+
+        // With focusedVerse = 9 in unnumbered flowing mode, verse 9 gets a 2-UTF16 "▸ " prefix
+        let renderedWithPrefix = "\u{25B8}\u{00A0}\(v9Text) \(v10Text)" as NSString
+        let v9Len = (v9Text as NSString).length
+        let v10Len = (v10Text as NSString).length
+        let spansWithPrefix = [
+            AIBVerseUTF16Span(verseNumber: 9, textRange: NSRange(location: 2, length: v9Len)),
+            AIBVerseUTF16Span(verseNumber: 10, textRange: NSRange(location: 2 + v9Len + 1, length: v10Len))
+        ]
+
+        // After dismissSearchArrival(), the 2-UTF16 prefix disappears
+        let renderedWithoutPrefix = "\(v9Text) \(v10Text)" as NSString
+        let spansWithoutPrefix = [
+            AIBVerseUTF16Span(verseNumber: 9, textRange: NSRange(location: 0, length: v9Len)),
+            AIBVerseUTF16Span(verseNumber: 10, textRange: NSRange(location: v9Len + 1, length: v10Len))
+        ]
+
+        let mappedBefore = try #require(AIBTextSelectionRangeMapper.mapToNSRange(selection, spans: spansWithPrefix))
+        let mappedAfter = try #require(AIBTextSelectionRangeMapper.mapToNSRange(selection, spans: spansWithoutPrefix))
+        #expect(mappedBefore.location - mappedAfter.location == 2)
+        #expect(renderedWithPrefix.substring(with: mappedBefore) == "love")
+        #expect(renderedWithoutPrefix.substring(with: mappedAfter) == "love")
+
+        // Also verify AIBScrollTaskGuard aborts pending delayed scroll ticks when chapter changes or focus is dismissed
+        #expect(
+            AIBScrollTaskGuard.shouldApplyScroll(
+                expectedChapterIdentity: "clear-modern:PSA:36",
+                expectedTargetVerse: 9,
+                currentChapterIdentity: "clear-modern:PSA:36",
+                currentFocusedVerse: 9
+            ) == true
+        )
+        #expect(
+            AIBScrollTaskGuard.shouldApplyScroll(
+                expectedChapterIdentity: "clear-modern:PSA:36",
+                expectedTargetVerse: 9,
+                currentChapterIdentity: "clear-modern:PSA:37",
+                currentFocusedVerse: nil
+            ) == false
+        )
+        #expect(
+            AIBScrollTaskGuard.shouldApplyScroll(
+                expectedChapterIdentity: "clear-modern:PSA:36",
+                expectedTargetVerse: 9,
+                currentChapterIdentity: "clear-modern:PSA:36",
+                currentFocusedVerse: nil
+            ) == false
+        )
+    }
 }

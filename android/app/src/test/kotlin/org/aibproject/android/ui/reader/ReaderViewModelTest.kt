@@ -27,6 +27,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ApplicationProvider
@@ -50,6 +52,7 @@ import org.aibproject.android.data.RoomScriptureRepository
 import org.aibproject.android.db.SeedDatabaseAccess
 import org.aibproject.android.db.UserDatabase
 import org.aibproject.android.model.AibPlanReadingRef
+import org.aibproject.android.model.AibSearchHit
 import org.aibproject.android.model.AibVerse
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_CODE
@@ -892,6 +895,148 @@ class ReaderViewModelTest {
             composeRule.onNodeWithTag("onboarding_website_link").performClick()
             composeRule.waitForIdle()
             assertEquals(1, attemptedUris)
+        }
+
+    @Test
+    fun givenSearchArrivalAndChapterSwipe_whenSwipingAndSteppingMatches_thenNavigatesWithoutSelectionConflict() =
+        runTest {
+            val viewModel = ReaderViewModel(
+                scriptureRepository = scriptureRepository,
+                annotationRepository = annotationRepository,
+                readerPrefsRepository = readerPrefsRepository,
+                readingPlanRepository = readingPlanRepository,
+            )
+            viewModel.awaitState { !it.isLoading && it.currentPayload != null }
+
+            val hits = listOf(
+                AibSearchHit(
+                    verseId = 1L,
+                    editionSlug = MAIN_EDITION_SLUG,
+                    bookNumber = 1,
+                    bookCode = "GEN",
+                    bookName = "Genesis",
+                    testament = "OT",
+                    chapter = 1,
+                    verse = 3,
+                    text = "Then God said, \"Let there be light,\" and there was light.",
+                    snippet = "Then God said, \"Let there be [light],\" and there was [light].",
+                ),
+                AibSearchHit(
+                    verseId = 2L,
+                    editionSlug = MAIN_EDITION_SLUG,
+                    bookNumber = 19,
+                    bookCode = "PSA",
+                    bookName = "Psalms",
+                    testament = "OT",
+                    chapter = 36,
+                    verse = 9,
+                    text = "For with you is the fountain of life; in your light, we see light.",
+                    snippet = "For with you is the fountain of life; in your [light], we see [light].",
+                ),
+                AibSearchHit(
+                    verseId = 3L,
+                    editionSlug = MAIN_EDITION_SLUG,
+                    bookNumber = 19,
+                    bookCode = "PSA",
+                    bookName = "Psalms",
+                    testament = "OT",
+                    chapter = 119,
+                    verse = 105,
+                    text = "Your word is a lamp for my feet and a light on my path.",
+                    snippet = "Your word is a lamp for my feet and a [light] on my path.",
+                ),
+            )
+
+            viewModel.openFromSearch(hit = hits[0], query = "light", allHits = hits)
+            val arrived = viewModel.awaitState {
+                it.currentPayload?.book?.code == "GEN" &&
+                    it.currentPayload.chapter == 1 &&
+                    it.focusedVerse == 3
+            }
+            assertEquals(listOf("light"), arrived.activeFocusedSearchTerms)
+
+            composeRule.setContent {
+                val state by viewModel.uiState.collectAsState()
+                AibTheme(themeMode = state.preferences.themeMode) {
+                    ReaderScreen(
+                        viewModel = viewModel,
+                        onVerseClick = {},
+                    )
+                }
+            }
+            composeRule.waitForIdle()
+
+            composeRule.onNodeWithTag("reader_search_arrival_banner").assertIsDisplayed()
+            composeRule.onNodeWithTag("reader_search_arrival_next_button").performClick()
+            viewModel.awaitState {
+                it.currentPayload?.book?.code == "PSA" &&
+                    it.currentPayload.chapter == 36 &&
+                    it.focusedVerse == 9
+            }
+            composeRule.waitForIdle()
+
+            // Cross-chapter step into deep 176-verse chapter (PSA 119:105) must scroll to verse 105
+            composeRule.onNodeWithTag("reader_search_arrival_next_button").performClick()
+            viewModel.awaitState {
+                it.currentPayload?.book?.code == "PSA" &&
+                    it.currentPayload.chapter == 119 &&
+                    it.focusedVerse == 105
+            }
+            composeRule.waitForIdle()
+            assertEquals(null, viewModel.uiState.value.scrollRequest)
+            composeRule.onNodeWithTag("reader_verse_105").assertIsDisplayed()
+
+            // Toggling flowingMode ON and back OFF + changing fontScale keeps PSA 119:105 anchored in view
+            viewModel.toggleFlowingMode()
+            viewModel.awaitState { it.preferences.flowingMode }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithText("lamp for my feet", substring = true).assertIsDisplayed()
+
+            viewModel.toggleFlowingMode()
+            viewModel.setFontScale(1.35f)
+            viewModel.awaitState { !it.preferences.flowingMode && it.preferences.fontScale >= 1.34f }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("reader_verse_105").assertIsDisplayed()
+
+            // Scroll away manually to verse 1, then click recenter button -> monotonic triggerId re-scrolls to 105
+            composeRule.onNodeWithTag("reader_scripture_list").performScrollToIndex(0)
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("reader_search_arrival_recenter_button").performClick()
+            composeRule.waitForIdle()
+            assertEquals(null, viewModel.uiState.value.scrollRequest)
+            composeRule.onNodeWithTag("reader_verse_105").assertIsDisplayed()
+
+            // Step back to PSA 36:9 before testing left/right chapter swipe
+            composeRule.onNodeWithTag("reader_search_arrival_prev_button").performClick()
+            viewModel.awaitState {
+                it.currentPayload?.book?.code == "PSA" &&
+                    it.currentPayload.chapter == 36 &&
+                    it.focusedVerse == 9
+            }
+            composeRule.waitForIdle()
+
+            // Horizontal swipe left advances Psalms 36 -> Psalms 37 and clears search arrival
+            composeRule.onNodeWithTag("reader_scripture_list").performTouchInput { swipeLeft() }
+            val afterLeftSwipe = viewModel.awaitState {
+                it.currentPayload?.book?.code == "PSA" && it.currentPayload.chapter == 37
+            }
+            assertEquals(null, afterLeftSwipe.searchArrivalContext)
+
+            // Horizontal swipe right returns Psalms 37 -> Psalms 36
+            composeRule.onNodeWithTag("reader_scripture_list").performTouchInput { swipeRight() }
+            viewModel.awaitState {
+                it.currentPayload?.book?.code == "PSA" && it.currentPayload.chapter == 36
+            }
+            composeRule.waitForIdle()
+
+            // When text selection is active, horizontal swipe does NOT change chapters
+            val p36v1 = viewModel.uiState.value.currentPayload!!.verses.first()
+            viewModel.startTextSelection(VerseCharPoint(1, 0), VerseCharPoint(1, 5.coerceAtMost(p36v1.text.length)))
+            viewModel.awaitState { it.textSelection != null }
+            composeRule.waitForIdle()
+            composeRule.onNodeWithTag("reader_scripture_list").performTouchInput { swipeLeft() }
+            composeRule.waitForIdle()
+            assertEquals(36, viewModel.uiState.value.currentPayload?.chapter)
         }
 }
 

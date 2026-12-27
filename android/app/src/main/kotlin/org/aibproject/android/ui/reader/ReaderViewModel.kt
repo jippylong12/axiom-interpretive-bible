@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicLong
 import org.aibproject.android.domain.AnnotationRepository
 import org.aibproject.android.domain.ReaderPrefsRepository
 import org.aibproject.android.domain.ReadingPlanRepository
@@ -29,6 +30,7 @@ import org.aibproject.android.model.AibChapterPayload
 import org.aibproject.android.model.AibEdition
 import org.aibproject.android.model.AibHighlight
 import org.aibproject.android.model.AibPlanReadingRef
+import org.aibproject.android.model.AibSearchHit
 import org.aibproject.android.model.AibVerse
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_SLUG
@@ -38,6 +40,64 @@ import org.aibproject.android.model.ThemeMode
 import org.aibproject.android.model.VerseHighlightSpanRequest
 import org.aibproject.android.model.formatCleanMultiVerseCitation
 import org.aibproject.android.model.formatCleanSelectedTextCitation
+
+@Immutable
+data class SearchArrivalContext(
+    val query: String,
+    val hits: List<AibSearchHit>,
+    val currentIndex: Int,
+) {
+    val currentHit: AibSearchHit?
+        get() = hits.getOrNull(currentIndex)
+
+    val canGoPreviousHit: Boolean
+        get() = currentIndex > 0
+
+    val canGoNextHit: Boolean
+        get() = currentIndex + 1 < hits.size
+
+    val matchedTerms: List<String>
+        get() {
+            val hit = currentHit ?: return emptyList()
+            val fromSnippet = FTS_SNIPPET_TERM_REGEX.findAll(hit.snippet)
+                .map { it.groupValues[1].trim().lowercase() }
+                .filter { it.isNotEmpty() }
+                .distinct()
+                .toList()
+            if (fromSnippet.isNotEmpty()) return fromSnippet
+
+            val tokens = query.split(Regex("[^A-Za-z0-9]+")).filter { it.isNotEmpty() }
+            val result = mutableListOf<String>()
+            var skipNext = false
+            for (tok in tokens) {
+                if (skipNext) {
+                    skipNext = false
+                    continue
+                }
+                if (tok == "NOT") {
+                    skipNext = true
+                    continue
+                }
+                if (tok == "AND" || tok == "OR" || tok == "NEAR") continue
+                val lower = tok.lowercase()
+                if (lower !in result) result += lower
+            }
+            return result
+        }
+
+    private companion object {
+        val FTS_SNIPPET_TERM_REGEX = Regex("(?<!\\[)\\[([^\\[\\]]+)\\](?!\\])")
+    }
+}
+
+@Immutable
+data class ScrollToVerseRequest(
+    val triggerId: Long,
+    val editionSlug: String?,
+    val bookCode: String,
+    val chapter: Int,
+    val verse: Int,
+)
 
 @Immutable
 data class ActivePlanContext(
@@ -60,6 +120,9 @@ data class ReaderUiState(
     val bookmarksByVerse: Map<Int, AibBookmark> = emptyMap(),
     val highlightsByVerse: Map<Int, List<AibHighlight>> = emptyMap(),
     val activePlanContext: ActivePlanContext? = null,
+    val searchArrivalContext: SearchArrivalContext? = null,
+    val focusedVerse: Int? = null,
+    val scrollRequest: ScrollToVerseRequest? = null,
     val scrollToVerse: Int? = null,
     val isSelectionMode: Boolean = false,
     val selectedVerses: Set<Int> = emptySet(),
@@ -83,6 +146,23 @@ data class ReaderUiState(
             val payload = currentPayload ?: return false
             val lastBook = books.lastOrNull() ?: return false
             return !(payload.book.code == lastBook.code && payload.chapter >= lastBook.chapterCount)
+        }
+
+    val activeFocusedSearchTerms: List<String>
+        get() {
+            val ctx = searchArrivalContext ?: return emptyList()
+            val hit = ctx.currentHit ?: return emptyList()
+            val payload = currentPayload ?: return emptyList()
+            return if (
+                hit.editionSlug == payload.edition.slug &&
+                hit.bookCode == payload.book.code &&
+                hit.chapter == payload.chapter &&
+                focusedVerse == hit.verse
+            ) {
+                ctx.matchedTerms
+            } else {
+                emptyList()
+            }
         }
 
     /**
@@ -158,8 +238,11 @@ class ReaderViewModel(
     private val readingPlanRepository: ReadingPlanRepository,
 ) : ViewModel() {
 
+    private val nextScrollTriggerId = AtomicLong(0L)
     private val _activePlanContext = MutableStateFlow<ActivePlanContext?>(null)
-    private val _scrollToVerse = MutableStateFlow<Int?>(null)
+    private val _searchArrivalContext = MutableStateFlow<SearchArrivalContext?>(null)
+    private val _focusedVerse = MutableStateFlow<Int?>(null)
+    private val _scrollRequest = MutableStateFlow<ScrollToVerseRequest?>(null)
     private val _isSelectionMode = MutableStateFlow(false)
     private val _selectedVerses = MutableStateFlow<Set<Int>>(emptySet())
     private val _textSelection = MutableStateFlow<TextRangeSelection?>(null)
@@ -232,18 +315,34 @@ class ReaderViewModel(
             }
 
     private data class SelectionSlice(
-        val scrollToVerse: Int?,
+        val searchArrivalContext: SearchArrivalContext?,
+        val focusedVerse: Int?,
+        val scrollRequest: ScrollToVerseRequest?,
         val isSelectionMode: Boolean,
         val selectedVerses: Set<Int>,
         val textSelection: TextRangeSelection?,
     )
+
+    private val selectionSliceFlow: Flow<SelectionSlice> = combine(
+        combine(_searchArrivalContext, _focusedVerse, _scrollRequest, ::Triple),
+        combine(_isSelectionMode, _selectedVerses, _textSelection, ::Triple),
+    ) { (searchCtx, focused, scrollReq), (isSel, selVerses, textSel) ->
+        SelectionSlice(
+            searchArrivalContext = searchCtx,
+            focusedVerse = focused,
+            scrollRequest = scrollReq,
+            isSelectionMode = isSel,
+            selectedVerses = selVerses,
+            textSelection = textSel,
+        )
+    }
 
     val uiState: StateFlow<ReaderUiState> = combine(
         editionsFlow,
         chapterContentFlow,
         chapterAnnotationsFlow,
         resolvedPlanContextFlow,
-        combine(_scrollToVerse, _isSelectionMode, _selectedVerses, _textSelection, ::SelectionSlice),
+        selectionSliceFlow,
     ) { (editions, counts), (prefs, books, payload), (bookmarksByVerse, highlightsByVerse), planCtx, sel ->
         ReaderUiState(
             preferences = prefs,
@@ -254,7 +353,10 @@ class ReaderViewModel(
             bookmarksByVerse = bookmarksByVerse,
             highlightsByVerse = highlightsByVerse,
             activePlanContext = planCtx,
-            scrollToVerse = sel.scrollToVerse,
+            searchArrivalContext = sel.searchArrivalContext,
+            focusedVerse = sel.focusedVerse,
+            scrollRequest = sel.scrollRequest,
+            scrollToVerse = sel.scrollRequest?.verse,
             isSelectionMode = sel.isSelectionMode,
             selectedVerses = sel.selectedVerses,
             textSelection = sel.textSelection,
@@ -268,6 +370,9 @@ class ReaderViewModel(
 
     fun selectEdition(slug: String) {
         clearSelection()
+        _searchArrivalContext.value = null
+        _focusedVerse.value = null
+        _scrollRequest.value = null
         viewModelScope.launch {
             readerPrefsRepository.setEdition(slug)
         }
@@ -283,16 +388,104 @@ class ReaderViewModel(
         chapter: Int,
         scrollToVerse: Int? = null,
         planContext: ActivePlanContext? = null,
+        preservingSearchArrival: SearchArrivalContext? = null,
     ) {
         clearSelection()
+        val normalizedChapter = chapter.coerceAtLeast(1)
+        val nextReq = scrollToVerse?.let { targetVerse ->
+            ScrollToVerseRequest(
+                triggerId = nextScrollTriggerId.incrementAndGet(),
+                editionSlug = editionSlug?.takeIf { it.isNotBlank() },
+                bookCode = bookCode,
+                chapter = normalizedChapter,
+                verse = targetVerse,
+            )
+        }
+        _searchArrivalContext.value = preservingSearchArrival
+        _focusedVerse.value = scrollToVerse
+        _scrollRequest.value = nextReq
+        _activePlanContext.value = planContext
         viewModelScope.launch {
             if (!editionSlug.isNullOrBlank()) {
                 readerPrefsRepository.setEdition(editionSlug)
             }
-            readerPrefsRepository.setLocation(bookCode, chapter.coerceAtLeast(1))
-            _scrollToVerse.value = scrollToVerse
-            _activePlanContext.value = planContext
+            readerPrefsRepository.setLocation(bookCode, normalizedChapter)
         }
+    }
+
+    fun openFromSearch(
+        hit: AibSearchHit,
+        query: String,
+        allHits: List<AibSearchHit>,
+    ) {
+        val resolvedHits = allHits.ifEmpty { listOf(hit) }
+        val index = resolvedHits.indexOfFirst {
+            it.editionSlug == hit.editionSlug &&
+                it.bookCode == hit.bookCode &&
+                it.chapter == hit.chapter &&
+                it.verse == hit.verse
+        }.takeIf { it >= 0 } ?: 0
+        val context = SearchArrivalContext(
+            query = query.trim(),
+            hits = resolvedHits,
+            currentIndex = index,
+        )
+        openLocation(
+            editionSlug = hit.editionSlug,
+            bookCode = hit.bookCode,
+            chapter = hit.chapter,
+            scrollToVerse = hit.verse,
+            planContext = null,
+            preservingSearchArrival = context,
+        )
+    }
+
+    fun goPreviousSearchHit() {
+        val ctx = _searchArrivalContext.value ?: return
+        if (!ctx.canGoPreviousHit) return
+        val nextIndex = ctx.currentIndex - 1
+        val target = ctx.hits[nextIndex]
+        openLocation(
+            editionSlug = target.editionSlug,
+            bookCode = target.bookCode,
+            chapter = target.chapter,
+            scrollToVerse = target.verse,
+            planContext = null,
+            preservingSearchArrival = ctx.copy(currentIndex = nextIndex),
+        )
+    }
+
+    fun goNextSearchHit() {
+        val ctx = _searchArrivalContext.value ?: return
+        if (!ctx.canGoNextHit) return
+        val nextIndex = ctx.currentIndex + 1
+        val target = ctx.hits[nextIndex]
+        openLocation(
+            editionSlug = target.editionSlug,
+            bookCode = target.bookCode,
+            chapter = target.chapter,
+            scrollToVerse = target.verse,
+            planContext = null,
+            preservingSearchArrival = ctx.copy(currentIndex = nextIndex),
+        )
+    }
+
+    fun recenterSearchArrival() {
+        val hit = _searchArrivalContext.value?.currentHit ?: return
+        _focusedVerse.value = hit.verse
+        _scrollRequest.value = ScrollToVerseRequest(
+            triggerId = nextScrollTriggerId.incrementAndGet(),
+            editionSlug = hit.editionSlug,
+            bookCode = hit.bookCode,
+            chapter = hit.chapter,
+            verse = hit.verse,
+        )
+    }
+
+    fun dismissSearchArrival() {
+        _searchArrivalContext.value = null
+        _focusedVerse.value = null
+        _scrollRequest.value = null
     }
 
     fun goPreviousChapter() {
@@ -337,16 +530,18 @@ class ReaderViewModel(
 
     private fun navigateChapterRelative(bookCode: String, chapter: Int) {
         clearSelection()
+        _searchArrivalContext.value = null
+        _focusedVerse.value = null
+        _scrollRequest.value = null
+        val currentPlan = _activePlanContext.value
+        if (currentPlan != null &&
+            !(currentPlan.readingRef.bookCode == bookCode &&
+                chapter in currentPlan.readingRef.startChapter..currentPlan.readingRef.endChapter)
+        ) {
+            _activePlanContext.value = null
+        }
         viewModelScope.launch {
             readerPrefsRepository.setLocation(bookCode, chapter)
-            _scrollToVerse.value = null
-            val currentPlan = _activePlanContext.value
-            if (currentPlan != null &&
-                !(currentPlan.readingRef.bookCode == bookCode &&
-                    chapter in currentPlan.readingRef.startChapter..currentPlan.readingRef.endChapter)
-            ) {
-                _activePlanContext.value = null
-            }
         }
     }
 
@@ -520,7 +715,7 @@ class ReaderViewModel(
     }
 
     fun consumeScrollToVerse() {
-        _scrollToVerse.value = null
+        _scrollRequest.value = null
     }
 
     companion object {

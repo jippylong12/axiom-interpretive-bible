@@ -30,6 +30,26 @@ public struct AIBTextRangeSelection: Sendable, Equatable, Hashable {
     }
 }
 
+public struct AIBSearchArrivalContext: Sendable, Equatable {
+    public let query: String
+    public let hits: [AIBSearchHit]
+    public let currentIndex: Int
+
+    public init(query: String, hits: [AIBSearchHit], currentIndex: Int) {
+        self.query = query
+        self.hits = hits
+        self.currentIndex = currentIndex
+    }
+
+    public var currentHit: AIBSearchHit? {
+        guard hits.indices.contains(currentIndex) else { return nil }
+        return hits[currentIndex]
+    }
+
+    public var canGoPreviousHit: Bool { currentIndex > 0 }
+    public var canGoNextHit: Bool { currentIndex + 1 < hits.count }
+}
+
 @MainActor
 @Observable
 public final class ReaderViewModel {
@@ -47,7 +67,9 @@ public final class ReaderViewModel {
     public private(set) var chapterHighlights: [Int: AIBHighlight] = [:]
     public private(set) var chapterHighlightSpans: [Int: [AIBHighlight]] = [:]
     public var selectedVerseNumber: Int?
+    public private(set) var focusedVerseNumber: Int?
     public var textSelection: AIBTextRangeSelection?
+    public private(set) var searchArrivalContext: AIBSearchArrivalContext?
     public private(set) var activePlanContext: (planId: String, dayNumber: Int)?
     public private(set) var activePlanTitle: String?
     public private(set) var isActivePlanChapterCompleted: Bool = false
@@ -65,6 +87,18 @@ public final class ReaderViewModel {
     public var selectedVerseNumbers: Set<Int> = []
 
     public var isMultiSelectMode: Bool { !selectedVerseNumbers.isEmpty }
+
+    public var activeFocusedSearchTerms: [String] {
+        guard let hit = searchArrivalContext?.currentHit,
+              let payload = currentPayload,
+              hit.editionSlug == payload.editionSlug,
+              hit.bookCode == payload.book.code,
+              hit.chapter == payload.chapter,
+              focusedVerseNumber == hit.verse else {
+            return []
+        }
+        return hit.matchedTerms
+    }
 
     private var preferences: ReaderPreferences
 
@@ -133,6 +167,8 @@ public final class ReaderViewModel {
         currentEdition = editions.first { $0.slug == slug }
         selectedVerseNumbers.removeAll()
         textSelection = nil
+        focusedVerseNumber = nil
+        searchArrivalContext = nil
 
         do {
             books = try scriptureRepository.listBooks(editionSlug: slug)
@@ -155,7 +191,8 @@ public final class ReaderViewModel {
         chapter: Int,
         highlightVerse: Int? = nil,
         planContext: (planId: String, dayNumber: Int)? = nil,
-        editionSlug: String? = nil
+        editionSlug: String? = nil,
+        preservingSearchArrival: AIBSearchArrivalContext? = nil
     ) {
         if let editionSlug, editions.contains(where: { $0.slug == editionSlug }), editionSlug != preferences.editionSlug {
             preferences.editionSlug = editionSlug
@@ -171,8 +208,10 @@ public final class ReaderViewModel {
         preferences.chapter = max(1, chapter)
         preferences.verse = highlightVerse ?? 1
         selectedVerseNumber = highlightVerse
+        focusedVerseNumber = highlightVerse
         selectedVerseNumbers.removeAll()
         textSelection = nil
+        searchArrivalContext = preservingSearchArrival
         activePlanContext = planContext
         if highlightVerse != nil {
             scrollToVerseTrigger += 1
@@ -181,6 +220,77 @@ public final class ReaderViewModel {
         loadCurrentChapterAndAnnotations()
         refreshActivePlanState()
         prefsStore.save(preferences)
+    }
+
+    public func openFromSearch(
+        hit: AIBSearchHit,
+        query: String,
+        allHits: [AIBSearchHit]
+    ) {
+        let resolvedHits = allHits.isEmpty ? [hit] : allHits
+        let index = resolvedHits.firstIndex(where: { $0.id == hit.id }) ?? 0
+        let context = AIBSearchArrivalContext(
+            query: query,
+            hits: resolvedHits,
+            currentIndex: index
+        )
+        openLocation(
+            bookCode: hit.bookCode,
+            chapter: hit.chapter,
+            highlightVerse: hit.verse,
+            planContext: nil,
+            editionSlug: hit.editionSlug,
+            preservingSearchArrival: context
+        )
+    }
+
+    public func goPreviousSearchHit() {
+        guard let context = searchArrivalContext, context.canGoPreviousHit else { return }
+        let nextIndex = context.currentIndex - 1
+        let targetHit = context.hits[nextIndex]
+        let updated = AIBSearchArrivalContext(
+            query: context.query,
+            hits: context.hits,
+            currentIndex: nextIndex
+        )
+        openLocation(
+            bookCode: targetHit.bookCode,
+            chapter: targetHit.chapter,
+            highlightVerse: targetHit.verse,
+            planContext: nil,
+            editionSlug: targetHit.editionSlug,
+            preservingSearchArrival: updated
+        )
+    }
+
+    public func goNextSearchHit() {
+        guard let context = searchArrivalContext, context.canGoNextHit else { return }
+        let nextIndex = context.currentIndex + 1
+        let targetHit = context.hits[nextIndex]
+        let updated = AIBSearchArrivalContext(
+            query: context.query,
+            hits: context.hits,
+            currentIndex: nextIndex
+        )
+        openLocation(
+            bookCode: targetHit.bookCode,
+            chapter: targetHit.chapter,
+            highlightVerse: targetHit.verse,
+            planContext: nil,
+            editionSlug: targetHit.editionSlug,
+            preservingSearchArrival: updated
+        )
+    }
+
+    public func recenterSearchArrival() {
+        guard let hit = searchArrivalContext?.currentHit else { return }
+        focusedVerseNumber = hit.verse
+        scrollToVerseTrigger += 1
+    }
+
+    public func dismissSearchArrival() {
+        searchArrivalContext = nil
+        focusedVerseNumber = nil
     }
 
     public var canGoPrevious: Bool {

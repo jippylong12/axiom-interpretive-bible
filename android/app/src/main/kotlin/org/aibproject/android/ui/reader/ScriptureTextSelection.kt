@@ -31,6 +31,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
@@ -274,22 +275,39 @@ fun buildStyledScriptureText(
     bookmarkedVerses: Set<Int> = emptySet(),
     bookmarkInlineId: String? = null,
     appendInlineBookmark: (AnnotatedString.Builder.() -> Unit)? = null,
+    focusedVerse: Int? = null,
+    focusedSearchTerms: List<String> = emptyList(),
+    focusedVerseWash: Color = Color.Transparent,
+    focusedTermFill: Color = Color.Transparent,
 ): StyledScriptureText {
+    val cleanedTerms = focusedSearchTerms.map { it.trim() }.filter { it.isNotEmpty() }
     val mappings = mutableListOf<VerseTextSpanMapping>()
     val annotated = buildAnnotatedString {
         verses.forEachIndexed { index, verse ->
             val blockStart = length
+            val isFocused = (focusedVerse == verse.verse)
             if (showVerseNumbers) {
                 withStyle(
                     SpanStyle(
-                        fontSize = supSize,
-                        fontWeight = FontWeight.SemiBold,
+                        fontSize = if (isFocused) supSize * 1.08f else supSize,
+                        fontWeight = if (isFocused) FontWeight.Bold else FontWeight.SemiBold,
                         baselineShift = BaselineShift.Superscript,
                         fontFeatureSettings = "tnum",
                         color = verseNumberColor,
+                        background = if (isFocused) focusedTermFill else Color.Transparent,
                     ),
                 ) {
-                    append("${verse.verse}\u00A0")
+                    append(if (isFocused) "\u00A0${verse.verse}\u00A0" else "${verse.verse}\u00A0")
+                }
+                if (isFocused) append("\u00A0")
+            } else if (isFocused) {
+                withStyle(
+                    SpanStyle(
+                        fontWeight = FontWeight.Bold,
+                        color = verseNumberColor,
+                    ),
+                ) {
+                    append("\u25B8\u00A0")
                 }
             }
             if (bookmarkInlineId != null && verse.verse in bookmarkedVerses && appendInlineBookmark != null) {
@@ -307,6 +325,15 @@ fun buildStyledScriptureText(
                 textEndInAnnotated = textEnd,
             )
 
+            // Apply search/saved arrival wash behind the focused verse
+            if (isFocused && verse.text.isNotEmpty() && focusedVerseWash != Color.Transparent) {
+                addStyle(
+                    style = SpanStyle(background = focusedVerseWash),
+                    start = textStart,
+                    end = textEnd,
+                )
+            }
+
             // Apply persisted highlights (whole-verse or word/phrase spans)
             val verseHighlights = highlightsByVerse[verse.verse].orEmpty()
             for (h in verseHighlights) {
@@ -318,6 +345,30 @@ fun buildStyledScriptureText(
                         start = textStart + s,
                         end = textStart + e,
                     )
+                }
+            }
+
+            // Emphasize exact matched search terms inside the focused target verse
+            if (isFocused && cleanedTerms.isNotEmpty() && verse.text.isNotEmpty()) {
+                for (term in cleanedTerms) {
+                    var startIdx = 0
+                    while (startIdx < verse.text.length) {
+                        val found = verse.text.indexOf(term, startIndex = startIdx, ignoreCase = true)
+                        if (found < 0) break
+                        val endIdx = (found + term.length).coerceAtMost(verse.text.length)
+                        if (found < endIdx) {
+                            addStyle(
+                                style = SpanStyle(
+                                    background = focusedTermFill,
+                                    fontWeight = FontWeight.SemiBold,
+                                    textDecoration = TextDecoration.Underline,
+                                ),
+                                start = textStart + found,
+                                end = textStart + endIdx,
+                            )
+                        }
+                        startIdx = endIdx
+                    }
                 }
             }
 

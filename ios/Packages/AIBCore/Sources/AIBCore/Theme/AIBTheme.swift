@@ -25,6 +25,22 @@ public enum AIBTheme {
     public static let primary = adaptiveColor(light: 0x9A4420, dark: 0xE0A958)
     public static let accentGold = adaptiveColor(light: 0x966B1D, dark: 0xE0A958)
 
+    /// Subtle warm wash applied across a target verse when arriving from Search or Saved.
+    public static let searchArrivalVerseWash = adaptiveColor(
+        light: 0xE8B949,
+        dark: 0xE0A958,
+        lightAlpha: 0.17,
+        darkAlpha: 0.17
+    )
+
+    /// Stronger luminous callout applied behind matched search words inside the target verse.
+    public static let searchArrivalTermFill = adaptiveColor(
+        light: 0xE2A42B,
+        dark: 0xE8B256,
+        lightAlpha: 0.38,
+        darkAlpha: 0.38
+    )
+
     // MARK: - 4-Color Verse Highlight Fills & Swatches
 
     /// Translucent background fill applied behind highlighted scripture verses.

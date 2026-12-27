@@ -269,18 +269,17 @@ fun AibRootApp(
                                     viewModel = searchViewModel,
                                     onHitClick = { hit ->
                                         scope.launch {
-                                            readerViewModel.openLocation(
-                                                editionSlug = hit.editionSlug,
-                                                bookCode = hit.bookCode,
-                                                chapter = hit.chapter,
-                                                scrollToVerse = hit.verse,
-                                                planContext = null,
+                                            val searchState = searchViewModel.uiState.value
+                                            readerViewModel.openFromSearch(
+                                                hit = hit,
+                                                query = searchState.query,
+                                                allHits = searchState.hits,
                                             )
                                             readerViewModel.uiState.first { state ->
                                                 state.currentPayload?.edition?.slug == hit.editionSlug &&
                                                     state.currentPayload.book.code == hit.bookCode &&
                                                     state.currentPayload.chapter == hit.chapter &&
-                                                    state.scrollToVerse == hit.verse
+                                                    state.focusedVerse == hit.verse
                                             }
                                             navigateToTab(AibRoute.Read)
                                         }

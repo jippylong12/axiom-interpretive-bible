@@ -73,6 +73,14 @@ public struct ReaderScreen: View {
                     Divider().overlay(AIBTheme.rule)
                 }
 
+                if let searchContext = viewModel.searchArrivalContext,
+                   let hit = searchContext.currentHit,
+                   hit.bookCode == viewModel.currentPayload?.book.code,
+                   hit.chapter == viewModel.currentPayload?.chapter {
+                    searchArrivalBanner(context: searchContext, hit: hit)
+                    Divider().overlay(AIBTheme.rule)
+                }
+
                 readingScrollPane
             }
             .background(AIBTheme.paper.ignoresSafeArea())
@@ -348,6 +356,91 @@ public struct ReaderScreen: View {
         .background(AIBTheme.paperSunken)
     }
 
+    // MARK: - Search Arrival Guidance Strip
+
+    private func searchArrivalBanner(context: AIBSearchArrivalContext, hit: AIBSearchHit) -> some View {
+        HStack(spacing: 8) {
+            Button {
+                viewModel.recenterSearchArrival()
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(AIBTheme.primary)
+
+                    VStack(alignment: .leading, spacing: 1) {
+                        let countSuffix = context.hits.count > 1
+                            ? " \u{00B7} \(context.currentIndex + 1) of \(context.hits.count)"
+                            : ""
+                        Text("\"\(context.query)\"\(countSuffix)")
+                            .font(.caption.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(AIBTheme.primary)
+                            .lineLimit(1)
+
+                        Text("\(hit.bookName) \(hit.chapter):\(hit.verse)")
+                            .font(.subheadline.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(AIBTheme.ink)
+                            .lineLimit(1)
+                    }
+                }
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Jump to \(hit.bookName) \(hit.chapter):\(hit.verse) for search \(context.query)")
+            .accessibilityIdentifier("reader.searchArrival.recenterButton")
+
+            if context.hits.count > 1 {
+                Button {
+                    viewModel.goPreviousSearchHit()
+                } label: {
+                    Image(systemName: "chevron.up")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(context.canGoPreviousHit ? AIBTheme.ink : AIBTheme.inkMuted.opacity(0.4))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(!context.canGoPreviousHit)
+                .accessibilityLabel("Previous Search Match")
+                .accessibilityIdentifier("reader.searchArrival.prevHitButton")
+
+                Button {
+                    viewModel.goNextSearchHit()
+                } label: {
+                    Image(systemName: "chevron.down")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(context.canGoNextHit ? AIBTheme.ink : AIBTheme.inkMuted.opacity(0.4))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(!context.canGoNextHit)
+                .accessibilityLabel("Next Search Match")
+                .accessibilityIdentifier("reader.searchArrival.nextHitButton")
+            }
+
+            Button {
+                viewModel.dismissSearchArrival()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(AIBTheme.inkSecondary)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Dismiss Search Guidance")
+            .accessibilityIdentifier("reader.searchArrival.dismissButton")
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 6)
+        .padding(.vertical, 4)
+        .background(AIBTheme.paperSunken)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("reader.searchArrivalBanner")
+    }
+
     // MARK: - Reading Scroll Pane
 
     private var readingScrollPane: some View {
@@ -391,7 +484,9 @@ public struct ReaderScreen: View {
                                 bookmarksByVerse: viewModel.chapterBookmarks,
                                 highlightSpansByVerse: viewModel.chapterHighlightSpans,
                                 activeTextSelection: viewModel.textSelection,
-                                scrollToVerse: viewModel.selectedVerseNumber,
+                                focusedVerse: viewModel.focusedVerseNumber,
+                                focusedSearchTerms: viewModel.activeFocusedSearchTerms,
+                                scrollToVerse: viewModel.focusedVerseNumber,
                                 scrollToVerseTrigger: viewModel.scrollToVerseTrigger,
                                 onVerseTapped: { verse in
                                     viewModel.selectedVerseNumber = verse.verse
@@ -435,6 +530,28 @@ public struct ReaderScreen: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+                #if canImport(UIKit)
+                .background(
+                    AIBChapterSwipeScrollAttachment(
+                        isEnabled: !isInMultiSelectMode
+                            && viewModel.textSelection == nil
+                            && !viewModel.isUnavailableInPreviewEdition,
+                        canGoPrevious: viewModel.canGoPrevious,
+                        canGoNext: viewModel.canGoNext,
+                        onSwipePrevious: {
+                            withAnimation(.easeOut(duration: 0.18)) {
+                                viewModel.goPreviousChapter()
+                            }
+                        },
+                        onSwipeNext: {
+                            withAnimation(.easeOut(duration: 0.18)) {
+                                viewModel.goNextChapter()
+                            }
+                        }
+                    )
+                    .frame(width: 0, height: 0)
+                )
+                #endif
             }
             .onAppear {
                 scrollToTargetIfNeeded(using: proxy)
@@ -446,12 +563,12 @@ public struct ReaderScreen: View {
                 }
             }
             .onChange(of: viewModel.currentPayload?.book.code) { _, _ in
-                if viewModel.selectedVerseNumber == nil {
+                if viewModel.focusedVerseNumber == nil {
                     proxy.scrollTo("reader.top", anchor: .top)
                 }
             }
             .onChange(of: viewModel.currentPayload?.chapter) { _, _ in
-                if viewModel.selectedVerseNumber == nil {
+                if viewModel.focusedVerseNumber == nil {
                     proxy.scrollTo("reader.top", anchor: .top)
                 }
             }
@@ -469,7 +586,7 @@ public struct ReaderScreen: View {
 
     private func scrollToTargetIfNeeded(using proxy: ScrollViewProxy) {
         guard let payload = viewModel.currentPayload,
-              let target = viewModel.selectedVerseNumber else { return }
+              let target = viewModel.focusedVerseNumber else { return }
         let targetID = Self.verseRowIdentity(
             editionSlug: payload.editionSlug,
             bookCode: payload.book.code,
@@ -1006,3 +1123,141 @@ public struct ReaderScreen: View {
         .accessibilityIdentifier("reader.unavailablePreviewCard")
     }
 }
+
+#if canImport(UIKit)
+/// Attaches a horizontal-only UIPanGestureRecognizer to the enclosing reading UIScrollView
+/// so swiping left/right navigates chapters without conflicting with vertical scrolling,
+/// single-tap verse actions, or long-press drag text selection/highlighting.
+private struct AIBChapterSwipeScrollAttachment: UIViewRepresentable {
+    let isEnabled: Bool
+    let canGoPrevious: Bool
+    let canGoNext: Bool
+    let onSwipePrevious: () -> Void
+    let onSwipeNext: () -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    func makeUIView(context: Context) -> ProbeView {
+        let view = ProbeView()
+        view.backgroundColor = .clear
+        view.isUserInteractionEnabled = false
+        view.coordinator = context.coordinator
+        syncCoordinator(context.coordinator)
+        return view
+    }
+
+    func updateUIView(_ uiView: ProbeView, context: Context) {
+        syncCoordinator(context.coordinator)
+        uiView.attachIfNeeded()
+    }
+
+    private func syncCoordinator(_ coordinator: Coordinator) {
+        coordinator.isEnabled = isEnabled
+        coordinator.canGoPrevious = canGoPrevious
+        coordinator.canGoNext = canGoNext
+        coordinator.onSwipePrevious = onSwipePrevious
+        coordinator.onSwipeNext = onSwipeNext
+    }
+
+    final class ProbeView: UIView {
+        weak var coordinator: Coordinator?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            attachIfNeeded()
+        }
+
+        func attachIfNeeded() {
+            guard window != nil, let coordinator else { return }
+            var ancestor: UIView? = superview
+            while let current = ancestor {
+                if let scrollView = current as? UIScrollView, scrollView.isScrollEnabled {
+                    coordinator.attach(to: scrollView)
+                    break
+                }
+                ancestor = current.superview
+            }
+        }
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var isEnabled: Bool = true
+        var canGoPrevious: Bool = false
+        var canGoNext: Bool = false
+        var onSwipePrevious: () -> Void = {}
+        var onSwipeNext: () -> Void = {}
+
+        private weak var attachedScrollView: UIScrollView?
+        private var panRecognizer: UIPanGestureRecognizer?
+
+        func attach(to scrollView: UIScrollView) {
+            if attachedScrollView === scrollView, panRecognizer != nil {
+                return
+            }
+            if let oldPan = panRecognizer {
+                attachedScrollView?.removeGestureRecognizer(oldPan)
+            }
+            let pan = UIPanGestureRecognizer(target: self, action: #selector(handlePan(_:)))
+            pan.maximumNumberOfTouches = 1
+            pan.cancelsTouchesInView = true
+            pan.delegate = self
+            scrollView.addGestureRecognizer(pan)
+            attachedScrollView = scrollView
+            panRecognizer = pan
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard isEnabled,
+                  let pan = gestureRecognizer as? UIPanGestureRecognizer,
+                  let view = pan.view else {
+                return false
+            }
+
+            // Never steal touches while a UITextView inside the chapter has an active selection
+            if Self.hasActiveTextSelection(in: view) {
+                return false
+            }
+
+            let velocity = pan.velocity(in: view)
+            guard abs(velocity.x) > max(90, abs(velocity.y) * 1.6) else {
+                return false
+            }
+
+            if velocity.x < 0 {
+                return canGoNext
+            } else {
+                return canGoPrevious
+            }
+        }
+
+        private static func hasActiveTextSelection(in root: UIView) -> Bool {
+            if let textView = root as? UITextView, textView.selectedRange.length > 0 {
+                return true
+            }
+            for sub in root.subviews where hasActiveTextSelection(in: sub) {
+                return true
+            }
+            return false
+        }
+
+        @objc private func handlePan(_ pan: UIPanGestureRecognizer) {
+            guard pan.state == .ended, let view = pan.view else { return }
+            let translation = pan.translation(in: view)
+            let velocity = pan.velocity(in: view)
+
+            // Guard against diagonal drift over the course of the swipe
+            guard abs(translation.x) > abs(translation.y) * 1.25 else { return }
+
+            if (translation.x <= -54 || (translation.x <= -34 && velocity.x <= -360)), canGoNext {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                onSwipeNext()
+            } else if (translation.x >= 54 || (translation.x >= 34 && velocity.x >= 360)), canGoPrevious {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                onSwipePrevious()
+            }
+        }
+    }
+}
+#endif

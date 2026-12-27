@@ -1,4 +1,41 @@
+import Foundation
 import SwiftUI
+
+struct AIBVerseUTF16Span: Sendable, Equatable {
+    let verseNumber: Int
+    let textRange: NSRange
+}
+
+enum AIBScrollTaskGuard {
+    static func shouldApplyScroll(
+        expectedChapterIdentity: String,
+        expectedTargetVerse: Int,
+        currentChapterIdentity: String?,
+        currentFocusedVerse: Int?
+    ) -> Bool {
+        currentChapterIdentity == expectedChapterIdentity
+            && currentFocusedVerse == expectedTargetVerse
+    }
+}
+
+enum AIBTextSelectionRangeMapper {
+    static func mapToNSRange(
+        _ selection: AIBTextRangeSelection,
+        spans: [AIBVerseUTF16Span]
+    ) -> NSRange? {
+        guard !selection.isEmpty,
+              let startSpan = spans.first(where: { $0.verseNumber == selection.start.verse }),
+              let endSpan = spans.first(where: { $0.verseNumber == selection.end.verse }) else {
+            return nil
+        }
+        let clampedStart = min(max(selection.start.charOffset, 0), startSpan.textRange.length)
+        let clampedEnd = min(max(selection.end.charOffset, 0), endSpan.textRange.length)
+        let globalStart = startSpan.textRange.location + clampedStart
+        let globalEnd = endSpan.textRange.location + clampedEnd
+        guard globalEnd > globalStart else { return nil }
+        return NSRange(location: globalStart, length: globalEnd - globalStart)
+    }
+}
 
 #if canImport(UIKit)
 import UIKit
@@ -15,6 +52,8 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
     public let bookmarksByVerse: [Int: AIBBookmark]
     public let highlightSpansByVerse: [Int: [AIBHighlight]]
     public let activeTextSelection: AIBTextRangeSelection?
+    public let focusedVerse: Int?
+    public let focusedSearchTerms: [String]
     public let scrollToVerse: Int?
     public let scrollToVerseTrigger: Int
     public let onVerseTapped: (AIBVerse) -> Void
@@ -29,6 +68,8 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         bookmarksByVerse: [Int: AIBBookmark],
         highlightSpansByVerse: [Int: [AIBHighlight]],
         activeTextSelection: AIBTextRangeSelection?,
+        focusedVerse: Int? = nil,
+        focusedSearchTerms: [String] = [],
         scrollToVerse: Int?,
         scrollToVerseTrigger: Int,
         onVerseTapped: @escaping (AIBVerse) -> Void,
@@ -42,6 +83,8 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         self.bookmarksByVerse = bookmarksByVerse
         self.highlightSpansByVerse = highlightSpansByVerse
         self.activeTextSelection = activeTextSelection
+        self.focusedVerse = focusedVerse
+        self.focusedSearchTerms = focusedSearchTerms
         self.scrollToVerse = scrollToVerse
         self.scrollToVerseTrigger = scrollToVerseTrigger
         self.onVerseTapped = onVerseTapped
@@ -77,7 +120,19 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         textView.addGestureRecognizer(tap)
         context.coordinator.textView = textView
 
+        let chapterIdentity = "\(payload.editionSlug):\(payload.book.code):\(payload.chapter)"
+        context.coordinator.currentChapterIdentity = chapterIdentity
+        context.coordinator.currentFocusedVerse = focusedVerse
         applyContent(to: textView, coordinator: context.coordinator)
+        if let targetVerse = scrollToVerse {
+            context.coordinator.lastScrollTrigger = scrollToVerseTrigger
+            scrollToVerseIfPossible(
+                targetVerse,
+                chapterIdentity: chapterIdentity,
+                in: textView,
+                coordinator: context.coordinator
+            )
+        }
         return textView
     }
 
@@ -85,6 +140,17 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         context.coordinator.onVerseTapped = onVerseTapped
         context.coordinator.onTextSelectionChanged = onTextSelectionChanged
         uiView.tintColor = UIColor(AIBTheme.primary)
+
+        let chapterIdentity = "\(payload.editionSlug):\(payload.book.code):\(payload.chapter)"
+        let didChangeChapter = context.coordinator.currentChapterIdentity != nil
+            && context.coordinator.currentChapterIdentity != chapterIdentity
+        context.coordinator.currentChapterIdentity = chapterIdentity
+        context.coordinator.currentFocusedVerse = focusedVerse
+
+        if didChangeChapter || (scrollToVerse == nil && focusedVerse == nil) {
+            context.coordinator.scrollTask?.cancel()
+            context.coordinator.scrollTask = nil
+        }
 
         let renderKey = RenderKey(
             editionSlug: payload.editionSlug,
@@ -96,17 +162,36 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
             isFlowingMode: isFlowingMode,
             showVerseNumbers: showVerseNumbers,
             bookmarkedVerses: Set(bookmarksByVerse.keys),
-            highlightSpans: highlightSpansByVerse
+            highlightSpans: highlightSpansByVerse,
+            focusedVerse: focusedVerse,
+            focusedSearchTerms: focusedSearchTerms
         )
 
+        let typographyKey = TypographyReflowKey(
+            editionSlug: payload.editionSlug,
+            bookCode: payload.book.code,
+            chapter: payload.chapter,
+            fontScale: fontScale,
+            lineSpacingMultiplier: lineSpacingMultiplier,
+            isFlowingMode: isFlowingMode,
+            showVerseNumbers: showVerseNumbers
+        )
+        let didReflowTypography = !didChangeChapter
+            && context.coordinator.lastTypographyKey != nil
+            && context.coordinator.lastTypographyKey != typographyKey
+        context.coordinator.lastTypographyKey = typographyKey
+
         if context.coordinator.lastRenderKey != renderKey {
-            let preservedRange = uiView.selectedRange
             context.coordinator.isUpdatingProgrammatically = true
             applyContent(to: uiView, coordinator: context.coordinator)
-            if activeTextSelection != nil,
-               preservedRange.length > 0,
-               NSMaxRange(preservedRange) <= (uiView.attributedText?.length ?? 0) {
-                uiView.selectedRange = preservedRange
+            if let selection = activeTextSelection,
+               !selection.isEmpty,
+               let mappedRange = Coordinator.mapTextSelectionToNSRange(
+                   selection,
+                   verseRanges: context.coordinator.verseRanges
+               ),
+               NSMaxRange(mappedRange) <= (uiView.attributedText?.length ?? 0) {
+                uiView.selectedRange = mappedRange
             }
             context.coordinator.isUpdatingProgrammatically = false
             context.coordinator.lastRenderKey = renderKey
@@ -121,7 +206,19 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         if let targetVerse = scrollToVerse,
            context.coordinator.lastScrollTrigger != scrollToVerseTrigger {
             context.coordinator.lastScrollTrigger = scrollToVerseTrigger
-            scrollToVerseIfPossible(targetVerse, in: uiView, coordinator: context.coordinator)
+            scrollToVerseIfPossible(
+                targetVerse,
+                chapterIdentity: chapterIdentity,
+                in: uiView,
+                coordinator: context.coordinator
+            )
+        } else if didReflowTypography, let pinnedVerse = focusedVerse {
+            scrollToVerseIfPossible(
+                pinnedVerse,
+                chapterIdentity: chapterIdentity,
+                in: uiView,
+                coordinator: context.coordinator
+            )
         }
     }
 
@@ -146,11 +243,18 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         let bodyDescriptor = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body)
             .withDesign(.serif) ?? UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body)
         let bodyFont = UIFont(descriptor: bodyDescriptor, size: bodySize)
+        let semiboldBodyDescriptor = bodyDescriptor.addingAttributes([
+            .traits: [UIFontDescriptor.TraitKey.weight: UIFont.Weight.semibold]
+        ])
+        let semiboldBodyFont = UIFont(descriptor: semiboldBodyDescriptor, size: bodySize)
         let verseNumFont = UIFont.monospacedDigitSystemFont(ofSize: verseNumSize, weight: .semibold)
+        let focusedVerseNumFont = UIFont.monospacedDigitSystemFont(ofSize: verseNumSize * 1.08, weight: .bold)
 
         let inkColor = UIColor(AIBTheme.ink)
         let primaryColor = UIColor(AIBTheme.primary)
         let mutedColor = UIColor(AIBTheme.inkMuted)
+        let arrivalWashColor = UIColor(AIBTheme.searchArrivalVerseWash)
+        let arrivalTermColor = UIColor(AIBTheme.searchArrivalTermFill)
 
         let lineSpacing = max(0, bodySize * CGFloat(lineSpacingMultiplier - 1.0))
         let paragraphStyle = NSMutableParagraphStyle()
@@ -158,6 +262,9 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         paragraphStyle.paragraphSpacing = isFlowingMode ? 16 : 10
         paragraphStyle.alignment = .natural
 
+        let cleanedSearchTerms = focusedSearchTerms
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
         let footnoteVerses = Set(payload.footnotes.map(\.verseStart))
         let attributed = NSMutableAttributedString()
         var ranges: [VerseTextRange] = []
@@ -165,15 +272,38 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         for (index, verse) in payload.verses.enumerated() {
             let blockStart = attributed.length
             let isBookmarked = bookmarksByVerse[verse.verse] != nil
+            let isFocused = (focusedVerse == verse.verse)
 
             if showVerseNumbers {
-                let numAttrs: [NSAttributedString.Key: Any] = [
-                    .font: verseNumFont,
-                    .foregroundColor: isBookmarked ? primaryColor : mutedColor,
-                    .baselineOffset: 4,
+                if isFocused {
+                    let badgeAttrs: [NSAttributedString.Key: Any] = [
+                        .font: focusedVerseNumFont,
+                        .foregroundColor: primaryColor,
+                        .backgroundColor: arrivalTermColor,
+                        .baselineOffset: 4,
+                        .paragraphStyle: paragraphStyle
+                    ]
+                    attributed.append(NSAttributedString(string: "\u{00A0}\(verse.verse)\u{00A0}", attributes: badgeAttrs))
+                    attributed.append(NSAttributedString(string: "\u{00A0}", attributes: [
+                        .font: bodyFont,
+                        .paragraphStyle: paragraphStyle
+                    ]))
+                } else {
+                    let numAttrs: [NSAttributedString.Key: Any] = [
+                        .font: verseNumFont,
+                        .foregroundColor: isBookmarked ? primaryColor : mutedColor,
+                        .baselineOffset: 4,
+                        .paragraphStyle: paragraphStyle
+                    ]
+                    attributed.append(NSAttributedString(string: "\(verse.verse)\u{00A0}", attributes: numAttrs))
+                }
+            } else if isFocused {
+                let markerAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: bodySize * 0.88, weight: .bold),
+                    .foregroundColor: primaryColor,
                     .paragraphStyle: paragraphStyle
                 ]
-                attributed.append(NSAttributedString(string: "\(verse.verse)\u{00A0}", attributes: numAttrs))
+                attributed.append(NSAttributedString(string: "\u{25B8}\u{00A0}", attributes: markerAttrs))
             }
 
             if isBookmarked {
@@ -201,6 +331,14 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
             let textEnd = attributed.length
             let textLen = textEnd - textStart
 
+            if isFocused, textLen > 0 {
+                attributed.addAttribute(
+                    .backgroundColor,
+                    value: arrivalWashColor,
+                    range: NSRange(location: textStart, length: textLen)
+                )
+            }
+
             // Apply persisted whole-verse & word/phrase span highlights
             let spans = highlightSpansByVerse[verse.verse] ?? []
             for hl in spans {
@@ -212,6 +350,34 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
                         value: UIColor(AIBTheme.highlightFill(for: hl.color)),
                         range: NSRange(location: textStart + s, length: e - s)
                     )
+                }
+            }
+
+            // Emphasize exact matched search terms inside the focused target verse
+            if isFocused, !cleanedSearchTerms.isEmpty, textLen > 0 {
+                let nsVerse = verse.text as NSString
+                for term in cleanedSearchTerms {
+                    var searchRange = NSRange(location: 0, length: nsVerse.length)
+                    while searchRange.location < nsVerse.length {
+                        let found = nsVerse.range(
+                            of: term,
+                            options: [.caseInsensitive, .diacriticInsensitive],
+                            range: searchRange
+                        )
+                        guard found.location != NSNotFound, found.length > 0 else { break }
+                        let globalRange = NSRange(location: textStart + found.location, length: found.length)
+                        if NSMaxRange(globalRange) <= textEnd {
+                            attributed.addAttributes([
+                                .backgroundColor: arrivalTermColor,
+                                .font: semiboldBodyFont,
+                                .underlineStyle: NSUnderlineStyle.single.rawValue,
+                                .underlineColor: primaryColor
+                            ], range: globalRange)
+                        }
+                        let nextLoc = NSMaxRange(found)
+                        guard nextLoc <= nsVerse.length else { break }
+                        searchRange = NSRange(location: nextLoc, length: nsVerse.length - nextLoc)
+                    }
                 }
             }
 
@@ -251,35 +417,82 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
 
     private func scrollToVerseIfPossible(
         _ targetVerse: Int,
+        chapterIdentity: String,
         in textView: UITextView,
         coordinator: Coordinator
     ) {
-        guard let rangeInfo = coordinator.verseRanges.first(where: { $0.verse.verse == targetVerse }) else {
-            return
-        }
-        DispatchQueue.main.async {
-            textView.layoutIfNeeded()
-            guard let startPos = textView.position(from: textView.beginningOfDocument, offset: rangeInfo.blockRange.location),
-                  let endPos = textView.position(from: startPos, offset: min(rangeInfo.blockRange.length, 20)),
-                  let textRange = textView.textRange(from: startPos, to: endPos) else { return }
-            let rect = textView.firstRect(for: textRange)
-            guard !rect.isNull, !rect.isInfinite else { return }
-
-            var ancestor: UIView? = textView.superview
-            while let view = ancestor {
-                if let scrollView = view as? UIScrollView, scrollView.isScrollEnabled {
-                    let converted = textView.convert(rect, to: scrollView)
-                    let targetY = max(0, converted.minY - scrollView.bounds.height * 0.25)
-                    let maxOffset = max(0, scrollView.contentSize.height - scrollView.bounds.height + scrollView.adjustedContentInset.bottom)
-                    scrollView.setContentOffset(CGPoint(x: 0, y: min(targetY, maxOffset)), animated: true)
-                    break
+        coordinator.scrollTask?.cancel()
+        coordinator.scrollTask = Task { @MainActor [weak textView, weak coordinator] in
+            // Execute across progressive layout stabilization ticks so TextKit 2 lazy paragraphs
+            // and SwiftUI's outer UIScrollView contentSize settle accurately at any font scale.
+            for delayMs in [0, 45, 140, 260] {
+                if delayMs > 0 {
+                    try? await Task.sleep(for: .milliseconds(delayMs))
                 }
-                ancestor = view.superview
+                guard !Task.isCancelled,
+                      let textView,
+                      let coordinator,
+                      AIBScrollTaskGuard.shouldApplyScroll(
+                          expectedChapterIdentity: chapterIdentity,
+                          expectedTargetVerse: targetVerse,
+                          currentChapterIdentity: coordinator.currentChapterIdentity,
+                          currentFocusedVerse: coordinator.currentFocusedVerse
+                      ) else {
+                    return
+                }
+                guard textView.window != nil,
+                      textView.bounds.width > 0,
+                      let rangeInfo = coordinator.verseRanges.first(where: { $0.verse.verse == targetVerse }) else {
+                    continue
+                }
+
+                if let tlm = textView.textLayoutManager {
+                    tlm.ensureLayout(for: tlm.documentRange)
+                } else {
+                    textView.layoutManager.ensureLayout(for: textView.textContainer)
+                }
+                textView.invalidateIntrinsicContentSize()
+                textView.layoutIfNeeded()
+
+                guard let startPos = textView.position(from: textView.beginningOfDocument, offset: rangeInfo.blockRange.location),
+                      let endPos = textView.position(from: startPos, offset: max(1, min(rangeInfo.blockRange.length, 24))),
+                      let textRange = textView.textRange(from: startPos, to: endPos) else {
+                    continue
+                }
+                let rect = textView.firstRect(for: textRange)
+                guard !rect.isNull, !rect.isInfinite, rect.height > 0 else { continue }
+
+                var ancestor: UIView? = textView.superview
+                while let view = ancestor {
+                    if let scrollView = view as? UIScrollView, scrollView.isScrollEnabled {
+                        scrollView.layoutIfNeeded()
+                        let converted = textView.convert(rect, to: scrollView)
+                        let targetY = max(0, converted.minY - scrollView.bounds.height * 0.22)
+                        let contentHeight = max(scrollView.contentSize.height, textView.frame.maxY + 24)
+                        let maxOffset = max(0, contentHeight - scrollView.bounds.height + scrollView.adjustedContentInset.bottom)
+                        let clampedY = min(targetY, maxOffset)
+                        if abs(scrollView.contentOffset.y - clampedY) > 2.0 {
+                            scrollView.setContentOffset(CGPoint(x: 0, y: clampedY), animated: delayMs > 0 && delayMs <= 60)
+                        }
+                        break
+                    }
+                    ancestor = view.superview
+                }
             }
         }
     }
 
     // MARK: - Supporting Types
+
+    struct TypographyReflowKey: Equatable {
+        let editionSlug: String
+        let bookCode: String
+        let chapter: Int
+        let fontScale: Double
+        let lineSpacingMultiplier: Double
+        let isFlowingMode: Bool
+        let showVerseNumbers: Bool
+    }
 
     struct RenderKey: Equatable {
         let editionSlug: String
@@ -292,6 +505,8 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         let showVerseNumbers: Bool
         let bookmarkedVerses: Set<Int>
         let highlightSpans: [Int: [AIBHighlight]]
+        let focusedVerse: Int?
+        let focusedSearchTerms: [String]
     }
 
     struct VerseTextRange {
@@ -306,8 +521,22 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         weak var textView: UITextView?
         var verseRanges: [VerseTextRange] = []
         var lastRenderKey: RenderKey?
+        var lastTypographyKey: TypographyReflowKey?
+        var currentChapterIdentity: String?
+        var currentFocusedVerse: Int?
         var lastScrollTrigger: Int = -1
+        var scrollTask: Task<Void, Never>?
         var isUpdatingProgrammatically = false
+
+        static func mapTextSelectionToNSRange(
+            _ selection: AIBTextRangeSelection,
+            verseRanges: [VerseTextRange]
+        ) -> NSRange? {
+            let spans = verseRanges.map {
+                AIBVerseUTF16Span(verseNumber: $0.verse.verse, textRange: $0.textRange)
+            }
+            return AIBTextSelectionRangeMapper.mapToNSRange(selection, spans: spans)
+        }
 
         init(
             onVerseTapped: @escaping (AIBVerse) -> Void,

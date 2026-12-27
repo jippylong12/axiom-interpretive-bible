@@ -6,6 +6,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -41,9 +43,12 @@ import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.FormatColorReset
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -76,10 +81,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -104,6 +113,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.aibproject.android.model.AibBracketFootnote
 import org.aibproject.android.model.AibChapterPayload
+import org.aibproject.android.model.AibSearchHit
 import org.aibproject.android.model.AibVerse
 import org.aibproject.android.model.HighlightColor
 import org.aibproject.android.model.MAIN_EDITION_CODE
@@ -153,6 +163,10 @@ fun ReaderScreen(
         onUpdateTextSelection = viewModel::updateTextSelection,
         onApplyHighlightToTextSelection = viewModel::applyHighlightToTextSelection,
         onClearTextSelection = viewModel::clearTextSelection,
+        onPreviousSearchHit = viewModel::goPreviousSearchHit,
+        onNextSearchHit = viewModel::goNextSearchHit,
+        onRecenterSearchArrival = viewModel::recenterSearchArrival,
+        onDismissSearchArrival = viewModel::dismissSearchArrival,
         onReplayOnboarding = onReplayOnboarding,
         modifier = modifier,
     )
@@ -187,6 +201,10 @@ fun ReaderScreen(
     onUpdateTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit = { _, _ -> },
     onApplyHighlightToTextSelection: (HighlightColor?) -> Unit = {},
     onClearTextSelection: () -> Unit = {},
+    onPreviousSearchHit: () -> Unit = {},
+    onNextSearchHit: () -> Unit = {},
+    onRecenterSearchArrival: () -> Unit = {},
+    onDismissSearchArrival: () -> Unit = {},
     onReplayOnboarding: () -> Unit = {},
 ) {
     var showBookChapterSheet by rememberSaveable { mutableStateOf(false) }
@@ -386,6 +404,23 @@ fun ReaderScreen(
                 )
             }
 
+            val searchCtx = uiState.searchArrivalContext
+            val searchHit = searchCtx?.currentHit
+            if (searchCtx != null &&
+                searchHit != null &&
+                searchHit.bookCode == payload?.book?.code &&
+                searchHit.chapter == payload.chapter
+            ) {
+                SearchArrivalGuidanceBanner(
+                    context = searchCtx,
+                    hit = searchHit,
+                    onRecenter = onRecenterSearchArrival,
+                    onPreviousHit = onPreviousSearchHit,
+                    onNextHit = onNextSearchHit,
+                    onDismiss = onDismissSearchArrival,
+                )
+            }
+
             if (uiState.isSelectionMode && uiState.selectedVerses.isEmpty()) {
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant,
@@ -454,6 +489,8 @@ fun ReaderScreen(
                             payload = payload,
                             uiState = uiState,
                             darkTheme = darkTheme,
+                            onPreviousChapter = onPreviousChapter,
+                            onNextChapter = onNextChapter,
                             onVerseClick = onVerseClick,
                             onToggleVerseSelection = onToggleVerseSelection,
                             onStartTextSelection = onStartTextSelection,
@@ -569,6 +606,108 @@ fun ReaderScreen(
             },
             onDismiss = { showTypographySheet = false },
         )
+    }
+}
+
+@Composable
+private fun SearchArrivalGuidanceBanner(
+    context: SearchArrivalContext,
+    hit: AibSearchHit,
+    onRecenter: () -> Unit,
+    onPreviousHit: () -> Unit,
+    onNextHit: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("reader_search_arrival_banner"),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .clickable(onClick = onRecenter)
+                    .testTag("reader_search_arrival_recenter_button"),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Search,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp),
+                )
+                Column {
+                    val countSuffix = if (context.hits.size > 1) {
+                        " \u00B7 ${context.currentIndex + 1} of ${context.hits.size}"
+                    } else {
+                        ""
+                    }
+                    Text(
+                        text = "\"${context.query}\"$countSuffix",
+                        style = tabularFiguresStyle(MaterialTheme.typography.labelMedium),
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "${hit.bookName} ${hit.chapter}:${hit.verse}",
+                        style = tabularFiguresStyle(MaterialTheme.typography.titleSmall),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+
+            if (context.hits.size > 1) {
+                IconButton(
+                    onClick = onPreviousHit,
+                    enabled = context.canGoPreviousHit,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("reader_search_arrival_prev_button"),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.KeyboardArrowUp,
+                        contentDescription = "Previous search match",
+                    )
+                }
+                IconButton(
+                    onClick = onNextHit,
+                    enabled = context.canGoNextHit,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("reader_search_arrival_next_button"),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.KeyboardArrowDown,
+                        contentDescription = "Next search match",
+                    )
+                }
+            }
+
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .size(48.dp)
+                    .testTag("reader_search_arrival_dismiss_button"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Close,
+                    contentDescription = "Dismiss search guidance",
+                )
+            }
+        }
     }
 }
 
@@ -758,6 +897,8 @@ private fun ScriptureChapterPane(
     payload: AibChapterPayload,
     uiState: ReaderUiState,
     darkTheme: Boolean,
+    onPreviousChapter: () -> Unit,
+    onNextChapter: () -> Unit,
     onVerseClick: (AibVerse) -> Unit,
     onToggleVerseSelection: (AibVerse) -> Unit,
     onStartTextSelection: (VerseCharPoint, VerseCharPoint) -> Unit,
@@ -781,8 +922,22 @@ private fun ScriptureChapterPane(
         ChapterSelectionRegistry()
     }
 
+    fun targetItemIndexForVerse(targetVerse: Int): Int =
+        if (uiState.preferences.flowingMode) {
+            val paraIdx = flowingParagraphs.indexOfFirst { chunk -> chunk.any { it.verse == targetVerse } }
+            if (paraIdx >= 0) paraIdx else 0
+        } else {
+            val verseIdx = verses.indexOfFirst { it.verse == targetVerse }
+            if (verseIdx >= 0) verseIdx else 0
+        }
+
     LaunchedEffect(payload.edition.slug, payload.book.code, payload.chapter) {
-        if (uiState.scrollToVerse == null) {
+        val pendingReq = uiState.scrollRequest
+        val hasMatchingPendingScroll = pendingReq != null &&
+            (pendingReq.editionSlug == null || pendingReq.editionSlug == payload.edition.slug) &&
+            pendingReq.bookCode == payload.book.code &&
+            pendingReq.chapter == payload.chapter
+        if (!hasMatchingPendingScroll) {
             listState.scrollToItem(0)
         }
     }
@@ -791,24 +946,128 @@ private fun ScriptureChapterPane(
         payload.edition.slug,
         payload.book.code,
         payload.chapter,
-        uiState.scrollToVerse,
+        uiState.scrollRequest?.triggerId,
     ) {
-        val targetVerse = uiState.scrollToVerse ?: return@LaunchedEffect
-        val targetItemIndex = if (uiState.preferences.flowingMode) {
-            val paraIdx = flowingParagraphs.indexOfFirst { chunk -> chunk.any { it.verse == targetVerse } }
-            if (paraIdx >= 0) paraIdx else 0
-        } else {
-            val verseIdx = verses.indexOfFirst { it.verse == targetVerse }
-            if (verseIdx >= 0) verseIdx else 0
+        val req = uiState.scrollRequest ?: return@LaunchedEffect
+        val matchesChapter = (req.editionSlug == null || req.editionSlug == payload.edition.slug) &&
+            req.bookCode == payload.book.code &&
+            req.chapter == payload.chapter
+        if (!matchesChapter) return@LaunchedEffect
+
+        val targetItemIndex = targetItemIndexForVerse(req.verse)
+        try {
+            listState.animateScrollToItem(targetItemIndex)
+        } finally {
+            onScrollToVerseConsumed()
         }
-        listState.animateScrollToItem(targetItemIndex)
-        onScrollToVerseConsumed()
+    }
+
+    val typographyReflowKey = remember(
+        payload.edition.slug,
+        payload.book.code,
+        payload.chapter,
+        uiState.preferences.flowingMode,
+        uiState.preferences.fontScale,
+        uiState.preferences.lineSpacing,
+        uiState.preferences.showVerseNumbers,
+    ) {
+        listOf(
+            payload.edition.slug,
+            payload.book.code,
+            payload.chapter,
+            uiState.preferences.flowingMode,
+            uiState.preferences.fontScale,
+            uiState.preferences.lineSpacing,
+            uiState.preferences.showVerseNumbers,
+        )
+    }
+    var lastTypographyChapter by remember { mutableStateOf<Triple<String, String, Int>?>(null) }
+    var lastTypographyReflowKey by remember { mutableStateOf<List<Any>?>(null) }
+
+    LaunchedEffect(typographyReflowKey) {
+        val currentChapter = Triple(payload.edition.slug, payload.book.code, payload.chapter)
+        val sameChapterReflow = lastTypographyChapter == currentChapter &&
+            lastTypographyReflowKey != null &&
+            lastTypographyReflowKey != typographyReflowKey
+        lastTypographyChapter = currentChapter
+        lastTypographyReflowKey = typographyReflowKey
+
+        val pinnedVerse = uiState.focusedVerse
+        if (sameChapterReflow && pinnedVerse != null && uiState.scrollRequest == null) {
+            listState.scrollToItem(targetItemIndexForVerse(pinnedVerse))
+        }
     }
 
     val hasSelectionBar = uiState.selectedVerses.isNotEmpty() ||
         (uiState.textSelection != null && !uiState.textSelection.isEmpty)
+    val swipeEnabled = !uiState.isSelectionMode && uiState.textSelection == null
+    val density = LocalDensity.current
+    val viewConfig = LocalViewConfiguration.current
+    val swipeThresholdPx = with(density) { 64.dp.toPx() }
+    val currentCanPrev by rememberUpdatedState(uiState.canGoPreviousChapter)
+    val currentCanNext by rememberUpdatedState(uiState.canGoNextChapter)
+    val currentOnPrev by rememberUpdatedState(onPreviousChapter)
+    val currentOnNext by rememberUpdatedState(onNextChapter)
+    val currentSwipeEnabled by rememberUpdatedState(swipeEnabled)
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    if (!currentSwipeEnabled) return@awaitEachGesture
+
+                    var totalDx = 0f
+                    var totalDy = 0f
+                    var lockedHorizontal = false
+                    var rejected = false
+
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val change = event.changes.firstOrNull() ?: break
+                        if (!change.pressed) break
+
+                        if (!currentSwipeEnabled) {
+                            rejected = true
+                            break
+                        }
+
+                        val delta = change.positionChange()
+                        totalDx += delta.x
+                        totalDy += delta.y
+
+                        if (!lockedHorizontal) {
+                            val absDx = kotlin.math.abs(totalDx)
+                            val absDy = kotlin.math.abs(totalDy)
+                            if (absDy > viewConfig.touchSlop && absDy >= absDx) {
+                                rejected = true
+                                break
+                            }
+                            if (absDx > viewConfig.touchSlop * 1.4f && absDx > absDy * 1.65f) {
+                                if ((totalDx < 0f && !currentCanNext) || (totalDx > 0f && !currentCanPrev)) {
+                                    rejected = true
+                                    break
+                                }
+                                lockedHorizontal = true
+                            }
+                        }
+
+                        if (lockedHorizontal) {
+                            change.consume()
+                        }
+                    }
+
+                    if (!rejected && lockedHorizontal && currentSwipeEnabled) {
+                        if (totalDx <= -swipeThresholdPx && currentCanNext) {
+                            currentOnNext()
+                        } else if (totalDx >= swipeThresholdPx && currentCanPrev) {
+                            currentOnPrev()
+                        }
+                    }
+                }
+            },
+    ) {
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -948,6 +1207,10 @@ private fun VerseRowItem(
         checklistSelectionTint = Color.Transparent,
         textSelection = uiState.textSelection,
         textSelectionTint = MaterialTheme.colorScheme.primary.copy(alpha = if (darkTheme) 0.34f else 0.24f),
+        focusedVerse = uiState.focusedVerse,
+        focusedSearchTerms = uiState.activeFocusedSearchTerms,
+        focusedVerseWash = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+        focusedTermFill = MaterialTheme.colorScheme.primary.copy(alpha = 0.36f),
     )
 
     var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
@@ -1103,6 +1366,10 @@ private fun FlowingParagraphItem(
         bookmarkedVerses = uiState.bookmarksByVerse.keys,
         bookmarkInlineId = bookmarkInlineId,
         appendInlineBookmark = { appendInlineContent(bookmarkInlineId, "[bookmark]") },
+        focusedVerse = uiState.focusedVerse,
+        focusedSearchTerms = uiState.activeFocusedSearchTerms,
+        focusedVerseWash = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+        focusedTermFill = MaterialTheme.colorScheme.primary.copy(alpha = 0.36f),
     )
 
     var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }

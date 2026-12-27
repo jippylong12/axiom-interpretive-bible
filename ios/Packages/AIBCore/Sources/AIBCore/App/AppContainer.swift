@@ -197,12 +197,10 @@ public final class AppContainer {
     }
 
     public func openFromSearch(_ hit: AIBSearchHit) {
-        readerViewModel.openLocation(
-            bookCode: hit.bookCode,
-            chapter: hit.chapter,
-            highlightVerse: hit.verse,
-            planContext: nil,
-            editionSlug: hit.editionSlug
+        readerViewModel.openFromSearch(
+            hit: hit,
+            query: searchViewModel.trimmedQuery,
+            allHits: searchViewModel.hits
         )
         selectedTab = .read
     }
