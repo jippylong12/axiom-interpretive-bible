@@ -488,10 +488,6 @@ public struct ReaderScreen: View {
                                 focusedSearchTerms: viewModel.activeFocusedSearchTerms,
                                 scrollToVerse: viewModel.focusedVerseNumber,
                                 scrollToVerseTrigger: viewModel.scrollToVerseTrigger,
-                                onVerseTapped: { verse in
-                                    viewModel.selectedVerseNumber = verse.verse
-                                    onVerseTapped(verse)
-                                },
                                 onTextSelectionChanged: { selection in
                                     viewModel.setTextSelection(selection)
                                 }
@@ -718,31 +714,39 @@ public struct ReaderScreen: View {
 
     private var textSelectionActionBar: some View {
         VStack(spacing: 8) {
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 Text(viewModel.selectedTextRangeLabel() ?? "Selected")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .foregroundStyle(AIBTheme.ink)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
 
                 Spacer(minLength: 4)
 
                 if let anchorVerse = viewModel.selectedTextAnchorVerse() {
+                    let isBookmarked = viewModel.chapterBookmarks[anchorVerse.verse] != nil
                     Button {
                         viewModel.clearTextSelection()
                         viewModel.selectedVerseNumber = anchorVerse.verse
                         onVerseTapped(anchorVerse)
                     } label: {
-                        Image(systemName: "bookmark")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(AIBTheme.ink)
-                            .frame(minWidth: 44, minHeight: 44)
-                            .background(AIBTheme.paperSunken, in: Circle())
-                            .overlay(
-                                Circle().stroke(AIBTheme.rule, lineWidth: 1)
-                            )
+                        HStack(spacing: 4) {
+                            Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                            Text("Bookmark")
+                                .lineLimit(1)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isBookmarked ? AIBTheme.primary : AIBTheme.ink)
+                        .padding(.horizontal, 10)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(AIBTheme.paperSunken, in: Capsule())
+                        .overlay(
+                            Capsule().stroke(isBookmarked ? AIBTheme.primary : AIBTheme.rule, lineWidth: 1)
+                        )
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Bookmark Verse")
+                    .fixedSize(horizontal: true, vertical: false)
+                    .accessibilityLabel("Bookmark and Note")
                     .accessibilityIdentifier("reader.textSelect.bookmarkButton")
                 }
 
@@ -760,13 +764,14 @@ public struct ReaderScreen: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 5) {
+                    HStack(spacing: 4) {
                         Image(systemName: didCopyMultiSelect ? "checkmark.circle.fill" : "doc.on.doc")
                         Text(didCopyMultiSelect ? "Copied" : "Copy")
+                            .lineLimit(1)
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(didCopyMultiSelect ? AIBTheme.primary : AIBTheme.ink)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 10)
                     .frame(minWidth: 44, minHeight: 44)
                     .background(AIBTheme.paperSunken, in: Capsule())
                     .overlay(
@@ -774,6 +779,7 @@ public struct ReaderScreen: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityIdentifier("reader.textSelect.copyButton")
 
                 Button {
@@ -854,13 +860,43 @@ public struct ReaderScreen: View {
 
     private var multiSelectActionBar: some View {
         VStack(spacing: 8) {
-            HStack(spacing: 10) {
+            HStack(spacing: 6) {
                 Text("\(viewModel.selectedVerseNumbers.count) selected")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
                     .foregroundStyle(AIBTheme.ink)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
 
-                Spacer(minLength: 8)
+                Spacer(minLength: 4)
+
+                if let firstVerseNum = viewModel.selectedVerseNumbers.min(),
+                   let anchorVerse = viewModel.currentPayload?.verses.first(where: { $0.verse == firstVerseNum }) {
+                    let isBookmarked = viewModel.chapterBookmarks[anchorVerse.verse] != nil
+                    Button {
+                        isMultiSelectArmed = false
+                        viewModel.clearVerseSelection()
+                        viewModel.selectedVerseNumber = anchorVerse.verse
+                        onVerseTapped(anchorVerse)
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                            Text("Bookmark")
+                                .lineLimit(1)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(isBookmarked ? AIBTheme.primary : AIBTheme.ink)
+                        .padding(.horizontal, 10)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .background(AIBTheme.paperSunken, in: Capsule())
+                        .overlay(
+                            Capsule().stroke(isBookmarked ? AIBTheme.primary : AIBTheme.rule, lineWidth: 1)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .accessibilityLabel("Bookmark and Note")
+                    .accessibilityIdentifier("reader.multiSelect.bookmarkButton")
+                }
 
                 Button {
                     let formatted = viewModel.formattedMultiVerseCopyText()
@@ -876,13 +912,14 @@ public struct ReaderScreen: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 5) {
+                    HStack(spacing: 4) {
                         Image(systemName: didCopyMultiSelect ? "checkmark.circle.fill" : "doc.on.doc")
                         Text(didCopyMultiSelect ? "Copied" : "Copy")
+                            .lineLimit(1)
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(didCopyMultiSelect ? AIBTheme.primary : AIBTheme.ink)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 10)
                     .frame(minWidth: 44, minHeight: 44)
                     .background(AIBTheme.paperSunken, in: Capsule())
                     .overlay(
@@ -890,6 +927,7 @@ public struct ReaderScreen: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .fixedSize(horizontal: true, vertical: false)
                 .accessibilityIdentifier("reader.multiSelect.copyButton")
 
                 Button {
@@ -1126,8 +1164,8 @@ public struct ReaderScreen: View {
 
 #if canImport(UIKit)
 /// Attaches a horizontal-only UIPanGestureRecognizer to the enclosing reading UIScrollView
-/// so swiping left/right navigates chapters without conflicting with vertical scrolling,
-/// single-tap verse actions, or long-press drag text selection/highlighting.
+/// so swiping left/right navigates chapters without conflicting with vertical scrolling
+/// or long-press drag text selection/highlighting.
 private struct AIBChapterSwipeScrollAttachment: UIViewRepresentable {
     let isEnabled: Bool
     let canGoPrevious: Bool

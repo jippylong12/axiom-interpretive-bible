@@ -18,6 +18,77 @@ enum AIBScrollTaskGuard {
     }
 }
 
+enum AIBLongPressSelectionHelper {
+    /// Resolves the target selection range for a press/drag point inside or adjacent to a verse.
+    /// When `charIndex` is inside `verseTextRange` and word tokenization returns `nil` (for example
+    /// on punctuation/whitespace like `", "`), returns a 1-character range at `charIndex` instead of
+    /// jumping to the entire verse. Reserves the full-verse fallback for positions outside `verseTextRange`
+    /// (verse numbers, bookmark icon, or trailing whitespace).
+    static func resolveSelectionRange(
+        charIndex: Int,
+        wordRange: NSRange?,
+        verseTextRange: NSRange
+    ) -> NSRange? {
+        guard verseTextRange.length > 0 else { return nil }
+
+        if NSLocationInRange(charIndex, verseTextRange) {
+            if let wordRange {
+                let clampedStart = max(verseTextRange.location, wordRange.location)
+                let clampedEnd = min(NSMaxRange(verseTextRange), NSMaxRange(wordRange))
+                if clampedEnd > clampedStart {
+                    return NSRange(location: clampedStart, length: clampedEnd - clampedStart)
+                }
+            }
+            let clampedChar = min(max(charIndex, verseTextRange.location), NSMaxRange(verseTextRange) - 1)
+            return NSRange(location: clampedChar, length: 1)
+        }
+
+        return verseTextRange
+    }
+
+    /// Combines an anchor range and current drag range, returning `nil` if either is missing or
+    /// if the resulting range would exceed `textLength` (preventing `NSRangeException` after reflow).
+    static func clampedCombinedRange(
+        anchor: NSRange?,
+        current: NSRange?,
+        textLength: Int
+    ) -> NSRange? {
+        guard let anchor,
+              let current,
+              textLength > 0,
+              anchor.location >= 0,
+              current.location >= 0 else {
+            return nil
+        }
+        let start = min(anchor.location, current.location)
+        let end = max(NSMaxRange(anchor), NSMaxRange(current))
+        guard start >= 0, end > start, end <= textLength else {
+            return nil
+        }
+        return NSRange(location: start, length: end - start)
+    }
+}
+
+/// Ensures an outer scroll lock acquired during a hold-and-drag gesture is always released
+/// on gesture end, view dismantle, or deallocation.
+final class AIBScrollLockToken {
+    private var onUnlock: (() -> Void)?
+
+    init(onUnlock: @escaping () -> Void) {
+        self.onUnlock = onUnlock
+    }
+
+    func unlock() {
+        let callback = onUnlock
+        onUnlock = nil
+        callback?()
+    }
+
+    deinit {
+        unlock()
+    }
+}
+
 enum AIBTextSelectionRangeMapper {
     static func mapToNSRange(
         _ selection: AIBTextRangeSelection,
@@ -41,8 +112,9 @@ enum AIBTextSelectionRangeMapper {
 import UIKit
 
 /// Native UIKit-backed scripture chapter renderer supporting both Verse-by-Verse and Flowing
-/// paragraph layouts with true iOS drag-handle text selection across words and multiple verses,
-/// while preserving single-tap verse actions.
+/// paragraph layouts with true iOS press-and-hold drag-handle text selection across words and
+/// multiple verses. Single taps never open the verse action sheet (preventing accidental triggers
+/// while scrolling) and only dismiss an active text selection.
 public struct AIBSelectableChapterTextView: UIViewRepresentable {
     public let payload: AIBChapterPayload
     public let fontScale: Double
@@ -56,7 +128,6 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
     public let focusedSearchTerms: [String]
     public let scrollToVerse: Int?
     public let scrollToVerseTrigger: Int
-    public let onVerseTapped: (AIBVerse) -> Void
     public let onTextSelectionChanged: (AIBTextRangeSelection?) -> Void
 
     public init(
@@ -72,7 +143,6 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         focusedSearchTerms: [String] = [],
         scrollToVerse: Int?,
         scrollToVerseTrigger: Int,
-        onVerseTapped: @escaping (AIBVerse) -> Void,
         onTextSelectionChanged: @escaping (AIBTextRangeSelection?) -> Void
     ) {
         self.payload = payload
@@ -87,13 +157,11 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         self.focusedSearchTerms = focusedSearchTerms
         self.scrollToVerse = scrollToVerse
         self.scrollToVerseTrigger = scrollToVerseTrigger
-        self.onVerseTapped = onVerseTapped
         self.onTextSelectionChanged = onTextSelectionChanged
     }
 
     public func makeCoordinator() -> Coordinator {
         Coordinator(
-            onVerseTapped: onVerseTapped,
             onTextSelectionChanged: onTextSelectionChanged
         )
     }
@@ -111,14 +179,26 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         textView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         textView.setContentHuggingPriority(.required, for: .vertical)
 
+        let longPress = UILongPressGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handleLongPress(_:))
+        )
+        longPress.minimumPressDuration = 0.45
+        longPress.cancelsTouchesInView = true
+        longPress.delegate = context.coordinator
+        textView.addGestureRecognizer(longPress)
+
         let tap = UITapGestureRecognizer(
             target: context.coordinator,
             action: #selector(Coordinator.handleTap(_:))
         )
         tap.cancelsTouchesInView = false
+        tap.require(toFail: longPress)
         tap.delegate = context.coordinator
         textView.addGestureRecognizer(tap)
         context.coordinator.textView = textView
+        context.coordinator.longPressRecognizer = longPress
+        context.coordinator.tapRecognizer = tap
 
         let chapterIdentity = "\(payload.editionSlug):\(payload.book.code):\(payload.chapter)"
         context.coordinator.currentChapterIdentity = chapterIdentity
@@ -137,9 +217,9 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
     }
 
     public func updateUIView(_ uiView: UITextView, context: Context) {
-        context.coordinator.onVerseTapped = onVerseTapped
         context.coordinator.onTextSelectionChanged = onTextSelectionChanged
         uiView.tintColor = UIColor(AIBTheme.primary)
+        context.coordinator.configureEnclosingScrollViewIfNeeded(for: uiView)
 
         let chapterIdentity = "\(payload.editionSlug):\(payload.book.code):\(payload.chapter)"
         let didChangeChapter = context.coordinator.currentChapterIdentity != nil
@@ -220,6 +300,12 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
                 coordinator: context.coordinator
             )
         }
+    }
+
+    public static func dismantleUIView(_ uiView: UITextView, coordinator: Coordinator) {
+        coordinator.scrollTask?.cancel()
+        coordinator.scrollTask = nil
+        coordinator.unlockScrollIfNeeded()
     }
 
     public func sizeThatFits(
@@ -411,6 +497,8 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
             }
         }
 
+        coordinator.longPressAnchorRange = nil
+        coordinator.unlockScrollIfNeeded()
         coordinator.verseRanges = ranges
         textView.attributedText = attributed
     }
@@ -516,9 +604,10 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
     }
 
     public final class Coordinator: NSObject, UITextViewDelegate, UIGestureRecognizerDelegate {
-        var onVerseTapped: (AIBVerse) -> Void
         var onTextSelectionChanged: (AIBTextRangeSelection?) -> Void
         weak var textView: UITextView?
+        weak var longPressRecognizer: UILongPressGestureRecognizer?
+        weak var tapRecognizer: UITapGestureRecognizer?
         var verseRanges: [VerseTextRange] = []
         var lastRenderKey: RenderKey?
         var lastTypographyKey: TypographyReflowKey?
@@ -527,6 +616,27 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         var lastScrollTrigger: Int = -1
         var scrollTask: Task<Void, Never>?
         var isUpdatingProgrammatically = false
+        var longPressAnchorRange: NSRange?
+        // ARC automatically triggers `AIBScrollLockToken.deinit` -> `unlock()` if Coordinator deallocates mid-drag.
+        private var scrollLockToken: AIBScrollLockToken?
+
+        func unlockScrollIfNeeded() {
+            scrollLockToken?.unlock()
+            scrollLockToken = nil
+            longPressAnchorRange = nil
+        }
+
+        private func lockScroll(for textView: UITextView) {
+            unlockScrollIfNeeded()
+            guard let scrollView = enclosingScrollView(for: textView) else { return }
+            scrollView.delaysContentTouches = false
+            scrollView.isScrollEnabled = false
+            scrollLockToken = AIBScrollLockToken { [weak scrollView] in
+                Task { @MainActor in
+                    scrollView?.isScrollEnabled = true
+                }
+            }
+        }
 
         static func mapTextSelectionToNSRange(
             _ selection: AIBTextRangeSelection,
@@ -539,40 +649,146 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
         }
 
         init(
-            onVerseTapped: @escaping (AIBVerse) -> Void,
             onTextSelectionChanged: @escaping (AIBTextRangeSelection?) -> Void
         ) {
-            self.onVerseTapped = onVerseTapped
             self.onTextSelectionChanged = onTextSelectionChanged
+        }
+
+        func configureEnclosingScrollViewIfNeeded(for textView: UITextView) {
+            guard let scrollView = enclosingScrollView(for: textView) else { return }
+            // Allow UITextView's native selection drag handles to claim straight-down drags
+            // immediately instead of letting the enclosing ScrollView delay and steal them.
+            if scrollView.delaysContentTouches {
+                scrollView.delaysContentTouches = false
+            }
+        }
+
+        private func enclosingScrollView(for textView: UITextView) -> UIScrollView? {
+            var ancestor: UIView? = textView.superview
+            while let view = ancestor {
+                if let scrollView = view as? UIScrollView {
+                    return scrollView
+                }
+                ancestor = view.superview
+            }
+            return nil
         }
 
         public func gestureRecognizer(
             _ gestureRecognizer: UIGestureRecognizer,
             shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
         ) -> Bool {
-            true
+            // Never allow long-press drag selection to run simultaneously with ScrollView pan
+            // or our tap recognizer — dragging straight down while holding must extend the
+            // selection across lines instead of scrolling the page.
+            if gestureRecognizer === longPressRecognizer || otherGestureRecognizer === longPressRecognizer {
+                return false
+            }
+            return true
+        }
+
+        private func wordOrVerseRange(at location: CGPoint, in textView: UITextView) -> NSRange? {
+            guard let closestPos = textView.closestPosition(to: location) else { return nil }
+            let charIndex = textView.offset(from: textView.beginningOfDocument, to: closestPos)
+
+            guard let verseInfo = verseRanges.first(where: { NSLocationInRange(charIndex, $0.blockRange) })
+                ?? verseRanges.min(by: { lhs, rhs in
+                    distance(from: charIndex, to: lhs.blockRange) < distance(from: charIndex, to: rhs.blockRange)
+                }),
+                verseInfo.textRange.length > 0 else {
+                return nil
+            }
+
+            var wordNSRange: NSRange?
+            if NSLocationInRange(charIndex, verseInfo.textRange),
+               let wordTextRange = textView.tokenizer.rangeEnclosingPosition(
+                   closestPos,
+                   with: .word,
+                   inDirection: .layout(.left)
+               ) ?? textView.tokenizer.rangeEnclosingPosition(
+                   closestPos,
+                   with: .word,
+                   inDirection: .layout(.right)
+               ) {
+                let startOffset = textView.offset(from: textView.beginningOfDocument, to: wordTextRange.start)
+                let endOffset = textView.offset(from: textView.beginningOfDocument, to: wordTextRange.end)
+                if endOffset > startOffset {
+                    wordNSRange = NSRange(location: startOffset, length: endOffset - startOffset)
+                }
+            }
+
+            return AIBLongPressSelectionHelper.resolveSelectionRange(
+                charIndex: charIndex,
+                wordRange: wordNSRange,
+                verseTextRange: verseInfo.textRange
+            )
+        }
+
+        @objc func handleLongPress(_ recognizer: UILongPressGestureRecognizer) {
+            guard let textView else { return }
+            let textLength = textView.attributedText?.length ?? 0
+
+            switch recognizer.state {
+            case .began:
+                let location = recognizer.location(in: textView)
+                guard let targetNSRange = wordOrVerseRange(at: location, in: textView),
+                      NSMaxRange(targetNSRange) <= textLength else {
+                    return
+                }
+
+                // Lock outer scroll while the user holds and drags across lines/verses
+                lockScroll(for: textView)
+                longPressAnchorRange = targetNSRange
+
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                textView.becomeFirstResponder()
+                isUpdatingProgrammatically = true
+                textView.selectedRange = targetNSRange
+                isUpdatingProgrammatically = false
+
+                if let selection = mapNSRangeToTextSelection(targetNSRange) {
+                    onTextSelectionChanged(selection)
+                }
+
+            case .changed:
+                let location = recognizer.location(in: textView)
+                let currentRange = wordOrVerseRange(at: location, in: textView)
+                guard let combinedRange = AIBLongPressSelectionHelper.clampedCombinedRange(
+                    anchor: longPressAnchorRange,
+                    current: currentRange,
+                    textLength: textLength
+                ) else {
+                    return
+                }
+
+                if textView.selectedRange != combinedRange {
+                    isUpdatingProgrammatically = true
+                    textView.selectedRange = combinedRange
+                    isUpdatingProgrammatically = false
+                    if let selection = mapNSRangeToTextSelection(combinedRange) {
+                        onTextSelectionChanged(selection)
+                    }
+                }
+
+            case .ended, .cancelled, .failed:
+                unlockScrollIfNeeded()
+
+            default:
+                break
+            }
         }
 
         @objc func handleTap(_ recognizer: UITapGestureRecognizer) {
             guard recognizer.state == .ended, let textView else { return }
 
-            // If a text selection is active, tapping clears it cleanly
+            // Single tap only clears an active text selection so scrolling or tapping
+            // never accidentally opens the bookmark/notes drawer.
             if textView.selectedRange.length > 0 {
+                isUpdatingProgrammatically = true
                 textView.selectedRange = NSRange(location: 0, length: 0)
+                isUpdatingProgrammatically = false
+                textView.resignFirstResponder()
                 onTextSelectionChanged(nil)
-                return
-            }
-
-            let location = recognizer.location(in: textView)
-            guard let closestPos = textView.closestPosition(to: location) else { return }
-            let charIndex = textView.offset(from: textView.beginningOfDocument, to: closestPos)
-
-            if let match = verseRanges.first(where: { NSLocationInRange(charIndex, $0.blockRange) }) {
-                onVerseTapped(match.verse)
-            } else if let nearest = verseRanges.min(by: { lhs, rhs in
-                distance(from: charIndex, to: lhs.blockRange) < distance(from: charIndex, to: rhs.blockRange)
-            }) {
-                onVerseTapped(nearest.verse)
             }
         }
 
@@ -625,8 +841,22 @@ public struct AIBSelectableChapterTextView: UIViewRepresentable {
                 }
             }
 
-            guard let startPoint, let endPoint, startPoint < endPoint else { return nil }
-            return AIBTextRangeSelection(anchor: startPoint, focus: endPoint)
+            if let startPoint, let endPoint, startPoint < endPoint {
+                return AIBTextRangeSelection(anchor: startPoint, focus: endPoint)
+            }
+
+            // If the user long-pressed directly on a verse number or bookmark prefix
+            // (inside blockRange before textRange), select that verse's text cleanly.
+            if let blockMatch = verseRanges.first(where: {
+                NSLocationInRange(selStart, $0.blockRange) && $0.textRange.length > 0
+            }) {
+                return AIBTextRangeSelection(
+                    anchor: AIBVerseCharPoint(verse: blockMatch.verse.verse, charOffset: 0),
+                    focus: AIBVerseCharPoint(verse: blockMatch.verse.verse, charOffset: blockMatch.textRange.length)
+                )
+            }
+
+            return nil
         }
 
         private func distance(from index: Int, to range: NSRange) -> Int {

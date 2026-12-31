@@ -682,4 +682,84 @@ struct ReaderViewModelTests {
             ) == false
         )
     }
+
+    @Test("AIBLongPressSelectionHelper and AIBScrollLockToken guard punctuation drag, bounds, and scroll unlock on deinit")
+    func longPressSelectionHelperAndScrollLockGuards() throws {
+        // 1. High-severity regression: AIBScrollLockToken unlocks scroll exactly once on deinit
+        //    even if dismantle/gesture-end never fired explicitly.
+        var isScrollEnabled = false
+        var unlockCount = 0
+        do {
+            let token = AIBScrollLockToken {
+                isScrollEnabled = true
+                unlockCount += 1
+            }
+            _ = token
+            #expect(isScrollEnabled == false)
+        }
+        #expect(isScrollEnabled == true)
+        #expect(unlockCount == 1)
+
+        // Calling unlock() explicitly before deinit is idempotent
+        var explicitUnlockCount = 0
+        do {
+            let token = AIBScrollLockToken {
+                explicitUnlockCount += 1
+            }
+            token.unlock()
+            token.unlock()
+        }
+        #expect(explicitUnlockCount == 1)
+
+        // 2. Medium-severity regression: crossing punctuation+space inside a verse (wordRange == nil)
+        //    returns a 1-char range at charIndex instead of abruptly expanding to the whole verse.
+        let verseText = "In the beginning, the Word already existed."
+        let verseTextRange = NSRange(location: 2, length: (verseText as NSString).length)
+        let commaSpaceOffset = 2 + (verseText as NSString).range(of: ", ").location + 1
+        let resolvedAtPunctuationSpace = try #require(
+            AIBLongPressSelectionHelper.resolveSelectionRange(
+                charIndex: commaSpaceOffset,
+                wordRange: nil,
+                verseTextRange: verseTextRange
+            )
+        )
+        #expect(resolvedAtPunctuationSpace == NSRange(location: commaSpaceOffset, length: 1))
+        #expect(resolvedAtPunctuationSpace.length < verseTextRange.length)
+
+        // Positions outside verseTextRange (e.g. verse number prefix at index 0) still fall back to full verse
+        let resolvedAtVerseNumber = try #require(
+            AIBLongPressSelectionHelper.resolveSelectionRange(
+                charIndex: 0,
+                wordRange: nil,
+                verseTextRange: verseTextRange
+            )
+        )
+        #expect(resolvedAtVerseNumber == verseTextRange)
+
+        // 3. Low-severity regression: clampedCombinedRange rejects out-of-bounds ranges after text shrinks
+        let staleAnchor = NSRange(location: 120, length: 10)
+        let current = NSRange(location: 20, length: 5)
+        #expect(
+            AIBLongPressSelectionHelper.clampedCombinedRange(
+                anchor: staleAnchor,
+                current: current,
+                textLength: 50
+            ) == nil
+        )
+        #expect(
+            AIBLongPressSelectionHelper.clampedCombinedRange(
+                anchor: nil,
+                current: current,
+                textLength: 50
+            ) == nil
+        )
+        let validCombined = try #require(
+            AIBLongPressSelectionHelper.clampedCombinedRange(
+                anchor: NSRange(location: 10, length: 5),
+                current: NSRange(location: 25, length: 6),
+                textLength: 50
+            )
+        )
+        #expect(validCombined == NSRange(location: 10, length: 21))
+    }
 }
