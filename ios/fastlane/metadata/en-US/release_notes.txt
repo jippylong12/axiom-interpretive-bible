@@ -1,3 +1,3 @@
-• Shortened the Home Screen / App Library label to "AIB" so it never truncates under the icon.
-• Swipe left or right across any chapter to step smoothly to the next or previous chapter without interfering with verse or drag-handle highlighting.
-• Enhanced Search-to-Reader guidance: jumping from Search spotlights the exact target verse and matched words across all font sizes, paragraph modes, and hidden-verse-number layouts, with an in-reader match bar to step through results.
+• Uninterrupted reading & scrolling: tapping or scrolling scripture no longer accidentally opens the bookmark and notes drawer.
+• Press and hold any word, phrase, or verse to select and drag smoothly across lines and verses, then highlight, copy, or tap Bookmark to add a personal note.
+• Improved the floating selection and multi-verse action bars with a clear Bookmark & Note button.
